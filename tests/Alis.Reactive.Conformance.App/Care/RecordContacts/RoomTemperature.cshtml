@@ -1,0 +1,17 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using System.Collections.Generic
+@using Syncfusion.EJ2.CircularGauge
+@model CareDisplay
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = Model.Title;
+    var plan = Html.ReactivePlan<CareDisplay>();
+}
+<h1>@Model.Title</h1>
+@(Html.FusionCircularGauge(plan, "room-temperature", build => build.Title(Model.Title).Width("400px").Height("400px").Axes(new List<CircularGaugeAxis> { new CircularGaugeAxis { Minimum = 10, Maximum = 30, Pointers = new List<CircularGaugePointer> { new CircularGaugePointer { Value = 21 } } } }))
+    .Reactive(gauge => gauge.GaugeMouseDown, (_, pipeline) => pipeline.Element("room-temperature-note").Text.Set("Temperature read")))
+<p id="room-temperature-note">-</p>
+@Html.RenderPlan(plan)

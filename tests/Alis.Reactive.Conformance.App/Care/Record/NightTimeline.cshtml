@@ -1,0 +1,25 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model NightTimeline
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Night timeline";
+    var plan = Html.ReactivePlan<NightTimeline>();
+}
+<h1>Night timeline of @Model.Resident</h1>
+<button type="button" @Html.Raises(plan, NightTimelines.Scroll)>Show the latest check</button>
+<p>Latest check shown: <span id="latest-check-shown">no</span></p>
+<ol>
+    @foreach (var check in Model.Checks)
+    {
+        <li>@check</li>
+    }
+</ol>
+<button type="button" @Html.Raises(plan, NightTimelines.Signed)>Sign the timeline</button>
+<p>Timeline signed: <span id="timeline-signed">no</span></p>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(NightTimelines.Scroll, pipeline => pipeline.Element("latest-check-shown").Text.Set("yes")));
+    Html.On(plan, trigger => trigger.CustomEvent(NightTimelines.Signed, pipeline => pipeline.Element("timeline-signed").Text.Set("yes")));
+}
+@Html.RenderPlan(plan)

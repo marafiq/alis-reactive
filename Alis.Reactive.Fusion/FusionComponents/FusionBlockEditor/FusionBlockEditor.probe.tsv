@@ -1,0 +1,132 @@
+probe	1	33.1.47
+unraised	afterPasteCleanup
+observed	beforeFileUpload
+argument	beforeFileUpload	0	object	false
+unraised	beforePasteCleanup
+observed	blockChanged
+argument	blockChanged	0	object	false
+observed	blockDragStart
+argument	blockDragStart	0	object	false
+observed	blockDragging
+argument	blockDragging	0	object	false
+observed	blockDropped
+argument	blockDropped	0	object	false
+observed	blur
+argument	blur	0	object	false
+observed	fileUploadFailed
+argument	fileUploadFailed	0	object	false
+observed	fileUploadSuccess
+argument	fileUploadSuccess	0	object	false
+observed	fileUploading
+argument	fileUploading	0	object	false
+observed	focus
+argument	focus	0	object	false
+observed	selectionChanged
+argument	selectionChanged	0	object	false
+plain	@syncfusion/ej2-inputs	BeforeUploadEventArgs
+member	@syncfusion/ej2-inputs	BeforeUploadEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	BeforeUploadEventArgs	currentRequest	property	false	true	false	null
+member	@syncfusion/ej2-inputs	BeforeUploadEventArgs	customFormData	property	false	false	false	array
+member	@syncfusion/ej2-inputs	BeforeUploadEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-blockeditor	BlockChangedEventArgs
+member	@syncfusion/ej2-blockeditor	BlockChangedEventArgs	changes	property	false	false	false	array
+member	@syncfusion/ej2-blockeditor	BlockChangedEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-blockeditor	BlockDragEventArgs
+member	@syncfusion/ej2-blockeditor	BlockDragEventArgs	blocks	property	false	false	false	array
+member	@syncfusion/ej2-blockeditor	BlockDragEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-blockeditor	BlockDragEventArgs	dropIndex	property	false	false	false	number
+member	@syncfusion/ej2-blockeditor	BlockDragEventArgs	event	property	false	false	false	event:DragEvent
+member	@syncfusion/ej2-blockeditor	BlockDragEventArgs	fromIndex	property	false	false	false	array
+member	@syncfusion/ej2-blockeditor	BlockDragEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-blockeditor	BlockDragEventArgs	target	property	false	true	false	element
+plain	@syncfusion/ej2-blockeditor	BlockDropEventArgs
+member	@syncfusion/ej2-blockeditor	BlockDropEventArgs	blocks	property	false	false	false	array
+member	@syncfusion/ej2-blockeditor	BlockDropEventArgs	dropIndex	property	false	false	false	number
+member	@syncfusion/ej2-blockeditor	BlockDropEventArgs	event	property	false	false	false	event:DragEvent
+member	@syncfusion/ej2-blockeditor	BlockDropEventArgs	fromIndex	property	false	false	false	array
+member	@syncfusion/ej2-blockeditor	BlockDropEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-blockeditor	BlockDropEventArgs	target	property	false	true	false	null
+plain	@syncfusion/ej2-blockeditor	BlurEventArgs
+member	@syncfusion/ej2-blockeditor	BlurEventArgs	blockId	property	false	false	false	string
+member	@syncfusion/ej2-blockeditor	BlurEventArgs	event	property	false	false	false	event:FocusEvent
+member	@syncfusion/ej2-blockeditor	BlurEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-inputs	FailureEventArgs
+member	@syncfusion/ej2-inputs	FailureEventArgs	e	property	false	false	false	event:ProgressEvent
+member	@syncfusion/ej2-inputs	FailureEventArgs	file	property	false	false	false	object
+type	@syncfusion/ej2-inputs	BlockEditor.FailureEventArgs.file
+plain	@syncfusion/ej2-inputs	BlockEditor.FailureEventArgs.file
+member	@syncfusion/ej2-inputs	BlockEditor.FailureEventArgs.file	id	property	true	false	false	string
+member	@syncfusion/ej2-inputs	BlockEditor.FailureEventArgs.file	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	BlockEditor.FailureEventArgs.file	rawFile	property	false	false	false	file
+member	@syncfusion/ej2-inputs	BlockEditor.FailureEventArgs.file	size	property	false	false	false	number
+member	@syncfusion/ej2-inputs	BlockEditor.FailureEventArgs.file	status	property	false	false	false	string
+member	@syncfusion/ej2-inputs	BlockEditor.FailureEventArgs.file	statusCode	property	false	false	false	string
+member	@syncfusion/ej2-inputs	BlockEditor.FailureEventArgs.file	type	property	false	false	false	string
+member	@syncfusion/ej2-inputs	BlockEditor.FailureEventArgs.file	validationMessages	property	false	false	false	object
+type	@syncfusion/ej2-inputs	BlockEditor.FailureEventArgs.file.validationMessages
+member	@syncfusion/ej2-inputs	FailureEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	FailureEventArgs	operation	property	false	false	false	string
+member	@syncfusion/ej2-inputs	FailureEventArgs	response	property	false	false	false	object
+type	@syncfusion/ej2-inputs	BlockEditor.FailureEventArgs.response
+plain	@syncfusion/ej2-inputs	BlockEditor.FailureEventArgs.response
+member	@syncfusion/ej2-inputs	BlockEditor.FailureEventArgs.response	headers	property	false	false	false	string
+member	@syncfusion/ej2-inputs	BlockEditor.FailureEventArgs.response	readyState	property	false	false	false	number
+member	@syncfusion/ej2-inputs	BlockEditor.FailureEventArgs.response	statusCode	property	false	false	false	number
+member	@syncfusion/ej2-inputs	BlockEditor.FailureEventArgs.response	statusText	property	false	false	false	string
+member	@syncfusion/ej2-inputs	BlockEditor.FailureEventArgs.response	withCredentials	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	FailureEventArgs	statusText	property	false	false	false	string
+plain	@syncfusion/ej2-blockeditor	FileUploadSuccessEventArgs
+member	@syncfusion/ej2-blockeditor	FileUploadSuccessEventArgs	e	property	false	false	false	event:ProgressEvent
+member	@syncfusion/ej2-blockeditor	FileUploadSuccessEventArgs	file	property	false	false	false	object
+type	@syncfusion/ej2-blockeditor	BlockEditor.FileUploadSuccessEventArgs.file
+plain	@syncfusion/ej2-blockeditor	BlockEditor.FileUploadSuccessEventArgs.file
+member	@syncfusion/ej2-blockeditor	BlockEditor.FileUploadSuccessEventArgs.file	id	property	false	false	false	string
+member	@syncfusion/ej2-blockeditor	BlockEditor.FileUploadSuccessEventArgs.file	name	property	false	false	false	string
+member	@syncfusion/ej2-blockeditor	BlockEditor.FileUploadSuccessEventArgs.file	rawFile	property	false	false	false	file
+member	@syncfusion/ej2-blockeditor	BlockEditor.FileUploadSuccessEventArgs.file	size	property	false	false	false	number
+member	@syncfusion/ej2-blockeditor	BlockEditor.FileUploadSuccessEventArgs.file	status	property	false	false	false	string
+member	@syncfusion/ej2-blockeditor	BlockEditor.FileUploadSuccessEventArgs.file	statusCode	property	false	false	false	string
+member	@syncfusion/ej2-blockeditor	BlockEditor.FileUploadSuccessEventArgs.file	type	property	false	false	false	string
+member	@syncfusion/ej2-blockeditor	BlockEditor.FileUploadSuccessEventArgs.file	validationMessages	property	false	false	false	object
+type	@syncfusion/ej2-blockeditor	BlockEditor.FileUploadSuccessEventArgs.file.validationMessages
+member	@syncfusion/ej2-blockeditor	FileUploadSuccessEventArgs	fileUrl	property	false	false	false	string
+member	@syncfusion/ej2-blockeditor	FileUploadSuccessEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-blockeditor	FileUploadSuccessEventArgs	operation	property	false	false	false	string
+member	@syncfusion/ej2-blockeditor	FileUploadSuccessEventArgs	response	property	false	false	false	object
+type	@syncfusion/ej2-blockeditor	BlockEditor.FileUploadSuccessEventArgs.response
+plain	@syncfusion/ej2-blockeditor	BlockEditor.FileUploadSuccessEventArgs.response
+member	@syncfusion/ej2-blockeditor	BlockEditor.FileUploadSuccessEventArgs.response	headers	property	false	false	false	string
+member	@syncfusion/ej2-blockeditor	BlockEditor.FileUploadSuccessEventArgs.response	readyState	property	false	false	false	number
+member	@syncfusion/ej2-blockeditor	BlockEditor.FileUploadSuccessEventArgs.response	statusCode	property	false	false	false	number
+member	@syncfusion/ej2-blockeditor	BlockEditor.FileUploadSuccessEventArgs.response	statusText	property	false	false	false	string
+member	@syncfusion/ej2-blockeditor	BlockEditor.FileUploadSuccessEventArgs.response	withCredentials	property	false	false	false	boolean
+member	@syncfusion/ej2-blockeditor	FileUploadSuccessEventArgs	statusText	property	false	false	false	string
+plain	@syncfusion/ej2-inputs	UploadingEventArgs
+member	@syncfusion/ej2-inputs	UploadingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	UploadingEventArgs	currentRequest	property	false	false	false	object
+type	@syncfusion/ej2-inputs	BlockEditor.UploadingEventArgs.currentRequest
+chain	@syncfusion/ej2-inputs	BlockEditor.UploadingEventArgs.currentRequest	unexported unexported unexported
+member	@syncfusion/ej2-inputs	UploadingEventArgs	customFormData	property	false	false	false	array
+member	@syncfusion/ej2-inputs	UploadingEventArgs	fileData	property	false	false	false	object
+type	@syncfusion/ej2-inputs	BlockEditor.UploadingEventArgs.fileData
+plain	@syncfusion/ej2-inputs	BlockEditor.UploadingEventArgs.fileData
+member	@syncfusion/ej2-inputs	BlockEditor.UploadingEventArgs.fileData	id	property	true	false	false	string
+member	@syncfusion/ej2-inputs	BlockEditor.UploadingEventArgs.fileData	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	BlockEditor.UploadingEventArgs.fileData	rawFile	property	false	false	false	file
+member	@syncfusion/ej2-inputs	BlockEditor.UploadingEventArgs.fileData	size	property	false	false	false	number
+member	@syncfusion/ej2-inputs	BlockEditor.UploadingEventArgs.fileData	status	property	false	false	false	string
+member	@syncfusion/ej2-inputs	BlockEditor.UploadingEventArgs.fileData	statusCode	property	false	false	false	string
+member	@syncfusion/ej2-inputs	BlockEditor.UploadingEventArgs.fileData	type	property	false	false	false	string
+member	@syncfusion/ej2-inputs	BlockEditor.UploadingEventArgs.fileData	validationMessages	property	false	false	false	object
+type	@syncfusion/ej2-inputs	BlockEditor.UploadingEventArgs.fileData.validationMessages
+member	@syncfusion/ej2-inputs	UploadingEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-blockeditor	FocusEventArgs
+member	@syncfusion/ej2-blockeditor	FocusEventArgs	blockId	property	false	false	false	string
+member	@syncfusion/ej2-blockeditor	FocusEventArgs	event	property	false	false	false	event:FocusEvent
+member	@syncfusion/ej2-blockeditor	FocusEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-blockeditor	FocusEventArgs	selectionRange	property	false	false	false	array
+plain	@syncfusion/ej2-blockeditor	SelectionChangedEventArgs
+member	@syncfusion/ej2-blockeditor	SelectionChangedEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-blockeditor	SelectionChangedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-blockeditor	SelectionChangedEventArgs	previousRange	property	false	true	false	null
+member	@syncfusion/ej2-blockeditor	SelectionChangedEventArgs	range	property	false	false	false	array

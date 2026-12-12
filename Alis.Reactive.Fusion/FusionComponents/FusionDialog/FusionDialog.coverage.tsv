@@ -1,0 +1,256 @@
+coverage	1
+FusionDialog	addEventListener	skip	EJ2 base plumbing
+FusionDialog	allowDragging	door	Property<bool>
+FusionDialog	allowServerDataBinding	skip	EJ2 base plumbing
+FusionDialog	animationSettings	door	LiveObject<AnimationSettingsModel>
+FusionDialog	appendTo	skip	EJ2 base plumbing
+FusionDialog	beforeClose	door	Event<BeforeCloseEventArgs>
+FusionDialog	beforeOpen	door	Event<BeforeOpenEventArgs>
+FusionDialog	beforeSanitizeHtml	door	Event<BeforeSanitizeHtmlArgs>
+FusionDialog	buttons	door	LiveObjects<ButtonPropsModel>
+FusionDialog	close	door	Event<CloseEventArgs>
+FusionDialog	closeOnEscape	door	Property<bool>
+FusionDialog	content	door	WriteOnly<string>
+ContentArgs	propName	door	Argument
+ContentArgs	data	door	Argument
+FusionDialog	content	door	Callback<ContentArgs, string>
+FusionDialog	created	skip	EJ2 base plumbing
+FusionDialog	cssClass	door	Property<string>
+FusionDialog	currentContext	skip	EJ2 base plumbing
+FusionDialog	dataBind	door	1 overload
+FusionDialog	destroy	door	1 overload
+FusionDialog	destroyed	door	Event<EventObject>
+FusionDialog	drag	door	Event<DragEventArgs>
+FusionDialog	dragStart	door	Event<DragStartEventArgs>
+FusionDialog	dragStop	door	Event<DragStopEventArgs>
+FusionDialog	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionDialog	element	door	LiveObject<HTMLElement>
+FusionDialog	enableHtmlSanitizer	door	Property<bool>
+FusionDialog	enablePersistence	door	Property<bool>
+FusionDialog	enableResize	door	Property<bool>
+FusionDialog	enableRtl	door	Property<bool>
+FusionDialog	footerTemplate	door	WriteOnly<string>
+FooterTemplateArgs	propName	door	Argument
+FooterTemplateArgs	data	door	Argument
+FusionDialog	footerTemplate	door	Callback<FooterTemplateArgs, string>
+FusionDialog	getButtons	skip	a return that is a union
+FusionDialog	getDimension	door	1 overload
+FusionDialog	getRootElement	door	1 overload
+FusionDialog	header	door	WriteOnly<string>
+HeaderArgs	propName	door	Argument
+HeaderArgs	data	door	Argument
+FusionDialog	header	door	Callback<HeaderArgs, string>
+FusionDialog	height	door	WriteOnly<double>
+FusionDialog	height	door	WriteOnly<string>
+FusionDialog	hide	door	2 overloads
+FusionDialog	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionDialog	isAngular	skip	EJ2 base plumbing
+FusionDialog	isDestroyed	door	Property<bool>
+FusionDialog	isModal	door	Property<bool>
+FusionDialog	isReact	skip	EJ2 base plumbing
+FusionDialog	isServerRendered	skip	EJ2 base plumbing
+FusionDialog	isVue	skip	EJ2 base plumbing
+FusionDialog	locale	door	Property<string>
+FusionDialog	minHeight	door	WriteOnly<double>
+FusionDialog	minHeight	door	WriteOnly<string>
+FusionDialog	open	door	Event<OpenEventArgs>
+FusionDialog	overlayClick	door	Event<PointerEvent>
+FusionDialog	portals	skip	EJ2 base plumbing
+FusionDialog	position	door	LiveObject<PositionDataModel>
+FusionDialog	refresh	door	1 overload
+FusionDialog	refreshPosition	door	1 overload
+FusionDialog	removeEventListener	skip	EJ2 base plumbing
+FusionDialog	resizeHandles	door	Property<IReadOnlyList<FusionDialogResizeHandles>>
+FusionDialog	resizeStart	door	Event<MouseEvent>
+FusionDialog	resizeStop	door	Event<MouseEvent>
+FusionDialog	resizing	door	Event<MouseEvent>
+FusionDialog	root	skip	EJ2 base plumbing
+FusionDialog	sanitizeHelper	door	1 overload
+FusionDialog	serverDataBind	skip	EJ2 base plumbing
+FusionDialog	show	door	2 overloads
+FusionDialog	showCloseIcon	door	Property<bool>
+FusionDialog	target	door	Property<string?>
+FusionDialog	target	door	LiveObject<HTMLElement>
+FusionDialog	visible	door	Property<bool>
+FusionDialog	width	door	WriteOnly<double>
+FusionDialog	width	door	WriteOnly<string>
+FusionDialog	zIndex	door	Property<int>
+FusionDialog	attachUnloadEvent	skip	@private
+FusionDialog	createElement	skip	@private
+FusionDialog	detachUnloadEvent	skip	@private
+FusionDialog	getInjectedModules	skip	@private
+FusionDialog	getLocalData	skip	@private
+FusionDialog	getPersistData	skip	@private
+FusionDialog	handleUnload	skip	@private
+FusionDialog	isStringTemplate	skip	@private
+FusionDialog	notify	skip	@private
+FusionDialog	off	skip	@private
+FusionDialog	on	skip	@private
+FusionDialog	onPropertyChanged	skip	@private
+FusionDialog	render	skip	@private
+FusionDialog	setProperties	skip	@private
+FusionDialog	trigger	skip	@private
+FusionDialog	triggerStateChange	skip	@private
+AnimationSettingsModel	delay	door	Property<double>
+AnimationSettingsModel	duration	door	Property<double>
+AnimationSettingsModel	effect	door	Property<FusionDialogDialogEffect>
+BeforeCloseEventArgs	cancel	door	Property<bool>
+BeforeCloseEventArgs	closedBy	door	Property<string>
+BeforeCloseEventArgs	container	door	LiveObject<HTMLElement>
+BeforeCloseEventArgs	element	door	LiveObject<ElementObject>
+BeforeCloseEventArgs	event	door	LiveObject<EventObject>
+BeforeCloseEventArgs	isInteracted	door	Property<bool>
+BeforeCloseEventArgs	preventFocus	door	Property<bool>
+BeforeCloseEventArgs	target	door	WriteOnly<string>
+BeforeCloseEventArgs	target	door	LiveObject<HTMLElement>
+BeforeCloseEventArgs	name	door	Property<string>
+BeforeOpenEventArgs	cancel	door	Property<bool>
+BeforeOpenEventArgs	container	door	LiveObject<HTMLElement>
+BeforeOpenEventArgs	element	door	LiveObject<ElementObject>
+BeforeOpenEventArgs	maxHeight	door	Property<string>
+BeforeOpenEventArgs	target	door	WriteOnly<string>
+BeforeOpenEventArgs	target	door	LiveObject<HTMLElement>
+BeforeOpenEventArgs	name	door	Property<string>
+BeforeSanitizeHtmlArgs	cancel	door	Property<bool>
+BeforeSanitizeHtmlArgs	helper	skip	a Function EJ2 gives no signature
+BeforeSanitizeHtmlArgs	selectors	door	LiveObject<SanitizeSelectors>
+BeforeSanitizeHtmlArgs	name	door	Property<string>
+ButtonPropsModel	buttonModel	door	LiveObject<ButtonModel>
+ButtonPropsModel	click	skip	an event of a nested object: only the component's own events are listened to
+ButtonPropsModel	isFlat	door	Property<bool>
+ButtonPropsModel	type	door	Property<string>
+CloseEventArgs	cancel	door	Property<bool>
+CloseEventArgs	closedBy	door	Property<string>
+CloseEventArgs	container	door	LiveObject<HTMLElement>
+CloseEventArgs	element	door	LiveObject<HTMLElement>
+CloseEventArgs	event	door	LiveObject<PointerEvent>
+CloseEventArgs	isInteracted	door	Property<bool>
+CloseEventArgs	name	door	Property<string>
+CloseEventArgs	preventFocus	door	Property<bool>
+CloseEventArgs	target	door	LiveObject<HTMLElement>
+EventObject	AT_TARGET	skip	not a C# identifier
+EventObject	BUBBLING_PHASE	skip	not a C# identifier
+EventObject	CAPTURING_PHASE	skip	not a C# identifier
+EventObject	NONE	door	ReadOnly<double>
+EventObject	bubbles	door	ReadOnly<bool>
+EventObject	cancelBubble	skip	@deprecated
+EventObject	cancelable	door	ReadOnly<bool>
+EventObject	composed	door	ReadOnly<bool>
+EventObject	composedPath	door	1 overload
+EventObject	currentTarget	door	LiveObject<EventTarget>
+EventObject	defaultPrevented	door	ReadOnly<bool>
+EventObject	eventPhase	door	ReadOnly<double>
+EventObject	initEvent	skip	@deprecated
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	returnValue	skip	@deprecated
+EventObject	srcElement	skip	@deprecated
+EventObject	stopImmediatePropagation	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	target	door	LiveObject<EventTarget>
+EventObject	timeStamp	door	ReadOnly<double>
+EventObject	type	door	ReadOnly<string>
+DragEventArgs	element	door	LiveObject<HTMLElement>
+DragEventArgs	event	door	LiveObject<MouseEvent>
+DragEventArgs	name	door	Property<string>
+DragEventArgs	target	door	LiveObject<HTMLElement>
+DragStartEventArgs	bindEvents	skip	the probe saw null
+DragStartEventArgs	dragElement	door	LiveObject<HTMLElement>
+DragStartEventArgs	element	door	LiveObject<HTMLElement>
+DragStartEventArgs	event	door	LiveObject<MouseEvent>
+DragStartEventArgs	name	door	Property<string>
+DragStartEventArgs	target	door	LiveObject<HTMLElement>
+DragStopEventArgs	element	door	LiveObject<HTMLElement>
+DragStopEventArgs	event	door	LiveObject<MouseEvent>
+DragStopEventArgs	helper	door	LiveObject<HTMLElement>
+DragStopEventArgs	name	door	Property<string>
+DragStopEventArgs	target	door	LiveObject<HTMLElement>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+OpenEventArgs	container	door	LiveObject<HTMLElement>
+OpenEventArgs	element	door	LiveObject<HTMLElement>
+OpenEventArgs	name	door	Property<string>
+OpenEventArgs	preventFocus	door	Property<bool>
+OpenEventArgs	target	door	LiveObject<HTMLElement>
+PointerEvent	altKey	door	ReadOnly<bool>
+PointerEvent	button	door	ReadOnly<double>
+PointerEvent	clientX	door	ReadOnly<double>
+PointerEvent	clientY	door	ReadOnly<double>
+PointerEvent	ctrlKey	door	ReadOnly<bool>
+PointerEvent	isTrusted	door	ReadOnly<bool>
+PointerEvent	metaKey	door	ReadOnly<bool>
+PointerEvent	pageX	door	ReadOnly<double>
+PointerEvent	pageY	door	ReadOnly<double>
+PointerEvent	preventDefault	door	1 overload
+PointerEvent	shiftKey	door	ReadOnly<bool>
+PointerEvent	stopPropagation	door	1 overload
+PointerEvent	type	door	ReadOnly<string>
+PositionDataModel	X	door	WriteOnly<double>
+PositionDataModel	X	door	WriteOnly<string>
+PositionDataModel	Y	door	WriteOnly<double>
+PositionDataModel	Y	door	WriteOnly<string>
+MouseEvent	altKey	door	ReadOnly<bool>
+MouseEvent	button	door	ReadOnly<double>
+MouseEvent	clientX	door	ReadOnly<double>
+MouseEvent	clientY	door	ReadOnly<double>
+MouseEvent	ctrlKey	door	ReadOnly<bool>
+MouseEvent	isTrusted	door	ReadOnly<bool>
+MouseEvent	metaKey	door	ReadOnly<bool>
+MouseEvent	pageX	door	ReadOnly<double>
+MouseEvent	pageY	door	ReadOnly<double>
+MouseEvent	preventDefault	door	1 overload
+MouseEvent	shiftKey	door	ReadOnly<bool>
+MouseEvent	stopPropagation	door	1 overload
+MouseEvent	type	door	ReadOnly<string>
+ElementObject	className	door	Property<string>
+ElementObject	clientHeight	door	ReadOnly<double>
+ElementObject	clientWidth	door	ReadOnly<double>
+ElementObject	getAttribute	door	1 overload
+ElementObject	hasAttribute	door	1 overload
+ElementObject	id	door	Property<string>
+ElementObject	nodeName	door	ReadOnly<string>
+ElementObject	nodeType	door	ReadOnly<double>
+ElementObject	scrollHeight	door	ReadOnly<double>
+ElementObject	scrollLeft	door	Property<double>
+ElementObject	scrollTop	door	Property<double>
+ElementObject	scrollWidth	door	ReadOnly<double>
+ElementObject	tagName	door	ReadOnly<string>
+ElementObject	textContent	door	Property<string>
+SanitizeSelectors	attributes	door	LiveObjects<SanitizeRemoveAttrs>
+SanitizeSelectors	tags	door	Property<IReadOnlyList<string>>
+ButtonModel	content	door	Property<string>
+ButtonModel	created	skip	an event of a nested object: only the component's own events are listened to
+ButtonModel	cssClass	door	Property<string>
+ButtonModel	disabled	door	Property<bool>
+ButtonModel	enableHtmlSanitizer	door	Property<bool>
+ButtonModel	enablePersistence	door	Property<bool>
+ButtonModel	enableRtl	door	Property<bool>
+ButtonModel	iconCss	door	Property<string>
+ButtonModel	iconPosition	door	Property<FusionDialogIconPosition>
+ButtonModel	isPrimary	door	Property<bool>
+ButtonModel	isToggle	door	Property<bool>
+ButtonModel	locale	skip	@private
+SanitizeRemoveAttrs	attribute	door	Property<string>
+SanitizeRemoveAttrs	selector	door	Property<string>
+BeforeCloseEventArgs	event	door	ReadOnly<EventObject?>

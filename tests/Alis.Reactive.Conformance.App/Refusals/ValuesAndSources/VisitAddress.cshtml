@@ -1,0 +1,39 @@
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model VisitAddressRead
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Visit address";
+    var plan = Html.ReactivePlan<VisitAddressRead>();
+}
+<h1>Visit address</h1>
+<p>Read: <span id="read"></span></p>
+@{
+    Html.On(plan, trigger => trigger.DomReady(pipeline =>
+    {
+        var address = pipeline.PageUrl<VisitAddress>();
+        var read = pipeline.Element("read").Text;
+        if (Model.Member == VisitAddressMember.Initial)
+        {
+            read.Set(VisitAddressReads.Of(address, page => page.Initial));
+        }
+        else if (Model.Member == VisitAddressMember.Visit)
+        {
+            read.Set(VisitAddressReads.Of(address, page => page.Visit));
+        }
+        else if (Model.Member == VisitAddressMember.Day)
+        {
+            read.Set(VisitAddressReads.Of(address, page => page.Day));
+        }
+        else if (Model.Member == VisitAddressMember.Stays)
+        {
+            read.Set(VisitAddressReads.Of(address, page => page.Stays));
+        }
+        else
+        {
+            read.Set(VisitAddressReads.Of(address, page => page.Ward));
+        }
+    }));
+}
+@Html.RenderPlan(plan)

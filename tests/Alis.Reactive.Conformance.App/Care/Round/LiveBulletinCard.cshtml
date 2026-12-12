@@ -1,0 +1,18 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model BedCard
+@{
+    var plan = Html.ReactivePlan<BedCard>();
+}
+<section aria-label="Bed card">
+    <h2>@Model.Bed</h2>
+    <p>Bulletins: <span id="card-bulletins">0</span></p>
+    <p>Statuses: <span id="card-statuses">0</span></p>
+</section>
+@{
+    Html.On(plan, trigger => trigger
+        .ServerPush(WardBoardStream.Live, board => board.Bulletin, (bulletin, pipeline) => pipeline.Element("card-bulletins").Text.Set("1"))
+        .SignalR(RoundFeed.Live, feed => feed.StatusChanged, (status, pipeline) => pipeline.Element("card-statuses").Text.Set("1")));
+}
+@Html.RenderPlan(plan)

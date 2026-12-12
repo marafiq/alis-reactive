@@ -1,0 +1,458 @@
+coverage	1
+FusionSmithchart	addEventListener	skip	EJ2 base plumbing
+FusionSmithchart	allowServerDataBinding	skip	EJ2 base plumbing
+FusionSmithchart	animationComplete	door	Event<ISmithchartAnimationCompleteEventArgs>
+FusionSmithchart	appendTo	skip	EJ2 base plumbing
+FusionSmithchart	axisLabelRender	door	Event<ISmithchartAxisLabelRenderEventArgs>
+FusionSmithchart	background	door	Property<string>
+FusionSmithchart	beforePrint	door	Event<ISmithchartPrintEventArgs>
+FusionSmithchart	border	door	LiveObject<SmithchartBorderModel>
+FusionSmithchart	bounds	door	LiveObject<SmithchartRect>
+FusionSmithchart	chartArea	door	LiveObject<SmithchartRect>
+FusionSmithchart	currentContext	skip	EJ2 base plumbing
+FusionSmithchart	dataBind	door	1 overload
+FusionSmithchart	destroy	door	1 overload
+FusionSmithchart	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionSmithchart	element	door	LiveObject<HTMLElement>
+FusionSmithchart	elementSpacing	door	Property<double>
+FusionSmithchart	enablePersistence	door	Property<bool>
+FusionSmithchart	enableRtl	door	Property<bool>
+FusionSmithchart	export	door	2 overloads
+FusionSmithchart	font	door	LiveObject<SmithchartFontModel>
+FusionSmithchart	getModuleName	door	1 overload
+FusionSmithchart	getRootElement	door	1 overload
+FusionSmithchart	height	door	Property<string>
+FusionSmithchart	horizontalAxis	door	LiveObject<SmithchartAxisModel>
+FusionSmithchart	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionSmithchart	isAngular	skip	EJ2 base plumbing
+FusionSmithchart	isDestroyed	door	Property<bool>
+FusionSmithchart	isReact	skip	EJ2 base plumbing
+FusionSmithchart	isServerRendered	skip	EJ2 base plumbing
+FusionSmithchart	isVue	skip	EJ2 base plumbing
+FusionSmithchart	legendBounds	door	LiveObject<SmithchartRect>
+FusionSmithchart	legendRender	door	Event<ISmithchartLegendRenderEventArgs>
+FusionSmithchart	legendSettings	door	LiveObject<SmithchartLegendSettingsModel>
+FusionSmithchart	load	door	Event<ISmithchartLoadEventArgs>
+FusionSmithchart	loaded	door	Event<ISmithchartLoadedEventArgs>
+FusionSmithchart	locale	door	Property<string>
+FusionSmithchart	margin	door	LiveObject<SmithchartMarginModel>
+FusionSmithchart	mouseEnd	door	1 overload
+FusionSmithchart	mouseMove	door	1 overload
+FusionSmithchart	portals	skip	EJ2 base plumbing
+FusionSmithchart	print	door	4 overloads
+FusionSmithchart	radialAxis	door	LiveObject<SmithchartAxisModel>
+FusionSmithchart	radius	door	Property<double>
+FusionSmithchart	refresh	door	1 overload
+FusionSmithchart	removeEventListener	skip	EJ2 base plumbing
+FusionSmithchart	renderType	door	Property<FusionSmithchartRenderType>
+FusionSmithchart	root	skip	EJ2 base plumbing
+FusionSmithchart	series	door	LiveObjects<SmithchartSeriesModel>
+FusionSmithchart	seriesRender	door	Event<ISmithchartSeriesRenderEventArgs>
+FusionSmithchart	serverDataBind	skip	EJ2 base plumbing
+FusionSmithchart	setTabIndex	door	1 overload
+FusionSmithchart	smithchartLegendModule	door	LiveObject<SmithchartLegend>
+FusionSmithchart	smithchartOnClick	door	1 overload
+FusionSmithchart	smithchartOnResize	door	1 overload
+FusionSmithchart	subtitleRender	door	Event<ISubTitleRenderEventArgs>
+FusionSmithchart	textRender	door	Event<ISmithchartTextRenderEventArgs>
+FusionSmithchart	theme	door	Property<FusionSmithchartSmithchartTheme>
+FusionSmithchart	title	door	LiveObject<TitleModel>
+FusionSmithchart	titleRender	door	Event<ITitleRenderEventArgs>
+FusionSmithchart	tooltipRender	door	Event<ISmithChartTooltipEventArgs>
+FusionSmithchart	tooltipRenderModule	door	LiveObject<TooltipRenderObject>
+FusionSmithchart	width	door	Property<string>
+FusionSmithchart	animateSeries	skip	@private
+FusionSmithchart	attachUnloadEvent	skip	@private
+FusionSmithchart	availableSize	skip	@private
+FusionSmithchart	chartKeyDown	skip	@private
+FusionSmithchart	chartKeyUp	skip	@private
+FusionSmithchart	createElement	skip	@private
+FusionSmithchart	delayRedraw	skip	@private
+FusionSmithchart	detachUnloadEvent	skip	@private
+FusionSmithchart	getInjectedModules	skip	@private
+FusionSmithchart	getLocalData	skip	@private
+FusionSmithchart	getPersistData	skip	@private
+FusionSmithchart	handleUnload	skip	@private
+FusionSmithchart	isLegendClicked	skip	@private
+FusionSmithchart	isStringTemplate	skip	@private
+FusionSmithchart	notify	skip	@private
+FusionSmithchart	off	skip	@private
+FusionSmithchart	on	skip	@private
+FusionSmithchart	onPropertyChanged	skip	@private
+FusionSmithchart	removeSvg	skip	@private
+FusionSmithchart	renderer	skip	@private
+FusionSmithchart	requiredModules	skip	@private
+FusionSmithchart	seriesColors	skip	@private
+FusionSmithchart	seriesrender	skip	@private
+FusionSmithchart	setProperties	skip	@private
+FusionSmithchart	svgObject	skip	@private
+FusionSmithchart	themeStyle	skip	@private
+FusionSmithchart	trigger	skip	@private
+FusionSmithchart	triggerStateChange	skip	@private
+ISmithchartAnimationCompleteEventArgs	cancel	door	Property<bool>
+ISmithchartAnimationCompleteEventArgs	name	door	Property<string>
+ISmithchartAnimationCompleteEventArgs	smithchart	skip	the component itself
+ISmithchartAxisLabelRenderEventArgs	cancel	door	Property<bool>
+ISmithchartAxisLabelRenderEventArgs	name	door	Property<string>
+ISmithchartAxisLabelRenderEventArgs	text	door	Property<string>
+ISmithchartAxisLabelRenderEventArgs	x	door	Property<double>
+ISmithchartAxisLabelRenderEventArgs	y	door	Property<double>
+ISmithchartPrintEventArgs	cancel	door	Property<bool>
+ISmithchartPrintEventArgs	htmlContent	door	LiveObject<ElementObject>
+ISmithchartPrintEventArgs	name	door	Property<string>
+SmithchartBorderModel	color	door	Property<string>
+SmithchartBorderModel	opacity	door	Property<double>
+SmithchartBorderModel	width	door	Property<double>
+SmithchartRect	height	door	Property<double>
+SmithchartRect	width	door	Property<double>
+SmithchartRect	x	door	Property<double>
+SmithchartRect	y	door	Property<double>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+SmithchartFontModel	color	door	Property<string>
+SmithchartFontModel	fontFamily	door	Property<string>
+SmithchartFontModel	fontStyle	door	Property<string>
+SmithchartFontModel	fontWeight	door	Property<string>
+SmithchartFontModel	opacity	door	Property<double>
+SmithchartFontModel	size	door	Property<string>
+SmithchartAxisModel	axisLine	door	LiveObject<SmithchartAxisLineModel>
+SmithchartAxisModel	labelIntersectAction	door	Property<FusionSmithchartSmithchartLabelIntersectAction>
+SmithchartAxisModel	labelPosition	door	Property<FusionSmithchartAxisLabelPosition>
+SmithchartAxisModel	labelStyle	door	LiveObject<SmithchartFontModel>
+SmithchartAxisModel	majorGridLines	door	LiveObject<SmithchartMajorGridLinesModel>
+SmithchartAxisModel	minorGridLines	door	LiveObject<SmithchartMinorGridLinesModel>
+SmithchartAxisModel	visible	door	Property<bool>
+ISmithchartLegendRenderEventArgs	cancel	door	Property<bool>
+ISmithchartLegendRenderEventArgs	fill	door	Property<string>
+ISmithchartLegendRenderEventArgs	name	door	Property<string>
+ISmithchartLegendRenderEventArgs	shape	door	Property<string>
+ISmithchartLegendRenderEventArgs	text	door	Property<string>
+SmithchartLegendSettingsModel	alignment	door	Property<FusionSmithchartSmithchartAlignment>
+SmithchartLegendSettingsModel	border	door	LiveObject<LegendBorderModel>
+SmithchartLegendSettingsModel	columnCount	door	Property<int?>
+SmithchartLegendSettingsModel	description	door	Property<string>
+SmithchartLegendSettingsModel	height	door	Property<double?>
+SmithchartLegendSettingsModel	itemPadding	door	Property<double>
+SmithchartLegendSettingsModel	itemStyle	door	LiveObject<LegendItemStyleModel>
+SmithchartLegendSettingsModel	location	door	LiveObject<LegendLocationModel>
+SmithchartLegendSettingsModel	position	door	Property<string>
+SmithchartLegendSettingsModel	rowCount	door	Property<int?>
+SmithchartLegendSettingsModel	shape	door	Property<string>
+SmithchartLegendSettingsModel	shapePadding	door	Property<double>
+SmithchartLegendSettingsModel	textStyle	door	LiveObject<SmithchartFont>
+SmithchartLegendSettingsModel	title	door	LiveObject<LegendTitleModel>
+SmithchartLegendSettingsModel	toggleVisibility	door	Property<bool>
+SmithchartLegendSettingsModel	visible	door	Property<bool>
+SmithchartLegendSettingsModel	width	door	Property<double?>
+ISmithchartLoadEventArgs	cancel	door	Property<bool>
+ISmithchartLoadEventArgs	name	door	Property<string>
+ISmithchartLoadEventArgs	smithchart	skip	the component itself
+ISmithchartLoadedEventArgs	cancel	door	Property<bool>
+ISmithchartLoadedEventArgs	name	door	Property<string>
+ISmithchartLoadedEventArgs	smithchart	skip	the component itself
+SmithchartMarginModel	bottom	door	Property<double>
+SmithchartMarginModel	left	door	Property<double>
+SmithchartMarginModel	right	door	Property<double>
+SmithchartMarginModel	top	door	Property<double>
+PointerEvent	altKey	door	ReadOnly<bool>
+PointerEvent	button	door	ReadOnly<double>
+PointerEvent	clientX	door	ReadOnly<double>
+PointerEvent	clientY	door	ReadOnly<double>
+PointerEvent	ctrlKey	door	ReadOnly<bool>
+PointerEvent	isTrusted	door	ReadOnly<bool>
+PointerEvent	metaKey	door	ReadOnly<bool>
+PointerEvent	pageX	door	ReadOnly<double>
+PointerEvent	pageY	door	ReadOnly<double>
+PointerEvent	preventDefault	door	1 overload
+PointerEvent	shiftKey	door	ReadOnly<bool>
+PointerEvent	stopPropagation	door	1 overload
+PointerEvent	type	door	ReadOnly<string>
+ElementObject	className	door	Property<string>
+ElementObject	clientHeight	door	ReadOnly<double>
+ElementObject	clientWidth	door	ReadOnly<double>
+ElementObject	getAttribute	door	1 overload
+ElementObject	hasAttribute	door	1 overload
+ElementObject	id	door	Property<string>
+ElementObject	nodeName	door	ReadOnly<string>
+ElementObject	nodeType	door	ReadOnly<double>
+ElementObject	scrollHeight	door	ReadOnly<double>
+ElementObject	scrollLeft	door	Property<double>
+ElementObject	scrollTop	door	Property<double>
+ElementObject	scrollWidth	door	ReadOnly<double>
+ElementObject	tagName	door	ReadOnly<string>
+ElementObject	textContent	door	Property<string>
+SmithchartSeriesModel	animationDuration	door	Property<string>
+SmithchartSeriesModel	dataSource	door	Property<IReadOnlyList<TRow>?>
+SmithchartSeriesModel	enableAnimation	door	Property<bool>
+SmithchartSeriesModel	enableSmartLabels	door	Property<bool>
+SmithchartSeriesModel	fill	door	Property<string?>
+SmithchartSeriesModel	marker	door	LiveObject<SeriesMarkerModel>
+SmithchartSeriesModel	name	door	Property<string>
+SmithchartSeriesModel	opacity	door	Property<double>
+SmithchartSeriesModel	points	door	LiveObjects<ISmithChartPoint>
+SmithchartSeriesModel	reactance	door	Property<string>
+SmithchartSeriesModel	resistance	door	Property<string>
+SmithchartSeriesModel	tooltip	door	LiveObject<SeriesTooltipModel>
+SmithchartSeriesModel	tooltipMappingName	door	Property<string>
+SmithchartSeriesModel	visibility	door	Property<string>
+SmithchartSeriesModel	width	door	Property<double>
+ISmithchartSeriesRenderEventArgs	cancel	door	Property<bool>
+ISmithchartSeriesRenderEventArgs	fill	door	Property<string>
+ISmithchartSeriesRenderEventArgs	name	door	Property<string>
+ISmithchartSeriesRenderEventArgs	text	door	Property<string>
+SmithchartLegend	calculateLegendBounds	skip	parameter smithchart has no usable type
+SmithchartLegend	legendActualBounds	door	LiveObject<SmithchartRect>
+SmithchartLegend	legendGroup	door	LiveObject<ElementObject>
+SmithchartLegend	legendItemGroup	door	LiveObject<ElementObject>
+SmithchartLegend	legendSeries	door	LiveObjects<LegendSeries>
+SmithchartLegend	renderLegend	skip	parameter smithchart has no usable type
+SmithchartLegend	destroy	skip	@private
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+ISubTitleRenderEventArgs	cancel	door	Property<bool>
+ISubTitleRenderEventArgs	name	door	Property<string>
+ISubTitleRenderEventArgs	text	door	Property<string>
+ISubTitleRenderEventArgs	x	door	Property<double>
+ISubTitleRenderEventArgs	y	door	Property<double>
+ISmithchartTextRenderEventArgs	cancel	door	Property<bool>
+ISmithchartTextRenderEventArgs	name	door	Property<string>
+ISmithchartTextRenderEventArgs	pointIndex	door	Property<int>
+ISmithchartTextRenderEventArgs	seriesIndex	door	Property<int>
+ISmithchartTextRenderEventArgs	text	door	Property<string>
+ISmithchartTextRenderEventArgs	x	door	Property<double>
+ISmithchartTextRenderEventArgs	y	door	Property<double>
+TitleModel	description	door	Property<string>
+TitleModel	enableTrim	door	Property<bool>
+TitleModel	font	door	LiveObject<SmithchartFontModel>
+TitleModel	maximumWidth	door	Property<double?>
+TitleModel	subtitle	door	LiveObject<SubtitleModel>
+TitleModel	text	door	Property<string>
+TitleModel	textAlignment	door	Property<FusionSmithchartSmithchartAlignment>
+TitleModel	textStyle	door	LiveObject<SmithchartFontModel>
+TitleModel	visible	door	Property<bool>
+ITitleRenderEventArgs	cancel	door	Property<bool>
+ITitleRenderEventArgs	name	door	Property<string>
+ITitleRenderEventArgs	text	door	Property<string>
+ITitleRenderEventArgs	x	door	Property<double>
+ITitleRenderEventArgs	y	door	Property<double>
+ISmithChartTooltipEventArgs	cancel	door	Property<bool>
+ISmithChartTooltipEventArgs	headerText	door	Property<string>
+ISmithChartTooltipEventArgs	name	door	Property<string>
+ISmithChartTooltipEventArgs	point	door	LiveObject<ISmithChartPoint>
+ISmithChartTooltipEventArgs	template	door	WriteOnly<string>
+ISmithChartTooltipEventArgs	template as a function	skip	a template the probe never saw called
+ISmithChartTooltipEventArgs	text	door	Property<IReadOnlyList<string>>
+FusionSmithchartSeriesMarkerModel	dataLabel	skip	holds object %40syncfusion%2Fej2-charts:SeriesMarkerDataLabelModel@1
+FusionSmithchartSmithchartSeriesModel	tooltip	skip	holds object %40syncfusion%2Fej2-charts:SeriesTooltipModel@1
+TooltipRenderObject	closestPointXY	skip	parameter smithchart has no usable type
+TooltipRenderObject	createTooltip	skip	parameter smithchart has no usable type
+TooltipRenderObject	mouseX	door	Property<double>
+TooltipRenderObject	mouseY	door	Property<double>
+TooltipRenderObject	smithchartMouseMove	skip	parameter smithchart has no usable type
+TooltipRenderObject	tooltipElement	door	LiveObject<Tooltip>
+TooltipRenderObject	destroy	skip	@private
+SmithchartAxisLineModel	color	door	Property<string?>
+SmithchartAxisLineModel	dashArray	door	Property<string>
+SmithchartAxisLineModel	visible	door	Property<bool>
+SmithchartAxisLineModel	width	door	Property<double>
+SmithchartMajorGridLinesModel	color	door	Property<string?>
+SmithchartMajorGridLinesModel	dashArray	door	Property<string>
+SmithchartMajorGridLinesModel	opacity	door	Property<double>
+SmithchartMajorGridLinesModel	visible	door	Property<bool>
+SmithchartMajorGridLinesModel	width	door	Property<double>
+SmithchartMinorGridLinesModel	color	door	Property<string?>
+SmithchartMinorGridLinesModel	count	door	Property<int>
+SmithchartMinorGridLinesModel	dashArray	door	Property<string>
+SmithchartMinorGridLinesModel	visible	door	Property<bool>
+SmithchartMinorGridLinesModel	width	door	Property<double>
+LegendBorderModel	color	door	Property<string?>
+LegendBorderModel	width	door	Property<double>
+LegendItemStyleModel	border	door	LiveObject<LegendItemStyleBorderModel>
+LegendItemStyleModel	height	door	Property<double>
+LegendItemStyleModel	width	door	Property<double>
+LegendLocationModel	x	door	Property<double>
+LegendLocationModel	y	door	Property<double>
+SmithchartFont	color	door	Property<string>
+SmithchartFont	fontFamily	door	Property<string>
+SmithchartFont	fontStyle	door	Property<string>
+SmithchartFont	fontWeight	door	Property<string>
+SmithchartFont	opacity	door	Property<double>
+SmithchartFont	size	door	Property<string>
+LegendTitleModel	description	door	Property<string>
+LegendTitleModel	text	door	Property<string>
+LegendTitleModel	textAlignment	door	Property<FusionSmithchartSmithchartAlignment>
+LegendTitleModel	textStyle	door	LiveObject<SmithchartFont>
+LegendTitleModel	visible	door	Property<bool>
+SeriesMarkerModel	border	door	LiveObject<SeriesMarkerBorderModel>
+SeriesMarkerModel	dataLabel	door	LiveObject<SeriesMarkerDataLabelModel>
+SeriesMarkerModel	fill	door	Property<string>
+SeriesMarkerModel	height	door	Property<double>
+SeriesMarkerModel	imageUrl	door	Property<string>
+SeriesMarkerModel	opacity	door	Property<double>
+SeriesMarkerModel	shape	door	Property<string>
+SeriesMarkerModel	visible	door	Property<bool>
+SeriesMarkerModel	width	door	Property<double>
+ISmithChartPoint	reactance	door	Property<double>
+ISmithChartPoint	resistance	door	Property<double>
+ISmithChartPoint	tooltip	door	Property<string>
+SeriesTooltipModel	border	door	LiveObject<SeriesTooltipBorderModel>
+SeriesTooltipModel	fill	door	Property<string?>
+SeriesTooltipModel	opacity	door	Property<double>
+SeriesTooltipModel	template	door	WriteOnly<string>
+SeriesTooltipModel	template as a function	skip	a template the probe never saw called
+SeriesTooltipModel	visible	door	Property<bool>
+LegendSeries	bounds	door	LiveObject<SmithchartSize>
+LegendSeries	fill	door	Property<string>
+LegendSeries	seriesIndex	door	Property<int>
+LegendSeries	shape	door	Property<string>
+LegendSeries	text	door	Property<string>
+SubtitleModel	description	door	Property<string>
+SubtitleModel	enableTrim	door	Property<bool>
+SubtitleModel	maximumWidth	door	Property<double?>
+SubtitleModel	text	door	Property<string>
+SubtitleModel	textAlignment	door	Property<FusionSmithchartSmithchartAlignment>
+SubtitleModel	textStyle	door	LiveObject<SmithchartFontModel>
+SubtitleModel	visible	door	Property<bool>
+Tooltip	addEventListener	skip	parameter handler has no usable type
+Tooltip	allowServerDataBinding	door	Property<bool>
+Tooltip	appendTo	door	3 overloads
+Tooltip	blazorTemplate	door	LiveObject<IBlazorTemplate>
+Tooltip	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+Tooltip	dataBind	door	1 overload
+Tooltip	ej2StatePersistenceVersion	door	Property<string>
+Tooltip	element	door	LiveObject<HTMLElement>
+Tooltip	enablePersistence	door	Property<bool>
+Tooltip	enableRtl	door	Property<bool>
+Tooltip	fadeOuted	door	Property<bool>
+Tooltip	getRootElement	door	1 overload
+Tooltip	ignoreCollectionWatch	door	Property<bool>
+Tooltip	isAngular	door	Property<bool>
+Tooltip	isDestroyed	door	Property<bool>
+Tooltip	isReact	door	Property<bool>
+Tooltip	isServerRendered	door	Property<bool>
+Tooltip	isVue	door	Property<bool>
+Tooltip	locale	door	Property<string>
+Tooltip	portals	skip	untyped (any or Object), not observed by the probe
+Tooltip	refresh	door	1 overload
+Tooltip	removeEventListener	skip	parameter handler has no usable type
+Tooltip	root	skip	untyped (any or Object), not observed by the probe
+Tooltip	serverDataBind	door	1 overload
+Tooltip	showHeaderLine	door	Property<bool>
+Tooltip	showNearestTooltip	door	Property<bool>
+Tooltip	allowHighlight	skip	@private
+Tooltip	animationComplete	skip	@private
+Tooltip	areaBounds	skip	@private
+Tooltip	arrowPadding	skip	@private
+Tooltip	attachUnloadEvent	skip	@private
+Tooltip	availableSize	skip	@private
+Tooltip	border	skip	@private
+Tooltip	clipBounds	skip	@private
+Tooltip	content	skip	@private
+Tooltip	controlInstance	skip	@private
+Tooltip	controlName	skip	@private
+Tooltip	createElement	skip	@private
+Tooltip	crosshair	skip	@private
+Tooltip	data	skip	@private
+Tooltip	destroy	skip	@private
+Tooltip	detachUnloadEvent	skip	@private
+Tooltip	duration	skip	@private
+Tooltip	enable	skip	@private
+Tooltip	enableAnimation	skip	@private
+Tooltip	enableRTL	skip	@private
+Tooltip	enableShadow	skip	@private
+Tooltip	fadeOut	skip	@private
+Tooltip	fill	skip	@private
+Tooltip	followPointer	skip	@private
+Tooltip	getCurrentPosition	skip	@private
+Tooltip	getInjectedModules	skip	@private
+Tooltip	getLocalData	skip	@private
+Tooltip	getModuleName	skip	@private
+Tooltip	getPersistData	skip	@private
+Tooltip	handleUnload	skip	@private
+Tooltip	header	skip	@private
+Tooltip	inverted	skip	@private
+Tooltip	isCanvas	skip	@private
+Tooltip	isFixed	skip	@private
+Tooltip	isNegative	skip	@private
+Tooltip	isStringTemplate	skip	@private
+Tooltip	isTextWrap	skip	@private
+Tooltip	loaded	skip	@private
+Tooltip	location	skip	@private
+Tooltip	marginX	skip	@private
+Tooltip	marginY	skip	@private
+Tooltip	markerImage	skip	@private
+Tooltip	markerSize	skip	@private
+Tooltip	notify	skip	@private
+Tooltip	off	skip	@private
+Tooltip	offset	skip	@private
+Tooltip	on	skip	@private
+Tooltip	onPropertyChanged	skip	@private
+Tooltip	opacity	skip	@private
+Tooltip	palette	skip	@private
+Tooltip	rx	skip	@private
+Tooltip	ry	skip	@private
+Tooltip	seriesTypes	skip	@private
+Tooltip	setProperties	skip	@private
+Tooltip	shapes	skip	@private
+Tooltip	shared	skip	@private
+Tooltip	split	skip	@private
+Tooltip	splitClipBounds	skip	@private
+Tooltip	splitLocations	skip	@private
+Tooltip	template	skip	@private
+Tooltip	textStyle	skip	@private
+Tooltip	theme	skip	@private
+Tooltip	tooltipLocation	skip	@private
+Tooltip	tooltipPlacement	skip	@private
+Tooltip	tooltipRender	skip	@private
+Tooltip	trigger	skip	@private
+Tooltip	triggerStateChange	skip	@private
+LegendItemStyleBorderModel	color	door	Property<string?>
+LegendItemStyleBorderModel	width	door	Property<double>
+SeriesMarkerBorderModel	color	door	Property<string>
+SeriesMarkerBorderModel	width	door	Property<double>
+SeriesMarkerDataLabelModel	border	door	LiveObject<SeriesMarkerDataLabelBorderModel>
+SeriesMarkerDataLabelModel	connectorLine	door	LiveObject<SeriesMarkerDataLabelConnectorLineModel>
+SeriesMarkerDataLabelModel	fill	door	Property<string?>
+SeriesMarkerDataLabelModel	opacity	door	Property<double>
+SeriesMarkerDataLabelModel	template	door	WriteOnly<string>
+SeriesMarkerDataLabelModel	template as a function	skip	a template the probe never saw called
+SeriesMarkerDataLabelModel	textStyle	door	LiveObject<SmithchartFontModel>
+SeriesMarkerDataLabelModel	visible	door	Property<bool>
+SeriesTooltipBorderModel	color	door	Property<string?>
+SeriesTooltipBorderModel	width	door	Property<double>
+SmithchartSize	height	door	Property<double>
+SmithchartSize	width	door	Property<double>
+IBlazorTemplate	name	door	Property<string>
+IBlazorTemplate	parent	skip	untyped (any or Object), not observed by the probe
+SeriesMarkerDataLabelBorderModel	color	door	Property<string>
+SeriesMarkerDataLabelBorderModel	width	door	Property<double>
+SeriesMarkerDataLabelConnectorLineModel	color	door	Property<string?>
+SeriesMarkerDataLabelConnectorLineModel	width	door	Property<double>
+FusionSmithchart	element	door	ReadOnly<HTMLElement>
+ISmithchartPrintEventArgs	htmlContent	door	ReadOnly<ElementObject>
+SmithchartLegend	legendGroup	door	ReadOnly<ElementObject>
+SmithchartLegend	legendItemGroup	door	ReadOnly<ElementObject>
+Tooltip	element	door	ReadOnly<HTMLElement>

@@ -1,0 +1,31 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model SupplyRestock
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Restock";
+    var plan = Html.ReactivePlan<SupplyRestock>();
+}
+<h1>Restock</h1>
+@using (var restock = Html.BeginRequestContainer(plan, "supply-restock"))
+{
+    <fieldset>
+        <legend>Item</legend>
+        @(Html.InputField(plan, m => m.Item, options => options.Label("Item")).NativeTextBox())
+    </fieldset>
+    <fieldset>
+        <legend>Count</legend>
+        @(Html.InputField(plan, m => m.Count, options => options.Label("Count")).NativeTextBox())
+    </fieldset>
+    @(Html.NativeButton("save-restock", "Save").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+        .Post<SupplyRestock>(CareEndpoints.SupplyRestocks, request => request.Inputs(restock.Container))
+        .Validate<SupplyRestockRules>()
+        .OnSuccess(Content.Text, (saved, pipeline) => pipeline.Element("saved").Text.Set(saved.Body))
+        .OnError<ValidationProblem>(400, (refused, pipeline) => pipeline.ShowValidationErrors(refused.Body))))
+}
+<p>Saved: <span id="saved"></span></p>
+@Html.RenderPlan(plan)

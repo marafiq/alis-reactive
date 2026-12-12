@@ -1,0 +1,17 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Navigations
+@model BedMenuCard
+@{
+    var plan = Html.ReactivePlan<BedMenuCard>();
+    var bedActions = new List<MenuItem> { new() { Text = "Mark clean" }, new() { Text = "Move resident" } };
+}
+<section id="bed-area" aria-label="Beds">
+    <p>@Model.Bed</p>
+</section>
+<p>Opening: <output id="opening-status"></output></p>
+@(Html.FusionContextMenu(plan, "bed-menu", build => build.Target("#bed-area").Items(bedActions).AnimationSettings(new ContextMenuAnimationSettings { Effect = MenuEffect.None }))
+    .Reactive(menu => menu.BeforeOpen, (_, pipeline) => pipeline.Element("opening-status").Text.Set("Opened for " + Model.Bed)))
+@Html.RenderPlan(plan)

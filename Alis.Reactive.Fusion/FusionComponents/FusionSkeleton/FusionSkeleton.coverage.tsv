@@ -1,0 +1,73 @@
+coverage	1
+FusionSkeleton	addEventListener	skip	EJ2 base plumbing
+FusionSkeleton	allowServerDataBinding	skip	EJ2 base plumbing
+FusionSkeleton	appendTo	skip	EJ2 base plumbing
+FusionSkeleton	cssClass	door	Property<string>
+FusionSkeleton	currentContext	skip	EJ2 base plumbing
+FusionSkeleton	dataBind	door	1 overload
+FusionSkeleton	destroy	door	1 overload
+FusionSkeleton	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionSkeleton	element	door	LiveObject<HTMLElement>
+FusionSkeleton	enablePersistence	door	Property<bool>
+FusionSkeleton	enableRtl	door	Property<bool>
+FusionSkeleton	getPersistData	door	1 overload
+FusionSkeleton	getRootElement	door	1 overload
+FusionSkeleton	height	door	WriteOnly<double>
+FusionSkeleton	height	door	WriteOnly<string>
+FusionSkeleton	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionSkeleton	isAngular	skip	EJ2 base plumbing
+FusionSkeleton	isDestroyed	door	Property<bool>
+FusionSkeleton	isReact	skip	EJ2 base plumbing
+FusionSkeleton	isServerRendered	skip	EJ2 base plumbing
+FusionSkeleton	isVue	skip	EJ2 base plumbing
+FusionSkeleton	label	door	Property<string>
+FusionSkeleton	locale	door	Property<string>
+FusionSkeletonSkeletonModel	height	skip	a union of value double, value string
+FusionSkeletonSkeletonModel	width	skip	a union of value double, value string
+FusionSkeleton	onPropertyChanged	door	1 overload
+FusionSkeleton	portals	skip	EJ2 base plumbing
+FusionSkeleton	refresh	door	1 overload
+FusionSkeleton	removeEventListener	skip	EJ2 base plumbing
+FusionSkeleton	root	skip	EJ2 base plumbing
+FusionSkeleton	serverDataBind	skip	EJ2 base plumbing
+FusionSkeleton	shape	door	Property<FusionSkeletonSkeletonType>
+FusionSkeleton	shimmerEffect	door	Property<FusionSkeletonShimmerEffect>
+FusionSkeleton	visible	door	Property<bool>
+FusionSkeleton	width	door	WriteOnly<double>
+FusionSkeleton	width	door	WriteOnly<string>
+FusionSkeleton	attachUnloadEvent	skip	@private
+FusionSkeleton	createElement	skip	@private
+FusionSkeleton	detachUnloadEvent	skip	@private
+FusionSkeleton	getInjectedModules	skip	@private
+FusionSkeleton	getLocalData	skip	@private
+FusionSkeleton	handleUnload	skip	@private
+FusionSkeleton	isStringTemplate	skip	@private
+FusionSkeleton	notify	skip	@private
+FusionSkeleton	off	skip	@private
+FusionSkeleton	on	skip	@private
+FusionSkeleton	setProperties	skip	@private
+FusionSkeleton	trigger	skip	@private
+FusionSkeleton	triggerStateChange	skip	@private
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>

@@ -1,0 +1,79 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Declarations
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Grids
+@model MorningCareSchedule
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Morning care schedule";
+    var plan = Html.ReactivePlan<MorningCareSchedule>();
+    var columns = FusionGridColumns.Of<MorningVisit>();
+    var resident = Field.Of((MorningVisit visit) => visit.Resident);
+    var room = Field.Of((MorningVisit visit) => visit.Room);
+    var carePartner = Field.Of((MorningVisit visit) => visit.CarePartner);
+
+    void ShowFieldCount(Pipeline<MorningCareSchedule> pipeline)
+    {
+        var grid = pipeline.Component<FusionGrid>("morning-visits");
+        pipeline.Element("schedule-field-count").Text.Set(pipeline.Concat(grid.GetVisibleColumns().Count(), " fields shown"));
+    }
+
+    Html.On(plan, trigger => trigger.DomReady(ShowFieldCount));
+    Html.On(plan, trigger => trigger.CustomEvent(ScheduleColumnActions.RoomFirst, pipeline =>
+    {
+        var grid = pipeline.Component<FusionGrid>("morning-visits");
+        grid.ReorderColumnByIndex(grid.GetColumnIndexByField(room), 0);
+    }));
+    Html.On(plan, trigger => trigger.CustomEvent(ScheduleColumnActions.ResidentFirst, pipeline =>
+    {
+        var grid = pipeline.Component<FusionGrid>("morning-visits");
+        grid.ReorderColumnByIndex(grid.GetColumnIndexByField(resident), 0);
+    }));
+    Html.On(plan, trigger => trigger.CustomEvent(ScheduleColumnActions.HideCarePartner, pipeline =>
+    {
+        pipeline.Component<FusionGrid>("morning-visits").HideColumns(carePartner);
+        ShowFieldCount(pipeline);
+    }));
+    Html.On(plan, trigger => trigger.CustomEvent(ScheduleColumnActions.ShowCarePartner, pipeline =>
+    {
+        pipeline.Component<FusionGrid>("morning-visits").ShowColumns(carePartner);
+        ShowFieldCount(pipeline);
+    }));
+}
+<link rel="stylesheet" href="~/care/grid-columns.css" asp-append-version="true">
+<section class="care-schedule" aria-labelledby="schedule-title">
+    <header>
+        <p>Cedar House · Morning round</p>
+        <h1 id="schedule-title">Morning care schedule</h1>
+        <nav aria-label="Care directory"><a href="@CarePages.GridDirectory">Resident directory</a></nav>
+    </header>
+    <div class="schedule-options">
+        <fieldset>
+            <legend>Leading column</legend>
+            <button type="button" @Html.Raises(plan, ScheduleColumnActions.RoomFirst)>Put room first</button>
+            <button type="button" @Html.Raises(plan, ScheduleColumnActions.ResidentFirst)>Put resident first</button>
+        </fieldset>
+        <fieldset>
+            <legend>Handover details</legend>
+            <button type="button" @Html.Raises(plan, ScheduleColumnActions.HideCarePartner)>Hide care partner</button>
+            <button type="button" @Html.Raises(plan, ScheduleColumnActions.ShowCarePartner)>Show care partner</button>
+        </fieldset>
+    </div>
+    <div class="schedule-caption">
+        <h2>Scheduled visits</h2>
+        <output id="schedule-field-count" aria-label="Schedule fields"></output>
+    </div>
+    @(Html.FusionGrid(plan, "morning-visits", Model.Visits, build => build
+        .AllowReordering(true)
+        .Columns(new List<GridColumn>
+        {
+            new() { Field = columns.Field(visit => visit.Resident), HeaderText = "Resident" },
+            new() { Field = columns.Field(visit => visit.Room), HeaderText = "Room" },
+            new() { Field = columns.Field(visit => visit.Visit), HeaderText = "Visit" },
+            new() { Field = columns.Field(visit => visit.CarePartner), HeaderText = "Care partner" }
+        })))
+</section>
+@Html.RenderPlan(plan)

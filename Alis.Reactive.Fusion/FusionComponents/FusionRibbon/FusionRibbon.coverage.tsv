@@ -1,0 +1,616 @@
+coverage	1
+FusionRibbon	activeLayout	door	Property<FusionRibbonRibbonLayout>
+FusionRibbonRibbonGroupButtonSettingsModel	items	skip	holds objects %40syncfusion%2Fej2-ribbon:RibbonGroupButtonItemModel@1
+FusionRibbonRibbonCollectionModel	items	skip	holds objects %40syncfusion%2Fej2-ribbon:RibbonItemModel@1
+FusionRibbon	addCollection	door	3 overloads
+FusionRibbon	addEventListener	skip	EJ2 base plumbing
+FusionRibbon	addGroup	door	3 overloads
+FusionRibbon	addItem	door	3 overloads
+FusionRibbon	addTab	door	3 overloads
+FusionRibbon	allowServerDataBinding	skip	EJ2 base plumbing
+FusionRibbon	appendTo	skip	EJ2 base plumbing
+FusionRibbon	backStageMenu	door	LiveObject<BackStageMenuModel>
+FusionRibbon	contextualTabs	door	LiveObjects<RibbonContextualTabSettingsModel>
+FusionRibbon	created	skip	EJ2 base plumbing
+FusionRibbon	cssClass	door	Property<string>
+FusionRibbon	currentContext	skip	EJ2 base plumbing
+FusionRibbon	dataBind	door	1 overload
+FusionRibbon	destroy	door	1 overload
+FusionRibbon	disableGroup	door	1 overload
+FusionRibbon	disableItem	door	1 overload
+FusionRibbon	disableTab	door	1 overload
+FusionRibbon	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionRibbon	element	door	LiveObject<HTMLElement>
+FusionRibbon	enableGroup	door	1 overload
+FusionRibbon	enableItem	door	1 overload
+FusionRibbon	enableKeyTips	door	Property<bool>
+FusionRibbon	enablePersistence	door	Property<bool>
+FusionRibbon	enableRtl	door	Property<bool>
+FusionRibbon	enableTab	door	1 overload
+FusionRibbon	fileMenu	door	LiveObject<FileMenuSettingsModel>
+FusionRibbon	getItem	door	1 overload
+FusionRibbon	getItemModuleName	skip	@hidden
+FusionRibbon	getRootElement	door	1 overload
+FusionRibbon	helpPaneTemplate	door	WriteOnly<string>
+HelpPaneTemplateArgs	propName	door	Argument
+HelpPaneTemplateArgs	data	door	Argument
+FusionRibbon	helpPaneTemplate	door	Callback<HelpPaneTemplateArgs, string>
+FusionRibbon	hideGroup	door	1 overload
+FusionRibbon	hideItem	door	1 overload
+FusionRibbon	hideLayoutSwitcher	door	Property<bool>
+FusionRibbon	hideTab	door	2 overloads
+FusionRibbon	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionRibbon	isAngular	skip	EJ2 base plumbing
+FusionRibbon	isDestroyed	door	Property<bool>
+FusionRibbon	isKeytipOpen	skip	@hidden
+FusionRibbon	isMinimized	door	Property<bool>
+FusionRibbon	isReact	skip	EJ2 base plumbing
+FusionRibbon	isServerRendered	skip	EJ2 base plumbing
+FusionRibbon	isVue	skip	EJ2 base plumbing
+FusionRibbon	keyTipElements	skip	@hidden
+FusionRibbon	keysPress	skip	@hidden
+FusionRibbon	launcherIconClick	door	Event<LauncherClickEventArgs>
+FusionRibbon	launcherIconCss	door	Property<string>
+FusionRibbon	layoutSwitcherKeyTip	door	Property<string>
+FusionRibbon	locale	door	Property<string>
+FusionRibbon	overflowDDB	skip	@hidden
+FusionRibbon	overflowPopupClose	door	Event<OverflowPopupEventArgs>
+FusionRibbon	overflowPopupOpen	door	Event<OverflowPopupEventArgs>
+FusionRibbon	portals	skip	EJ2 base plumbing
+FusionRibbon	refresh	door	1 overload
+FusionRibbon	refreshLayout	door	1 overload
+FusionRibbon	removeCollection	door	1 overload
+FusionRibbon	removeEventListener	skip	EJ2 base plumbing
+FusionRibbon	removeGroup	door	1 overload
+FusionRibbon	removeItem	door	1 overload
+FusionRibbon	removeTab	door	1 overload
+FusionRibbon	ribbonBackstageModule	door	LiveObject<RibbonBackstage>
+FusionRibbon	ribbonButtonModule	door	LiveObject<RibbonButton>
+FusionRibbon	ribbonCheckBoxModule	door	LiveObject<RibbonCheckBox>
+FusionRibbon	ribbonCollapsing	door	Event<ExpandCollapseEventArgs>
+FusionRibbon	ribbonColorPickerModule	door	LiveObject<RibbonColorPicker>
+FusionRibbon	ribbonComboBoxModule	door	LiveObject<RibbonComboBox>
+FusionRibbon	ribbonContextualTabModule	door	LiveObject<RibbonContextualTab>
+FusionRibbon	ribbonDropDownModule	door	LiveObject<RibbonDropDown>
+FusionRibbon	ribbonExpanding	door	Event<ExpandCollapseEventArgs>
+FusionRibbon	ribbonFileMenuModule	door	LiveObject<RibbonFileMenu>
+FusionRibbon	ribbonGalleryModule	door	LiveObject<RibbonGallery>
+FusionRibbon	ribbonGroupButtonModule	door	LiveObject<RibbonGroupButton>
+FusionRibbon	ribbonKeyTipModule	door	LiveObject<RibbonKeyTip>
+FusionRibbon	ribbonLayoutSwitched	door	Event<LayoutSwitchedEventArgs>
+FusionRibbon	ribbonSplitButtonModule	door	LiveObject<RibbonSplitButton>
+FusionRibbon	root	skip	EJ2 base plumbing
+FusionRibbon	selectTab	door	1 overload
+FusionRibbon	selectedTab	door	Property<double>
+FusionRibbon	serverDataBind	skip	EJ2 base plumbing
+FusionRibbon	showGroup	door	1 overload
+FusionRibbon	showItem	door	1 overload
+FusionRibbon	showTab	door	2 overloads
+FusionRibbon	tabAnimation	door	LiveObject<TabAnimationSettingsModel>
+FusionRibbon	tabObj	skip	@hidden
+FusionRibbon	tabSelected	door	Event<TabSelectedEventArgs>
+FusionRibbon	tabSelecting	door	Event<TabSelectingEventArgs>
+FusionRibbon	tabs	door	LiveObjects<RibbonTabModel>
+FusionRibbon	tabsInternal	skip	@hidden
+FusionRibbon	tooltipData	skip	@hidden
+FusionRibbon	updateCollection	door	1 overload
+FusionRibbon	updateGroup	door	1 overload
+FusionRibbon	updateItem	door	1 overload
+FusionRibbon	updateTab	door	1 overload
+FusionRibbon	width	door	WriteOnly<double>
+FusionRibbon	width	door	WriteOnly<string>
+FusionRibbon	attachUnloadEvent	skip	@private
+FusionRibbon	createElement	skip	@private
+FusionRibbon	detachUnloadEvent	skip	@private
+FusionRibbon	getInjectedModules	skip	@private
+FusionRibbon	getLocalData	skip	@private
+FusionRibbon	handleUnload	skip	@private
+FusionRibbon	isStringTemplate	skip	@private
+FusionRibbon	notify	skip	@private
+FusionRibbon	off	skip	@private
+FusionRibbon	on	skip	@private
+FusionRibbon	onPropertyChanged	skip	@private
+FusionRibbon	setProperties	skip	@private
+FusionRibbon	trigger	skip	@private
+FusionRibbon	triggerStateChange	skip	@private
+RibbonItemModel	activeSize	door	Property<FusionRibbonRibbonItemSize>
+RibbonItemModel	allowedSizes	door	Property<FusionRibbonRibbonItemSize?>
+RibbonItemModel	buttonSettings	door	LiveObject<RibbonButtonSettingsModel>
+RibbonItemModel	checkBoxSettings	door	LiveObject<RibbonCheckBoxSettingsModel>
+RibbonItemModel	colorPickerSettings	door	LiveObject<RibbonColorPickerSettingsModel>
+RibbonItemModel	comboBoxSettings	door	LiveObject<RibbonComboBoxSettingsModel>
+RibbonItemModel	cssClass	door	Property<string>
+RibbonItemModel	disabled	door	Property<bool>
+RibbonItemModel	displayOptions	door	Property<FusionRibbonDisplayMode>
+RibbonItemModel	dropDownSettings	door	LiveObject<RibbonDropDownSettingsModel>
+RibbonItemModel	gallerySettings	door	LiveObject<RibbonGallerySettingsModel>
+RibbonItemModel	groupButtonSettings	door	LiveObject<RibbonGroupButtonSettingsModel>
+RibbonItemModel	id	door	Property<string>
+RibbonItemModel	itemTemplate	door	WriteOnly<string>
+RibbonItemModel	itemTemplate as a function	skip	a template the probe never saw called
+RibbonItemModel	keyTip	door	Property<string>
+RibbonItemModel	ribbonTooltipSettings	door	LiveObject<RibbonTooltipModel>
+RibbonItemModel	splitButtonSettings	door	LiveObject<RibbonSplitButtonSettingsModel>
+RibbonItemModel	type	door	Property<FusionRibbonRibbonItemType>
+BackStageMenuModel	backButton	door	LiveObject<BackstageBackButtonModel>
+BackStageMenuModel	height	door	Property<string>
+BackStageMenuModel	items	door	LiveObjects<BackstageItemModel>
+BackStageMenuModel	keyTip	door	Property<string>
+BackStageMenuModel	ribbonTooltipSettings	door	LiveObject<RibbonTooltipModel>
+BackStageMenuModel	target	door	Property<string?>
+BackStageMenuModel	target	door	LiveObject<HTMLElement>
+BackStageMenuModel	template	door	WriteOnly<string>
+BackStageMenuModel	template as a function	skip	a template the probe never saw called
+BackStageMenuModel	text	door	Property<string>
+BackStageMenuModel	visible	door	Property<bool>
+BackStageMenuModel	width	door	Property<string>
+RibbonContextualTabSettingsModel	isSelected	door	Property<bool>
+RibbonContextualTabSettingsModel	tabs	door	LiveObjects<RibbonTabModel>
+RibbonContextualTabSettingsModel	visible	door	Property<bool>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+FileMenuSettingsModel	animationSettings	door	LiveObject<MenuAnimationSettingsModel>
+FileMenuSettingsModel	beforeClose	skip	an event of a nested object: only the component's own events are listened to
+FileMenuSettingsModel	beforeItemRender	skip	an event of a nested object: only the component's own events are listened to
+FileMenuSettingsModel	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
+FileMenuSettingsModel	close	skip	an event of a nested object: only the component's own events are listened to
+FileMenuSettingsModel	itemTemplate	door	WriteOnly<string>
+FileMenuSettingsModel	itemTemplate as a function	skip	a template the probe never saw called
+FileMenuSettingsModel	keyTip	door	Property<string>
+FileMenuSettingsModel	menuItems	door	LiveObjects<MenuItemModel>
+FileMenuSettingsModel	open	skip	an event of a nested object: only the component's own events are listened to
+FileMenuSettingsModel	popupTemplate	door	Property<string>
+FileMenuSettingsModel	popupTemplate	door	LiveObject<HTMLElement>
+FileMenuSettingsModel	ribbonTooltipSettings	door	LiveObject<RibbonTooltipModel>
+FileMenuSettingsModel	select	skip	an event of a nested object: only the component's own events are listened to
+FileMenuSettingsModel	showItemOnClick	door	Property<bool>
+FileMenuSettingsModel	text	door	Property<string>
+FileMenuSettingsModel	visible	door	Property<bool>
+LauncherClickEventArgs	groupId	door	Property<string>
+LauncherClickEventArgs	name	door	Property<string>
+OverflowPopupEventArgs	cancel	door	Property<bool>
+OverflowPopupEventArgs	element	door	LiveObject<HTMLElement>
+OverflowPopupEventArgs	event	door	LiveObject<EventObject>
+OverflowPopupEventArgs	name	door	Property<string>
+RibbonBackstage	addBackstageItems	skip	parameter items has no usable type
+RibbonBackstage	addEventListener	skip	parameter handler has no usable type
+RibbonBackstage	allowServerDataBinding	door	Property<bool>
+RibbonBackstage	appendTo	door	3 overloads
+RibbonBackstage	createBackStage	skip	@hidden
+RibbonBackstage	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+RibbonBackstage	dataBind	door	1 overload
+RibbonBackstage	ej2StatePersistenceVersion	door	Property<string>
+RibbonBackstage	element	door	LiveObject<HTMLElement>
+RibbonBackstage	enablePersistence	door	Property<bool>
+RibbonBackstage	enableRtl	door	Property<bool>
+RibbonBackstage	getRootElement	door	1 overload
+RibbonBackstage	hideBackstage	door	1 overload
+RibbonBackstage	ignoreCollectionWatch	door	Property<bool>
+RibbonBackstage	isAngular	door	Property<bool>
+RibbonBackstage	isDestroyed	door	Property<bool>
+RibbonBackstage	isReact	door	Property<bool>
+RibbonBackstage	isServerRendered	door	Property<bool>
+RibbonBackstage	isVue	door	Property<bool>
+RibbonBackstage	locale	door	Property<string>
+RibbonBackstage	portals	skip	untyped (any or Object), not observed by the probe
+RibbonBackstage	refresh	door	1 overload
+RibbonBackstage	removeBackstageItems	door	2 overloads
+RibbonBackstage	removeEventListener	skip	parameter handler has no usable type
+RibbonBackstage	root	skip	untyped (any or Object), not observed by the probe
+RibbonBackstage	serverDataBind	door	1 overload
+RibbonBackstage	setCommonProperties	skip	@hidden
+RibbonBackstage	showBackstage	door	1 overload
+RibbonBackstage	updateBackStageMenu	skip	@hidden
+RibbonBackstage	attachUnloadEvent	skip	@private
+RibbonBackstage	createElement	skip	@private
+RibbonBackstage	detachUnloadEvent	skip	@private
+RibbonBackstage	getInjectedModules	skip	@private
+RibbonBackstage	getLocalData	skip	@private
+RibbonBackstage	handleUnload	skip	@private
+RibbonBackstage	isStringTemplate	skip	@private
+RibbonBackstage	notify	skip	@private
+RibbonBackstage	off	skip	@private
+RibbonBackstage	on	skip	@private
+RibbonBackstage	setProperties	skip	@private
+RibbonBackstage	trigger	skip	@private
+RibbonBackstage	triggerStateChange	skip	@private
+RibbonButton	addOverFlowEvents	skip	@hidden
+RibbonButton	click	door	1 overload
+RibbonButton	createButton	skip	@hidden
+RibbonButton	removeOverFlowEvents	skip	@hidden
+RibbonButton	updateButton	door	1 overload
+RibbonButton	updateButtonSize	skip	@hidden
+RibbonCheckBox	addOverFlowEvents	skip	@hidden
+RibbonCheckBox	click	door	1 overload
+RibbonCheckBox	createCheckBox	skip	@hidden
+RibbonCheckBox	removeOverFlowEvents	skip	@hidden
+RibbonCheckBox	updateCheckBox	door	1 overload
+ExpandCollapseEventArgs	cancel	door	Property<bool>
+ExpandCollapseEventArgs	name	door	Property<string>
+RibbonColorPicker	addOverFlowEvents	skip	@hidden
+RibbonColorPicker	createColorPicker	skip	@hidden
+RibbonColorPicker	getValue	door	3 overloads
+RibbonColorPicker	removeOverFlowEvents	skip	@hidden
+RibbonColorPicker	toggle	door	1 overload
+RibbonColorPicker	unwireColorPickerEvents	skip	@hidden
+RibbonColorPicker	updateColorPicker	door	1 overload
+RibbonComboBox	addOverFlowEvents	skip	@hidden
+RibbonComboBox	createComboBox	skip	@hidden
+RibbonComboBox	filter	door	12 overloads
+RibbonComboBox	hidePopup	door	1 overload
+RibbonComboBox	removeOverFlowEvents	skip	@hidden
+RibbonComboBox	showPopup	door	1 overload
+RibbonComboBox	updateComboBox	door	1 overload
+RibbonContextualTab	addContextualTabs	skip	@hidden
+RibbonContextualTab	updateContextualTabs	skip	@hidden
+RibbonDropDown	addItems	door	2 overloads
+RibbonDropDown	addOverFlowEvents	skip	@hidden
+RibbonDropDown	createDropDown	skip	@hidden
+RibbonDropDown	createOverFlowDropDown	skip	@hidden
+RibbonDropDown	getDDBItemElement	skip	@hidden
+RibbonDropDown	getOverflowDropDownPopup	skip	@hidden
+RibbonDropDown	removeItems	door	2 overloads
+RibbonDropDown	removeOverFlowDropDown	skip	@hidden
+RibbonDropDown	removeOverFlowEvents	skip	@hidden
+RibbonDropDown	toggle	door	1 overload
+RibbonDropDown	updateDropDown	door	1 overload
+RibbonDropDown	updateDropDownSize	skip	@hidden
+FusionRibbonMenuItemModel	htmlAttributes	skip	holds weak
+FusionRibbonMenuItemModel	items	skip	holds objects %40syncfusion%2Fej2-navigations:MenuItemModel@1
+RibbonFileMenu	addItems	door	2 overloads
+RibbonFileMenu	createFileMenu	skip	@hidden
+RibbonFileMenu	disableItems	door	2 overloads
+RibbonFileMenu	enableItems	door	2 overloads
+RibbonFileMenu	removeItems	door	2 overloads
+RibbonFileMenu	setCommonProperties	skip	@hidden
+RibbonFileMenu	setItem	door	3 overloads
+RibbonFileMenu	updateFileMenu	skip	@hidden
+RibbonGallery	addOverFlowEvents	skip	@hidden
+RibbonGallery	checkAvailableHeight	skip	@hidden
+RibbonGallery	checkCollision	skip	@hidden
+RibbonGallery	createGallery	skip	@hidden
+RibbonGallery	hideGalleryPopup	door	1 overload
+RibbonGallery	removeOverFlowEvents	skip	@hidden
+RibbonGallery	showGalleryPopup	door	1 overload
+RibbonGallery	switchGalleryItems	skip	@hidden
+RibbonGroupButton	addOverFlowEvents	skip	@hidden
+RibbonGroupButton	createGroupButton	skip	@hidden
+RibbonGroupButton	destroyDropDown	skip	@hidden
+RibbonGroupButton	removeOverFlowEvents	skip	@hidden
+RibbonGroupButton	switchGroupButton	skip	@hidden
+RibbonGroupButton	updateGroupButtonSize	skip	@hidden
+RibbonKeyTip	createKeytip	skip	@hidden
+RibbonKeyTip	hideKeyTips	door	1 overload
+RibbonKeyTip	keytipPress	skip	@hidden
+RibbonKeyTip	removeKeytip	skip	@hidden
+RibbonKeyTip	showKeyTips	door	2 overloads
+LayoutSwitchedEventArgs	activeLayout	door	Property<string>
+LayoutSwitchedEventArgs	event	door	LiveObject<EventObject>
+LayoutSwitchedEventArgs	name	door	Property<string>
+RibbonSplitButton	addItems	door	2 overloads
+RibbonSplitButton	addOverFlowEvents	skip	@hidden
+RibbonSplitButton	createSplitButton	skip	@hidden
+RibbonSplitButton	removeItems	door	2 overloads
+RibbonSplitButton	removeOverFlowEvents	skip	@hidden
+RibbonSplitButton	toggle	door	1 overload
+RibbonSplitButton	updateSplitButton	door	1 overload
+RibbonSplitButton	updateSplitButtonSize	skip	@hidden
+TabAnimationSettingsModel	next	door	LiveObject<TabActionSettingsModel>
+TabAnimationSettingsModel	previous	door	LiveObject<TabActionSettingsModel>
+TabSelectedEventArgs	isContextual	door	Property<bool>
+TabSelectedEventArgs	name	door	Property<string>
+TabSelectedEventArgs	previousIndex	door	Property<int>
+TabSelectedEventArgs	selectedIndex	door	Property<int>
+TabSelectingEventArgs	cancel	door	Property<bool>
+TabSelectingEventArgs	isContextual	door	Property<bool>
+TabSelectingEventArgs	isInteracted	door	Property<bool>
+TabSelectingEventArgs	name	door	Property<string>
+TabSelectingEventArgs	previousIndex	door	Property<int>
+TabSelectingEventArgs	selectedIndex	door	Property<int>
+RibbonTabModel	cssClass	door	Property<string>
+RibbonTabModel	groups	door	LiveObjects<RibbonGroupModel>
+RibbonTabModel	header	door	Property<string>
+RibbonTabModel	id	door	Property<string>
+RibbonTabModel	keyTip	door	Property<string>
+RibbonButtonSettingsModel	clicked	skip	an event of a nested object: only the component's own events are listened to
+RibbonButtonSettingsModel	content	door	Property<string>
+RibbonButtonSettingsModel	created	skip	an event of a nested object: only the component's own events are listened to
+RibbonButtonSettingsModel	cssClass	door	Property<string>
+RibbonButtonSettingsModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
+RibbonButtonSettingsModel	iconCss	door	Property<string>
+RibbonButtonSettingsModel	isPrimary	door	Property<bool>
+RibbonButtonSettingsModel	isToggle	door	Property<bool>
+RibbonCheckBoxSettingsModel	change	skip	an event of a nested object: only the component's own events are listened to
+RibbonCheckBoxSettingsModel	checked	door	Property<bool>
+RibbonCheckBoxSettingsModel	created	skip	an event of a nested object: only the component's own events are listened to
+RibbonCheckBoxSettingsModel	cssClass	door	Property<string>
+RibbonCheckBoxSettingsModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
+RibbonCheckBoxSettingsModel	label	door	Property<string>
+RibbonCheckBoxSettingsModel	labelPosition	door	Property<FusionRibbonLabelPosition>
+RibbonColorPickerSettingsModel	beforeClose	skip	an event of a nested object: only the component's own events are listened to
+RibbonColorPickerSettingsModel	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
+RibbonColorPickerSettingsModel	beforeTileRender	skip	an event of a nested object: only the component's own events are listened to
+RibbonColorPickerSettingsModel	change	skip	an event of a nested object: only the component's own events are listened to
+RibbonColorPickerSettingsModel	columns	door	Property<double>
+RibbonColorPickerSettingsModel	created	skip	an event of a nested object: only the component's own events are listened to
+RibbonColorPickerSettingsModel	cssClass	door	Property<string>
+RibbonColorPickerSettingsModel	enableOpacity	door	Property<bool>
+RibbonColorPickerSettingsModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
+RibbonColorPickerSettingsModel	label	door	Property<string>
+RibbonColorPickerSettingsModel	mode	door	Property<FusionRibbonColorPickerMode>
+RibbonColorPickerSettingsModel	modeSwitcher	door	Property<bool>
+RibbonColorPickerSettingsModel	noColor	door	Property<bool>
+RibbonColorPickerSettingsModel	open	skip	an event of a nested object: only the component's own events are listened to
+RibbonColorPickerSettingsModel	presetColors	skip	untyped (any or Object), not observed by the probe
+RibbonColorPickerSettingsModel	select	skip	an event of a nested object: only the component's own events are listened to
+RibbonColorPickerSettingsModel	showButtons	door	Property<bool>
+RibbonColorPickerSettingsModel	value	door	Property<string>
+RibbonComboBoxSettingsModel	allowFiltering	door	Property<bool>
+RibbonComboBoxSettingsModel	autofill	door	Property<bool>
+RibbonComboBoxSettingsModel	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
+RibbonComboBoxSettingsModel	change	skip	an event of a nested object: only the component's own events are listened to
+RibbonComboBoxSettingsModel	close	skip	an event of a nested object: only the component's own events are listened to
+RibbonComboBoxSettingsModel	created	skip	an event of a nested object: only the component's own events are listened to
+RibbonComboBoxSettingsModel	cssClass	door	Property<string>
+RibbonComboBoxSettingsModel	dataSource	door	Property<IReadOnlyList<TRow>>
+RibbonComboBoxSettingsModel	fields	door	LiveObject<FieldSettingsModel>
+RibbonComboBoxSettingsModel	filterType	door	Property<FusionRibbonFilterType>
+RibbonComboBoxSettingsModel	filtering	skip	an event of a nested object: only the component's own events are listened to
+RibbonComboBoxSettingsModel	footerTemplate	door	WriteOnly<string>
+RibbonComboBoxSettingsModel	footerTemplate as a function	skip	a template the probe never saw called
+RibbonComboBoxSettingsModel	groupTemplate	door	WriteOnly<string>
+RibbonComboBoxSettingsModel	groupTemplate as a function	skip	a template the probe never saw called
+RibbonComboBoxSettingsModel	headerTemplate	door	WriteOnly<string>
+RibbonComboBoxSettingsModel	headerTemplate as a function	skip	a template the probe never saw called
+RibbonComboBoxSettingsModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
+RibbonComboBoxSettingsModel	index	door	Property<int?>
+RibbonComboBoxSettingsModel	itemTemplate	door	WriteOnly<string>
+RibbonComboBoxSettingsModel	itemTemplate as a function	skip	a template the probe never saw called
+RibbonComboBoxSettingsModel	label	door	Property<string>
+RibbonComboBoxSettingsModel	noRecordsTemplate	door	WriteOnly<string>
+RibbonComboBoxSettingsModel	noRecordsTemplate as a function	skip	a template the probe never saw called
+RibbonComboBoxSettingsModel	open	skip	an event of a nested object: only the component's own events are listened to
+RibbonComboBoxSettingsModel	placeholder	door	Property<string?>
+RibbonComboBoxSettingsModel	popupHeight	door	WriteOnly<double>
+RibbonComboBoxSettingsModel	popupHeight	door	WriteOnly<string>
+RibbonComboBoxSettingsModel	popupWidth	door	WriteOnly<double>
+RibbonComboBoxSettingsModel	popupWidth	door	WriteOnly<string>
+RibbonComboBoxSettingsModel	select	skip	an event of a nested object: only the component's own events are listened to
+RibbonComboBoxSettingsModel	showClearButton	door	Property<bool>
+RibbonComboBoxSettingsModel	sortOrder	door	Property<FusionRibbonSortOrder?>
+RibbonComboBoxSettingsModel	text	door	Property<string?>
+RibbonComboBoxSettingsModel	value	door	WriteOnly<bool>
+RibbonComboBoxSettingsModel	value	door	WriteOnly<double>
+RibbonComboBoxSettingsModel	value	door	WriteOnly<string>
+RibbonComboBoxSettingsModel	width	door	WriteOnly<double>
+RibbonComboBoxSettingsModel	width	door	WriteOnly<string>
+RibbonDropDownSettingsModel	beforeClose	skip	an event of a nested object: only the component's own events are listened to
+RibbonDropDownSettingsModel	beforeItemRender	skip	an event of a nested object: only the component's own events are listened to
+RibbonDropDownSettingsModel	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
+RibbonDropDownSettingsModel	close	skip	an event of a nested object: only the component's own events are listened to
+RibbonDropDownSettingsModel	closeActionEvents	door	Property<string>
+RibbonDropDownSettingsModel	content	door	Property<string>
+RibbonDropDownSettingsModel	createPopupOnClick	door	Property<bool>
+RibbonDropDownSettingsModel	created	skip	an event of a nested object: only the component's own events are listened to
+RibbonDropDownSettingsModel	cssClass	door	Property<string>
+RibbonDropDownSettingsModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
+RibbonDropDownSettingsModel	iconCss	door	Property<string>
+RibbonDropDownSettingsModel	items	door	LiveObjects<ItemModel>
+RibbonDropDownSettingsModel	open	skip	an event of a nested object: only the component's own events are listened to
+RibbonDropDownSettingsModel	select	skip	an event of a nested object: only the component's own events are listened to
+RibbonDropDownSettingsModel	target	door	Property<string>
+RibbonDropDownSettingsModel	target	door	LiveObject<HTMLElement>
+RibbonGallerySettingsModel	beforeItemRender	skip	an event of a nested object: only the component's own events are listened to
+RibbonGallerySettingsModel	beforeSelect	skip	an event of a nested object: only the component's own events are listened to
+RibbonGallerySettingsModel	groups	door	LiveObjects<RibbonGalleryGroupModel>
+RibbonGallerySettingsModel	itemCount	door	Property<int>
+RibbonGallerySettingsModel	itemHover	skip	an event of a nested object: only the component's own events are listened to
+RibbonGallerySettingsModel	popupClose	skip	an event of a nested object: only the component's own events are listened to
+RibbonGallerySettingsModel	popupHeight	door	Property<string>
+RibbonGallerySettingsModel	popupOpen	skip	an event of a nested object: only the component's own events are listened to
+RibbonGallerySettingsModel	popupTemplate	door	WriteOnly<string>
+RibbonGallerySettingsModel	popupTemplate as a function	skip	a template the probe never saw called
+RibbonGallerySettingsModel	popupWidth	door	Property<string>
+RibbonGallerySettingsModel	select	skip	an event of a nested object: only the component's own events are listened to
+RibbonGallerySettingsModel	selectedItemIndex	door	Property<int?>
+RibbonGallerySettingsModel	template	door	WriteOnly<string>
+RibbonGallerySettingsModel	template as a function	skip	a template the probe never saw called
+RibbonGroupButtonSettingsModel	header	door	Property<string>
+RibbonGroupButtonSettingsModel	items	door	LiveObjects<RibbonGroupButtonItemModel>
+RibbonGroupButtonSettingsModel	selection	door	Property<FusionRibbonRibbonGroupButtonSelection>
+RibbonTooltipModel	content	door	Property<string>
+RibbonTooltipModel	cssClass	door	Property<string>
+RibbonTooltipModel	iconCss	door	Property<string>
+RibbonTooltipModel	id	door	Property<string>
+RibbonTooltipModel	title	door	Property<string>
+RibbonSplitButtonSettingsModel	beforeClose	skip	an event of a nested object: only the component's own events are listened to
+RibbonSplitButtonSettingsModel	beforeItemRender	skip	an event of a nested object: only the component's own events are listened to
+RibbonSplitButtonSettingsModel	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
+RibbonSplitButtonSettingsModel	click	skip	an event of a nested object: only the component's own events are listened to
+RibbonSplitButtonSettingsModel	close	skip	an event of a nested object: only the component's own events are listened to
+RibbonSplitButtonSettingsModel	closeActionEvents	door	Property<string>
+RibbonSplitButtonSettingsModel	content	door	Property<string>
+RibbonSplitButtonSettingsModel	created	skip	an event of a nested object: only the component's own events are listened to
+RibbonSplitButtonSettingsModel	cssClass	door	Property<string>
+RibbonSplitButtonSettingsModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
+RibbonSplitButtonSettingsModel	iconCss	door	Property<string>
+RibbonSplitButtonSettingsModel	items	door	LiveObjects<ItemModel>
+RibbonSplitButtonSettingsModel	open	skip	an event of a nested object: only the component's own events are listened to
+RibbonSplitButtonSettingsModel	select	skip	an event of a nested object: only the component's own events are listened to
+RibbonSplitButtonSettingsModel	target	door	Property<string>
+RibbonSplitButtonSettingsModel	target	door	LiveObject<HTMLElement>
+BackstageBackButtonModel	iconCss	door	Property<string>
+BackstageBackButtonModel	text	door	Property<string>
+BackstageBackButtonModel	visible	door	Property<bool>
+BackstageItemModel	backStageItemClick	skip	an event of a nested object: only the component's own events are listened to
+BackstageItemModel	content	door	WriteOnly<string>
+BackstageItemModel	content as a function	skip	a template the probe never saw called
+BackstageItemModel	iconCss	door	Property<string>
+BackstageItemModel	id	door	Property<string>
+BackstageItemModel	isFooter	door	Property<bool>
+BackstageItemModel	keyTip	door	Property<string>
+BackstageItemModel	separator	door	Property<bool>
+BackstageItemModel	text	door	Property<string>
+MenuAnimationSettingsModel	duration	door	Property<double>
+MenuAnimationSettingsModel	easing	door	Property<string>
+MenuAnimationSettingsModel	effect	door	Property<FusionRibbonMenuEffect>
+MenuItemModel	htmlAttributes	skip	untyped (any or Object), not observed by the probe
+MenuItemModel	iconCss	door	Property<string?>
+MenuItemModel	id	door	Property<string>
+MenuItemModel	items	door	LiveObjects<MenuItemModel>
+MenuItemModel	separator	door	Property<bool>
+MenuItemModel	text	door	Property<string>
+MenuItemModel	url	door	Property<string>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+Query	addParams	door	1 overload
+Query	aggregate	door	1 overload
+Query	clone	door	1 overload
+Query	dataManager	skip	@hidden
+Query	distinct	skip	@hidden
+Query	distincts	skip	@hidden
+Query	execute	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+Query	executeLocal	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+Query	expand	door	1 overload
+Query	expands	skip	@hidden
+Query	fKey	skip	@hidden
+Query	foreignKey	door	1 overload
+Query	from	door	1 overload
+Query	fromTable	skip	@hidden
+Query	group	door	1 overload
+Query	groupedColumns	skip	@hidden
+Query	hierarchy	skip	parameter selectorFn has no usable type
+Query	isChild	skip	@hidden
+Query	isCountRequired	skip	@hidden
+Query	key	skip	@hidden
+Query	lazyLoad	skip	@hidden
+Query	lookups	skip	@hidden
+Query	moduleName	skip	@hidden
+Query	page	door	1 overload
+Query	params	skip	@hidden
+Query	queries	skip	@hidden
+Query	range	door	1 overload
+Query	requiresCount	door	1 overload
+Query	search	door	15 overloads
+Query	select	door	1 overload
+Query	setKey	door	1 overload
+Query	skip	door	1 overload
+Query	sortBy	door	3 overloads
+Query	sortByDesc	door	1 overload
+Query	sortByForeignKey	door	5 overloads
+Query	sortedColumns	skip	@hidden
+Query	subQuery	skip	@hidden
+Query	subQuerySelector	skip	@hidden
+Query	take	door	1 overload
+Query	using	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+Query	where	door	36 overloads
+MenuItem	htmlAttributes	skip	untyped (any or Object), not observed by the probe
+MenuItem	iconCss	door	Property<string?>
+MenuItem	id	door	Property<string>
+MenuItem	items	door	LiveObjects<MenuItemModel>
+MenuItem	separator	door	Property<bool>
+MenuItem	text	door	Property<string>
+MenuItem	url	door	Property<string>
+TabActionSettingsModel	duration	door	Property<double>
+TabActionSettingsModel	easing	door	Property<string>
+TabActionSettingsModel	effect	door	Property<FusionRibbonEffect>
+RibbonGroupModel	collections	door	LiveObjects<RibbonCollectionModel>
+RibbonGroupModel	cssClass	door	Property<string>
+RibbonGroupModel	enableGroupOverflow	door	Property<bool>
+RibbonGroupModel	groupIconCss	door	Property<string>
+RibbonGroupModel	header	door	Property<string>
+RibbonGroupModel	id	door	Property<string>
+RibbonGroupModel	isCollapsed	door	Property<bool>
+RibbonGroupModel	isCollapsible	door	Property<bool>
+RibbonGroupModel	keyTip	door	Property<string>
+RibbonGroupModel	launcherIconKeyTip	door	Property<string>
+RibbonGroupModel	orientation	door	Property<FusionRibbonItemOrientation>
+RibbonGroupModel	overflowHeader	door	Property<string>
+RibbonGroupModel	priority	door	Property<double>
+RibbonGroupModel	showLauncherIcon	door	Property<bool>
+FieldSettingsModel	disabled	door	Property<string?>
+FieldSettingsModel	groupBy	door	Property<string?>
+FieldSettingsModel	htmlAttributes	door	Property<string?>
+FieldSettingsModel	iconCss	door	Property<string?>
+FieldSettingsModel	text	door	Property<string?>
+FieldSettingsModel	value	door	Property<string?>
+ItemModel	disabled	door	Property<bool>
+ItemModel	iconCss	door	Property<string>
+ItemModel	id	door	Property<string>
+ItemModel	separator	door	Property<bool>
+ItemModel	text	door	Property<string>
+ItemModel	url	door	Property<string>
+RibbonGalleryGroupModel	cssClass	door	Property<string>
+RibbonGalleryGroupModel	header	door	Property<string>
+RibbonGalleryGroupModel	itemHeight	door	Property<string>
+RibbonGalleryGroupModel	itemWidth	door	Property<string>
+RibbonGalleryGroupModel	items	door	LiveObjects<RibbonGalleryItemModel>
+RibbonGroupButtonItemModel	beforeClick	skip	an event of a nested object: only the component's own events are listened to
+RibbonGroupButtonItemModel	click	skip	an event of a nested object: only the component's own events are listened to
+RibbonGroupButtonItemModel	content	door	Property<string>
+RibbonGroupButtonItemModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
+RibbonGroupButtonItemModel	iconCss	door	Property<string>
+RibbonGroupButtonItemModel	keyTip	door	Property<string>
+RibbonGroupButtonItemModel	ribbonTooltipSettings	door	LiveObject<RibbonTooltipModel>
+RibbonGroupButtonItemModel	selected	door	Property<bool>
+Predicate	[index]	skip	not a C# identifier
+Predicate	and	door	28 overloads
+Predicate	andnot	door	28 overloads
+Predicate	comparer	skip	@hidden
+Predicate	condition	skip	@hidden
+Predicate	field	skip	@hidden
+Predicate	ignoreAccent	skip	@hidden
+Predicate	ignoreCase	skip	@hidden
+Predicate	isComplex	skip	@hidden
+Predicate	matchCase	skip	@hidden
+Predicate	operator	skip	@hidden
+Predicate	or	door	28 overloads
+Predicate	ornot	door	28 overloads
+Predicate	predicates	skip	@hidden
+Predicate	toJson	door	1 overload
+Predicate	validate	door	1 overload
+Predicate	value	skip	@hidden
+RibbonCollectionModel	cssClass	door	Property<string>
+RibbonCollectionModel	id	door	Property<string>
+RibbonCollectionModel	items	door	LiveObjects<RibbonItemModel>
+RibbonGalleryItemModel	content	door	Property<string>
+RibbonGalleryItemModel	cssClass	door	Property<string>
+RibbonGalleryItemModel	disabled	door	Property<bool>
+RibbonGalleryItemModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
+RibbonGalleryItemModel	iconCss	door	Property<string>
+FusionRibbon	element	door	ReadOnly<HTMLElement>
+RibbonItemModel	buttonSettings	door	ReadOnly<RibbonButtonSettingsModel?>
+RibbonItemModel	checkBoxSettings	door	ReadOnly<RibbonCheckBoxSettingsModel?>
+RibbonItemModel	colorPickerSettings	door	ReadOnly<RibbonColorPickerSettingsModel?>
+RibbonItemModel	comboBoxSettings	door	ReadOnly<RibbonComboBoxSettingsModel?>
+RibbonItemModel	dropDownSettings	door	ReadOnly<RibbonDropDownSettingsModel?>
+RibbonItemModel	splitButtonSettings	door	ReadOnly<RibbonSplitButtonSettingsModel?>
+BackStageMenuModel	target	door	ReadOnly<HTMLElement?>
+FileMenuSettingsModel	popupTemplate	door	ReadOnly<HTMLElement?>
+OverflowPopupEventArgs	element	door	ReadOnly<HTMLElement>
+RibbonBackstage	element	door	ReadOnly<HTMLElement>
+RibbonDropDownSettingsModel	target	door	ReadOnly<HTMLElement?>
+RibbonSplitButtonSettingsModel	target	door	ReadOnly<HTMLElement?>

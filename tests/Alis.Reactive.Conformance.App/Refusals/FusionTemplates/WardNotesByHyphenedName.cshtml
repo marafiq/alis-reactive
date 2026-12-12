@@ -1,0 +1,24 @@
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.Fusion.FusionTemplates
+@using Alis.Reactive.RenderingAndDelivery
+@using Syncfusion.EJ2.Grids
+@model WardNotes
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Ward notes";
+    var plan = Html.ReactivePlan<WardNotes>();
+    var columns = FusionGridColumns.Of<NotedResident>();
+    var ward = FusionTemplate.Create<NotedResident>()
+        .Attr("data-ward-note", "checked")
+        .Span(m => m.Ward)
+        .Render(plan);
+}
+<h1>Ward notes</h1>
+@(Html.FusionGrid(plan, "ward-notes", Model.Residents, build => build
+    .Columns(new List<GridColumn>
+    {
+        new() { Field = columns.Field(r => r.Name), HeaderText = "Name" },
+        new() { HeaderText = "Ward", Template = ward },
+    })))
+@Html.RenderPlan(plan)

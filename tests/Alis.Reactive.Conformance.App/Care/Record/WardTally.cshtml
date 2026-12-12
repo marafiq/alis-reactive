@@ -1,0 +1,31 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model WardTally
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Ward tally";
+    var plan = Html.ReactivePlan<WardTally>();
+}
+<h1>Tally of @Model.Ward</h1>
+@using (var given = Html.BeginRequestContainer(plan, "tally-given"))
+{
+    <input type="hidden" name="ς" value="old">
+    <button type="button" @Html.Raises(plan, WardTallies.SendTheNewTotal)>Send the new total</button>
+    Html.On(plan, trigger => trigger.CustomEvent(WardTallies.SendTheNewTotal, pipeline => pipeline
+        .Post<WardTally>(WardTallyEndpoints.Totals, request => request.UrlEncoded(given.Container, body => body.Set(sent => sent.Σ, "new")))
+        .OnSuccess(Content.Text, (total, pipeline) => pipeline.Element("total-sent").Text.Set(total.Body))));
+}
+@using (var typed = Html.BeginRequestContainer(plan, "tally-typed"))
+{
+    @(Html.InputField(plan, m => m.Σ, options => options.Label("Total")).NativeTextBox())
+    <input type="hidden" name="ς" value="old">
+    <button type="button" @Html.Raises(plan, WardTallies.SendTheTypedTotal)>Send the typed total</button>
+    Html.On(plan, trigger => trigger.CustomEvent(WardTallies.SendTheTypedTotal, pipeline => pipeline
+        .Post<WardTally>(WardTallyEndpoints.Totals, request => request.UrlEncoded(typed.Container, body => { }))
+        .OnSuccess(Content.Text, (total, pipeline) => pipeline.Element("total-sent").Text.Set(total.Body))));
+}
+<p>Total sent: <span id="total-sent">-</span></p>
+@Html.RenderPlan(plan)

@@ -1,0 +1,59 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /Outlines 10 0 R /AcroForm << /Fields [8 0 R] /DA (/Helv 0 Tf 0 g) /DR << /Font << /Helv 5 0 R >> >> >> >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 6 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R /Annots [7 0 R 8 0 R] >>
+endobj
+4 0 obj
+<< /Length 80 >>
+stream
+BT /F1 18 Tf 72 720 Td (Ruth slept well.) Tj 0 -40 Td (Read the care plan) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 9 0 R >>
+endobj
+7 0 obj
+<< /Type /Annot /Subtype /Link /Rect [72 672 260 696] /Border [0 0 0] /A << /S /URI /URI (https://example.test/) >> >>
+endobj
+8 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Tx /Ff 2 /T (Fluids) /Rect [72 600 300 624] /P 3 0 R /F 4 /DA (/Helv 12 Tf 0 g) /V () /MK << /BC [0 0 0] >> >>
+endobj
+9 0 obj
+<< /Length 56 >>
+stream
+BT /F1 18 Tf 72 720 Td (She walked to the garden.) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Outlines /First 11 0 R /Last 11 0 R /Count 1 >>
+endobj
+11 0 obj
+<< /Title (Garden) /Parent 10 0 R /Dest [6 0 R /XYZ 0 792 0] >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000162 00000 n 
+0000000225 00000 n 
+0000000373 00000 n 
+0000000503 00000 n 
+0000000573 00000 n 
+0000000699 00000 n 
+0000000833 00000 n 
+0000000997 00000 n 
+0000001103 00000 n 
+0000001177 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R >>
+startxref
+1257
+%%EOF

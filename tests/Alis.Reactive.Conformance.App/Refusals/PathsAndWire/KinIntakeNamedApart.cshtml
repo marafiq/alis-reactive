@@ -1,0 +1,21 @@
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model KinIntake
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Kin intake";
+    var plan = Html.ReactivePlan<KinIntake>();
+}
+<h1>Kin intake</h1>
+@using (var intake = Html.BeginRequestContainer(plan, "kin-intake"))
+{
+    @await Html.PartialFor(m => m.Kin, "/Refusals/PathsAndWire/KinPersonCard.cshtml")
+    @(Html.NativeButton("save-kin", "Save").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+        .Post<KinIntake>(KinIntakes.Saved, request => request.Json(intake.Container, body => { }))
+        .OnSuccess(Content.Text, (saved, pipeline) => pipeline.Element("saved").Text.Set(saved.Body))))
+}
+<p>Saved: <span id="saved">-</span></p>
+@Html.RenderPlan(plan)

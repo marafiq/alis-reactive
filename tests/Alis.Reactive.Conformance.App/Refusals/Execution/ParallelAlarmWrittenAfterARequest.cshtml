@@ -1,0 +1,26 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.App.Components
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model ParallelAlarm
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Parallel alarm";
+    var plan = Html.ReactivePlan<ParallelAlarm>();
+    var raises = new[]
+    {
+        new RaiseStart { Button = "Raise unflagged", Count = 1 },
+    };
+}
+<h1>Alarm of @Model.Resident</h1>
+@(plan.ConformanceComponent("care-panel", new ConformanceStart { Text = Model.Alarm, Raises = raises })
+    .Reactive(panel => panel.Raised, (raised, pipeline) =>
+    {
+        pipeline.Parallel(
+            pipeline => pipeline.Element("north-note").Show(),
+            pipeline => pipeline.Get(ParallelAlarmEndpoints.Wards).OnSuccess(pipeline => pipeline.Element("south-note").Show()));
+        raised.WriteOnlyText.Set("Kappa");
+    }))
+<p id="north-note" hidden>North wing told</p>
+<p id="south-note" hidden>South wing told</p>
+@Html.RenderPlan(plan)

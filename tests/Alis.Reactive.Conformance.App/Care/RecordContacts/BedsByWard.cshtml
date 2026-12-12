@@ -1,0 +1,17 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using System.Collections.Generic
+@using Syncfusion.EJ2.TreeMap
+@model CareDisplay
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = Model.Title;
+    var plan = Html.ReactivePlan<CareDisplay>();
+}
+<h1>@Model.Title</h1>
+@(Html.FusionTreeMap(plan, "beds-by-ward", build => build.Width("500px").Height("300px").WeightValuePath("beds").LeafItemSettings(new TreeMapLeafItemSettings { LabelPath = "ward" }).DataSource(new[] { new { ward = "North", beds = 5 }, new { ward = "South", beds = 3 } }))
+    .Reactive(map => map.ItemClick, (_, pipeline) => pipeline.Element("beds-by-ward-note").Text.Set("Ward read")))
+<p id="beds-by-ward-note">-</p>
+@Html.RenderPlan(plan)

@@ -1,0 +1,137 @@
+coverage	1
+FusionSplitter	addEventListener	skip	EJ2 base plumbing
+FusionSplitterPanePropertiesModel	content	skip	a union of element lib.dom:HTMLElement@1, value string
+FusionSplitter	addPane	door	1 overload
+FusionSplitter	allowServerDataBinding	skip	EJ2 base plumbing
+FusionSplitter	appendTo	skip	EJ2 base plumbing
+FusionSplitter	beforeCollapse	door	Event<BeforeExpandEventArgs>
+FusionSplitter	beforeExpand	door	Event<BeforeExpandEventArgs>
+FusionSplitter	beforeSanitizeHtml	door	Event<BeforeSanitizeHtmlArgs>
+FusionSplitter	collapse	door	1 overload
+FusionSplitter	collapsed	door	Event<ExpandedEventArgs>
+FusionSplitter	created	skip	EJ2 base plumbing
+FusionSplitter	cssClass	door	Property<string>
+FusionSplitter	currentContext	skip	EJ2 base plumbing
+FusionSplitter	dataBind	door	1 overload
+FusionSplitter	destroy	door	1 overload
+FusionSplitter	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionSplitter	element	door	LiveObject<HTMLElement>
+FusionSplitter	enableHtmlSanitizer	door	Property<bool>
+FusionSplitter	enablePersistence	door	Property<bool>
+FusionSplitter	enableReversePanes	door	Property<bool>
+FusionSplitter	enableRtl	door	Property<bool>
+FusionSplitter	enabled	door	Property<bool>
+FusionSplitter	expand	door	1 overload
+FusionSplitter	expanded	door	Event<ExpandedEventArgs>
+FusionSplitter	getRootElement	door	1 overload
+FusionSplitter	height	door	Property<string>
+FusionSplitter	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionSplitter	isAngular	skip	EJ2 base plumbing
+FusionSplitter	isDestroyed	door	Property<bool>
+FusionSplitter	isReact	skip	EJ2 base plumbing
+FusionSplitter	isServerRendered	skip	EJ2 base plumbing
+FusionSplitter	isVue	skip	EJ2 base plumbing
+FusionSplitter	locale	door	Property<string>
+FusionSplitter	localeObj	door	LiveObject<L10n>
+FusionSplitter	orientation	door	Property<FusionSplitterOrientation>
+FusionSplitter	paneSettings	door	LiveObjects<PanePropertiesModel>
+FusionSplitter	portals	skip	EJ2 base plumbing
+FusionSplitter	refresh	door	1 overload
+FusionSplitter	removeEventListener	skip	EJ2 base plumbing
+FusionSplitter	removePane	door	1 overload
+FusionSplitter	resizeStart	door	Event<ResizeEventArgs>
+FusionSplitter	resizeStop	door	Event<ResizingEventArgs>
+FusionSplitter	resizing	door	Event<ResizingEventArgs>
+FusionSplitter	root	skip	EJ2 base plumbing
+FusionSplitter	sanitizeHelper	skip	@hidden
+FusionSplitter	separatorSize	door	Property<double?>
+FusionSplitter	serverDataBind	skip	EJ2 base plumbing
+FusionSplitter	width	door	Property<string>
+FusionSplitter	attachUnloadEvent	skip	@private
+FusionSplitter	createElement	skip	@private
+FusionSplitter	detachUnloadEvent	skip	@private
+FusionSplitter	getInjectedModules	skip	@private
+FusionSplitter	getLocalData	skip	@private
+FusionSplitter	handleUnload	skip	@private
+FusionSplitter	isStringTemplate	skip	@private
+FusionSplitter	notify	skip	@private
+FusionSplitter	off	skip	@private
+FusionSplitter	on	skip	@private
+FusionSplitter	onPropertyChanged	skip	@private
+FusionSplitter	render	skip	@private
+FusionSplitter	setProperties	skip	@private
+FusionSplitter	trigger	skip	@private
+FusionSplitter	triggerStateChange	skip	@private
+BeforeExpandEventArgs	cancel	door	Property<bool>
+BeforeExpandEventArgs	element	door	LiveObject<HTMLElement>
+BeforeExpandEventArgs	event	door	LiveObject<EventObject>
+BeforeExpandEventArgs	index	door	Property<IReadOnlyList<int>>
+BeforeExpandEventArgs	pane	door	LiveObjects<HTMLElement>
+BeforeExpandEventArgs	separator	door	LiveObject<HTMLElement>
+BeforeExpandEventArgs	name	door	Property<string>
+BeforeSanitizeHtmlArgs	cancel	door	Property<bool>
+BeforeSanitizeHtmlArgs	helper	skip	a Function EJ2 gives no signature
+BeforeSanitizeHtmlArgs	selectors	door	LiveObject<SanitizeSelectors>
+BeforeSanitizeHtmlArgs	name	door	Property<string>
+ExpandedEventArgs	element	door	LiveObject<HTMLElement>
+ExpandedEventArgs	event	door	LiveObject<EventObject>
+ExpandedEventArgs	index	door	Property<IReadOnlyList<int>>
+ExpandedEventArgs	pane	door	LiveObjects<HTMLElement>
+ExpandedEventArgs	separator	door	LiveObject<HTMLElement>
+ExpandedEventArgs	name	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+L10n	getConstant	door	1 overload
+L10n	setLocale	door	1 overload
+PanePropertiesModel	collapsed	door	Property<bool>
+PanePropertiesModel	collapsible	door	Property<bool>
+PanePropertiesModel	content	door	Property<string>
+PanePropertiesModel	content	door	LiveObject<HTMLElement>
+PanePropertiesModel	cssClass	door	Property<string>
+PanePropertiesModel	max	door	Property<string?>
+PanePropertiesModel	min	door	Property<string?>
+PanePropertiesModel	resizable	door	Property<bool>
+PanePropertiesModel	size	door	Property<string>
+ResizeEventArgs	cancel	door	Property<bool>
+ResizeEventArgs	element	door	LiveObject<HTMLElement>
+ResizeEventArgs	event	door	LiveObject<EventObject>
+ResizeEventArgs	index	door	Property<IReadOnlyList<int>>
+ResizeEventArgs	pane	door	LiveObjects<HTMLElement>
+ResizeEventArgs	separator	door	LiveObject<HTMLElement>
+ResizeEventArgs	name	door	Property<string>
+ResizingEventArgs	element	door	LiveObject<HTMLElement>
+ResizingEventArgs	event	door	LiveObject<EventObject>
+ResizingEventArgs	index	door	Property<IReadOnlyList<int>>
+ResizingEventArgs	pane	door	LiveObjects<HTMLElement>
+ResizingEventArgs	paneSize	door	Property<IReadOnlyList<double>>
+ResizingEventArgs	separator	door	LiveObject<HTMLElement>
+ResizingEventArgs	name	door	Property<string>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+SanitizeSelectors	attributes	door	LiveObjects<SanitizeRemoveAttrs>
+SanitizeSelectors	tags	door	Property<IReadOnlyList<string>>
+SanitizeRemoveAttrs	attribute	door	Property<string>
+SanitizeRemoveAttrs	selector	door	Property<string>

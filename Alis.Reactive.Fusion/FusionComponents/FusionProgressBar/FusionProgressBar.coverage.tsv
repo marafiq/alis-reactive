@@ -1,0 +1,294 @@
+coverage	1
+FusionProgressBar	addEventListener	skip	EJ2 base plumbing
+FusionProgressBar	allowServerDataBinding	skip	EJ2 base plumbing
+FusionProgressBar	animation	door	LiveObject<AnimationModel>
+FusionProgressBar	animationComplete	door	Event<IProgressValueEventArgs>
+FusionProgressBar	annotations	door	LiveObjects<ProgressAnnotationSettingsModel>
+FusionProgressBar	appendTo	skip	EJ2 base plumbing
+FusionProgressBar	calculateProgressRange	door	3 overloads
+FusionProgressBar	calculateSegmentSize	door	1 overload
+FusionProgressBar	cornerRadius	door	Property<FusionProgressBarCornerType>
+FusionProgressBar	createClipPath	door	8 overloads
+FusionProgressBar	currentContext	skip	EJ2 base plumbing
+FusionProgressBar	dataBind	door	1 overload
+FusionProgressBar	destroy	door	1 overload
+FusionProgressBar	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionProgressBar	element	door	LiveObject<HTMLElement>
+FusionProgressBar	enablePersistence	door	Property<bool>
+FusionProgressBar	enablePieProgress	door	Property<bool>
+FusionProgressBar	enableProgressSegments	door	Property<bool>
+FusionProgressBar	enableRtl	door	Property<bool>
+FusionProgressBar	endAngle	door	Property<double>
+FusionProgressBar	gapWidth	door	Property<double?>
+FusionProgressBar	getModuleName	door	1 overload
+FusionProgressBar	getPathLine	door	1 overload
+FusionProgressBar	getPersistData	door	1 overload
+FusionProgressBar	getRootElement	door	1 overload
+FusionProgressBar	height	door	Property<string?>
+FusionProgressBar	hide	door	1 overload
+FusionProgressBar	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionProgressBar	innerRadius	door	Property<string>
+FusionProgressBar	isActive	door	Property<bool>
+FusionProgressBar	isAngular	skip	EJ2 base plumbing
+FusionProgressBar	isDestroyed	door	Property<bool>
+FusionProgressBar	isGradient	door	Property<bool>
+FusionProgressBar	isIndeterminate	door	Property<bool>
+FusionProgressBar	isReact	skip	EJ2 base plumbing
+FusionProgressBar	isServerRendered	skip	EJ2 base plumbing
+FusionProgressBar	isStriped	door	Property<bool>
+FusionProgressBar	isVue	skip	EJ2 base plumbing
+FusionProgressBar	labelOnTrack	door	Property<bool>
+FusionProgressBar	labelStyle	door	LiveObject<FontModel>
+FusionProgressBar	load	door	Event<ILoadedEventArgs>
+FusionProgressBar	loaded	door	Event<ILoadedEventArgs>
+FusionProgressBar	locale	door	Property<string>
+FusionProgressBar	margin	door	LiveObject<MarginModel>
+FusionProgressBar	maximum	door	Property<double>
+FusionProgressBar	minimum	door	Property<double>
+FusionProgressBar	mouseClick	door	Event<IMouseEventArgs>
+FusionProgressBar	mouseDown	door	Event<IMouseEventArgs>
+FusionProgressBar	mouseLeave	door	Event<IMouseEventArgs>
+FusionProgressBar	mouseMove	door	Event<IMouseEventArgs>
+FusionProgressBar	mouseUp	door	Event<IMouseEventArgs>
+FusionProgressBar	onPropertyChanged	door	1 overload
+FusionProgressBar	portals	skip	EJ2 base plumbing
+FusionProgressBar	progressAnnotationModule	door	LiveObject<ProgressAnnotation>
+FusionProgressBar	progressColor	door	Property<string?>
+FusionProgressBar	progressCompleted	door	Event<IProgressValueEventArgs>
+FusionProgressBar	progressThickness	door	Property<double>
+FusionProgressBar	progressTooltipModule	door	LiveObject<ProgressTooltip>
+FusionProgressBar	radius	door	Property<string>
+FusionProgressBar	rangeColors	door	LiveObjects<RangeColorModel>
+FusionProgressBar	refresh	door	1 overload
+FusionProgressBar	removeEventListener	skip	EJ2 base plumbing
+FusionProgressBar	removeSvg	door	1 overload
+FusionProgressBar	requiredModules	door	1 overload
+FusionProgressBar	role	door	Property<FusionProgressBarModeType?>
+FusionProgressBar	root	skip	EJ2 base plumbing
+FusionProgressBar	secondaryProgress	door	Property<double?>
+FusionProgressBar	secondaryProgressColor	door	Property<string>
+FusionProgressBar	secondaryProgressThickness	door	Property<double?>
+FusionProgressBar	segmentColor	door	Property<IReadOnlyList<string>?>
+FusionProgressBar	segmentCount	door	Property<int>
+FusionProgressBar	serverDataBind	skip	EJ2 base plumbing
+FusionProgressBar	show	door	1 overload
+FusionProgressBar	showProgressValue	door	Property<bool>
+FusionProgressBar	startAngle	door	Property<double>
+FusionProgressBar	textRender	door	Event<ITextRenderEventArgs>
+FusionProgressBar	theme	door	Property<FusionProgressBarProgressTheme>
+FusionProgressBar	tooltip	door	LiveObject<TooltipSettingsModel>
+FusionProgressBar	tooltipRender	door	Event<ITooltipRenderEventArgs>
+FusionProgressBar	trackColor	door	Property<string?>
+FusionProgressBar	trackThickness	door	Property<double>
+FusionProgressBar	type	door	Property<FusionProgressBarProgressType>
+FusionProgressBar	value	door	Property<double?>
+FusionProgressBar	valueChanged	door	Event<IProgressValueEventArgs>
+FusionProgressBar	width	door	Property<string?>
+FusionProgressBar	animatedElement	skip	@private
+FusionProgressBar	annotateAnimation	skip	@private
+FusionProgressBar	annotateEnd	skip	@private
+FusionProgressBar	annotateTotal	skip	@private
+FusionProgressBar	argsData	skip	@private
+FusionProgressBar	attachUnloadEvent	skip	@private
+FusionProgressBar	bufferClipPath	skip	@private
+FusionProgressBar	cancelResize	skip	@private
+FusionProgressBar	circular	skip	@private
+FusionProgressBar	circularPath	skip	@private
+FusionProgressBar	clipPath	skip	@private
+FusionProgressBar	createElement	skip	@private
+FusionProgressBar	destroyIndeterminate	skip	@private
+FusionProgressBar	detachUnloadEvent	skip	@private
+FusionProgressBar	getInjectedModules	skip	@private
+FusionProgressBar	getLocalData	skip	@private
+FusionProgressBar	handleUnload	skip	@private
+FusionProgressBar	initialClipRect	skip	@private
+FusionProgressBar	isStringTemplate	skip	@private
+FusionProgressBar	linear	skip	@private
+FusionProgressBar	mouseX	skip	@private
+FusionProgressBar	mouseY	skip	@private
+FusionProgressBar	notify	skip	@private
+FusionProgressBar	off	skip	@private
+FusionProgressBar	on	skip	@private
+FusionProgressBar	previousEndAngle	skip	@private
+FusionProgressBar	previousLabelWidth	skip	@private
+FusionProgressBar	previousTotalEnd	skip	@private
+FusionProgressBar	previousWidth	skip	@private
+FusionProgressBar	progressRect	skip	@private
+FusionProgressBar	progressSize	skip	@private
+FusionProgressBar	progressWidth	skip	@private
+FusionProgressBar	redraw	skip	@private
+FusionProgressBar	renderer	skip	@private
+FusionProgressBar	resizeBounds	skip	@private
+FusionProgressBar	scaleX	skip	@private
+FusionProgressBar	scaleY	skip	@private
+FusionProgressBar	secElement	skip	@private
+FusionProgressBar	segmentSize	skip	@private
+FusionProgressBar	setProperties	skip	@private
+FusionProgressBar	svgObject	skip	@private
+FusionProgressBar	themeStyle	skip	@private
+FusionProgressBar	tooltipElement	skip	@private
+FusionProgressBar	totalAngle	skip	@private
+FusionProgressBar	trackWidth	skip	@private
+FusionProgressBar	trigger	skip	@private
+FusionProgressBar	triggerStateChange	skip	@private
+AnimationModel	delay	door	Property<double>
+AnimationModel	duration	door	Property<double>
+AnimationModel	enable	door	Property<bool>
+IProgressValueEventArgs	progressColor	door	ReadOnly<string?>
+IProgressValueEventArgs	trackColor	door	ReadOnly<string?>
+IProgressValueEventArgs	value	door	Property<double>
+IProgressValueEventArgs	name	door	Property<string>
+ProgressAnnotationSettingsModel	annotationAngle	door	Property<double>
+ProgressAnnotationSettingsModel	annotationRadius	door	Property<string>
+ProgressAnnotationSettingsModel	content	door	Property<string?>
+ElementObject	className	door	Property<string>
+ElementObject	clientHeight	door	ReadOnly<double>
+ElementObject	clientWidth	door	ReadOnly<double>
+ElementObject	getAttribute	door	1 overload
+ElementObject	hasAttribute	door	1 overload
+ElementObject	id	door	Property<string>
+ElementObject	nodeName	door	ReadOnly<string>
+ElementObject	nodeType	door	ReadOnly<double>
+ElementObject	scrollHeight	door	ReadOnly<double>
+ElementObject	scrollLeft	door	Property<double>
+ElementObject	scrollTop	door	Property<double>
+ElementObject	scrollWidth	door	ReadOnly<double>
+ElementObject	tagName	door	ReadOnly<string>
+ElementObject	textContent	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+FontModel	color	door	Property<string>
+FontModel	fontFamily	door	Property<string>
+FontModel	fontStyle	door	Property<string>
+FontModel	fontWeight	door	Property<string>
+FontModel	opacity	door	Property<double?>
+FontModel	size	door	Property<string>
+FontModel	text	door	Property<string>
+FontModel	textAlignment	door	Property<FusionProgressBarTextAlignmentType>
+ILoadedEventArgs	cancel	door	Property<bool>
+ILoadedEventArgs	name	door	Property<string>
+ILoadedEventArgs	progressBar	skip	the component itself
+MarginModel	bottom	door	Property<double>
+MarginModel	left	door	Property<double>
+MarginModel	right	door	Property<double>
+MarginModel	top	door	Property<double>
+IMouseEventArgs	target	door	Property<string>
+IMouseEventArgs	name	door	Property<string>
+ProgressBarModel	animation	door	LiveObject<AnimationModel>
+ProgressBarModel	animationComplete	skip	an event of a nested object: only the component's own events are listened to
+ProgressBarModel	annotations	door	LiveObjects<ProgressAnnotationSettingsModel>
+ProgressBarModel	cornerRadius	door	Property<FusionProgressBarCornerType>
+ProgressBarModel	enablePersistence	door	Property<bool>
+ProgressBarModel	enablePieProgress	door	Property<bool>
+ProgressBarModel	enableProgressSegments	door	Property<bool>
+ProgressBarModel	enableRtl	door	Property<bool>
+ProgressBarModel	endAngle	door	Property<double>
+ProgressBarModel	gapWidth	door	Property<double?>
+ProgressBarModel	height	door	Property<string?>
+ProgressBarModel	innerRadius	door	Property<string>
+ProgressBarModel	isActive	door	Property<bool>
+ProgressBarModel	isGradient	door	Property<bool>
+ProgressBarModel	isIndeterminate	door	Property<bool>
+ProgressBarModel	isStriped	door	Property<bool>
+ProgressBarModel	labelOnTrack	door	Property<bool>
+ProgressBarModel	labelStyle	door	LiveObject<FontModel>
+ProgressBarModel	load	skip	an event of a nested object: only the component's own events are listened to
+ProgressBarModel	loaded	skip	an event of a nested object: only the component's own events are listened to
+ProgressBarModel	locale	door	Property<string>
+ProgressBarModel	margin	door	LiveObject<MarginModel>
+ProgressBarModel	maximum	door	Property<double>
+ProgressBarModel	minimum	door	Property<double>
+ProgressBarModel	mouseClick	skip	an event of a nested object: only the component's own events are listened to
+ProgressBarModel	mouseDown	skip	an event of a nested object: only the component's own events are listened to
+ProgressBarModel	mouseLeave	skip	an event of a nested object: only the component's own events are listened to
+ProgressBarModel	mouseMove	skip	an event of a nested object: only the component's own events are listened to
+ProgressBarModel	mouseUp	skip	an event of a nested object: only the component's own events are listened to
+ProgressBarModel	progressColor	door	Property<string?>
+ProgressBarModel	progressCompleted	skip	an event of a nested object: only the component's own events are listened to
+ProgressBarModel	progressThickness	door	Property<double>
+ProgressBarModel	radius	door	Property<string>
+ProgressBarModel	rangeColors	door	LiveObjects<RangeColorModel>
+ProgressBarModel	role	door	Property<FusionProgressBarModeType?>
+ProgressBarModel	secondaryProgress	door	Property<double?>
+ProgressBarModel	secondaryProgressColor	door	Property<string>
+ProgressBarModel	secondaryProgressThickness	door	Property<double?>
+ProgressBarModel	segmentColor	door	Property<IReadOnlyList<string>?>
+ProgressBarModel	segmentCount	door	Property<int>
+ProgressBarModel	showProgressValue	door	Property<bool>
+ProgressBarModel	startAngle	door	Property<double>
+ProgressBarModel	textRender	skip	an event of a nested object: only the component's own events are listened to
+ProgressBarModel	theme	door	Property<FusionProgressBarProgressTheme>
+ProgressBarModel	tooltip	door	LiveObject<TooltipSettingsModel>
+ProgressBarModel	tooltipRender	skip	an event of a nested object: only the component's own events are listened to
+ProgressBarModel	trackColor	door	Property<string?>
+ProgressBarModel	trackThickness	door	Property<double>
+ProgressBarModel	type	door	Property<FusionProgressBarProgressType>
+ProgressBarModel	value	door	Property<double?>
+ProgressBarModel	valueChanged	skip	an event of a nested object: only the component's own events are listened to
+ProgressBarModel	width	door	Property<string?>
+ProgressAnnotation	parentElement	door	LiveObject<HTMLElement>
+ProgressAnnotation	processAnnotation	door	1 overload
+ProgressAnnotation	render	door	1 overload
+ProgressAnnotation	setElementStyle	door	1 overload
+ProgressAnnotation	destroy	skip	@private
+ProgressAnnotation	renderAnnotations	skip	@private
+ProgressTooltip	isRendered	door	Property<bool>
+ProgressTooltip	removeTooltip	door	1 overload
+ProgressTooltip	tooltip	door	2 overloads
+ProgressTooltip	createTooltip	skip	@private
+ProgressTooltip	destroy	skip	@private
+RangeColorModel	color	door	Property<string?>
+RangeColorModel	end	door	Property<double?>
+RangeColorModel	start	door	Property<double?>
+ModuleDeclaration	args	skip	untyped (any or Object), not observed by the probe
+ModuleDeclaration	isProperty	door	Property<bool>
+ModuleDeclaration	member	door	Property<string>
+ModuleDeclaration	name	door	Property<string>
+ITextRenderEventArgs	cancel	door	Property<bool>
+ITextRenderEventArgs	color	door	ReadOnly<string?>
+ITextRenderEventArgs	progressBar	skip	the component itself
+ITextRenderEventArgs	text	door	Property<string>
+ITextRenderEventArgs	name	door	Property<string>
+TooltipSettingsModel	border	door	LiveObject<BorderModel>
+TooltipSettingsModel	enable	door	Property<bool>
+TooltipSettingsModel	fill	door	Property<string>
+TooltipSettingsModel	format	door	Property<string>
+TooltipSettingsModel	showTooltipOnHover	door	Property<bool>
+TooltipSettingsModel	textStyle	door	LiveObject<FontModel>
+ITooltipRenderEventArgs	cancel	door	Property<bool>
+ITooltipRenderEventArgs	name	door	Property<string>
+ITooltipRenderEventArgs	text	door	Property<string>
+ProgressAnnotationSettings	annotationAngle	door	Property<double>
+ProgressAnnotationSettings	annotationRadius	door	Property<string>
+ProgressAnnotationSettings	content	door	Property<string?>
+ProgressLocation	x	door	Property<double>
+ProgressLocation	y	door	Property<double>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+BorderModel	color	door	Property<string>
+BorderModel	width	door	Property<double>
+FusionProgressBar	element	door	ReadOnly<HTMLElement>
+ProgressAnnotation	parentElement	door	ReadOnly<HTMLElement>

@@ -1,0 +1,2639 @@
+coverage	1
+FusionDiagram	add	skip	a return that is a union
+FusionDiagramTextStyleModel	gradient	skip	a union of object %40syncfusion%2Fej2-diagrams:DiagramGradientModel@1, object %40syncfusion%2Fej2-diagrams:GradientModel@1, object %40syncfusion%2Fej2-diagrams:LinearGradientModel@1, object %40syncfusion%2Fej2-diagrams:RadialGradientModel@1
+FusionDiagramDiagramTooltipModel	content	skip	a union of element lib.dom:HTMLElement@1, value string
+FusionDiagramDiagramTooltipModel	height	skip	a union of value double, value string
+FusionDiagramDiagramTooltipModel	width	skip	a union of value double, value string
+FusionDiagramShapeStyleModel	gradient	skip	a union of object %40syncfusion%2Fej2-diagrams:DiagramGradientModel@1, object %40syncfusion%2Fej2-diagrams:GradientModel@1, object %40syncfusion%2Fej2-diagrams:LinearGradientModel@1, object %40syncfusion%2Fej2-diagrams:RadialGradientModel@1
+FusionDiagramPointPortModel	addInfo	skip	holds weak
+FusionDiagramSymbolPaletteInfoModel	template	skip	holds object %40syncfusion%2Fej2-diagrams:DiagramElement@1
+FusionDiagramNodeModel	addInfo	skip	holds weak
+FusionDiagramNodeModel	annotations	skip	holds objects %40syncfusion%2Fej2-diagrams:ShapeAnnotationModel@1
+FusionDiagramNodeModel	columns	skip	holds objects %40syncfusion%2Fej2-diagrams:ColumnDefinition@1
+FusionDiagramNodeModel	layoutInfo	skip	holds object %40syncfusion%2Fej2-diagrams:LayoutInfo@1
+FusionDiagramNodeModel	rows	skip	holds objects %40syncfusion%2Fej2-diagrams:RowDefinition@1
+FusionDiagramNodeModel	shape	skip	a union of object %40syncfusion%2Fej2-diagrams:BasicShapeModel@1, object %40syncfusion%2Fej2-diagrams:BpmnShapeModel@1, object %40syncfusion%2Fej2-diagrams:SwimLaneModel@1, object %40syncfusion%2Fej2-diagrams:TextModel@1, object %40syncfusion%2Fej2-diagrams:UmlActivityShapeModel@1, object %40syncfusion%2Fej2-diagrams:UmlClassifierShapeModel@1, object %40syncfusion%2Fej2-diagrams:ContainerModel@1, object %40syncfusion%2Fej2-diagrams:DiagramShapeModel@1, object %40syncfusion%2Fej2-diagrams:FlowShapeModel@1, object %40syncfusion%2Fej2-diagrams:HtmlModel@1, object %40syncfusion%2Fej2-diagrams:ImageModel@1, object %40syncfusion%2Fej2-diagrams:NativeModel@1, object %40syncfusion%2Fej2-diagrams:PathModel@1, object %40syncfusion%2Fej2-diagrams:ShapeModel@1
+FusionDiagramNodeModel	style	skip	a union of object %40syncfusion%2Fej2-diagrams:ShapeStyleModel@1, object %40syncfusion%2Fej2-diagrams:TextStyleModel@1
+FusionDiagramNodeModel	wrapper	skip	holds object %40syncfusion%2Fej2-diagrams:GroupableView@1
+FusionDiagramPathPortModel	addInfo	skip	holds weak
+FusionDiagramStrokeStyleModel	gradient	skip	a union of object %40syncfusion%2Fej2-diagrams:DiagramGradientModel@1, object %40syncfusion%2Fej2-diagrams:GradientModel@1, object %40syncfusion%2Fej2-diagrams:LinearGradientModel@1, object %40syncfusion%2Fej2-diagrams:RadialGradientModel@1
+FusionDiagramConnectorModel	addInfo	skip	holds weak
+FusionDiagramConnectorModel	annotations	skip	holds objects %40syncfusion%2Fej2-diagrams:PathAnnotationModel@1
+FusionDiagramConnectorModel	segments	skip	a union of objects %40syncfusion%2Fej2-diagrams:BezierSegmentModel@1, objects %40syncfusion%2Fej2-diagrams:DiagramConnectorSegmentModel@1, objects %40syncfusion%2Fej2-diagrams:OrthogonalSegmentModel@1, objects %40syncfusion%2Fej2-diagrams:StraightSegmentModel@1
+FusionDiagramConnectorModel	shape	skip	a union of object %40syncfusion%2Fej2-diagrams:BpmnFlowModel@1, object %40syncfusion%2Fej2-diagrams:ConnectorShapeModel@1, object %40syncfusion%2Fej2-diagrams:DiagramConnectorShapeModel@1, object %40syncfusion%2Fej2-diagrams:RelationShipModel@1
+FusionDiagramConnectorModel	wrapper	skip	holds object %40syncfusion%2Fej2-diagrams:GroupableView@1
+FusionDiagram	addChildToGroup	door	3 overloads
+FusionDiagramUmlClassAttributeModel	style	skip	a union of object %40syncfusion%2Fej2-diagrams:ShapeStyleModel@1, object %40syncfusion%2Fej2-diagrams:TextStyleModel@1
+FusionDiagramMethodArgumentsModel	style	skip	a union of object %40syncfusion%2Fej2-diagrams:ShapeStyleModel@1, object %40syncfusion%2Fej2-diagrams:TextStyleModel@1
+FusionDiagramUmlClassMethodModel	style	skip	a union of object %40syncfusion%2Fej2-diagrams:ShapeStyleModel@1, object %40syncfusion%2Fej2-diagrams:TextStyleModel@1
+FusionDiagramUmlEnumerationMemberModel	style	skip	a union of object %40syncfusion%2Fej2-diagrams:ShapeStyleModel@1, object %40syncfusion%2Fej2-diagrams:TextStyleModel@1
+FusionDiagram	addChildToUmlNode	door	3 overloads
+FusionDiagram	addConnector	door	1 overload
+FusionDiagram	addConnectorLabels	skip	parameter labels has no usable type
+FusionDiagram	addConstraints	door	1 overload
+FusionDiagramHeaderModel	annotation	skip	holds object %40syncfusion%2Fej2-diagrams:ShapeAnnotationModel@1
+FusionDiagramPhaseModel	addInfo	skip	holds weak
+FusionDiagramHistoryEntry	childTable	skip	holds weak
+FusionDiagramHistoryEntry	next	skip	holds object %40syncfusion%2Fej2-diagrams:HistoryEntry@1
+FusionDiagramHistoryEntry	previous	skip	holds object %40syncfusion%2Fej2-diagrams:HistoryEntry@1
+FusionDiagramHistoryEntry	redoObject	skip	a union of object %40syncfusion%2Fej2-diagrams:ConnectorModel@1, object %40syncfusion%2Fej2-diagrams:DiagramModel@1, object %40syncfusion%2Fej2-diagrams:NodeModel@1, object %40syncfusion%2Fej2-diagrams:SelectorModel@1
+FusionDiagramHistoryEntry	undoObject	skip	a union of object %40syncfusion%2Fej2-diagrams:ConnectorModel@1, object %40syncfusion%2Fej2-diagrams:DiagramModel@1, object %40syncfusion%2Fej2-diagrams:NodeModel@1, object %40syncfusion%2Fej2-diagrams:PathAnnotation@1, object %40syncfusion%2Fej2-diagrams:PointPortModel@1, object %40syncfusion%2Fej2-diagrams:SelectorModel@1, object %40syncfusion%2Fej2-diagrams:ShapeAnnotation@1
+FusionDiagram	addCustomHistoryEntry	door	1 overload
+FusionDiagram	addElements	door	2 overloads
+FusionDiagram	addEventListener	skip	EJ2 base plumbing
+FusionDiagram	addHistoryEntry	door	2 overloads
+FusionDiagram	addInfo	skip	untyped (any or Object), not observed by the probe
+FusionDiagram	addLabels	skip	parameter labels has no usable type
+FusionDiagramLaneModel	addInfo	skip	holds weak
+FusionDiagram	addLanes	door	2 overloads
+FusionDiagramLayerModel	addInfo	skip	holds weak
+FusionDiagram	addLayer	door	1 overload
+FusionDiagram	addNode	door	2 overloads
+FusionDiagram	addNodeLabels	skip	parameter labels has no usable type
+FusionDiagram	addNodeToLane	door	1 overload
+FusionDiagram	addPhases	door	1 overload
+FusionDiagram	addPorts	door	4 overloads
+FusionDiagram	addProcess	door	1 overload
+FusionDiagram	addTextAnnotation	door	1 overload
+FusionDiagram	align	door	5 overloads
+FusionDiagram	allowServerDataBinding	skip	EJ2 base plumbing
+FusionDiagram	animationComplete	skip	the probe's gestures did not raise it
+FusionDiagram	annotationTemplate	door	WriteOnly<string>
+AnnotationTemplateArgs	propName	door	Argument
+AnnotationTemplateArgs	data	door	Argument
+FusionDiagram	annotationTemplate	door	Callback<AnnotationTemplateArgs, string>
+FusionDiagram	appendTo	skip	EJ2 base plumbing
+FusionDiagram	backgroundColor	door	Property<string>
+FusionDiagram	basicElements	skip	@hidden
+FusionDiagram	bridgeDirection	door	Property<FusionDiagramBridgeDirection>
+FusionDiagram	bringIntoView	door	1 overload
+FusionDiagram	bringLayerForward	door	1 overload
+FusionDiagram	bringToCenter	door	1 overload
+FusionDiagram	bringToFront	door	1 overload
+FusionDiagram	canLayout	door	Property<bool>
+FusionDiagram	cancelPositionChange	door	Property<bool>
+FusionDiagram	clear	door	1 overload
+FusionDiagram	clearHistory	door	1 overload
+FusionDiagram	clearSelection	door	1 overload
+FusionDiagram	click	door	Event<IClickEventArgs>
+FusionDiagram	cloneLayer	door	1 overload
+FusionDiagram	collectionChange	door	Event<ICollectionChangeEventArgs>
+FusionDiagram	commandExecute	door	Event<ICommandExecuteEventArgs>
+FusionDiagram	commandManager	door	LiveObject<CommandManagerModel>
+FusionDiagram	connectionChange	door	Event<IConnectionChangeEventArgs>
+FusionDiagram	connectorDefaults	door	LiveObject<ConnectorModel>
+FusionDiagram	connectors	door	LiveObjects<ConnectorModel>
+FusionDiagram	constraints	door	Property<FusionDiagramDiagramConstraints>
+FusionDiagram	contextMenuBeforeItemRender	door	Event<MenuEventArgs>
+FusionDiagram	contextMenuClick	door	Event<MenuEventArgs>
+FusionDiagram	contextMenuOpen	door	Event<BeforeOpenCloseMenuEventArgs>
+FusionDiagram	contextMenuSettings	door	LiveObject<ContextMenuSettingsModel>
+FusionDiagram	copy	door	1 overload
+FusionDiagram	created	skip	EJ2 base plumbing
+FusionDiagram	currentContext	skip	EJ2 base plumbing
+FusionDiagram	customCursor	door	LiveObjects<CustomCursorActionModel>
+FusionDiagram	cut	door	1 overload
+FusionDiagram	dataBind	door	1 overload
+FusionDiagram	dataLoaded	door	Event<IDataLoadedEventArgs>
+FusionDiagram	dataSourceSettings	door	LiveObject<DataSourceModel>
+FusionDiagram	destroy	door	1 overload
+FusionDiagram	diagramExporting	door	Event<IExportingEventArgs>
+FusionDiagram	diagramImporting	door	Event<IImportingEventArgs>
+FusionDiagram	diagramSettings	door	LiveObject<DiagramSettingsModel>
+FusionDiagram	distribute	door	3 overloads
+FusionDiagram	distributePorts	door	1 overload
+FusionDiagram	doLayout	skip	a return that is a union
+FusionDiagram	doubleClick	door	Event<IDoubleClickEventArgs>
+FusionDiagram	drag	door	3 overloads
+FusionDiagram	dragEnter	door	Event<IDragEnterEventArgs>
+FusionDiagram	dragLeave	door	Event<IDragLeaveEventArgs>
+FusionDiagram	dragOver	door	Event<IDragOverEventArgs>
+FusionDiagram	dragSourceEnd	door	1 overload
+FusionDiagram	dragTargetEnd	door	1 overload
+FusionDiagram	drawingObject	skip	a union of object %40syncfusion%2Fej2-diagrams:ConnectorModel@1, object %40syncfusion%2Fej2-diagrams:NodeModel@1
+FusionDiagram	drop	door	Event<IDropEventArgs>
+FusionDiagram	editSegment	door	1 overload
+FusionDiagram	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionDiagram	element	door	LiveObject<HTMLElement>
+FusionDiagram	elementDraw	door	Event<IElementDrawEventArgs>
+FusionDiagram	enableCollaborativeEditing	door	Property<bool>
+FusionDiagram	enableConnectorSplit	door	Property<bool>
+FusionDiagram	enablePersistence	door	Property<bool>
+FusionDiagram	enableRtl	door	Property<bool>
+FusionDiagram	endGroupAction	door	1 overload
+FusionDiagram	expandStateChange	door	Event<IExpandStateChangeEventArgs>
+FusionDiagram	exportDiagram	skip	a return that is a union
+FusionDiagramExportOptions	bounds	skip	holds object %40syncfusion%2Fej2-diagrams:Rect@1
+FusionDiagram	exportImage	door	1 overload
+FusionDiagram	exportToVisio	door	2 overloads
+FusionDiagram	findElementUnderMouse	skip	parameter diagram has no usable type
+FusionDiagram	findObjectsUnderMouse	door	2 overloads
+FusionDiagramFitOptions	customBounds	skip	holds object %40syncfusion%2Fej2-diagrams:Rect@1
+FusionDiagram	fitToPage	door	2 overloads
+FusionDiagram	fixedUserHandleClick	door	Event<FixedUserHandleClickEventArgs>
+FusionDiagram	fixedUserHandleTemplate	door	WriteOnly<string>
+FixedUserHandleTemplateArgs	propName	door	Argument
+FixedUserHandleTemplateArgs	data	door	Argument
+FusionDiagram	fixedUserHandleTemplate	door	Callback<FixedUserHandleTemplateArgs, string>
+FusionDiagram	getActiveLayer	door	1 overload
+FusionDiagram	getConnectorDefaults	door	WriteOnly<string>
+FusionDiagram	getConnectorDefaults as a function	skip	a template the probe never saw called
+FusionDiagram	getConnectorObject	door	1 overload
+FusionDiagram	getCursor	door	1 overload
+FusionDiagram	getCustomCursor	door	WriteOnly<string>
+FusionDiagram	getCustomCursor as a function	skip	a template the probe never saw called
+FusionDiagram	getCustomProperty	door	WriteOnly<string>
+FusionDiagram	getCustomProperty as a function	skip	a template the probe never saw called
+FusionDiagram	getCustomTool	door	WriteOnly<string>
+FusionDiagram	getCustomTool as a function	skip	a template the probe never saw called
+FusionDiagram	getDescription	door	WriteOnly<string>
+FusionDiagram	getDescription as a function	skip	a template the probe never saw called
+FusionDiagram	getDiagramAction	door	1 overload
+FusionDiagram	getDiagramBounds	door	1 overload
+FusionDiagram	getDiagramContent	door	1 overload
+FusionDiagram	getDiagramUpdates	door	1 overload
+FusionDiagram	getEdges	skip	parameter args has no usable type
+FusionDiagram	getHistoryStack	door	1 overload
+FusionDiagram	getModuleName	door	1 overload
+FusionDiagram	getNodeDefaults	door	WriteOnly<string>
+FusionDiagram	getNodeDefaults as a function	skip	a template the probe never saw called
+FusionDiagram	getNodeObject	door	1 overload
+FusionDiagram	getObject	door	1 overload
+FusionDiagram	getParentId	door	1 overload
+FusionDiagram	getPersistData	door	1 overload
+FusionDiagram	getRootElement	door	1 overload
+FusionDiagram	getTool	door	1 overload
+FusionDiagram	group	door	1 overload
+FusionDiagram	height	door	WriteOnly<double>
+FusionDiagram	height	door	WriteOnly<string>
+FusionDiagram	hideTooltip	door	2 overloads
+FusionDiagram	historyChange	door	Event<IHistoryChangeArgs>
+FusionDiagram	historyManager	door	LiveObject<History>
+FusionDiagram	historyStateChange	door	Event<IBlazorCustomHistoryChangeArgs>
+FusionDiagram	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionDiagram	importFromVisio	skip	parameter file has no usable type
+FusionDiagram	insertData	door	3 overloads
+FusionDiagram	isAngular	skip	EJ2 base plumbing
+FusionDiagram	isDestroyed	door	Property<bool>
+FusionDiagram	isReact	skip	EJ2 base plumbing
+FusionDiagram	isServerRendered	skip	EJ2 base plumbing
+FusionDiagram	isVue	skip	EJ2 base plumbing
+FusionDiagram	keyDown	door	Event<IKeyEventArgs>
+FusionDiagram	keyUp	door	Event<IKeyEventArgs>
+FusionDiagram	layers	door	LiveObjects<LayerModel>
+FusionDiagram	layout	door	LiveObject<LayoutModel>
+FusionDiagram	layoutUpdated	door	Event<ILayoutUpdatedEventArgs>
+FusionDiagram	lineDistributionModule	door	LiveObject<LineDistribution>
+FusionDiagram	load	door	Event<ILoadEventArgs>
+FusionDiagram	loadDiagram	door	2 overloads
+FusionDiagram	loadDiagramFromMermaid	door	1 overload
+FusionDiagram	loaded	door	Event<ILoadedEventArgs>
+FusionDiagram	locale	door	Property<string>
+FusionDiagram	mindMapChartModule	door	LiveObject<MindMap>
+FusionDiagram	mode	door	Property<FusionDiagramRenderingMode>
+FusionDiagram	model	door	LiveObject<UmlSequenceDiagramModel>
+FusionDiagram	mouseEnter	door	Event<IMouseEventArgs>
+FusionDiagram	mouseLeave	door	Event<IMouseEventArgs>
+FusionDiagram	mouseOver	door	Event<IMouseEventArgs>
+FusionDiagram	mouseWheel	door	Event<IMouseWheelEventArgs>
+FusionDiagram	moveForward	door	1 overload
+FusionDiagram	moveObjects	door	2 overloads
+FusionDiagram	moveObjectsUp	door	2 overloads
+FusionDiagram	nodeDefaults	door	LiveObject<NodeModel>
+FusionDiagram	nodeTemplate	door	WriteOnly<string>
+NodeTemplateArgs	propName	door	Argument
+NodeTemplateArgs	data	door	Argument
+FusionDiagram	nodeTemplate	door	Callback<NodeTemplateArgs, string>
+FusionDiagram	nodes	door	LiveObjects<NodeModel>
+FusionDiagram	nudge	door	4 overloads
+FusionDiagram	onFixedUserHandleMouseDown	door	Event<FixedUserHandleEventsArgs>
+FusionDiagram	onFixedUserHandleMouseEnter	door	Event<FixedUserHandleEventsArgs>
+FusionDiagram	onFixedUserHandleMouseLeave	door	Event<FixedUserHandleEventsArgs>
+FusionDiagram	onFixedUserHandleMouseUp	door	Event<FixedUserHandleEventsArgs>
+FusionDiagram	onImageLoad	door	Event<IImageLoadEventArgs>
+FusionDiagram	onPropertyChanged	door	1 overload
+FusionDiagram	onUserHandleMouseDown	door	Event<UserHandleEventsArgs>
+FusionDiagram	onUserHandleMouseEnter	door	Event<UserHandleEventsArgs>
+FusionDiagram	onUserHandleMouseLeave	door	Event<UserHandleEventsArgs>
+FusionDiagram	onUserHandleMouseUp	door	Event<UserHandleEventsArgs>
+FusionDiagram	pageSettings	door	LiveObject<PageSettingsModel>
+FusionDiagram	pan	door	3 overloads
+FusionDiagram	paste	door	3 overloads
+FusionDiagram	portals	skip	EJ2 base plumbing
+FusionDiagram	positionChange	door	Event<IDraggingEventArgs>
+FusionDiagram	print	door	1 overload
+FusionDiagram	printImage	door	1 overload
+FusionDiagram	propertyChange	door	Event<IPropertyChangeEventArgs>
+FusionDiagram	radialTreeModule	door	LiveObject<RadialTree>
+FusionDiagram	redo	door	1 overload
+FusionDiagram	refresh	door	1 overload
+FusionDiagram	remove	door	3 overloads
+FusionDiagram	removeChildFromGroup	door	3 overloads
+FusionDiagram	removeConstraints	door	1 overload
+FusionDiagram	removeData	door	3 overloads
+FusionDiagram	removeEventListener	skip	EJ2 base plumbing
+FusionDiagram	removeLabels	skip	parameter labels has no usable type
+FusionDiagram	removeLane	door	1 overload
+FusionDiagram	removeLayer	door	1 overload
+FusionDiagram	removePhase	door	1 overload
+FusionDiagram	removePorts	door	4 overloads
+FusionDiagram	removeProcess	door	1 overload
+FusionDiagram	render	door	1 overload
+FusionDiagram	reset	door	1 overload
+FusionDiagram	resetSegments	door	1 overload
+FusionDiagram	root	skip	EJ2 base plumbing
+FusionDiagram	rotate	door	9 overloads
+FusionDiagram	rotateChange	door	Event<IRotationEventArgs>
+FusionDiagram	routedConnectors	door	Property<IReadOnlyList<string>>
+FusionDiagram	rulerSettings	door	LiveObject<RulerSettingsModel>
+FusionDiagram	sameSize	door	3 overloads
+FusionDiagram	saveDiagram	door	1 overload
+FusionDiagram	saveDiagramAsMermaid	door	1 overload
+FusionDiagram	scale	door	3 overloads
+FusionDiagram	scrollChange	door	Event<IScrollChangeEventArgs>
+FusionDiagram	scrollSettings	door	LiveObject<ScrollSettingsModel>
+FusionDiagram	segmentChange	door	Event<ISegmentChangeEventArgs>
+FusionDiagram	segmentCollectionChange	door	Event<ISegmentCollectionChangeEventArgs>
+FusionDiagram	segmentThumbShape	door	Property<FusionDiagramSegmentThumbShapes>
+FusionDiagram	segmentThumbSize	door	Property<double>
+FusionDiagram	select	door	8 overloads
+FusionDiagram	selectAll	door	1 overload
+FusionDiagram	selectedItems	door	LiveObject<SelectorModel>
+FusionDiagram	selectionChange	door	Event<ISelectionChangeEventArgs>
+FusionDiagram	sendBackward	door	1 overload
+FusionDiagram	sendLayerBackward	door	1 overload
+FusionDiagram	sendToBack	door	1 overload
+FusionDiagram	serializationSettings	door	LiveObject<SerializationSettingsModel>
+FusionDiagram	serverDataBind	skip	EJ2 base plumbing
+FusionDiagram	setActiveLayer	door	1 overload
+FusionDiagram	setDiagramUpdates	door	1 overload
+FusionDiagram	setNodeTemplate	door	WriteOnly<string>
+FusionDiagram	setNodeTemplate as a function	skip	a template the probe never saw called
+FusionDiagram	setStackLimit	door	1 overload
+FusionDiagram	showTooltip	door	2 overloads
+FusionDiagram	sizeChange	door	Event<ISizeChangeEventArgs>
+FusionDiagram	snapSettings	door	LiveObject<SnapSettingsModel>
+FusionDiagram	sourcePointChange	door	Event<IEndChangeEventArgs>
+FusionDiagram	startGroupAction	door	1 overload
+FusionDiagram	startTextEdit	door	5 overloads
+FusionDiagram	targetPointChange	door	Event<IEndChangeEventArgs>
+FusionDiagram	textEdit	door	Event<ITextEditEventArgs>
+FusionDiagram	tool	door	Property<FusionDiagramDiagramTools>
+FusionDiagram	tooltip	door	LiveObject<DiagramTooltipModel>
+FusionDiagram	unGroup	door	1 overload
+FusionDiagram	unSelect	door	2 overloads
+FusionDiagram	undo	door	1 overload
+FusionDiagram	updateData	door	3 overloads
+FusionDiagram	updateFromModel	door	1 overload
+FusionDiagram	updateGradient	door	1 overload
+FusionDiagram	updateSelection	door	WriteOnly<string>
+FusionDiagram	updateSelection as a function	skip	a template the probe never saw called
+FusionDiagram	updateViewPort	door	1 overload
+FusionDiagram	userHandleTemplate	door	WriteOnly<string>
+UserHandleTemplateArgs	propName	door	Argument
+UserHandleTemplateArgs	data	door	Argument
+FusionDiagram	userHandleTemplate	door	Callback<UserHandleTemplateArgs, string>
+FusionDiagram	width	door	WriteOnly<double>
+FusionDiagram	width	door	WriteOnly<string>
+FusionDiagram	zoom	door	2 overloads
+FusionDiagram	zoomTo	door	1 overload
+FusionDiagram	UpdateBlazorDiagramModel	skip	@private
+FusionDiagram	UpdateBlazorDiagramModelCollection	skip	@private
+FusionDiagram	activeLabel	skip	@private
+FusionDiagram	activeLayer	skip	@private
+FusionDiagram	activeLayerObjectsSet	skip	@private
+FusionDiagram	addBlazorDiagramObjects	skip	@private
+FusionDiagram	addChild	skip	@private
+FusionDiagram	attachUnloadEvent	skip	@private
+FusionDiagram	avoidLineOverlappingModule	skip	@private
+FusionDiagram	blazorActions	skip	@private
+FusionDiagram	bpmnModule	skip	@private
+FusionDiagram	bridgingModule	skip	@private
+FusionDiagram	callBlazorModel	skip	@private
+FusionDiagram	canEnableBlazorObject	skip	@private
+FusionDiagram	canExpand	skip	@private
+FusionDiagram	canLogChange	skip	@private
+FusionDiagram	canRotateOnNegativeAxis	skip	@private
+FusionDiagram	checkMenu	skip	@private
+FusionDiagram	checkSelectedItem	skip	@private
+FusionDiagram	checkUndoRedo	skip	@private
+FusionDiagram	clearCanvas	skip	@private
+FusionDiagram	clearHighlighter	skip	@private
+FusionDiagram	clearSelectorLayer	skip	@private
+FusionDiagram	commandHandler	skip	@private
+FusionDiagram	commands	skip	@private
+FusionDiagram	complexHierarchicalTreeModule	skip	@private
+FusionDiagram	connectorEditingToolModule	skip	@private
+FusionDiagram	connectorFlipInProgress	skip	@private
+FusionDiagram	connectorOrRotatedGroups	skip	@private
+FusionDiagram	connectorPropertyChange	skip	@private
+FusionDiagram	connectorTable	skip	@private
+FusionDiagram	contextMenuModule	skip	@private
+FusionDiagram	createElement	skip	@private
+FusionDiagram	createSvg	skip	@private
+FusionDiagram	currentDrawingObject	skip	@private
+FusionDiagram	currentScrollValues	skip	@private
+FusionDiagram	currentSymbol	skip	@private
+FusionDiagram	dataBindingModule	skip	@private
+FusionDiagram	deleteChild	skip	@private
+FusionDiagram	deleteDependentConnector	skip	@private
+FusionDiagram	deleteGroup	skip	@private
+FusionDiagram	deleteVirtualObject	skip	@private
+FusionDiagram	deserializing	skip	@private
+FusionDiagram	detachUnloadEvent	skip	@private
+FusionDiagram	diagramActions	skip	@private
+FusionDiagram	diagramCanvas	skip	@private
+FusionDiagram	diagramCollaborationModule	skip	@private
+FusionDiagram	diagramLayer	skip	@private
+FusionDiagram	diagramRenderer	skip	@private
+FusionDiagram	drawSelectionRectangle	skip	@private
+FusionDiagram	droppable	skip	@private
+FusionDiagram	ej1SerializationModule	skip	@private
+FusionDiagram	enableServerDataBinding	skip	@private
+FusionDiagram	endEdit	skip	@private
+FusionDiagram	findActionToBeDone	skip	@private
+FusionDiagram	findObjectUnderMouse	skip	@private
+FusionDiagram	findTargetObjectUnderMouse	skip	@private
+FusionDiagram	flowchartLayoutModule	skip	@private
+FusionDiagram	getClassName	skip	@private
+FusionDiagram	getEndNodeWrapper	skip	@private
+FusionDiagram	getIndex	skip	@private
+FusionDiagram	getInjectedModules	skip	@private
+FusionDiagram	getLocalData	skip	@private
+FusionDiagram	getNodesConnectors	skip	@private
+FusionDiagram	getObjectsOfLayer	skip	@private
+FusionDiagram	getPathData	skip	@private
+FusionDiagram	getProtectPropertyChangeValue	skip	@private
+FusionDiagram	getSizeValue	skip	@private
+FusionDiagram	getTextAnnotationOffset	skip	@private
+FusionDiagram	getWrapper	skip	@private
+FusionDiagram	groupActionDepth	skip	@private
+FusionDiagram	groupBounds	skip	@private
+FusionDiagram	groupTable	skip	@private
+FusionDiagram	hRuler	skip	@private
+FusionDiagram	handleUnload	skip	@private
+FusionDiagram	hasSelectedConnector	skip	@private
+FusionDiagram	historyChangeTrigger	skip	@private
+FusionDiagram	importAndExportVisioModule	skip	@private
+FusionDiagram	initHistory	skip	@private
+FusionDiagram	initLayerObjects	skip	@private
+FusionDiagram	initNodeTemplate	skip	@private
+FusionDiagram	initObject	skip	@private
+FusionDiagram	initialScrollValues	skip	@private
+FusionDiagram	insertBlazorConnector	skip	@private
+FusionDiagram	insertValue	skip	@private
+FusionDiagram	isCollaborativeContainerChanges	skip	@private
+FusionDiagram	isLoading	skip	@private
+FusionDiagram	isRowHeightUpdate	skip	@private
+FusionDiagram	isScrollOffsetInverted	skip	@private
+FusionDiagram	isServerUpdate	skip	@private
+FusionDiagram	isStringTemplate	skip	@private
+FusionDiagram	isTriggerEvent	skip	@private
+FusionDiagram	itemType	skip	@private
+FusionDiagram	layerZIndex	skip	@private
+FusionDiagram	layerZIndexTable	skip	@private
+FusionDiagram	layoutAnimateModule	skip	@private
+FusionDiagram	lineRoutingModule	skip	@private
+FusionDiagram	localeObj	skip	@private
+FusionDiagram	modifyBounds	skip	@private
+FusionDiagram	modifyClientOffset	skip	@private
+FusionDiagram	moveSvgNode	skip	@private
+FusionDiagram	nameTable	skip	@private
+FusionDiagram	nodePropertyChange	skip	@private
+FusionDiagram	notify	skip	@private
+FusionDiagram	off	skip	@private
+FusionDiagram	oldConnectorObjects	skip	@private
+FusionDiagram	oldDiagramObject	skip	@private
+FusionDiagram	oldNodeObjects	skip	@private
+FusionDiagram	on	skip	@private
+FusionDiagram	organizationalChartModule	skip	@private
+FusionDiagram	overviewObject	skip	@private
+FusionDiagram	parentObject	skip	@private
+FusionDiagram	pathDataStorage	skip	@private
+FusionDiagram	pathTable	skip	@private
+FusionDiagram	preventConnectorsUpdate	skip	@private
+FusionDiagram	preventDiagramUpdate	skip	@private
+FusionDiagram	preventNodesUpdate	skip	@private
+FusionDiagram	preventScroll	skip	@private
+FusionDiagram	previousSelectedObject	skip	@private
+FusionDiagram	printandExportModule	skip	@private
+FusionDiagram	protectPropertyChange	skip	@private
+FusionDiagram	realActions	skip	@private
+FusionDiagram	refreshCanvasDiagramLayer	skip	@private
+FusionDiagram	refreshCanvasLayers	skip	@private
+FusionDiagram	refreshDiagram	skip	@private
+FusionDiagram	refreshDiagramLayer	skip	@private
+FusionDiagram	refreshSvgDiagramLayer	skip	@private
+FusionDiagram	removeChild	skip	@private
+FusionDiagram	removeDependentConnector	skip	@private
+FusionDiagram	removeElements	skip	@private
+FusionDiagram	removeFromAQuad	skip	@private
+FusionDiagram	removeNode	skip	@private
+FusionDiagram	removeObjectsFromLayer	skip	@private
+FusionDiagram	removePageBreaks	skip	@private
+FusionDiagram	removePortEdges	skip	@private
+FusionDiagram	removeVirtualObjects	skip	@private
+FusionDiagram	renderDiagramElements	skip	@private
+FusionDiagram	renderHighlighter	skip	@private
+FusionDiagram	renderPageBreaks	skip	@private
+FusionDiagram	renderSelector	skip	@private
+FusionDiagram	renderSelectorForAnnotation	skip	@private
+FusionDiagram	requiredModules	skip	@private
+FusionDiagram	resetTool	skip	@private
+FusionDiagram	restrictedDeltaValue	skip	@private
+FusionDiagram	scaleValue	skip	@private
+FusionDiagram	scrollActions	skip	@private
+FusionDiagram	scroller	skip	@private
+FusionDiagram	selectedObject	skip	@private
+FusionDiagram	selectionConnectorsList	skip	@private
+FusionDiagram	serviceLocator	skip	@private
+FusionDiagram	setBlazorDiagramProps	skip	@private
+FusionDiagram	setCursor	skip	@private
+FusionDiagram	setOffset	skip	@private
+FusionDiagram	setOverview	skip	@private
+FusionDiagram	setPathData	skip	@private
+FusionDiagram	setProperties	skip	@private
+FusionDiagram	setScaleFromElement	skip	@private
+FusionDiagram	setSize	skip	@private
+FusionDiagram	snappingModule	skip	@private
+FusionDiagram	spatialSearch	skip	@private
+FusionDiagram	swimlaneChildTable	skip	@private
+FusionDiagram	swimlaneZIndexTable	skip	@private
+FusionDiagram	symmetricalLayoutModule	skip	@private
+FusionDiagram	tempTable	skip	@private
+FusionDiagram	textEditing	skip	@private
+FusionDiagram	tooltipObject	skip	@private
+FusionDiagram	transformLayers	skip	@private
+FusionDiagram	trigger	skip	@private
+FusionDiagram	triggerEvent	skip	@private
+FusionDiagram	triggerStateChange	skip	@private
+FusionDiagram	undoRedoModule	skip	@private
+FusionDiagram	updateAnnotation	skip	@private
+FusionDiagram	updateBridging	skip	@private
+FusionDiagram	updateConnectorEdges	skip	@private
+FusionDiagram	updateConnectorProperties	skip	@private
+FusionDiagram	updateConnectorfixedUserHandle	skip	@private
+FusionDiagram	updateDiagramElementQuad	skip	@private
+FusionDiagram	updateDiagramObject	skip	@private
+FusionDiagram	updateEdges	skip	@private
+FusionDiagram	updateElementVisibility	skip	@private
+FusionDiagram	updateGridContainer	skip	@private
+FusionDiagram	updateGroupOffset	skip	@private
+FusionDiagram	updateGroupSize	skip	@private
+FusionDiagram	updateIcon	skip	@private
+FusionDiagram	updateMargin	skip	@private
+FusionDiagram	updateNodeEdges	skip	@private
+FusionDiagram	updateNodeProperty	skip	@private
+FusionDiagram	updateNodefixedUserHandle	skip	@private
+FusionDiagram	updateObject	skip	@private
+FusionDiagram	updatePort	skip	@private
+FusionDiagram	updatePortEdges	skip	@private
+FusionDiagram	updatePortVisibility	skip	@private
+FusionDiagram	updateProcesses	skip	@private
+FusionDiagram	updateQuad	skip	@private
+FusionDiagram	updateScrollOffset	skip	@private
+FusionDiagram	updateSelector	skip	@private
+FusionDiagram	updateShadow	skip	@private
+FusionDiagram	updateTextElementValue	skip	@private
+FusionDiagram	updateVirtualObjects	skip	@private
+FusionDiagram	vRuler	skip	@private
+FusionDiagram	version	skip	@private
+FusionDiagram	views	skip	@private
+Connector	addInfo	skip	untyped (any or Object), not observed by the probe
+Connector	allowNodeOverlap	door	Property<bool>
+Connector	annotations	door	LiveObjects<PathAnnotationModel>
+Connector	bezierSettings	door	LiveObject<BezierSettingsModel>
+Connector	bridgeSpace	door	Property<double>
+Connector	connectionPadding	door	Property<double>
+Connector	connectorSpacing	door	Property<double>
+Connector	constraints	door	Property<FusionDiagramConnectorConstraints>
+Connector	cornerRadius	door	Property<double>
+Connector	dragSize	door	LiveObject<SymbolSizeModel>
+Connector	excludeFromLayout	door	Property<bool>
+Connector	fixedUserHandles	door	LiveObjects<ConnectorFixedUserHandleModel>
+Connector	flip	door	Property<FusionDiagramFlipDirection>
+Connector	flipMode	door	Property<FusionDiagramFlipMode>
+Connector	hitPadding	door	Property<double>
+Connector	id	door	Property<string>
+Connector	margin	door	LiveObject<MarginModel>
+Connector	maxSegmentThumb	door	Property<double?>
+Connector	ports	door	LiveObjects<PathPortModel>
+Connector	previewSize	door	LiveObject<SymbolSizeModel>
+Connector	scale	skip	@hidden
+Connector	segmentThumbShape	door	Property<FusionDiagramSegmentThumbShapes>
+Connector	segmentThumbSize	door	Property<double>
+Connector	segments	skip	a union of objects %40syncfusion%2Fej2-diagrams:BezierSegmentModel@1, objects %40syncfusion%2Fej2-diagrams:DiagramConnectorSegmentModel@1, objects %40syncfusion%2Fej2-diagrams:OrthogonalSegmentModel@1, objects %40syncfusion%2Fej2-diagrams:StraightSegmentModel@1
+Connector	shape	skip	a union of object %40syncfusion%2Fej2-diagrams:BpmnFlowModel@1, object %40syncfusion%2Fej2-diagrams:ConnectorShapeModel@1, object %40syncfusion%2Fej2-diagrams:DiagramConnectorShapeModel@1, object %40syncfusion%2Fej2-diagrams:RelationShipModel@1
+Connector	sourceDecorator	door	LiveObject<DecoratorModel>
+Connector	sourceID	door	Property<string?>
+Connector	sourcePadding	door	Property<double>
+Connector	sourcePoint	door	LiveObject<PointModel>
+Connector	sourcePortID	door	Property<string>
+Connector	style	door	LiveObject<StrokeStyleModel>
+Connector	symbolInfo	door	LiveObject<SymbolPaletteInfoModel>
+Connector	targetDecorator	door	LiveObject<DecoratorModel>
+Connector	targetID	door	Property<string?>
+Connector	targetPadding	door	Property<double>
+Connector	targetPoint	door	LiveObject<PointModel>
+Connector	targetPortID	door	Property<string>
+Connector	tooltip	door	LiveObject<DiagramTooltipModel>
+Connector	type	door	Property<FusionDiagramSegments>
+Connector	visible	door	Property<bool>
+Connector	wrapper	door	LiveObject<GroupableView>
+Connector	zIndex	door	Property<int>
+Connector	bridges	skip	@private
+Connector	clipDecorators	skip	@private
+Connector	distance	skip	@private
+Connector	findPath	skip	@private
+Connector	getAnnotationElement	skip	@private
+Connector	getClassName	skip	@private
+Connector	getConnectorPoints	skip	@private
+Connector	getDecoratorElement	skip	@private
+Connector	getFixedUserHandle	skip	@private
+Connector	getSegmentElement	skip	@private
+Connector	getSegmentPath	skip	@private
+Connector	getUMLExceptionFlow	skip	@private
+Connector	getUMLObjectFlow	skip	@private
+Connector	inEdges	skip	@private
+Connector	init	skip	@private
+Connector	initPort	skip	@private
+Connector	initPortWrapper	skip	@private
+Connector	initPorts	skip	@private
+Connector	intermediatePoints	skip	@private
+Connector	isBezierEditing	skip	@private
+Connector	outEdges	skip	@private
+Connector	parentId	skip	@private
+Connector	selectedSegmentIndex	skip	@private
+Connector	showDefaultTooltipForPalette	skip	@private
+Connector	sourcePortWrapper	skip	@private
+Connector	sourceWrapper	skip	@private
+Connector	status	skip	@private
+Connector	targetPortWrapper	skip	@private
+Connector	targetWrapper	skip	@private
+Connector	updateAnnotation	skip	@private
+Connector	updateDecoratorElement	skip	@private
+Connector	updateSegmentElement	skip	@private
+Connector	updateShapeElement	skip	@private
+Connector	updateShapePosition	skip	@private
+Node	addInfo	skip	untyped (any or Object), not observed by the probe
+Node	annotations	door	LiveObjects<ShapeAnnotationModel>
+Node	backgroundColor	door	Property<string>
+Node	borderColor	door	Property<string>
+Node	borderWidth	door	Property<double>
+Node	branch	door	Property<FusionDiagramBranchTypes>
+Node	children	door	Property<IReadOnlyList<string>>
+Node	collapseIcon	door	LiveObject<IconShapeModel>
+Node	columnIndex	door	Property<int>
+Node	columnSpan	door	Property<double>
+Node	columns	door	LiveObjects<ColumnDefinition>
+Node	constraints	door	Property<FusionDiagramNodeConstraints>
+Node	container	door	LiveObject<ChildContainerModel>
+Node	data	door	Property<TRow>
+Node	dragSize	door	LiveObject<SymbolSizeModel>
+Node	excludeFromLayout	door	Property<bool>
+Node	expandIcon	door	LiveObject<IconShapeModel>
+Node	fixedUserHandles	door	LiveObjects<NodeFixedUserHandleModel>
+Node	flip	door	Property<FusionDiagramFlipDirection>
+Node	flipMode	door	Property<FusionDiagramFlipMode>
+Node	height	door	Property<double>
+Node	horizontalAlignment	door	Property<FusionDiagramHorizontalAlignment>
+Node	id	door	Property<string>
+Node	isExpanded	door	Property<bool>
+Node	layoutInfo	door	LiveObject<LayoutInfo>
+Node	margin	door	LiveObject<MarginModel>
+Node	maxHeight	door	Property<double>
+Node	maxWidth	door	Property<double>
+Node	minHeight	door	Property<double>
+Node	minWidth	door	Property<double>
+Node	offsetX	door	Property<double>
+Node	offsetY	door	Property<double>
+Node	padding	door	LiveObject<MarginModel>
+Node	pivot	door	LiveObject<PointModel>
+Node	ports	door	LiveObjects<PointPortModel>
+Node	previewSize	door	LiveObject<SymbolSizeModel>
+Node	rotateAngle	door	Property<double>
+Node	rowIndex	door	Property<int>
+Node	rowSpan	door	Property<double>
+Node	rows	door	LiveObjects<RowDefinition>
+Node	shadow	door	LiveObject<ShadowModel>
+Node	shape	skip	a union of object %40syncfusion%2Fej2-diagrams:BasicShapeModel@1, object %40syncfusion%2Fej2-diagrams:BpmnShapeModel@1, object %40syncfusion%2Fej2-diagrams:SwimLaneModel@1, object %40syncfusion%2Fej2-diagrams:TextModel@1, object %40syncfusion%2Fej2-diagrams:UmlActivityShapeModel@1, object %40syncfusion%2Fej2-diagrams:UmlClassifierShapeModel@1, object %40syncfusion%2Fej2-diagrams:ContainerModel@1, object %40syncfusion%2Fej2-diagrams:DiagramShapeModel@1, object %40syncfusion%2Fej2-diagrams:FlowShapeModel@1, object %40syncfusion%2Fej2-diagrams:HtmlModel@1, object %40syncfusion%2Fej2-diagrams:ImageModel@1, object %40syncfusion%2Fej2-diagrams:NativeModel@1, object %40syncfusion%2Fej2-diagrams:PathModel@1, object %40syncfusion%2Fej2-diagrams:ShapeModel@1
+Node	style	skip	a union of object %40syncfusion%2Fej2-diagrams:ShapeStyleModel@1, object %40syncfusion%2Fej2-diagrams:TextStyleModel@1
+Node	symbolInfo	door	LiveObject<SymbolPaletteInfoModel>
+Node	tooltip	door	LiveObject<DiagramTooltipModel>
+Node	verticalAlignment	door	Property<FusionDiagramVerticalAlignment>
+Node	visible	door	Property<bool>
+Node	width	door	Property<double>
+Node	wrapper	door	LiveObject<GroupableView>
+Node	zIndex	door	Property<int>
+Node	actualSize	skip	@private
+Node	getClassName	skip	@private
+Node	inEdges	skip	@private
+Node	init	skip	@private
+Node	initAnnotationWrapper	skip	@private
+Node	initAnnotations	skip	@private
+Node	initContainer	skip	@private
+Node	initFixedUserHandles	skip	@private
+Node	initIcons	skip	@private
+Node	initPort	skip	@private
+Node	initPortWrapper	skip	@private
+Node	initPorts	skip	@private
+Node	isCanvasUpdate	skip	@private
+Node	isHeader	skip	@private
+Node	isLane	skip	@private
+Node	isPhase	skip	@private
+Node	laneGrids	skip	@private
+Node	oldGradientValue	skip	@private
+Node	outEdges	skip	@private
+Node	parentId	skip	@private
+Node	processId	skip	@private
+Node	showDefaultTooltipForPalette	skip	@private
+Node	status	skip	@private
+Node	umlIndex	skip	@private
+AnnotationTemplateArgs	annotationType	door	Property<string>
+AnnotationTemplateArgs	content	door	Property<string>
+AnnotationTemplateArgs	id	door	Property<string>
+AnnotationTemplateArgs	nodeId	skip	the probe saw null
+AnnotationTemplateArgs	template	skip	the probe saw null
+AnnotationTemplateArgs	version	skip	the probe saw null
+Rect	height	door	Property<double>
+Rect	width	door	Property<double>
+Rect	x	door	Property<double>
+Rect	y	door	Property<double>
+Rect	Inflate	skip	@private
+Rect	bottom	skip	@private
+Rect	bottomCenter	skip	@private
+Rect	bottomLeft	skip	@private
+Rect	bottomRight	skip	@private
+Rect	center	skip	@private
+Rect	containsPoint	skip	@private
+Rect	containsRect	skip	@private
+Rect	equals	skip	@private
+Rect	intersects	skip	@private
+Rect	left	skip	@private
+Rect	middleLeft	skip	@private
+Rect	middleRight	skip	@private
+Rect	right	skip	@private
+Rect	top	skip	@private
+Rect	topCenter	skip	@private
+Rect	topLeft	skip	@private
+Rect	topRight	skip	@private
+Rect	unitePoint	skip	@private
+Rect	uniteRect	skip	@private
+IClickEventArgs	actualObject	door	LiveObject<IClickEventArgsActualObject>
+IClickEventArgs	button	door	Property<FusionDiagramMouseButtons>
+IClickEventArgs	count	door	Property<int>
+IClickEventArgs	element	door	LiveObject<IClickEventArgsElement>
+IClickEventArgs	position	door	LiveObject<PointModel>
+IClickEventArgs	name	door	Property<string>
+ICollectionChangeEventArgs	cancel	door	Property<bool>
+ICollectionChangeEventArgs	cause	door	Property<FusionDiagramDiagramAction>
+ICollectionChangeEventArgs	diagramAction	door	Property<string>
+ICollectionChangeEventArgs	element	door	LiveObject<ICollectionChangeEventArgsElement>
+ICollectionChangeEventArgs	laneIndex	skip	holds other Number
+ICollectionChangeEventArgs	parentId	door	Property<string>
+ICollectionChangeEventArgs	state	door	Property<FusionDiagramEventState>
+ICollectionChangeEventArgs	type	door	Property<FusionDiagramChangeType>
+ICollectionChangeEventArgs	name	door	Property<string>
+ICommandExecuteEventArgs	gesture	door	LiveObject<KeyGestureModel>
+CommandManagerModel	commands	door	LiveObjects<CommandModel>
+IConnectionChangeEventArgs	cancel	door	Property<bool>
+IConnectionChangeEventArgs	connector	door	LiveObject<ConnectorModel>
+IConnectionChangeEventArgs	connectorEnd	door	Property<string>
+IConnectionChangeEventArgs	newValue	door	LiveObject<IConnectionChangeEventArgsNewValue>
+IConnectionChangeEventArgs	oldValue	door	LiveObject<IConnectionChangeEventArgsOldValue>
+IConnectionChangeEventArgs	state	door	Property<FusionDiagramEventState>
+IConnectionChangeEventArgs	name	door	Property<string>
+ConnectorModel	addInfo	skip	untyped (any or Object), not observed by the probe
+ConnectorModel	allowNodeOverlap	door	Property<bool>
+ConnectorModel	annotations	door	LiveObjects<PathAnnotationModel>
+ConnectorModel	bezierSettings	door	LiveObject<BezierSettingsModel>
+ConnectorModel	bridgeSpace	door	Property<double>
+ConnectorModel	connectionPadding	door	Property<double>
+ConnectorModel	connectorSpacing	door	Property<double>
+ConnectorModel	constraints	door	Property<FusionDiagramConnectorConstraints>
+ConnectorModel	cornerRadius	door	Property<double>
+ConnectorModel	dragSize	door	LiveObject<SymbolSizeModel>
+ConnectorModel	excludeFromLayout	door	Property<bool>
+ConnectorModel	fixedUserHandles	door	LiveObjects<ConnectorFixedUserHandleModel>
+ConnectorModel	flip	door	Property<FusionDiagramFlipDirection>
+ConnectorModel	flipMode	door	Property<FusionDiagramFlipMode>
+ConnectorModel	hitPadding	door	Property<double>
+ConnectorModel	id	door	Property<string>
+ConnectorModel	margin	door	LiveObject<MarginModel>
+ConnectorModel	maxSegmentThumb	door	Property<double?>
+ConnectorModel	ports	door	LiveObjects<PathPortModel>
+ConnectorModel	previewSize	door	LiveObject<SymbolSizeModel>
+ConnectorModel	segmentThumbShape	door	Property<FusionDiagramSegmentThumbShapes>
+ConnectorModel	segmentThumbSize	door	Property<double>
+ConnectorModel	segments	skip	a union of objects %40syncfusion%2Fej2-diagrams:BezierSegmentModel@1, objects %40syncfusion%2Fej2-diagrams:DiagramConnectorSegmentModel@1, objects %40syncfusion%2Fej2-diagrams:OrthogonalSegmentModel@1, objects %40syncfusion%2Fej2-diagrams:StraightSegmentModel@1
+ConnectorModel	shape	skip	a union of object %40syncfusion%2Fej2-diagrams:BpmnFlowModel@1, object %40syncfusion%2Fej2-diagrams:ConnectorShapeModel@1, object %40syncfusion%2Fej2-diagrams:DiagramConnectorShapeModel@1, object %40syncfusion%2Fej2-diagrams:RelationShipModel@1
+ConnectorModel	sourceDecorator	door	LiveObject<DecoratorModel>
+ConnectorModel	sourceID	door	Property<string?>
+ConnectorModel	sourcePadding	door	Property<double>
+ConnectorModel	sourcePoint	door	LiveObject<PointModel>
+ConnectorModel	sourcePortID	door	Property<string>
+ConnectorModel	style	door	LiveObject<StrokeStyleModel>
+ConnectorModel	symbolInfo	door	LiveObject<SymbolPaletteInfoModel>
+ConnectorModel	targetDecorator	door	LiveObject<DecoratorModel>
+ConnectorModel	targetID	door	Property<string?>
+ConnectorModel	targetPadding	door	Property<double>
+ConnectorModel	targetPoint	door	LiveObject<PointModel>
+ConnectorModel	targetPortID	door	Property<string>
+ConnectorModel	tooltip	door	LiveObject<DiagramTooltipModel>
+ConnectorModel	type	door	Property<FusionDiagramSegments>
+ConnectorModel	visible	door	Property<bool>
+ConnectorModel	wrapper	door	LiveObject<GroupableView>
+ConnectorModel	zIndex	door	Property<int>
+MenuEventArgs	element	door	LiveObject<HTMLElement>
+MenuEventArgs	event	door	LiveObject<EventObject>
+MenuEventArgs	item	door	LiveObject<MenuItemModel>
+MenuEventArgs	name	door	Property<string>
+BeforeOpenCloseMenuEventArgs	cancel	door	Property<bool>
+BeforeOpenCloseMenuEventArgs	element	door	LiveObject<HTMLElement>
+BeforeOpenCloseMenuEventArgs	event	door	LiveObject<EventObject>
+BeforeOpenCloseMenuEventArgs	isFocused	door	Property<bool>
+BeforeOpenCloseMenuEventArgs	items	door	LiveObjects<MenuItemModel>
+BeforeOpenCloseMenuEventArgs	left	door	Property<double>
+BeforeOpenCloseMenuEventArgs	name	door	Property<string>
+BeforeOpenCloseMenuEventArgs	parentItem	door	LiveObject<MenuItemModel>
+BeforeOpenCloseMenuEventArgs	showSubMenuOn	door	Property<FusionDiagramMenuOpenType>
+BeforeOpenCloseMenuEventArgs	top	door	Property<double>
+BeforeOpenCloseMenuEventArgs	hiddenItems	skip	the probe saw array
+ContextMenuSettingsModel	items	door	LiveObjects<ContextMenuItemModel>
+ContextMenuSettingsModel	show	door	Property<bool>
+ContextMenuSettingsModel	showCustomMenuOnly	door	Property<bool>
+CustomCursorActionModel	action	door	Property<FusionDiagramActions>
+CustomCursorActionModel	cursor	door	Property<string>
+IDataLoadedEventArgs	diagram	skip	the component itself
+DataSourceModel	connectionDataSource	door	LiveObject<ConnectionDataSourceModel>
+DataSourceModel	crudAction	door	LiveObject<CrudActionModel>
+DataSourceModel	dataManager	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+DataSourceModel	dataMapSettings	door	LiveObjects<DataMappingItemsModel>
+DataSourceModel	dataSource	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+DataSourceModel	doBinding	door	WriteOnly<string>
+DataSourceModel	doBinding as a function	skip	a template the probe never saw called
+DataSourceModel	id	door	Property<string>
+DataSourceModel	parentId	door	Property<string>
+DataSourceModel	root	door	Property<string>
+IExportingEventArgs	cancel	door	Property<bool>
+IExportingEventArgs	logs	door	Property<IReadOnlyList<string>>
+IExportingEventArgs	status	door	Property<FusionDiagramStatus>
+IExportingEventArgs	name	door	Property<string>
+IImportingEventArgs	cancel	door	Property<bool>
+IImportingEventArgs	logs	door	Property<IReadOnlyList<string>>
+IImportingEventArgs	pages	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+IImportingEventArgs	selectedPage	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+IImportingEventArgs	status	door	Property<FusionDiagramStatus>
+DiagramSettingsModel	inversedAlignment	door	Property<bool>
+IDoubleClickEventArgs	count	door	Property<int>
+IDoubleClickEventArgs	position	door	LiveObject<PointModel>
+IDoubleClickEventArgs	source	door	LiveObject<IDoubleClickEventArgsSource>
+IDoubleClickEventArgs	name	door	Property<string>
+SelectorModel	canToggleSelection	door	Property<bool>
+SelectorModel	connectors	door	LiveObjects<ConnectorModel>
+SelectorModel	constraints	door	Property<FusionDiagramSelectorConstraints>
+SelectorModel	handleSize	door	Property<double>
+SelectorModel	height	door	Property<double>
+SelectorModel	nodes	door	LiveObjects<NodeModel>
+SelectorModel	offsetX	door	Property<double>
+SelectorModel	offsetY	door	Property<double>
+SelectorModel	pivot	door	LiveObject<PointModel>
+SelectorModel	rotateAngle	door	Property<double>
+SelectorModel	rubberBandSelectionMode	door	Property<FusionDiagramRubberBandSelectionMode>
+SelectorModel	selectedObjects	skip	a union of objects %40syncfusion%2Fej2-diagrams:ConnectorModel@1, objects %40syncfusion%2Fej2-diagrams:NodeModel@1
+SelectorModel	setTooltipTemplate	door	WriteOnly<string>
+SelectorModel	setTooltipTemplate as a function	skip	a template the probe never saw called
+SelectorModel	userHandles	door	LiveObjects<UserHandleModel>
+SelectorModel	width	door	Property<double>
+SelectorModel	wrapper	door	LiveObject<GroupableView>
+IDragEnterEventArgs	cancel	door	Property<bool>
+IDragEnterEventArgs	diagram	door	LiveObject<DiagramModel>
+IDragEnterEventArgs	dragData	door	LiveObject<DropInfo>
+IDragEnterEventArgs	dragItem	skip	a union of object %40syncfusion%2Fej2-diagrams:ConnectorModel@1, object %40syncfusion%2Fej2-diagrams:NodeModel@1
+IDragEnterEventArgs	element	skip	a union of object %40syncfusion%2Fej2-diagrams:ConnectorModel@1, object %40syncfusion%2Fej2-diagrams:NodeModel@1
+IDragEnterEventArgs	source	skip	untyped (any or Object), not observed by the probe
+IDragLeaveEventArgs	diagram	door	LiveObject<DiagramModel>
+IDragLeaveEventArgs	element	door	LiveObject<SelectorModel>
+IDragOverEventArgs	diagram	door	LiveObject<DiagramModel>
+IDragOverEventArgs	element	door	LiveObject<SelectorModel>
+IDragOverEventArgs	mousePosition	door	LiveObject<PointModel>
+IDragOverEventArgs	target	door	LiveObject<SelectorModel>
+IDropEventArgs	cancel	door	Property<bool>
+IDropEventArgs	element	skip	a union of object %40syncfusion%2Fej2-diagrams:ConnectorModel@1, object %40syncfusion%2Fej2-diagrams:NodeModel@1, object %40syncfusion%2Fej2-diagrams:SelectorModel@1
+IDropEventArgs	position	door	LiveObject<PointModel>
+IDropEventArgs	source	skip	untyped (any or Object), not observed by the probe
+IDropEventArgs	target	skip	a union of object %40syncfusion%2Fej2-diagrams:ConnectorModel@1, object %40syncfusion%2Fej2-diagrams:DiagramModel@1, object %40syncfusion%2Fej2-diagrams:NodeModel@1
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+IElementDrawEventArgs	cancel	door	Property<bool>
+IElementDrawEventArgs	elementType	door	Property<string>
+IElementDrawEventArgs	objectType	door	Property<string>
+IElementDrawEventArgs	source	door	LiveObject<IElementDrawEventArgsSource>
+IElementDrawEventArgs	state	door	Property<FusionDiagramState>
+IElementDrawEventArgs	name	door	Property<string>
+IExpandStateChangeEventArgs	element	door	LiveObject<NodeModel>
+IExpandStateChangeEventArgs	state	door	Property<bool>
+IExpandStateChangeEventArgs	name	door	Property<string>
+IElement	init	skip	parameter diagram has no usable type
+IElement	wrapper	door	LiveObject<GroupableView>
+FixedUserHandleClickEventArgs	element	door	LiveObject<FixedUserHandleClickEventArgsElement>
+FixedUserHandleClickEventArgs	fixedUserHandle	door	LiveObject<FixedUserHandleClickEventArgsFixedUserHandle>
+FixedUserHandleClickEventArgs	name	door	Property<string>
+FixedUserHandleTemplateArgs	height	door	Property<double>
+FixedUserHandleTemplateArgs	id	door	Property<string>
+FixedUserHandleTemplateArgs	offset	door	LiveObject<FixedUserHandleTemplateArgsOffset>
+FixedUserHandleTemplateArgs	pathData	door	Property<string>
+FixedUserHandleTemplateArgs	version	skip	the probe saw null
+FixedUserHandleTemplateArgs	width	door	Property<double>
+IHistoryChangeArgs	action	door	Property<FusionDiagramHistoryChangeAction>
+IHistoryChangeArgs	cause	door	Property<string>
+IHistoryChangeArgs	change	door	LiveObject<SelectorModel>
+IHistoryChangeArgs	source	skip	the probe saw array
+IHistoryChangeArgs	sourceId	door	ReadOnly<IReadOnlyList<string>?>
+IHistoryChangeArgs	childTable	skip	@private
+IHistoryChangeArgs	objectId	skip	@private
+IHistoryChangeArgs	redoObject	skip	@private
+IHistoryChangeArgs	undoObject	skip	@private
+IHistoryChangeArgs	name	door	Property<string>
+ToolBase	checkPropertyValue	door	1 overload
+ToolBase	getShapeType	door	1 overload
+ToolBase	prevPosition	door	LiveObject<PointModel>
+ToolBase	triggerElementDrawEvent	door	2 overloads
+ToolBase	blocked	skip	@private
+ToolBase	childTable	skip	@private
+ToolBase	mouseDown	skip	@private
+ToolBase	mouseLeave	skip	@private
+ToolBase	mouseMove	skip	@private
+ToolBase	mouseUp	skip	@private
+ToolBase	mouseWheel	skip	@private
+History	canLog	skip	a Function EJ2 gives no signature
+History	canRedo	door	Property<bool>
+History	canUndo	door	Property<bool>
+History	currentEntry	door	LiveObject<HistoryEntry>
+History	endGroupAction	skip	a Function EJ2 gives no signature
+History	push	skip	a Function EJ2 gives no signature
+History	redo	skip	a Function EJ2 gives no signature
+History	redoStack	door	LiveObjects<HistoryEntry>
+History	stackLimit	door	Property<double>
+History	startGroupAction	skip	a Function EJ2 gives no signature
+History	undo	skip	a Function EJ2 gives no signature
+History	undoStack	door	LiveObjects<HistoryEntry>
+IBlazorCustomHistoryChangeArgs	entryType	door	Property<string>
+IBlazorCustomHistoryChangeArgs	newValue	door	LiveObject<HistoryChangeEventObject>
+IBlazorCustomHistoryChangeArgs	oldValue	door	LiveObject<HistoryChangeEventObject>
+IKeyEventArgs	element	door	LiveObject<SelectorModel>
+IKeyEventArgs	key	door	Property<string>
+IKeyEventArgs	keyCode	door	Property<double>
+IKeyEventArgs	keyModifiers	door	Property<FusionDiagramKeyModifiers>
+IKeyEventArgs	label	door	LiveObject<IKeyEventArgsLabel>
+IKeyEventArgs	newValue	door	LiveObject<ElementOffset>
+IKeyEventArgs	oldValue	door	LiveObject<ElementOffset>
+IKeyEventArgs	target	door	Property<string>
+IKeyEventArgs	text	door	Property<string>
+IKeyEventArgs	name	door	Property<string>
+LayerModel	addInfo	skip	untyped (any or Object), not observed by the probe
+LayerModel	id	door	Property<string>
+LayerModel	lock	door	Property<bool>
+LayerModel	objects	door	Property<IReadOnlyList<string>>
+LayerModel	visible	door	Property<bool>
+LayerModel	zIndex	door	Property<int>
+LayoutModel	arrangement	door	Property<FusionDiagramChildArrangement>
+LayoutModel	bounds	door	LiveObject<Rect>
+LayoutModel	connectionDirection	door	Property<FusionDiagramConnectionDirection>
+LayoutModel	connectionPointOrigin	door	Property<FusionDiagramConnectionPointOrigin>
+LayoutModel	connectorSegments	door	Property<FusionDiagramConnectorSegments>
+LayoutModel	enableAnimation	door	Property<bool>
+LayoutModel	enableRouting	door	Property<bool>
+LayoutModel	fixedNode	door	Property<string>
+LayoutModel	flowchartLayoutSettings	door	LiveObject<FlowchartLayoutSettingsModel>
+LayoutModel	getBranch	door	WriteOnly<string>
+LayoutModel	getBranch as a function	skip	a template the probe never saw called
+LayoutModel	getLayoutInfo	door	WriteOnly<string>
+LayoutModel	getLayoutInfo as a function	skip	a template the probe never saw called
+LayoutModel	horizontalAlignment	door	Property<FusionDiagramHorizontalAlignment>
+LayoutModel	horizontalSpacing	door	Property<double>
+LayoutModel	layoutInfo	door	LiveObject<TreeInfo>
+LayoutModel	margin	door	LiveObject<MarginModel>
+LayoutModel	maxIteration	door	Property<double>
+LayoutModel	orientation	door	Property<FusionDiagramLayoutOrientation>
+LayoutModel	root	door	Property<string>
+LayoutModel	springFactor	door	Property<double>
+LayoutModel	springLength	door	Property<double>
+LayoutModel	type	door	Property<FusionDiagramLayoutType>
+LayoutModel	verticalAlignment	door	Property<FusionDiagramVerticalAlignment>
+LayoutModel	verticalSpacing	door	Property<double>
+ILayoutUpdatedEventArgs	state	door	Property<FusionDiagramLayoutState>
+ILayoutUpdatedEventArgs	type	door	Property<FusionDiagramLayoutType>
+ILayoutUpdatedEventArgs	name	door	Property<string>
+LineDistribution	destroy	skip	@private
+LineDistribution	distributeLines	skip	@private
+LineDistribution	initLineDistribution	skip	@private
+LineDistribution	resetConnectorSegments	skip	@private
+LineDistribution	resetRoutingSegments	skip	@private
+ILoadEventArgs	diagram	skip	the component itself
+ILoadEventArgs	name	door	Property<string>
+ILoadedEventArgs	diagram	skip	the component itself
+ILoadedEventArgs	name	door	Property<string>
+MindMap	isAnimation	door	Property<bool>
+MindMap	destroy	skip	@private
+MindMap	updateLayout	skip	@private
+UmlSequenceDiagramModel	fragments	door	LiveObjects<UmlSequenceFragmentModel>
+UmlSequenceDiagramModel	messages	door	LiveObjects<UmlSequenceMessageModel>
+UmlSequenceDiagramModel	participants	door	LiveObjects<UmlSequenceParticipantModel>
+UmlSequenceDiagramModel	spaceBetweenParticipants	door	Property<double>
+IMouseEventArgs	actualObject	door	LiveObject<IMouseEventArgsActualObject>
+IMouseEventArgs	element	door	LiveObject<IMouseEventArgsElement>
+IMouseEventArgs	targets	skip	the probe saw array
+IMouseEventArgs	name	door	Property<string>
+IMouseWheelEventArgs	cancel	door	Property<bool>
+IMouseWheelEventArgs	event	door	LiveObject<WheelEvent>
+IMouseWheelEventArgs	name	door	Property<string>
+NodeModel	addInfo	skip	untyped (any or Object), not observed by the probe
+NodeModel	annotations	door	LiveObjects<ShapeAnnotationModel>
+NodeModel	backgroundColor	door	Property<string>
+NodeModel	borderColor	door	Property<string>
+NodeModel	borderWidth	door	Property<double>
+NodeModel	branch	door	Property<FusionDiagramBranchTypes>
+NodeModel	children	door	Property<IReadOnlyList<string>>
+NodeModel	collapseIcon	door	LiveObject<IconShapeModel>
+NodeModel	columnIndex	door	Property<int>
+NodeModel	columnSpan	door	Property<double>
+NodeModel	columns	door	LiveObjects<ColumnDefinition>
+NodeModel	constraints	door	Property<FusionDiagramNodeConstraints>
+NodeModel	container	door	LiveObject<ChildContainerModel>
+NodeModel	data	door	Property<TRow>
+NodeModel	dragSize	door	LiveObject<SymbolSizeModel>
+NodeModel	excludeFromLayout	door	Property<bool>
+NodeModel	expandIcon	door	LiveObject<IconShapeModel>
+NodeModel	fixedUserHandles	door	LiveObjects<NodeFixedUserHandleModel>
+NodeModel	flip	door	Property<FusionDiagramFlipDirection>
+NodeModel	flipMode	door	Property<FusionDiagramFlipMode>
+NodeModel	height	door	Property<double>
+NodeModel	horizontalAlignment	door	Property<FusionDiagramHorizontalAlignment>
+NodeModel	id	door	Property<string>
+NodeModel	isExpanded	door	Property<bool>
+NodeModel	layoutInfo	door	LiveObject<LayoutInfo>
+NodeModel	margin	door	LiveObject<MarginModel>
+NodeModel	maxHeight	door	Property<double>
+NodeModel	maxWidth	door	Property<double>
+NodeModel	minHeight	door	Property<double>
+NodeModel	minWidth	door	Property<double>
+NodeModel	offsetX	door	Property<double>
+NodeModel	offsetY	door	Property<double>
+NodeModel	padding	door	LiveObject<MarginModel>
+NodeModel	pivot	door	LiveObject<PointModel>
+NodeModel	ports	door	LiveObjects<PointPortModel>
+NodeModel	previewSize	door	LiveObject<SymbolSizeModel>
+NodeModel	rotateAngle	door	Property<double>
+NodeModel	rowIndex	door	Property<int>
+NodeModel	rowSpan	door	Property<double>
+NodeModel	rows	door	LiveObjects<RowDefinition>
+NodeModel	shadow	door	LiveObject<ShadowModel>
+NodeModel	shape	skip	a union of object %40syncfusion%2Fej2-diagrams:BasicShapeModel@1, object %40syncfusion%2Fej2-diagrams:BpmnShapeModel@1, object %40syncfusion%2Fej2-diagrams:SwimLaneModel@1, object %40syncfusion%2Fej2-diagrams:TextModel@1, object %40syncfusion%2Fej2-diagrams:UmlActivityShapeModel@1, object %40syncfusion%2Fej2-diagrams:UmlClassifierShapeModel@1, object %40syncfusion%2Fej2-diagrams:ContainerModel@1, object %40syncfusion%2Fej2-diagrams:DiagramShapeModel@1, object %40syncfusion%2Fej2-diagrams:FlowShapeModel@1, object %40syncfusion%2Fej2-diagrams:HtmlModel@1, object %40syncfusion%2Fej2-diagrams:ImageModel@1, object %40syncfusion%2Fej2-diagrams:NativeModel@1, object %40syncfusion%2Fej2-diagrams:PathModel@1, object %40syncfusion%2Fej2-diagrams:ShapeModel@1
+NodeModel	style	skip	a union of object %40syncfusion%2Fej2-diagrams:ShapeStyleModel@1, object %40syncfusion%2Fej2-diagrams:TextStyleModel@1
+NodeModel	symbolInfo	door	LiveObject<SymbolPaletteInfoModel>
+NodeModel	tooltip	door	LiveObject<DiagramTooltipModel>
+NodeModel	verticalAlignment	door	Property<FusionDiagramVerticalAlignment>
+NodeModel	visible	door	Property<bool>
+NodeModel	width	door	Property<double>
+NodeModel	wrapper	door	LiveObject<GroupableView>
+NodeModel	zIndex	door	Property<int>
+NodeTemplateArgs	annotations	skip	the probe saw array
+NodeTemplateArgs	backgroundColor	door	Property<string>
+NodeTemplateArgs	borderColor	door	Property<string>
+NodeTemplateArgs	borderWidth	door	Property<double>
+NodeTemplateArgs	children	skip	the probe saw null
+NodeTemplateArgs	container	skip	the probe saw null
+NodeTemplateArgs	flip	door	Property<double>
+NodeTemplateArgs	flipMode	door	Property<string>
+NodeTemplateArgs	height	door	Property<double>
+NodeTemplateArgs	horizontalAlignment	door	Property<string>
+NodeTemplateArgs	id	door	Property<string>
+NodeTemplateArgs	inEdges	skip	the probe saw array
+NodeTemplateArgs	isLane	door	Property<bool>
+NodeTemplateArgs	isPhase	door	Property<bool>
+NodeTemplateArgs	margin	door	LiveObject<NodeTemplateArgsMargin>
+NodeTemplateArgs	maxHeight	skip	the probe saw null
+NodeTemplateArgs	maxWidth	skip	the probe saw null
+NodeTemplateArgs	minHeight	skip	the probe saw null
+NodeTemplateArgs	minWidth	skip	the probe saw null
+NodeTemplateArgs	nodeId	skip	the probe saw null
+NodeTemplateArgs	offsetX	door	Property<double>
+NodeTemplateArgs	offsetY	door	Property<double>
+NodeTemplateArgs	outEdges	skip	the probe saw array
+NodeTemplateArgs	parentId	door	Property<string>
+NodeTemplateArgs	pivot	door	LiveObject<NodeTemplateArgsPivot>
+NodeTemplateArgs	ports	skip	the probe saw array
+NodeTemplateArgs	processId	door	Property<string>
+NodeTemplateArgs	rotateAngle	door	Property<double>
+NodeTemplateArgs	shape	door	LiveObject<NodeTemplateArgsShape>
+NodeTemplateArgs	umlIndex	door	Property<int>
+NodeTemplateArgs	version	skip	the probe saw null
+NodeTemplateArgs	verticalAlignment	door	Property<string>
+NodeTemplateArgs	visible	door	Property<bool>
+NodeTemplateArgs	width	door	Property<double>
+NodeTemplateArgs	wrapper	door	LiveObject<NodeTemplateArgsWrapper>
+NodeTemplateArgs	zIndex	door	Property<int>
+FixedUserHandleEventsArgs	element	door	LiveObject<FixedUserHandleModel>
+FixedUserHandleEventsArgs	name	door	Property<string>
+IImageLoadEventArgs	element	door	LiveObject<NodeModel>
+IImageLoadEventArgs	size	door	LiveObject<Size>
+IImageLoadEventArgs	name	door	Property<string>
+DiagramModel	addInfo	skip	untyped (any or Object), not observed by the probe
+DiagramModel	animationComplete	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	annotationTemplate	door	WriteOnly<string>
+DiagramModel	annotationTemplate	door	Callback<AnnotationTemplateArgs, string>
+DiagramModel	backgroundColor	door	Property<string>
+DiagramModel	basicElements	skip	@hidden
+DiagramModel	bridgeDirection	door	Property<FusionDiagramBridgeDirection>
+DiagramModel	click	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	collectionChange	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	commandExecute	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	commandManager	door	LiveObject<CommandManagerModel>
+DiagramModel	connectionChange	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	connectorDefaults	door	LiveObject<ConnectorModel>
+DiagramModel	connectors	door	LiveObjects<ConnectorModel>
+DiagramModel	constraints	door	Property<FusionDiagramDiagramConstraints>
+DiagramModel	contextMenuBeforeItemRender	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	contextMenuClick	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	contextMenuOpen	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	contextMenuSettings	door	LiveObject<ContextMenuSettingsModel>
+DiagramModel	created	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	customCursor	door	LiveObjects<CustomCursorActionModel>
+DiagramModel	dataLoaded	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	dataSourceSettings	door	LiveObject<DataSourceModel>
+DiagramModel	diagramExporting	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	diagramImporting	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	diagramSettings	door	LiveObject<DiagramSettingsModel>
+DiagramModel	doubleClick	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	dragEnter	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	dragLeave	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	dragOver	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	drawingObject	skip	a union of object %40syncfusion%2Fej2-diagrams:ConnectorModel@1, object %40syncfusion%2Fej2-diagrams:NodeModel@1
+DiagramModel	drop	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	elementDraw	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	enableCollaborativeEditing	door	Property<bool>
+DiagramModel	enableConnectorSplit	door	Property<bool>
+DiagramModel	enablePersistence	door	Property<bool>
+DiagramModel	enableRtl	door	Property<bool>
+DiagramModel	expandStateChange	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	fixedUserHandleClick	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	fixedUserHandleTemplate	door	WriteOnly<string>
+DiagramModel	fixedUserHandleTemplate	door	Callback<FixedUserHandleTemplateArgs, string>
+DiagramModel	getConnectorDefaults	door	WriteOnly<string>
+DiagramModel	getConnectorDefaults as a function	skip	a template the probe never saw called
+DiagramModel	getCustomCursor	door	WriteOnly<string>
+DiagramModel	getCustomCursor as a function	skip	a template the probe never saw called
+DiagramModel	getCustomProperty	door	WriteOnly<string>
+DiagramModel	getCustomProperty as a function	skip	a template the probe never saw called
+DiagramModel	getCustomTool	door	WriteOnly<string>
+DiagramModel	getCustomTool as a function	skip	a template the probe never saw called
+DiagramModel	getDescription	door	WriteOnly<string>
+DiagramModel	getDescription as a function	skip	a template the probe never saw called
+DiagramModel	getNodeDefaults	door	WriteOnly<string>
+DiagramModel	getNodeDefaults as a function	skip	a template the probe never saw called
+DiagramModel	height	door	WriteOnly<double>
+DiagramModel	height	door	WriteOnly<string>
+DiagramModel	historyChange	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	historyManager	door	LiveObject<History>
+DiagramModel	historyStateChange	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	keyDown	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	keyUp	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	layers	door	LiveObjects<LayerModel>
+DiagramModel	layout	door	LiveObject<LayoutModel>
+DiagramModel	layoutUpdated	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	load	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	loaded	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	locale	door	Property<string>
+DiagramModel	mode	door	Property<FusionDiagramRenderingMode>
+DiagramModel	model	door	LiveObject<UmlSequenceDiagramModel>
+DiagramModel	mouseEnter	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	mouseLeave	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	mouseOver	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	mouseWheel	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	nodeDefaults	door	LiveObject<NodeModel>
+DiagramModel	nodeTemplate	door	WriteOnly<string>
+DiagramModel	nodeTemplate	door	Callback<NodeTemplateArgs, string>
+DiagramModel	nodes	door	LiveObjects<NodeModel>
+DiagramModel	onFixedUserHandleMouseDown	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	onFixedUserHandleMouseEnter	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	onFixedUserHandleMouseLeave	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	onFixedUserHandleMouseUp	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	onImageLoad	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	onUserHandleMouseDown	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	onUserHandleMouseEnter	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	onUserHandleMouseLeave	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	onUserHandleMouseUp	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	pageSettings	door	LiveObject<PageSettingsModel>
+DiagramModel	positionChange	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	propertyChange	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	rotateChange	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	rulerSettings	door	LiveObject<RulerSettingsModel>
+DiagramModel	scrollChange	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	scrollSettings	door	LiveObject<ScrollSettingsModel>
+DiagramModel	segmentChange	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	segmentCollectionChange	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	segmentThumbShape	door	Property<FusionDiagramSegmentThumbShapes>
+DiagramModel	segmentThumbSize	door	Property<double>
+DiagramModel	selectedItems	door	LiveObject<SelectorModel>
+DiagramModel	selectionChange	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	serializationSettings	door	LiveObject<SerializationSettingsModel>
+DiagramModel	setNodeTemplate	door	WriteOnly<string>
+DiagramModel	setNodeTemplate as a function	skip	a template the probe never saw called
+DiagramModel	sizeChange	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	snapSettings	door	LiveObject<SnapSettingsModel>
+DiagramModel	sourcePointChange	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	targetPointChange	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	textEdit	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	tool	door	Property<FusionDiagramDiagramTools>
+DiagramModel	tooltip	door	LiveObject<DiagramTooltipModel>
+DiagramModel	updateSelection	door	WriteOnly<string>
+DiagramModel	updateSelection as a function	skip	a template the probe never saw called
+DiagramModel	userHandleTemplate	door	WriteOnly<string>
+DiagramModel	userHandleTemplate	door	Callback<UserHandleTemplateArgs, string>
+DiagramModel	width	door	WriteOnly<double>
+DiagramModel	width	door	WriteOnly<string>
+UserHandleEventsArgs	element	door	LiveObject<UserHandleModel>
+UserHandleEventsArgs	name	door	Property<string>
+PageSettingsModel	background	door	LiveObject<BackgroundModel>
+PageSettingsModel	boundaryConstraints	door	Property<FusionDiagramBoundaryConstraints>
+PageSettingsModel	fitOptions	door	LiveObject<FitOptionsModel>
+PageSettingsModel	height	door	Property<double?>
+PageSettingsModel	margin	door	LiveObject<MarginModel>
+PageSettingsModel	multiplePage	door	Property<bool>
+PageSettingsModel	orientation	door	Property<FusionDiagramPageOrientation>
+PageSettingsModel	showPageBreaks	door	Property<bool>
+PageSettingsModel	width	door	Property<double?>
+IDraggingEventArgs	allowDrop	door	Property<bool>
+IDraggingEventArgs	cancel	door	Property<bool>
+IDraggingEventArgs	newValue	door	LiveObject<SelectorModel>
+IDraggingEventArgs	oldValue	door	LiveObject<SelectorModel>
+IDraggingEventArgs	source	door	LiveObject<SelectorModel>
+IDraggingEventArgs	state	door	Property<FusionDiagramState>
+IDraggingEventArgs	target	skip	the probe saw null
+IDraggingEventArgs	targetPosition	door	LiveObject<PointModel>
+IDraggingEventArgs	name	door	Property<string>
+IPropertyChangeEventArgs	cause	door	Property<FusionDiagramDiagramAction>
+IPropertyChangeEventArgs	diagramAction	door	Property<string>
+IPropertyChangeEventArgs	element	door	LiveObject<IPropertyChangeEventArgsElement>
+IPropertyChangeEventArgs	newValue	door	LiveObject<IPropertyChangeEventArgsNewValue>
+IPropertyChangeEventArgs	oldValue	door	LiveObject<IPropertyChangeEventArgsOldValue>
+IPropertyChangeEventArgs	name	door	Property<string>
+RadialTree	destroy	skip	@private
+RadialTree	updateLayout	skip	@private
+IRotationEventArgs	cancel	door	Property<bool>
+IRotationEventArgs	newValue	door	LiveObject<SelectorModel>
+IRotationEventArgs	oldValue	door	LiveObject<SelectorModel>
+IRotationEventArgs	source	door	LiveObject<SelectorModel>
+IRotationEventArgs	state	door	Property<FusionDiagramState>
+IRotationEventArgs	name	door	Property<string>
+RulerSettingsModel	dynamicGrid	door	Property<bool>
+RulerSettingsModel	horizontalRuler	door	LiveObject<DiagramRulerModel>
+RulerSettingsModel	showRulers	door	Property<bool>
+RulerSettingsModel	verticalRuler	door	LiveObject<DiagramRulerModel>
+IScrollChangeEventArgs	newValue	door	LiveObject<ScrollValues>
+IScrollChangeEventArgs	oldValue	door	LiveObject<ScrollValues>
+IScrollChangeEventArgs	panState	door	Property<FusionDiagramState>
+IScrollChangeEventArgs	source	door	LiveObject<IScrollChangeEventArgsSource>
+IScrollChangeEventArgs	name	door	Property<string>
+ScrollSettingsModel	autoScrollBorder	door	LiveObject<MarginModel>
+ScrollSettingsModel	autoScrollFrequency	door	Property<double>
+ScrollSettingsModel	canAutoScroll	door	Property<bool>
+ScrollSettingsModel	currentZoom	door	Property<double>
+ScrollSettingsModel	horizontalOffset	door	Property<double>
+ScrollSettingsModel	maxZoom	door	Property<double>
+ScrollSettingsModel	minZoom	door	Property<double>
+ScrollSettingsModel	padding	door	LiveObject<MarginModel>
+ScrollSettingsModel	scrollLimit	door	Property<FusionDiagramScrollLimit>
+ScrollSettingsModel	scrollableArea	door	LiveObject<Rect>
+ScrollSettingsModel	verticalOffset	door	Property<double>
+ScrollSettingsModel	viewPortHeight	door	Property<double>
+ScrollSettingsModel	viewPortWidth	door	Property<double>
+ScrollSettingsModel	zoomFactor	door	Property<double>
+ISegmentChangeEventArgs	cancel	door	Property<bool>
+ISegmentChangeEventArgs	newValue	door	LiveObject<ISegmentChangeEventArgsNewValue>
+ISegmentChangeEventArgs	oldValue	door	LiveObject<ISegmentChangeEventArgsOldValue>
+ISegmentChangeEventArgs	segment	door	LiveObject<ISegmentChangeEventArgsSegment>
+ISegmentChangeEventArgs	source	door	LiveObject<ConnectorModel>
+ISegmentChangeEventArgs	state	door	Property<FusionDiagramState>
+ISegmentChangeEventArgs	name	door	Property<string>
+ISegmentCollectionChangeEventArgs	addSegments	skip	the probe saw array
+ISegmentCollectionChangeEventArgs	cancel	door	Property<bool>
+ISegmentCollectionChangeEventArgs	element	door	LiveObject<ConnectorModel>
+ISegmentCollectionChangeEventArgs	removeSegments	skip	a union of objects %40syncfusion%2Fej2-diagrams:BezierSegmentModel@1, objects %40syncfusion%2Fej2-diagrams:OrthogonalSegmentModel@1, objects %40syncfusion%2Fej2-diagrams:StraightSegmentModel@1
+ISegmentCollectionChangeEventArgs	type	door	Property<FusionDiagramChangeType>
+ISegmentCollectionChangeEventArgs	name	door	Property<string>
+ISelectionChangeEventArgs	cancel	door	Property<bool>
+ISelectionChangeEventArgs	cause	door	Property<FusionDiagramDiagramAction>
+ISelectionChangeEventArgs	newValue	skip	the probe saw array
+ISelectionChangeEventArgs	oldValue	skip	the probe saw array
+ISelectionChangeEventArgs	state	door	Property<FusionDiagramEventState>
+ISelectionChangeEventArgs	type	door	Property<FusionDiagramChangeType>
+ISelectionChangeEventArgs	name	door	Property<string>
+SerializationSettingsModel	preventDefaults	door	Property<bool>
+ISizeChangeEventArgs	cancel	door	Property<bool>
+ISizeChangeEventArgs	newValue	door	LiveObject<SelectorModel>
+ISizeChangeEventArgs	oldValue	door	LiveObject<SelectorModel>
+ISizeChangeEventArgs	source	door	LiveObject<SelectorModel>
+ISizeChangeEventArgs	state	door	Property<FusionDiagramState>
+ISizeChangeEventArgs	name	door	Property<string>
+SnapSettingsModel	constraints	door	Property<FusionDiagramSnapConstraints>
+SnapSettingsModel	gridType	door	Property<FusionDiagramGridType>
+SnapSettingsModel	horizontalGridlines	door	LiveObject<GridlinesModel>
+SnapSettingsModel	snapAngle	door	Property<double>
+SnapSettingsModel	snapLineColor	door	Property<string>
+SnapSettingsModel	snapObjectDistance	door	Property<double>
+SnapSettingsModel	verticalGridlines	door	LiveObject<GridlinesModel>
+IEndChangeEventArgs	cancel	door	Property<bool>
+IEndChangeEventArgs	connector	door	LiveObject<ConnectorModel>
+IEndChangeEventArgs	newValue	door	LiveObject<PointModel>
+IEndChangeEventArgs	oldValue	door	LiveObject<PointModel>
+IEndChangeEventArgs	sourceNode	door	Property<string>
+IEndChangeEventArgs	sourcePort	door	Property<string>
+IEndChangeEventArgs	state	door	Property<FusionDiagramState>
+IEndChangeEventArgs	targetNode	door	ReadOnly<string?>
+IEndChangeEventArgs	targetPort	door	ReadOnly<string?>
+IEndChangeEventArgs	name	door	Property<string>
+ITextEditEventArgs	annotation	door	LiveObject<ITextEditEventArgsAnnotation>
+ITextEditEventArgs	cancel	door	Property<bool>
+ITextEditEventArgs	element	door	LiveObject<ITextEditEventArgsElement>
+ITextEditEventArgs	newValue	door	Property<string>
+ITextEditEventArgs	oldValue	door	Property<string>
+ITextEditEventArgs	name	door	Property<string>
+DiagramTooltipModel	animation	door	LiveObject<AnimationModel>
+DiagramTooltipModel	content	door	Property<string>
+DiagramTooltipModel	content	door	LiveObject<HTMLElement>
+DiagramTooltipModel	height	door	WriteOnly<double>
+DiagramTooltipModel	height	door	WriteOnly<string>
+DiagramTooltipModel	isSticky	door	Property<bool>
+DiagramTooltipModel	openOn	door	Property<FusionDiagramTooltipMode>
+DiagramTooltipModel	position	door	Property<FusionDiagramPosition>
+DiagramTooltipModel	relativeMode	door	Property<FusionDiagramTooltipRelativeMode>
+DiagramTooltipModel	showTipPointer	door	Property<bool>
+DiagramTooltipModel	width	door	WriteOnly<double>
+DiagramTooltipModel	width	door	WriteOnly<string>
+UserHandleTemplateArgs	margin	door	LiveObject<UserHandleTemplateArgsMargin>
+UserHandleTemplateArgs	name	door	Property<string>
+UserHandleTemplateArgs	offset	door	Property<double>
+UserHandleTemplateArgs	pathData	door	Property<string>
+UserHandleTemplateArgs	side	door	Property<string>
+UserHandleTemplateArgs	version	skip	the probe saw null
+PathAnnotationModel	addInfo	skip	untyped (any or Object), not observed by the probe
+PathAnnotationModel	alignment	door	Property<FusionDiagramAnnotationAlignment>
+PathAnnotationModel	annotationType	door	Property<FusionDiagramAnnotationType>
+PathAnnotationModel	constraints	door	Property<FusionDiagramAnnotationConstraints>
+PathAnnotationModel	content	door	Property<string>
+PathAnnotationModel	displacement	door	LiveObject<PointModel>
+PathAnnotationModel	dragLimit	door	LiveObject<MarginModel>
+PathAnnotationModel	height	door	Property<double>
+PathAnnotationModel	horizontalAlignment	door	Property<FusionDiagramHorizontalAlignment>
+PathAnnotationModel	hyperlink	door	LiveObject<HyperlinkModel>
+PathAnnotationModel	id	door	Property<string>
+PathAnnotationModel	margin	door	LiveObject<MarginModel>
+PathAnnotationModel	offset	door	Property<double>
+PathAnnotationModel	rotateAngle	door	Property<double>
+PathAnnotationModel	rotationReference	door	Property<FusionDiagramRotationReference>
+PathAnnotationModel	segmentAngle	door	Property<bool>
+PathAnnotationModel	style	door	LiveObject<TextStyleModel>
+PathAnnotationModel	template	door	WriteOnly<string>
+PathAnnotationModel	template as a function	skip	a template the probe never saw called
+PathAnnotationModel	tooltip	door	LiveObject<DiagramTooltipModel>
+PathAnnotationModel	type	door	Property<FusionDiagramAnnotationTypes>
+PathAnnotationModel	verticalAlignment	door	Property<FusionDiagramVerticalAlignment>
+PathAnnotationModel	visibility	door	Property<bool>
+PathAnnotationModel	width	door	Property<double>
+BezierSettingsModel	allowSegmentsReset	door	Property<bool>
+BezierSettingsModel	controlPointsVisibility	door	Property<FusionDiagramControlPointsVisibility>
+BezierSettingsModel	segmentEditOrientation	door	Property<FusionDiagramBezierSegmentEditOrientation>
+BezierSettingsModel	smoothness	door	Property<FusionDiagramBezierSmoothness>
+SymbolSizeModel	height	door	Property<double>
+SymbolSizeModel	width	door	Property<double>
+ConnectorFixedUserHandleModel	alignment	door	Property<FusionDiagramAnnotationAlignment>
+ConnectorFixedUserHandleModel	cornerRadius	door	Property<double>
+ConnectorFixedUserHandleModel	displacement	door	LiveObject<PointModel>
+ConnectorFixedUserHandleModel	fill	door	Property<string>
+ConnectorFixedUserHandleModel	handleStrokeColor	door	Property<string>
+ConnectorFixedUserHandleModel	handleStrokeWidth	door	Property<double>
+ConnectorFixedUserHandleModel	height	door	Property<double>
+ConnectorFixedUserHandleModel	iconStrokeColor	door	Property<string>
+ConnectorFixedUserHandleModel	iconStrokeWidth	door	Property<double>
+ConnectorFixedUserHandleModel	id	door	Property<string>
+ConnectorFixedUserHandleModel	offset	door	Property<double>
+ConnectorFixedUserHandleModel	padding	door	LiveObject<MarginModel>
+ConnectorFixedUserHandleModel	pathData	door	Property<string>
+ConnectorFixedUserHandleModel	tooltip	door	LiveObject<DiagramTooltipModel>
+ConnectorFixedUserHandleModel	visibility	door	Property<bool>
+ConnectorFixedUserHandleModel	width	door	Property<double>
+MarginModel	bottom	door	Property<double>
+MarginModel	left	door	Property<double>
+MarginModel	right	door	Property<double>
+MarginModel	top	door	Property<double>
+PathPortModel	addInfo	skip	untyped (any or Object), not observed by the probe
+PathPortModel	alignment	door	Property<FusionDiagramAnnotationAlignment>
+PathPortModel	connectionDirection	door	Property<FusionDiagramPortConnectionDirection>
+PathPortModel	constraints	door	Property<FusionDiagramPortConstraints>
+PathPortModel	displacement	door	LiveObject<PointModel>
+PathPortModel	height	door	Property<double>
+PathPortModel	horizontalAlignment	door	Property<FusionDiagramHorizontalAlignment>
+PathPortModel	id	door	Property<string>
+PathPortModel	inEdges	door	Property<IReadOnlyList<string>>
+PathPortModel	margin	door	LiveObject<MarginModel>
+PathPortModel	offset	door	Property<double>
+PathPortModel	outEdges	door	Property<IReadOnlyList<string>>
+PathPortModel	pathData	door	Property<string>
+PathPortModel	shape	door	Property<FusionDiagramPortShapes>
+PathPortModel	style	door	LiveObject<ShapeStyleModel>
+PathPortModel	tooltip	door	LiveObject<DiagramTooltipModel>
+PathPortModel	verticalAlignment	door	Property<FusionDiagramVerticalAlignment>
+PathPortModel	visibility	door	Property<FusionDiagramPortVisibility>
+PathPortModel	width	door	Property<double>
+DecoratorModel	height	door	Property<double>
+DecoratorModel	pathData	door	Property<string>
+DecoratorModel	pivot	door	LiveObject<PointModel>
+DecoratorModel	shape	door	Property<FusionDiagramDecoratorShapes>
+DecoratorModel	style	door	LiveObject<ShapeStyleModel>
+DecoratorModel	width	door	Property<double>
+PointModel	x	door	Property<double>
+PointModel	y	door	Property<double>
+StrokeStyleModel	fill	door	Property<string>
+StrokeStyleModel	gradient	skip	a union of object %40syncfusion%2Fej2-diagrams:DiagramGradientModel@1, object %40syncfusion%2Fej2-diagrams:GradientModel@1, object %40syncfusion%2Fej2-diagrams:LinearGradientModel@1, object %40syncfusion%2Fej2-diagrams:RadialGradientModel@1
+StrokeStyleModel	opacity	door	Property<double>
+StrokeStyleModel	strokeColor	door	Property<string>
+StrokeStyleModel	strokeDashArray	door	Property<string>
+StrokeStyleModel	strokeWidth	door	Property<double>
+SymbolPaletteInfoModel	description	door	LiveObject<SymbolDescription>
+SymbolPaletteInfoModel	fit	door	Property<bool>
+SymbolPaletteInfoModel	height	door	Property<double>
+SymbolPaletteInfoModel	template	door	LiveObject<DiagramElement>
+SymbolPaletteInfoModel	tooltip	door	Property<string>
+SymbolPaletteInfoModel	width	door	Property<double>
+GroupableView	actualSize	door	LiveObject<Size>
+GroupableView	arrange	door	1 overload
+GroupableView	bounds	door	LiveObject<Rect>
+GroupableView	children	door	LiveObjects<DiagramElement>
+GroupableView	connectionDirection	door	Property<FusionDiagramPortConnectionDirection>
+GroupableView	cornerRadius	door	Property<double>
+GroupableView	corners	door	LiveObject<Corners>
+GroupableView	description	door	Property<string>
+GroupableView	desiredSize	door	LiveObject<Size>
+GroupableView	flip	door	Property<FusionDiagramFlipDirection>
+GroupableView	flipMode	door	Property<FusionDiagramFlipMode>
+GroupableView	hasChildren	door	1 overload
+GroupableView	height	door	Property<double>
+GroupableView	horizontalAlignment	door	Property<FusionDiagramHorizontalAlignment>
+GroupableView	id	door	Property<string>
+GroupableView	isRectElement	door	Property<bool>
+GroupableView	isSvgRender	door	Property<bool>
+GroupableView	margin	door	LiveObject<MarginModel>
+GroupableView	maxHeight	door	Property<double>
+GroupableView	maxWidth	door	Property<double>
+GroupableView	measure	door	2 overloads
+GroupableView	minHeight	door	Property<double>
+GroupableView	minWidth	door	Property<double>
+GroupableView	offsetX	door	Property<double>
+GroupableView	offsetY	door	Property<double>
+GroupableView	padding	door	LiveObject<Thickness>
+GroupableView	parentId	door	Property<string>
+GroupableView	parentTransform	door	Property<double>
+GroupableView	pivot	door	LiveObject<PointModel>
+GroupableView	relativeMode	door	Property<FusionDiagramRelativeMode>
+GroupableView	rotateAngle	door	Property<double>
+GroupableView	shadow	door	LiveObject<ShadowModel>
+GroupableView	shapeType	door	Property<string>
+GroupableView	staticSize	door	Property<bool>
+GroupableView	style	door	LiveObject<ShapeStyleModel>
+GroupableView	transform	door	Property<FusionDiagramTransform>
+GroupableView	verticalAlignment	door	Property<FusionDiagramVerticalAlignment>
+GroupableView	visible	door	Property<bool>
+GroupableView	width	door	Property<double>
+GroupableView	canApplyStyle	skip	@private
+GroupableView	elementActions	skip	@private
+GroupableView	exportScaleOffset	skip	@private
+GroupableView	exportScaleValue	skip	@private
+GroupableView	flipOffset	skip	@private
+GroupableView	float	skip	@private
+GroupableView	getAbsolutePosition	skip	@private
+GroupableView	inversedAlignment	skip	@private
+GroupableView	isCalculateDesiredSize	skip	@private
+GroupableView	isExport	skip	@private
+GroupableView	measureChildren	skip	@private
+GroupableView	outerBounds	skip	@private
+GroupableView	prevRotateAngle	skip	@private
+GroupableView	preventContainer	skip	@private
+GroupableView	setOffsetWithRespectToBounds	skip	@private
+GroupableView	updateBounds	skip	@private
+ShapeAnnotationModel	addInfo	skip	untyped (any or Object), not observed by the probe
+ShapeAnnotationModel	annotationType	door	Property<FusionDiagramAnnotationType>
+ShapeAnnotationModel	constraints	door	Property<FusionDiagramAnnotationConstraints>
+ShapeAnnotationModel	content	door	Property<string>
+ShapeAnnotationModel	dragLimit	door	LiveObject<MarginModel>
+ShapeAnnotationModel	height	door	Property<double>
+ShapeAnnotationModel	horizontalAlignment	door	Property<FusionDiagramHorizontalAlignment>
+ShapeAnnotationModel	hyperlink	door	LiveObject<HyperlinkModel>
+ShapeAnnotationModel	id	door	Property<string>
+ShapeAnnotationModel	margin	door	LiveObject<MarginModel>
+ShapeAnnotationModel	offset	door	LiveObject<PointModel>
+ShapeAnnotationModel	rotateAngle	door	Property<double>
+ShapeAnnotationModel	rotationReference	door	Property<FusionDiagramRotationReference>
+ShapeAnnotationModel	style	door	LiveObject<TextStyleModel>
+ShapeAnnotationModel	template	door	WriteOnly<string>
+ShapeAnnotationModel	template as a function	skip	a template the probe never saw called
+ShapeAnnotationModel	tooltip	door	LiveObject<DiagramTooltipModel>
+ShapeAnnotationModel	type	door	Property<FusionDiagramAnnotationTypes>
+ShapeAnnotationModel	verticalAlignment	door	Property<FusionDiagramVerticalAlignment>
+ShapeAnnotationModel	visibility	door	Property<bool>
+ShapeAnnotationModel	width	door	Property<double>
+IconShapeModel	borderColor	door	Property<string>
+IconShapeModel	borderWidth	door	Property<double>
+IconShapeModel	content	door	Property<string>
+IconShapeModel	cornerRadius	door	Property<double>
+IconShapeModel	fill	door	Property<string>
+IconShapeModel	height	door	Property<double>
+IconShapeModel	horizontalAlignment	door	Property<FusionDiagramHorizontalAlignment>
+IconShapeModel	iconColor	door	Property<string>
+IconShapeModel	margin	door	LiveObject<MarginModel>
+IconShapeModel	offset	door	LiveObject<PointModel>
+IconShapeModel	padding	door	LiveObject<MarginModel>
+IconShapeModel	pathData	door	Property<string>
+IconShapeModel	shape	door	Property<FusionDiagramIconShapes>
+IconShapeModel	verticalAlignment	door	Property<FusionDiagramVerticalAlignment>
+IconShapeModel	width	door	Property<double>
+ColumnDefinition	width	door	Property<double>
+ChildContainerModel	orientation	door	Property<FusionDiagramOrientation>
+ChildContainerModel	type	door	Property<FusionDiagramContainerTypes>
+NodeFixedUserHandleModel	cornerRadius	door	Property<double>
+NodeFixedUserHandleModel	fill	door	Property<string>
+NodeFixedUserHandleModel	handleStrokeColor	door	Property<string>
+NodeFixedUserHandleModel	handleStrokeWidth	door	Property<double>
+NodeFixedUserHandleModel	height	door	Property<double>
+NodeFixedUserHandleModel	iconStrokeColor	door	Property<string>
+NodeFixedUserHandleModel	iconStrokeWidth	door	Property<double>
+NodeFixedUserHandleModel	id	door	Property<string>
+NodeFixedUserHandleModel	margin	door	LiveObject<MarginModel>
+NodeFixedUserHandleModel	offset	door	LiveObject<PointModel>
+NodeFixedUserHandleModel	padding	door	LiveObject<MarginModel>
+NodeFixedUserHandleModel	pathData	door	Property<string>
+NodeFixedUserHandleModel	tooltip	door	LiveObject<DiagramTooltipModel>
+NodeFixedUserHandleModel	visibility	door	Property<bool>
+NodeFixedUserHandleModel	width	door	Property<double>
+LayoutInfo	assistants	door	Property<FusionDiagramOrientation>
+LayoutInfo	children	door	Property<IReadOnlyList<string>>
+LayoutInfo	enableRouting	door	Property<bool>
+LayoutInfo	hasSubTree	door	Property<bool>
+LayoutInfo	level	door	Property<double>
+LayoutInfo	offset	door	Property<double>
+LayoutInfo	orientation	door	Property<FusionDiagramOrientation>
+LayoutInfo	rows	door	Property<double>
+LayoutInfo	type	door	Property<FusionDiagramSubTreeAlignments>
+PointPortModel	addInfo	skip	untyped (any or Object), not observed by the probe
+PointPortModel	connectionDirection	door	Property<FusionDiagramPortConnectionDirection>
+PointPortModel	constraints	door	Property<FusionDiagramPortConstraints>
+PointPortModel	height	door	Property<double>
+PointPortModel	horizontalAlignment	door	Property<FusionDiagramHorizontalAlignment>
+PointPortModel	id	door	Property<string>
+PointPortModel	inEdges	door	Property<IReadOnlyList<string>>
+PointPortModel	margin	door	LiveObject<MarginModel>
+PointPortModel	offset	door	LiveObject<PointModel>
+PointPortModel	outEdges	door	Property<IReadOnlyList<string>>
+PointPortModel	pathData	door	Property<string>
+PointPortModel	shape	door	Property<FusionDiagramPortShapes>
+PointPortModel	style	door	LiveObject<ShapeStyleModel>
+PointPortModel	tooltip	door	LiveObject<DiagramTooltipModel>
+PointPortModel	verticalAlignment	door	Property<FusionDiagramVerticalAlignment>
+PointPortModel	visibility	door	Property<FusionDiagramPortVisibility>
+PointPortModel	width	door	Property<double>
+RowDefinition	height	door	Property<double>
+ShadowModel	angle	door	Property<double>
+ShadowModel	color	door	Property<string>
+ShadowModel	distance	door	Property<double>
+ShadowModel	opacity	door	Property<double>
+IClickEventArgsActualObject	allowNodeOverlap	door	Property<bool>
+IClickEventArgsActualObject	annotations	skip	the probe saw array
+IClickEventArgsActualObject	backgroundColor	door	Property<string>
+IClickEventArgsActualObject	borderColor	door	Property<string>
+IClickEventArgsActualObject	borderWidth	door	Property<double>
+IClickEventArgsActualObject	children	skip	the probe saw null
+IClickEventArgsActualObject	connectionPadding	door	Property<double>
+IClickEventArgsActualObject	connectorSpacing	door	Property<double>
+IClickEventArgsActualObject	constraints	door	Property<double>
+IClickEventArgsActualObject	container	skip	the probe saw null
+IClickEventArgsActualObject	cornerRadius	door	Property<double>
+IClickEventArgsActualObject	expandIcon	door	LiveObject<IClickEventArgsActualObjectExpandIcon>
+IClickEventArgsActualObject	fixedUserHandles	skip	the probe saw array
+IClickEventArgsActualObject	flip	door	Property<double>
+IClickEventArgsActualObject	flipMode	door	Property<string>
+IClickEventArgsActualObject	height	door	Property<double?>
+IClickEventArgsActualObject	hitPadding	door	Property<double>
+IClickEventArgsActualObject	horizontalAlignment	door	Property<string>
+IClickEventArgsActualObject	id	door	Property<string>
+IClickEventArgsActualObject	isExpanded	door	Property<bool>
+IClickEventArgsActualObject	margin	door	LiveObject<IClickEventArgsActualObjectMargin>
+IClickEventArgsActualObject	maxHeight	skip	the probe saw null
+IClickEventArgsActualObject	maxSegmentThumb	skip	the probe saw null
+IClickEventArgsActualObject	maxWidth	skip	the probe saw null
+IClickEventArgsActualObject	minHeight	skip	the probe saw null
+IClickEventArgsActualObject	minWidth	skip	the probe saw null
+IClickEventArgsActualObject	offsetX	door	Property<double>
+IClickEventArgsActualObject	offsetY	door	Property<double>
+IClickEventArgsActualObject	pivot	door	LiveObject<IClickEventArgsActualObjectPivot>
+IClickEventArgsActualObject	ports	skip	the probe saw array
+IClickEventArgsActualObject	rotateAngle	door	Property<double>
+IClickEventArgsActualObject	segments	skip	the probe saw array
+IClickEventArgsActualObject	shape	door	LiveObject<IClickEventArgsActualObjectShape>
+IClickEventArgsActualObject	sourceDecorator	door	LiveObject<IClickEventArgsActualObjectSourceDecorator>
+IClickEventArgsActualObject	sourceID	door	Property<string>
+IClickEventArgsActualObject	sourcePadding	door	Property<double>
+IClickEventArgsActualObject	sourcePoint	door	LiveObject<IClickEventArgsActualObjectSourcePoint>
+IClickEventArgsActualObject	sourcePortID	door	Property<string>
+IClickEventArgsActualObject	style	door	LiveObject<IClickEventArgsActualObjectStyle>
+IClickEventArgsActualObject	targetDecorator	door	LiveObject<IClickEventArgsActualObjectTargetDecorator>
+IClickEventArgsActualObject	targetID	door	Property<string>
+IClickEventArgsActualObject	targetPadding	door	Property<double>
+IClickEventArgsActualObject	targetPoint	door	LiveObject<IClickEventArgsActualObjectTargetPoint>
+IClickEventArgsActualObject	targetPortID	door	Property<string>
+IClickEventArgsActualObject	tooltip	door	LiveObject<IClickEventArgsActualObjectTooltip>
+IClickEventArgsActualObject	type	door	Property<string>
+IClickEventArgsActualObject	verticalAlignment	door	Property<string>
+IClickEventArgsActualObject	visible	door	Property<bool>
+IClickEventArgsActualObject	width	door	Property<double?>
+IClickEventArgsActualObject	wrapper	door	LiveObject<IClickEventArgsActualObjectWrapper>
+IClickEventArgsActualObject	zIndex	door	Property<int>
+IClickEventArgsElement	allowNodeOverlap	door	Property<bool>
+IClickEventArgsElement	annotationTemplate	skip	the probe saw null
+IClickEventArgsElement	annotations	skip	the probe saw array
+IClickEventArgsElement	backgroundColor	door	Property<string>
+IClickEventArgsElement	basicElements	skip	@hidden
+IClickEventArgsElement	borderColor	door	Property<string>
+IClickEventArgsElement	borderWidth	door	Property<double>
+IClickEventArgsElement	children	skip	the probe saw null
+IClickEventArgsElement	collapseIcon	door	LiveObject<IClickEventArgsElementCollapseIcon>
+IClickEventArgsElement	commandManager	door	LiveObject<IClickEventArgsElementCommandManager>
+IClickEventArgsElement	connectionPadding	door	Property<double>
+IClickEventArgsElement	connectorDefaults	skip	the probe saw null
+IClickEventArgsElement	connectorSpacing	door	Property<double>
+IClickEventArgsElement	connectors	skip	the probe saw array
+IClickEventArgsElement	constraints	door	Property<double>
+IClickEventArgsElement	container	skip	the probe saw null
+IClickEventArgsElement	contextMenuSettings	door	LiveObject<IClickEventArgsElementContextMenuSettings>
+IClickEventArgsElement	cornerRadius	door	Property<double>
+IClickEventArgsElement	customCursor	skip	the probe saw array
+IClickEventArgsElement	dataSourceSettings	door	LiveObject<IClickEventArgsElementDataSourceSettings>
+IClickEventArgsElement	diagramSettings	door	LiveObject<IClickEventArgsElementDiagramSettings>
+IClickEventArgsElement	disableConnectors	door	Property<bool>
+IClickEventArgsElement	disableNodes	door	Property<bool>
+IClickEventArgsElement	drawingObject	skip	the probe saw null
+IClickEventArgsElement	enableCollaborativeEditing	door	Property<bool>
+IClickEventArgsElement	enablePersistence	door	Property<bool>
+IClickEventArgsElement	enableRtl	door	Property<bool>
+IClickEventArgsElement	expandIcon	door	LiveObject<IClickEventArgsElementExpandIcon>
+IClickEventArgsElement	fill	door	Property<string>
+IClickEventArgsElement	fixedUserHandleTemplate	skip	the probe saw null
+IClickEventArgsElement	fixedUserHandles	skip	the probe saw array
+IClickEventArgsElement	flip	door	Property<double>
+IClickEventArgsElement	flipMode	door	Property<string>
+IClickEventArgsElement	getConnectorDefaults	skip	the probe saw null
+IClickEventArgsElement	getCustomCursor	skip	the probe saw null
+IClickEventArgsElement	getCustomProperty	skip	the probe saw null
+IClickEventArgsElement	getCustomTool	skip	the probe saw null
+IClickEventArgsElement	getDescription	skip	the probe saw null
+IClickEventArgsElement	getNodeDefaults	skip	the probe saw null
+IClickEventArgsElement	handleStrokeColor	door	Property<string>
+IClickEventArgsElement	handleStrokeWidth	door	Property<double>
+IClickEventArgsElement	height	skip	the probe saw mixed:number|string
+IClickEventArgsElement	historyManager	door	LiveObject<IClickEventArgsElementHistoryManager>
+IClickEventArgsElement	hitPadding	door	Property<double>
+IClickEventArgsElement	horizontalAlignment	door	Property<string>
+IClickEventArgsElement	iconStrokeColor	door	Property<string>
+IClickEventArgsElement	iconStrokeWidth	door	Property<double>
+IClickEventArgsElement	id	door	Property<string>
+IClickEventArgsElement	isExpanded	door	Property<bool>
+IClickEventArgsElement	layers	skip	the probe saw array
+IClickEventArgsElement	layout	door	LiveObject<IClickEventArgsElementLayout>
+IClickEventArgsElement	locale	door	Property<string>
+IClickEventArgsElement	margin	door	LiveObject<IClickEventArgsElementMargin>
+IClickEventArgsElement	maxHeight	skip	the probe saw null
+IClickEventArgsElement	maxSegmentThumb	skip	the probe saw null
+IClickEventArgsElement	maxWidth	skip	the probe saw null
+IClickEventArgsElement	minHeight	skip	the probe saw null
+IClickEventArgsElement	minWidth	skip	the probe saw null
+IClickEventArgsElement	mode	door	Property<string>
+IClickEventArgsElement	model	door	LiveObject<IClickEventArgsElementModel>
+IClickEventArgsElement	name	door	Property<string>
+IClickEventArgsElement	nodeDefaults	skip	the probe saw null
+IClickEventArgsElement	nodeTemplate	skip	the probe saw null
+IClickEventArgsElement	nodes	skip	the probe saw array
+IClickEventArgsElement	offset	skip	the probe saw mixed:number|object
+IClickEventArgsElement	offsetX	door	Property<double>
+IClickEventArgsElement	offsetY	door	Property<double>
+IClickEventArgsElement	padding	door	LiveObject<IClickEventArgsElementPadding>
+IClickEventArgsElement	pageSettings	door	LiveObject<IClickEventArgsElementPageSettings>
+IClickEventArgsElement	pathColor	door	Property<string>
+IClickEventArgsElement	pathData	door	Property<string>
+IClickEventArgsElement	pivot	door	LiveObject<IClickEventArgsElementPivot>
+IClickEventArgsElement	ports	skip	the probe saw array
+IClickEventArgsElement	rotateAngle	door	Property<double>
+IClickEventArgsElement	rulerSettings	door	LiveObject<IClickEventArgsElementRulerSettings>
+IClickEventArgsElement	scrollSettings	door	LiveObject<IClickEventArgsElementScrollSettings>
+IClickEventArgsElement	segments	skip	the probe saw array
+IClickEventArgsElement	selectedItems	door	LiveObject<IClickEventArgsElementSelectedItems>
+IClickEventArgsElement	serializationSettings	door	LiveObject<IClickEventArgsElementSerializationSettings>
+IClickEventArgsElement	setNodeTemplate	skip	the probe saw null
+IClickEventArgsElement	shape	door	LiveObject<IClickEventArgsElementShape>
+IClickEventArgsElement	side	door	Property<string>
+IClickEventArgsElement	size	door	Property<double>
+IClickEventArgsElement	snapSettings	door	LiveObject<IClickEventArgsElementSnapSettings>
+IClickEventArgsElement	sourceDecorator	door	LiveObject<IClickEventArgsElementSourceDecorator>
+IClickEventArgsElement	sourceID	door	Property<string>
+IClickEventArgsElement	sourcePadding	door	Property<double>
+IClickEventArgsElement	sourcePoint	door	LiveObject<IClickEventArgsElementSourcePoint>
+IClickEventArgsElement	sourcePortID	door	Property<string>
+IClickEventArgsElement	style	door	LiveObject<IClickEventArgsElementStyle>
+IClickEventArgsElement	targetDecorator	door	LiveObject<IClickEventArgsElementTargetDecorator>
+IClickEventArgsElement	targetID	door	Property<string>
+IClickEventArgsElement	targetPadding	door	Property<double>
+IClickEventArgsElement	targetPoint	door	LiveObject<IClickEventArgsElementTargetPoint>
+IClickEventArgsElement	targetPortID	door	Property<string>
+IClickEventArgsElement	tool	door	Property<double>
+IClickEventArgsElement	tooltip	door	LiveObject<IClickEventArgsElementTooltip>
+IClickEventArgsElement	type	door	Property<string>
+IClickEventArgsElement	userHandleTemplate	skip	the probe saw null
+IClickEventArgsElement	verticalAlignment	door	Property<string>
+IClickEventArgsElement	visibility	door	Property<bool>
+IClickEventArgsElement	visible	door	Property<bool>
+IClickEventArgsElement	width	skip	the probe saw mixed:number|string
+IClickEventArgsElement	wrapper	door	LiveObject<IClickEventArgsElementWrapper>
+IClickEventArgsElement	zIndex	door	Property<int>
+ICollectionChangeEventArgsElement	annotations	skip	the probe saw array
+ICollectionChangeEventArgsElement	backgroundColor	door	Property<string>
+ICollectionChangeEventArgsElement	borderColor	door	Property<string>
+ICollectionChangeEventArgsElement	borderWidth	door	Property<double>
+ICollectionChangeEventArgsElement	children	skip	the probe saw null
+ICollectionChangeEventArgsElement	connectorSpacing	door	Property<double>
+ICollectionChangeEventArgsElement	constraints	door	Property<double>
+ICollectionChangeEventArgsElement	container	skip	the probe saw null
+ICollectionChangeEventArgsElement	cornerRadius	door	Property<double>
+ICollectionChangeEventArgsElement	expandIcon	door	LiveObject<ICollectionChangeEventArgsElementExpandIcon>
+ICollectionChangeEventArgsElement	fixedUserHandles	skip	the probe saw array
+ICollectionChangeEventArgsElement	flip	door	Property<double>
+ICollectionChangeEventArgsElement	flipMode	door	Property<string>
+ICollectionChangeEventArgsElement	height	door	Property<double>
+ICollectionChangeEventArgsElement	hitPadding	door	Property<double>
+ICollectionChangeEventArgsElement	horizontalAlignment	door	Property<string>
+ICollectionChangeEventArgsElement	id	door	Property<string>
+ICollectionChangeEventArgsElement	inEdges	skip	no public declaration on its EJ2 class
+ICollectionChangeEventArgsElement	isExpanded	door	Property<bool>
+ICollectionChangeEventArgsElement	isLane	skip	no public declaration on its EJ2 class
+ICollectionChangeEventArgsElement	isPhase	skip	no public declaration on its EJ2 class
+ICollectionChangeEventArgsElement	margin	door	LiveObject<ICollectionChangeEventArgsElementMargin>
+ICollectionChangeEventArgsElement	maxHeight	skip	the probe saw null
+ICollectionChangeEventArgsElement	maxWidth	skip	the probe saw null
+ICollectionChangeEventArgsElement	minHeight	skip	the probe saw null
+ICollectionChangeEventArgsElement	minWidth	skip	the probe saw null
+ICollectionChangeEventArgsElement	nodeId	skip	no public declaration on its EJ2 class
+ICollectionChangeEventArgsElement	offsetX	door	Property<double>
+ICollectionChangeEventArgsElement	offsetY	door	Property<double>
+ICollectionChangeEventArgsElement	outEdges	skip	no public declaration on its EJ2 class
+ICollectionChangeEventArgsElement	parentId	skip	no public declaration on its EJ2 class
+ICollectionChangeEventArgsElement	pivot	door	LiveObject<ICollectionChangeEventArgsElementPivot>
+ICollectionChangeEventArgsElement	ports	skip	the probe saw array
+ICollectionChangeEventArgsElement	processId	skip	no public declaration on its EJ2 class
+ICollectionChangeEventArgsElement	rotateAngle	door	Property<double>
+ICollectionChangeEventArgsElement	segments	skip	the probe saw array
+ICollectionChangeEventArgsElement	shape	door	LiveObject<ICollectionChangeEventArgsElementShape>
+ICollectionChangeEventArgsElement	sourceDecorator	door	LiveObject<ICollectionChangeEventArgsElementSourceDecorator>
+ICollectionChangeEventArgsElement	sourceID	door	Property<string>
+ICollectionChangeEventArgsElement	sourcePadding	door	Property<double>
+ICollectionChangeEventArgsElement	sourcePoint	door	LiveObject<ICollectionChangeEventArgsElementSourcePoint>
+ICollectionChangeEventArgsElement	sourcePortID	door	Property<string>
+ICollectionChangeEventArgsElement	style	door	LiveObject<ICollectionChangeEventArgsElementStyle>
+ICollectionChangeEventArgsElement	targetDecorator	door	LiveObject<ICollectionChangeEventArgsElementTargetDecorator>
+ICollectionChangeEventArgsElement	targetID	door	Property<string>
+ICollectionChangeEventArgsElement	targetPadding	door	Property<double>
+ICollectionChangeEventArgsElement	targetPoint	door	LiveObject<ICollectionChangeEventArgsElementTargetPoint>
+ICollectionChangeEventArgsElement	targetPortID	door	Property<string>
+ICollectionChangeEventArgsElement	tooltip	door	LiveObject<ICollectionChangeEventArgsElementTooltip>
+ICollectionChangeEventArgsElement	type	door	Property<string>
+ICollectionChangeEventArgsElement	umlIndex	skip	no public declaration on its EJ2 class
+ICollectionChangeEventArgsElement	version	skip	no public declaration on its EJ2 class
+ICollectionChangeEventArgsElement	verticalAlignment	door	Property<string>
+ICollectionChangeEventArgsElement	visible	door	Property<bool>
+ICollectionChangeEventArgsElement	width	door	Property<double>
+ICollectionChangeEventArgsElement	wrapper	door	LiveObject<ICollectionChangeEventArgsElementWrapper>
+ICollectionChangeEventArgsElement	zIndex	door	Property<int>
+KeyGestureModel	key	skip	a union of value FusionDiagramKeys, other Keys.F1, other Keys.F10, other Keys.F11, other Keys.F12, other Keys.F2, other Keys.F3, other Keys.F4, other Keys.F5, other Keys.F6, other Keys.F7, other Keys.F8, other Keys.F9, other Keys.None, other Keys.Number0, other Keys.Number1, other Keys.Number2, other Keys.Number3, other Keys.Number4, other Keys.Number5, other Keys.Number6, other Keys.Number7, other Keys.Number8, other Keys.Number9
+KeyGestureModel	keyModifiers	door	Property<FusionDiagramKeyModifiers>
+CommandModel	canExecute	door	WriteOnly<string>
+CommandModel	canExecute as a function	skip	a template the probe never saw called
+CommandModel	execute	door	WriteOnly<string>
+CommandModel	execute as a function	skip	a template the probe never saw called
+CommandModel	gesture	door	LiveObject<KeyGestureModel>
+CommandModel	name	door	Property<string>
+CommandModel	parameter	door	Property<string>
+IConnectionChangeEventArgsNewValue	nodeId	door	Property<string>
+IConnectionChangeEventArgsNewValue	portId	door	Property<string?>
+IConnectionChangeEventArgsOldValue	nodeId	door	Property<string>
+IConnectionChangeEventArgsOldValue	portId	door	Property<string?>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+MenuItemModel	htmlAttributes	skip	untyped (any or Object), not observed by the probe
+MenuItemModel	iconCss	door	Property<string?>
+MenuItemModel	id	door	Property<string>
+MenuItemModel	items	door	LiveObjects<MenuItemModel>
+MenuItemModel	separator	door	Property<bool>
+MenuItemModel	text	door	Property<string>
+MenuItemModel	url	door	Property<string>
+ContextMenuItemModel	htmlAttributes	skip	untyped (any or Object), not observed by the probe
+ContextMenuItemModel	iconCss	door	Property<string?>
+ContextMenuItemModel	id	door	Property<string>
+ContextMenuItemModel	items	door	LiveObjects<MenuItemModel>
+ContextMenuItemModel	separator	door	Property<bool>
+ContextMenuItemModel	target	door	Property<string>
+ContextMenuItemModel	text	door	Property<string>
+ContextMenuItemModel	url	door	Property<string>
+ConnectionDataSourceModel	crudAction	door	LiveObject<CrudActionModel>
+ConnectionDataSourceModel	dataManager	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+ConnectionDataSourceModel	id	door	Property<string>
+ConnectionDataSourceModel	sourceID	door	Property<string>
+ConnectionDataSourceModel	sourcePointX	door	Property<double?>
+ConnectionDataSourceModel	sourcePointY	door	Property<double?>
+ConnectionDataSourceModel	targetID	door	Property<string>
+ConnectionDataSourceModel	targetPointX	door	Property<double?>
+ConnectionDataSourceModel	targetPointY	door	Property<double?>
+CrudActionModel	create	door	Property<string>
+CrudActionModel	customFields	skip	untyped (any or Object), not observed by the probe
+CrudActionModel	destroy	door	Property<string>
+CrudActionModel	read	door	Property<string>
+CrudActionModel	update	door	Property<string>
+DataMappingItemsModel	field	door	Property<string>
+DataMappingItemsModel	property	door	Property<string>
+IDoubleClickEventArgsSource	annotations	skip	the probe saw array
+IDoubleClickEventArgsSource	backgroundColor	door	Property<string>
+IDoubleClickEventArgsSource	borderColor	door	Property<string>
+IDoubleClickEventArgsSource	borderWidth	door	Property<double>
+IDoubleClickEventArgsSource	children	skip	the probe saw null
+IDoubleClickEventArgsSource	constraints	door	Property<double>
+IDoubleClickEventArgsSource	container	skip	the probe saw null
+IDoubleClickEventArgsSource	expandIcon	door	LiveObject<IDoubleClickEventArgsSourceExpandIcon>
+IDoubleClickEventArgsSource	fixedUserHandles	skip	the probe saw array
+IDoubleClickEventArgsSource	flip	door	Property<double>
+IDoubleClickEventArgsSource	flipMode	door	Property<string>
+IDoubleClickEventArgsSource	height	door	Property<double>
+IDoubleClickEventArgsSource	horizontalAlignment	door	Property<string>
+IDoubleClickEventArgsSource	id	door	Property<string>
+IDoubleClickEventArgsSource	isExpanded	door	Property<bool>
+IDoubleClickEventArgsSource	margin	door	LiveObject<IDoubleClickEventArgsSourceMargin>
+IDoubleClickEventArgsSource	maxHeight	skip	the probe saw null
+IDoubleClickEventArgsSource	maxWidth	skip	the probe saw null
+IDoubleClickEventArgsSource	minHeight	skip	the probe saw null
+IDoubleClickEventArgsSource	minWidth	skip	the probe saw null
+IDoubleClickEventArgsSource	offsetX	door	Property<double>
+IDoubleClickEventArgsSource	offsetY	door	Property<double>
+IDoubleClickEventArgsSource	pivot	door	LiveObject<IDoubleClickEventArgsSourcePivot>
+IDoubleClickEventArgsSource	ports	skip	the probe saw array
+IDoubleClickEventArgsSource	rotateAngle	door	Property<double>
+IDoubleClickEventArgsSource	shape	door	LiveObject<IDoubleClickEventArgsSourceShape>
+IDoubleClickEventArgsSource	style	door	LiveObject<IDoubleClickEventArgsSourceStyle>
+IDoubleClickEventArgsSource	tooltip	door	LiveObject<IDoubleClickEventArgsSourceTooltip>
+IDoubleClickEventArgsSource	verticalAlignment	door	Property<string>
+IDoubleClickEventArgsSource	visible	door	Property<bool>
+IDoubleClickEventArgsSource	width	door	Property<double>
+IDoubleClickEventArgsSource	wrapper	door	LiveObject<IDoubleClickEventArgsSourceWrapper>
+IDoubleClickEventArgsSource	zIndex	door	Property<int>
+UserHandleModel	backgroundColor	door	Property<string>
+UserHandleModel	borderColor	door	Property<string>
+UserHandleModel	borderWidth	door	Property<double>
+UserHandleModel	content	door	Property<string>
+UserHandleModel	disableConnectors	door	Property<bool>
+UserHandleModel	disableNodes	door	Property<bool>
+UserHandleModel	displacement	door	Property<double>
+UserHandleModel	horizontalAlignment	door	Property<FusionDiagramHorizontalAlignment>
+UserHandleModel	margin	door	LiveObject<MarginModel>
+UserHandleModel	name	door	Property<string>
+UserHandleModel	offset	door	Property<double>
+UserHandleModel	pathColor	door	Property<string>
+UserHandleModel	pathData	door	Property<string>
+UserHandleModel	side	door	Property<FusionDiagramBridgeDirection>
+UserHandleModel	size	door	Property<double>
+UserHandleModel	source	door	Property<string>
+UserHandleModel	tooltip	door	LiveObject<DiagramTooltipModel>
+UserHandleModel	verticalAlignment	door	Property<FusionDiagramVerticalAlignment>
+UserHandleModel	visible	door	Property<bool>
+UserHandleModel	template	skip	@private
+DropInfo	draggable	door	LiveObject<HTMLElement>
+DropInfo	draggedElement	door	LiveObject<HTMLElement>
+DropInfo	helper	door	LiveObject<HTMLElement>
+IElementDrawEventArgsSource	annotations	skip	the probe saw array
+IElementDrawEventArgsSource	backgroundColor	door	Property<string>
+IElementDrawEventArgsSource	borderColor	door	Property<string>
+IElementDrawEventArgsSource	borderWidth	door	Property<double>
+IElementDrawEventArgsSource	children	skip	the probe saw null
+IElementDrawEventArgsSource	constraints	door	Property<double>
+IElementDrawEventArgsSource	container	skip	the probe saw null
+IElementDrawEventArgsSource	expandIcon	door	LiveObject<IElementDrawEventArgsSourceExpandIcon>
+IElementDrawEventArgsSource	fixedUserHandles	skip	the probe saw array
+IElementDrawEventArgsSource	flip	door	Property<double>
+IElementDrawEventArgsSource	flipMode	door	Property<string>
+IElementDrawEventArgsSource	height	door	Property<double>
+IElementDrawEventArgsSource	horizontalAlignment	door	Property<string>
+IElementDrawEventArgsSource	id	door	Property<string>
+IElementDrawEventArgsSource	isExpanded	door	Property<bool>
+IElementDrawEventArgsSource	margin	door	LiveObject<IElementDrawEventArgsSourceMargin>
+IElementDrawEventArgsSource	maxHeight	skip	the probe saw null
+IElementDrawEventArgsSource	maxWidth	skip	the probe saw null
+IElementDrawEventArgsSource	minHeight	skip	the probe saw null
+IElementDrawEventArgsSource	minWidth	skip	the probe saw null
+IElementDrawEventArgsSource	offsetX	door	Property<double>
+IElementDrawEventArgsSource	offsetY	door	Property<double>
+IElementDrawEventArgsSource	pivot	door	LiveObject<IElementDrawEventArgsSourcePivot>
+IElementDrawEventArgsSource	ports	skip	the probe saw array
+IElementDrawEventArgsSource	rotateAngle	door	Property<double>
+IElementDrawEventArgsSource	shape	door	LiveObject<IElementDrawEventArgsSourceShape>
+IElementDrawEventArgsSource	style	door	LiveObject<IElementDrawEventArgsSourceStyle>
+IElementDrawEventArgsSource	verticalAlignment	door	Property<string>
+IElementDrawEventArgsSource	visible	door	Property<bool>
+IElementDrawEventArgsSource	width	door	Property<double>
+IElementDrawEventArgsSource	wrapper	door	LiveObject<IElementDrawEventArgsSourceWrapper>
+IElementDrawEventArgsSource	zIndex	door	Property<int>
+FixedUserHandleClickEventArgsElement	annotations	skip	the probe saw array
+FixedUserHandleClickEventArgsElement	backgroundColor	door	Property<string>
+FixedUserHandleClickEventArgsElement	borderColor	door	Property<string>
+FixedUserHandleClickEventArgsElement	borderWidth	door	Property<double>
+FixedUserHandleClickEventArgsElement	children	skip	the probe saw null
+FixedUserHandleClickEventArgsElement	constraints	door	Property<double>
+FixedUserHandleClickEventArgsElement	container	skip	the probe saw null
+FixedUserHandleClickEventArgsElement	expandIcon	door	LiveObject<FixedUserHandleClickEventArgsElementExpandIcon>
+FixedUserHandleClickEventArgsElement	fixedUserHandles	skip	the probe saw array
+FixedUserHandleClickEventArgsElement	flip	door	Property<double>
+FixedUserHandleClickEventArgsElement	flipMode	door	Property<string>
+FixedUserHandleClickEventArgsElement	height	door	Property<double>
+FixedUserHandleClickEventArgsElement	horizontalAlignment	door	Property<string>
+FixedUserHandleClickEventArgsElement	id	door	Property<string>
+FixedUserHandleClickEventArgsElement	isExpanded	door	Property<bool>
+FixedUserHandleClickEventArgsElement	margin	door	LiveObject<FixedUserHandleClickEventArgsElementMargin>
+FixedUserHandleClickEventArgsElement	maxHeight	skip	the probe saw null
+FixedUserHandleClickEventArgsElement	maxWidth	skip	the probe saw null
+FixedUserHandleClickEventArgsElement	minHeight	skip	the probe saw null
+FixedUserHandleClickEventArgsElement	minWidth	skip	the probe saw null
+FixedUserHandleClickEventArgsElement	offsetX	door	Property<double>
+FixedUserHandleClickEventArgsElement	offsetY	door	Property<double>
+FixedUserHandleClickEventArgsElement	pivot	door	LiveObject<FixedUserHandleClickEventArgsElementPivot>
+FixedUserHandleClickEventArgsElement	ports	skip	the probe saw array
+FixedUserHandleClickEventArgsElement	rotateAngle	door	Property<double>
+FixedUserHandleClickEventArgsElement	shape	door	LiveObject<FixedUserHandleClickEventArgsElementShape>
+FixedUserHandleClickEventArgsElement	style	door	LiveObject<FixedUserHandleClickEventArgsElementStyle>
+FixedUserHandleClickEventArgsElement	tooltip	door	LiveObject<FixedUserHandleClickEventArgsElementTooltip>
+FixedUserHandleClickEventArgsElement	verticalAlignment	door	Property<string>
+FixedUserHandleClickEventArgsElement	visible	door	Property<bool>
+FixedUserHandleClickEventArgsElement	width	door	Property<double>
+FixedUserHandleClickEventArgsElement	wrapper	door	LiveObject<FixedUserHandleClickEventArgsElementWrapper>
+FixedUserHandleClickEventArgsElement	zIndex	door	Property<int>
+FixedUserHandleClickEventArgsFixedUserHandle	cornerRadius	door	Property<double>
+FixedUserHandleClickEventArgsFixedUserHandle	fill	door	Property<string>
+FixedUserHandleClickEventArgsFixedUserHandle	handleStrokeColor	door	Property<string>
+FixedUserHandleClickEventArgsFixedUserHandle	handleStrokeWidth	door	Property<double>
+FixedUserHandleClickEventArgsFixedUserHandle	height	door	Property<double>
+FixedUserHandleClickEventArgsFixedUserHandle	iconStrokeColor	door	Property<string>
+FixedUserHandleClickEventArgsFixedUserHandle	iconStrokeWidth	door	Property<double>
+FixedUserHandleClickEventArgsFixedUserHandle	id	door	Property<string>
+FixedUserHandleClickEventArgsFixedUserHandle	margin	door	LiveObject<FixedUserHandleClickEventArgsFixedUserHandleMargin>
+FixedUserHandleClickEventArgsFixedUserHandle	offset	door	LiveObject<FixedUserHandleClickEventArgsFixedUserHandleOffset>
+FixedUserHandleClickEventArgsFixedUserHandle	padding	door	LiveObject<FixedUserHandleClickEventArgsFixedUserHandlePadding>
+FixedUserHandleClickEventArgsFixedUserHandle	pathData	door	Property<string>
+FixedUserHandleClickEventArgsFixedUserHandle	tooltip	door	LiveObject<FixedUserHandleClickEventArgsFixedUserHandleTooltip>
+FixedUserHandleClickEventArgsFixedUserHandle	visibility	door	Property<bool>
+FixedUserHandleClickEventArgsFixedUserHandle	width	door	Property<double>
+FixedUserHandleTemplateArgsOffset	version	skip	the probe saw null
+FixedUserHandleTemplateArgsOffset	x	door	Property<double>
+FixedUserHandleTemplateArgsOffset	y	door	Property<double>
+HistoryEntry	blazorHistoryEntryType	door	Property<FusionDiagramHistoryEntryType>
+HistoryEntry	cancel	door	Property<bool>
+HistoryEntry	category	door	Property<FusionDiagramEntryCategory>
+HistoryEntry	changeType	door	Property<FusionDiagramEntryChangeType>
+HistoryEntry	childTable	skip	untyped (any or Object), not observed by the probe
+HistoryEntry	historyAction	door	Property<string>
+HistoryEntry	isLastPhase	door	Property<bool>
+HistoryEntry	isUndo	door	Property<bool>
+HistoryEntry	next	door	LiveObject<HistoryEntry>
+HistoryEntry	objectId	door	Property<string>
+HistoryEntry	previous	door	LiveObject<HistoryEntry>
+HistoryEntry	previousPhase	door	LiveObject<PhaseModel>
+HistoryEntry	redoObject	skip	a union of object %40syncfusion%2Fej2-diagrams:ConnectorModel@1, object %40syncfusion%2Fej2-diagrams:DiagramModel@1, object %40syncfusion%2Fej2-diagrams:NodeModel@1, object %40syncfusion%2Fej2-diagrams:SelectorModel@1
+HistoryEntry	type	door	Property<FusionDiagramEntryType>
+HistoryEntry	undoObject	skip	a union of object %40syncfusion%2Fej2-diagrams:ConnectorModel@1, object %40syncfusion%2Fej2-diagrams:DiagramModel@1, object %40syncfusion%2Fej2-diagrams:NodeModel@1, object %40syncfusion%2Fej2-diagrams:PathAnnotation@1, object %40syncfusion%2Fej2-diagrams:PointPortModel@1, object %40syncfusion%2Fej2-diagrams:SelectorModel@1, object %40syncfusion%2Fej2-diagrams:ShapeAnnotation@1
+HistoryChangeEventObject	connector	door	LiveObject<ConnectorModel>
+HistoryChangeEventObject	diagram	door	LiveObject<DiagramModel>
+HistoryChangeEventObject	node	door	LiveObject<Node>
+HistoryChangeEventObject	object	skip	untyped (any or Object), not observed by the probe
+HistoryChangeEventObject	pathAnnotation	door	LiveObject<PathAnnotation>
+HistoryChangeEventObject	pointPortModel	door	LiveObject<PointPortModel>
+HistoryChangeEventObject	selector	door	LiveObject<SelectorModel>
+HistoryChangeEventObject	shapeAnnotation	door	LiveObject<ShapeAnnotation>
+IKeyEventArgsLabel	annotationType	door	Property<string>
+IKeyEventArgsLabel	constraints	door	Property<double>
+IKeyEventArgsLabel	content	door	Property<string>
+IKeyEventArgsLabel	height	skip	the probe saw null
+IKeyEventArgsLabel	horizontalAlignment	door	Property<string>
+IKeyEventArgsLabel	hyperlink	door	LiveObject<IKeyEventArgsLabelHyperlink>
+IKeyEventArgsLabel	id	door	Property<string>
+IKeyEventArgsLabel	margin	door	LiveObject<IKeyEventArgsLabelMargin>
+IKeyEventArgsLabel	offset	door	LiveObject<IKeyEventArgsLabelOffset>
+IKeyEventArgsLabel	rotateAngle	door	Property<double>
+IKeyEventArgsLabel	rotationReference	door	Property<string>
+IKeyEventArgsLabel	style	door	LiveObject<IKeyEventArgsLabelStyle>
+IKeyEventArgsLabel	template	skip	the probe saw null
+IKeyEventArgsLabel	tooltip	door	LiveObject<IKeyEventArgsLabelTooltip>
+IKeyEventArgsLabel	verticalAlignment	door	Property<string>
+IKeyEventArgsLabel	visibility	door	Property<bool>
+IKeyEventArgsLabel	width	skip	the probe saw null
+ElementOffset	offsetX	door	Property<double>
+ElementOffset	offsetY	door	Property<double>
+FlowchartLayoutSettingsModel	noBranchDirection	door	Property<FusionDiagramBranchDirection>
+FlowchartLayoutSettingsModel	noBranchValues	door	Property<IReadOnlyList<string>>
+FlowchartLayoutSettingsModel	yesBranchDirection	door	Property<FusionDiagramBranchDirection>
+FlowchartLayoutSettingsModel	yesBranchValues	door	Property<IReadOnlyList<string>>
+TreeInfo	assistants	door	Property<IReadOnlyList<string>>
+TreeInfo	canEnableSubTree	door	Property<bool>
+TreeInfo	children	door	Property<IReadOnlyList<string>>
+TreeInfo	enableRouting	door	Property<bool>
+TreeInfo	getAssistantDetails	door	LiveObject<AssistantsDetails>
+TreeInfo	hasSubTree	door	Property<bool>
+TreeInfo	isRootInverse	door	Property<bool>
+TreeInfo	level	door	Property<double>
+TreeInfo	offset	door	Property<double>
+TreeInfo	orientation	door	Property<FusionDiagramOrientation>
+TreeInfo	rows	door	Property<double>
+TreeInfo	type	door	Property<FusionDiagramSubTreeAlignments>
+UmlSequenceFragmentModel	conditions	door	LiveObjects<UmlSequenceFragmentConditionModel>
+UmlSequenceFragmentModel	id	door	WriteOnly<double>
+UmlSequenceFragmentModel	id	door	WriteOnly<string>
+UmlSequenceFragmentModel	type	door	Property<FusionDiagramUmlSequenceFragmentType>
+UmlSequenceMessageModel	content	door	Property<string>
+UmlSequenceMessageModel	fromParticipantID	door	WriteOnly<double>
+UmlSequenceMessageModel	fromParticipantID	door	WriteOnly<string>
+UmlSequenceMessageModel	id	door	WriteOnly<double>
+UmlSequenceMessageModel	id	door	WriteOnly<string>
+UmlSequenceMessageModel	toParticipantID	door	WriteOnly<double>
+UmlSequenceMessageModel	toParticipantID	door	WriteOnly<string>
+UmlSequenceMessageModel	type	door	Property<FusionDiagramUmlSequenceMessageType>
+UmlSequenceParticipantModel	activationBoxes	door	LiveObjects<UmlSequenceActivationBoxModel>
+UmlSequenceParticipantModel	content	door	Property<string>
+UmlSequenceParticipantModel	id	door	WriteOnly<double>
+UmlSequenceParticipantModel	id	door	WriteOnly<string>
+UmlSequenceParticipantModel	isActor	door	Property<bool>
+UmlSequenceParticipantModel	showDestructionMarker	door	Property<bool>
+IMouseEventArgsActualObject	allowNodeOverlap	door	Property<bool>
+IMouseEventArgsActualObject	annotations	skip	the probe saw array
+IMouseEventArgsActualObject	backgroundColor	door	Property<string>
+IMouseEventArgsActualObject	borderColor	door	Property<string>
+IMouseEventArgsActualObject	borderWidth	door	Property<double>
+IMouseEventArgsActualObject	children	skip	the probe saw null
+IMouseEventArgsActualObject	connectionPadding	door	Property<double>
+IMouseEventArgsActualObject	connectorSpacing	door	Property<double>
+IMouseEventArgsActualObject	constraints	door	Property<double>
+IMouseEventArgsActualObject	container	skip	the probe saw null
+IMouseEventArgsActualObject	cornerRadius	door	Property<double>
+IMouseEventArgsActualObject	expandIcon	door	LiveObject<IMouseEventArgsActualObjectExpandIcon>
+IMouseEventArgsActualObject	fixedUserHandles	skip	the probe saw array
+IMouseEventArgsActualObject	flip	door	Property<double>
+IMouseEventArgsActualObject	flipMode	door	Property<string>
+IMouseEventArgsActualObject	height	door	Property<double?>
+IMouseEventArgsActualObject	hitPadding	door	Property<double>
+IMouseEventArgsActualObject	horizontalAlignment	door	Property<string>
+IMouseEventArgsActualObject	id	door	Property<string>
+IMouseEventArgsActualObject	isExpanded	door	Property<bool>
+IMouseEventArgsActualObject	margin	door	LiveObject<IMouseEventArgsActualObjectMargin>
+IMouseEventArgsActualObject	maxHeight	skip	the probe saw null
+IMouseEventArgsActualObject	maxSegmentThumb	skip	the probe saw null
+IMouseEventArgsActualObject	maxWidth	skip	the probe saw null
+IMouseEventArgsActualObject	minHeight	skip	the probe saw null
+IMouseEventArgsActualObject	minWidth	skip	the probe saw null
+IMouseEventArgsActualObject	offsetX	door	Property<double>
+IMouseEventArgsActualObject	offsetY	door	Property<double>
+IMouseEventArgsActualObject	pivot	door	LiveObject<IMouseEventArgsActualObjectPivot>
+IMouseEventArgsActualObject	ports	skip	the probe saw array
+IMouseEventArgsActualObject	rotateAngle	door	Property<double>
+IMouseEventArgsActualObject	segments	skip	the probe saw array
+IMouseEventArgsActualObject	shape	door	LiveObject<IMouseEventArgsActualObjectShape>
+IMouseEventArgsActualObject	sourceDecorator	door	LiveObject<IMouseEventArgsActualObjectSourceDecorator>
+IMouseEventArgsActualObject	sourceID	door	Property<string>
+IMouseEventArgsActualObject	sourcePadding	door	Property<double>
+IMouseEventArgsActualObject	sourcePoint	door	LiveObject<IMouseEventArgsActualObjectSourcePoint>
+IMouseEventArgsActualObject	sourcePortID	door	Property<string>
+IMouseEventArgsActualObject	style	door	LiveObject<IMouseEventArgsActualObjectStyle>
+IMouseEventArgsActualObject	targetDecorator	door	LiveObject<IMouseEventArgsActualObjectTargetDecorator>
+IMouseEventArgsActualObject	targetID	door	Property<string>
+IMouseEventArgsActualObject	targetPadding	door	Property<double>
+IMouseEventArgsActualObject	targetPoint	door	LiveObject<IMouseEventArgsActualObjectTargetPoint>
+IMouseEventArgsActualObject	targetPortID	door	Property<string>
+IMouseEventArgsActualObject	tooltip	door	LiveObject<IMouseEventArgsActualObjectTooltip>
+IMouseEventArgsActualObject	type	door	Property<string>
+IMouseEventArgsActualObject	verticalAlignment	door	Property<string>
+IMouseEventArgsActualObject	visible	door	Property<bool>
+IMouseEventArgsActualObject	width	door	Property<double?>
+IMouseEventArgsActualObject	wrapper	door	LiveObject<IMouseEventArgsActualObjectWrapper>
+IMouseEventArgsActualObject	zIndex	door	Property<int>
+IMouseEventArgsElement	allowNodeOverlap	door	Property<bool>
+IMouseEventArgsElement	annotations	skip	the probe saw array
+IMouseEventArgsElement	backgroundColor	door	Property<string>
+IMouseEventArgsElement	borderColor	door	Property<string>
+IMouseEventArgsElement	borderWidth	door	Property<double>
+IMouseEventArgsElement	children	skip	the probe saw null
+IMouseEventArgsElement	connectionPadding	door	Property<double>
+IMouseEventArgsElement	connectorSpacing	door	Property<double>
+IMouseEventArgsElement	constraints	door	Property<double>
+IMouseEventArgsElement	container	skip	the probe saw null
+IMouseEventArgsElement	cornerRadius	door	Property<double>
+IMouseEventArgsElement	expandIcon	door	LiveObject<IMouseEventArgsElementExpandIcon>
+IMouseEventArgsElement	fixedUserHandles	skip	the probe saw array
+IMouseEventArgsElement	flip	door	Property<double>
+IMouseEventArgsElement	flipMode	door	Property<string>
+IMouseEventArgsElement	height	door	Property<double>
+IMouseEventArgsElement	hitPadding	door	Property<double>
+IMouseEventArgsElement	horizontalAlignment	door	Property<string>
+IMouseEventArgsElement	id	door	Property<string>
+IMouseEventArgsElement	isExpanded	door	Property<bool>
+IMouseEventArgsElement	margin	door	LiveObject<IMouseEventArgsElementMargin>
+IMouseEventArgsElement	maxHeight	skip	the probe saw null
+IMouseEventArgsElement	maxSegmentThumb	skip	the probe saw null
+IMouseEventArgsElement	maxWidth	skip	the probe saw null
+IMouseEventArgsElement	minHeight	skip	the probe saw null
+IMouseEventArgsElement	minWidth	skip	the probe saw null
+IMouseEventArgsElement	offsetX	door	Property<double>
+IMouseEventArgsElement	offsetY	door	Property<double>
+IMouseEventArgsElement	pivot	door	LiveObject<IMouseEventArgsElementPivot>
+IMouseEventArgsElement	ports	skip	the probe saw array
+IMouseEventArgsElement	rotateAngle	door	Property<double>
+IMouseEventArgsElement	segments	skip	the probe saw array
+IMouseEventArgsElement	shape	door	LiveObject<IMouseEventArgsElementShape>
+IMouseEventArgsElement	sourceDecorator	door	LiveObject<IMouseEventArgsElementSourceDecorator>
+IMouseEventArgsElement	sourceID	door	Property<string>
+IMouseEventArgsElement	sourcePadding	door	Property<double>
+IMouseEventArgsElement	sourcePoint	door	LiveObject<IMouseEventArgsElementSourcePoint>
+IMouseEventArgsElement	sourcePortID	door	Property<string>
+IMouseEventArgsElement	style	door	LiveObject<IMouseEventArgsElementStyle>
+IMouseEventArgsElement	targetDecorator	door	LiveObject<IMouseEventArgsElementTargetDecorator>
+IMouseEventArgsElement	targetID	door	Property<string>
+IMouseEventArgsElement	targetPadding	door	Property<double>
+IMouseEventArgsElement	targetPoint	door	LiveObject<IMouseEventArgsElementTargetPoint>
+IMouseEventArgsElement	targetPortID	door	Property<string>
+IMouseEventArgsElement	tooltip	door	LiveObject<IMouseEventArgsElementTooltip>
+IMouseEventArgsElement	type	door	Property<string>
+IMouseEventArgsElement	verticalAlignment	door	Property<string>
+IMouseEventArgsElement	visible	door	Property<bool>
+IMouseEventArgsElement	width	door	Property<double>
+IMouseEventArgsElement	wrapper	door	LiveObject<IMouseEventArgsElementWrapper>
+IMouseEventArgsElement	zIndex	door	Property<int>
+WheelEvent	altKey	door	ReadOnly<bool>
+WheelEvent	button	door	ReadOnly<double>
+WheelEvent	clientX	door	ReadOnly<double>
+WheelEvent	clientY	door	ReadOnly<double>
+WheelEvent	ctrlKey	door	ReadOnly<bool>
+WheelEvent	isTrusted	door	ReadOnly<bool>
+WheelEvent	metaKey	door	ReadOnly<bool>
+WheelEvent	pageX	door	ReadOnly<double>
+WheelEvent	pageY	door	ReadOnly<double>
+WheelEvent	preventDefault	door	1 overload
+WheelEvent	shiftKey	door	ReadOnly<bool>
+WheelEvent	stopPropagation	door	1 overload
+WheelEvent	type	door	ReadOnly<string>
+NodeTemplateArgsMargin	version	skip	the probe saw null
+NodeTemplateArgsPivot	version	skip	the probe saw null
+NodeTemplateArgsPivot	x	door	Property<double>
+NodeTemplateArgsPivot	y	door	Property<double>
+NodeTemplateArgsShape	content	door	Property<string>
+NodeTemplateArgsShape	hasHeader	skip	the probe saw null
+NodeTemplateArgsShape	type	door	Property<string>
+NodeTemplateArgsShape	version	skip	the probe saw null
+NodeTemplateArgsWrapper	actualSize	door	LiveObject<NodeTemplateArgsWrapperActualSize>
+NodeTemplateArgsWrapper	offsetX	door	Property<double>
+NodeTemplateArgsWrapper	offsetY	door	Property<double>
+FixedUserHandleModel	cornerRadius	door	Property<double>
+FixedUserHandleModel	fill	door	Property<string>
+FixedUserHandleModel	handleStrokeColor	door	Property<string>
+FixedUserHandleModel	handleStrokeWidth	door	Property<double>
+FixedUserHandleModel	height	door	Property<double>
+FixedUserHandleModel	iconStrokeColor	door	Property<string>
+FixedUserHandleModel	iconStrokeWidth	door	Property<double>
+FixedUserHandleModel	id	door	Property<string>
+FixedUserHandleModel	padding	door	LiveObject<MarginModel>
+FixedUserHandleModel	pathData	door	Property<string>
+FixedUserHandleModel	tooltip	door	LiveObject<DiagramTooltipModel>
+FixedUserHandleModel	visibility	door	Property<bool>
+FixedUserHandleModel	width	door	Property<double>
+Size	height	door	Property<double>
+Size	width	door	Property<double>
+Size	clone	skip	@private
+Size	isEmpty	skip	@private
+BackgroundModel	align	door	Property<FusionDiagramImageAlignment>
+BackgroundModel	color	door	Property<string>
+BackgroundModel	scale	door	Property<FusionDiagramScale>
+BackgroundModel	source	door	Property<string>
+FitOptionsModel	canFit	door	Property<bool>
+FitOptionsModel	canZoomIn	door	Property<bool>
+FitOptionsModel	customBounds	door	LiveObject<Rect>
+FitOptionsModel	margin	door	LiveObject<MarginModel>
+FitOptionsModel	mode	door	Property<FusionDiagramFitModes>
+FitOptionsModel	region	door	Property<FusionDiagramDiagramRegions>
+IPropertyChangeEventArgsElement	addInfo	skip	the probe saw null
+IPropertyChangeEventArgsElement	allowNodeOverlap	door	Property<bool>
+IPropertyChangeEventArgsElement	annotationTemplate	skip	the probe saw null
+IPropertyChangeEventArgsElement	annotations	skip	the probe saw array
+IPropertyChangeEventArgsElement	backgroundColor	door	Property<string>
+IPropertyChangeEventArgsElement	basicElements	skip	@hidden
+IPropertyChangeEventArgsElement	borderColor	door	Property<string>
+IPropertyChangeEventArgsElement	borderWidth	door	Property<double>
+IPropertyChangeEventArgsElement	bridgeDirection	door	Property<string>
+IPropertyChangeEventArgsElement	children	skip	the probe saw null
+IPropertyChangeEventArgsElement	collapseIcon	door	LiveObject<IPropertyChangeEventArgsElementCollapseIcon>
+IPropertyChangeEventArgsElement	commandManager	door	LiveObject<IPropertyChangeEventArgsElementCommandManager>
+IPropertyChangeEventArgsElement	connectionPadding	door	Property<double>
+IPropertyChangeEventArgsElement	connectorDefaults	skip	the probe saw null
+IPropertyChangeEventArgsElement	connectorSpacing	door	Property<double>
+IPropertyChangeEventArgsElement	connectors	skip	the probe saw array
+IPropertyChangeEventArgsElement	constraints	door	Property<double>
+IPropertyChangeEventArgsElement	container	skip	the probe saw null
+IPropertyChangeEventArgsElement	contextMenuSettings	door	LiveObject<IPropertyChangeEventArgsElementContextMenuSettings>
+IPropertyChangeEventArgsElement	cornerRadius	door	Property<double>
+IPropertyChangeEventArgsElement	customCursor	skip	the probe saw array
+IPropertyChangeEventArgsElement	data	skip	the probe saw null
+IPropertyChangeEventArgsElement	dataSourceSettings	door	LiveObject<IPropertyChangeEventArgsElementDataSourceSettings>
+IPropertyChangeEventArgsElement	diagramSettings	door	LiveObject<IPropertyChangeEventArgsElementDiagramSettings>
+IPropertyChangeEventArgsElement	drawingObject	door	LiveObject<IPropertyChangeEventArgsElementDrawingObject>
+IPropertyChangeEventArgsElement	enableCollaborativeEditing	door	Property<bool?>
+IPropertyChangeEventArgsElement	enablePersistence	door	Property<bool>
+IPropertyChangeEventArgsElement	enableRtl	door	Property<bool>
+IPropertyChangeEventArgsElement	excludeFromLayout	door	Property<bool>
+IPropertyChangeEventArgsElement	expandIcon	door	LiveObject<IPropertyChangeEventArgsElementExpandIcon>
+IPropertyChangeEventArgsElement	fixedUserHandleTemplate	skip	the probe saw null
+IPropertyChangeEventArgsElement	fixedUserHandles	skip	the probe saw array
+IPropertyChangeEventArgsElement	flip	door	Property<double>
+IPropertyChangeEventArgsElement	flipMode	door	Property<string>
+IPropertyChangeEventArgsElement	getConnectorDefaults	skip	the probe saw null
+IPropertyChangeEventArgsElement	getCustomCursor	skip	the probe saw null
+IPropertyChangeEventArgsElement	getCustomProperty	skip	the probe saw null
+IPropertyChangeEventArgsElement	getCustomTool	skip	the probe saw null
+IPropertyChangeEventArgsElement	getDescription	skip	the probe saw null
+IPropertyChangeEventArgsElement	getNodeDefaults	skip	the probe saw null
+IPropertyChangeEventArgsElement	height	skip	the probe saw mixed:number|string
+IPropertyChangeEventArgsElement	historyManager	door	LiveObject<IPropertyChangeEventArgsElementHistoryManager>
+IPropertyChangeEventArgsElement	hitPadding	door	Property<double>
+IPropertyChangeEventArgsElement	horizontalAlignment	door	Property<string>
+IPropertyChangeEventArgsElement	id	door	Property<string>
+IPropertyChangeEventArgsElement	isExpanded	door	Property<bool>
+IPropertyChangeEventArgsElement	layers	skip	the probe saw array
+IPropertyChangeEventArgsElement	layout	door	LiveObject<IPropertyChangeEventArgsElementLayout>
+IPropertyChangeEventArgsElement	locale	door	Property<string>
+IPropertyChangeEventArgsElement	margin	door	LiveObject<IPropertyChangeEventArgsElementMargin>
+IPropertyChangeEventArgsElement	maxHeight	skip	the probe saw null
+IPropertyChangeEventArgsElement	maxSegmentThumb	skip	the probe saw null
+IPropertyChangeEventArgsElement	maxWidth	skip	the probe saw null
+IPropertyChangeEventArgsElement	minHeight	skip	the probe saw null
+IPropertyChangeEventArgsElement	minWidth	skip	the probe saw null
+IPropertyChangeEventArgsElement	mode	door	Property<string>
+IPropertyChangeEventArgsElement	model	door	LiveObject<IPropertyChangeEventArgsElementModel>
+IPropertyChangeEventArgsElement	nodeDefaults	skip	the probe saw null
+IPropertyChangeEventArgsElement	nodeTemplate	skip	the probe saw null
+IPropertyChangeEventArgsElement	nodes	skip	the probe saw array
+IPropertyChangeEventArgsElement	offsetX	door	Property<double>
+IPropertyChangeEventArgsElement	offsetY	door	Property<double>
+IPropertyChangeEventArgsElement	pageSettings	door	LiveObject<IPropertyChangeEventArgsElementPageSettings>
+IPropertyChangeEventArgsElement	pivot	door	LiveObject<IPropertyChangeEventArgsElementPivot>
+IPropertyChangeEventArgsElement	ports	skip	the probe saw array
+IPropertyChangeEventArgsElement	rotateAngle	door	Property<double>
+IPropertyChangeEventArgsElement	rulerSettings	door	LiveObject<IPropertyChangeEventArgsElementRulerSettings>
+IPropertyChangeEventArgsElement	scrollSettings	door	LiveObject<IPropertyChangeEventArgsElementScrollSettings>
+IPropertyChangeEventArgsElement	segmentThumbShape	door	Property<string>
+IPropertyChangeEventArgsElement	segmentThumbSize	door	Property<double>
+IPropertyChangeEventArgsElement	segments	skip	the probe saw array
+IPropertyChangeEventArgsElement	selectedItems	door	LiveObject<IPropertyChangeEventArgsElementSelectedItems>
+IPropertyChangeEventArgsElement	serializationSettings	door	LiveObject<IPropertyChangeEventArgsElementSerializationSettings>
+IPropertyChangeEventArgsElement	setNodeTemplate	skip	the probe saw null
+IPropertyChangeEventArgsElement	shape	door	LiveObject<IPropertyChangeEventArgsElementShape>
+IPropertyChangeEventArgsElement	snapSettings	door	LiveObject<IPropertyChangeEventArgsElementSnapSettings>
+IPropertyChangeEventArgsElement	sourceDecorator	door	LiveObject<IPropertyChangeEventArgsElementSourceDecorator>
+IPropertyChangeEventArgsElement	sourceID	door	Property<string>
+IPropertyChangeEventArgsElement	sourcePadding	door	Property<double>
+IPropertyChangeEventArgsElement	sourcePoint	door	LiveObject<IPropertyChangeEventArgsElementSourcePoint>
+IPropertyChangeEventArgsElement	sourcePortID	door	Property<string>
+IPropertyChangeEventArgsElement	style	door	LiveObject<IPropertyChangeEventArgsElementStyle>
+IPropertyChangeEventArgsElement	targetDecorator	door	LiveObject<IPropertyChangeEventArgsElementTargetDecorator>
+IPropertyChangeEventArgsElement	targetID	door	Property<string>
+IPropertyChangeEventArgsElement	targetPadding	door	Property<double>
+IPropertyChangeEventArgsElement	targetPoint	door	LiveObject<IPropertyChangeEventArgsElementTargetPoint>
+IPropertyChangeEventArgsElement	targetPortID	door	Property<string>
+IPropertyChangeEventArgsElement	tool	door	Property<double>
+IPropertyChangeEventArgsElement	tooltip	door	LiveObject<IPropertyChangeEventArgsElementTooltip>
+IPropertyChangeEventArgsElement	type	door	Property<string>
+IPropertyChangeEventArgsElement	updateSelection	skip	the probe saw null
+IPropertyChangeEventArgsElement	userHandleTemplate	skip	the probe saw null
+IPropertyChangeEventArgsElement	verticalAlignment	door	Property<string>
+IPropertyChangeEventArgsElement	visible	door	Property<bool>
+IPropertyChangeEventArgsElement	width	skip	the probe saw mixed:number|string
+IPropertyChangeEventArgsElement	wrapper	door	LiveObject<IPropertyChangeEventArgsElementWrapper>
+IPropertyChangeEventArgsElement	zIndex	door	Property<int>
+IPropertyChangeEventArgsNewValue	annotations	door	LiveObject<IPropertyChangeEventArgsNewValueAnnotations>
+IPropertyChangeEventArgsNewValue	enableCollaborativeEditing	skip	the probe saw null
+IPropertyChangeEventArgsNewValue	height	door	Property<double>
+IPropertyChangeEventArgsNewValue	isExpanded	door	Property<bool>
+IPropertyChangeEventArgsNewValue	margin	door	LiveObject<IPropertyChangeEventArgsNewValueMargin>
+IPropertyChangeEventArgsNewValue	offsetX	door	Property<double>
+IPropertyChangeEventArgsNewValue	offsetY	door	Property<double>
+IPropertyChangeEventArgsNewValue	rotateAngle	door	Property<double>
+IPropertyChangeEventArgsNewValue	scrollSettings	door	LiveObject<IPropertyChangeEventArgsNewValueScrollSettings>
+IPropertyChangeEventArgsNewValue	segments	skip	the probe saw array
+IPropertyChangeEventArgsNewValue	selectedItems	door	LiveObject<IPropertyChangeEventArgsNewValueSelectedItems>
+IPropertyChangeEventArgsNewValue	snapSettings	door	LiveObject<IPropertyChangeEventArgsNewValueSnapSettings>
+IPropertyChangeEventArgsNewValue	sourceID	door	Property<string>
+IPropertyChangeEventArgsNewValue	sourcePoint	door	LiveObject<IPropertyChangeEventArgsNewValueSourcePoint>
+IPropertyChangeEventArgsNewValue	sourcePortID	door	Property<string>
+IPropertyChangeEventArgsNewValue	style	door	LiveObject<IPropertyChangeEventArgsNewValueStyle>
+IPropertyChangeEventArgsNewValue	targetID	door	Property<string>
+IPropertyChangeEventArgsNewValue	targetPoint	door	LiveObject<IPropertyChangeEventArgsNewValueTargetPoint>
+IPropertyChangeEventArgsNewValue	targetPortID	door	Property<string>
+IPropertyChangeEventArgsNewValue	visible	door	Property<bool>
+IPropertyChangeEventArgsNewValue	width	door	Property<double>
+IPropertyChangeEventArgsNewValue	zIndex	door	Property<int>
+IPropertyChangeEventArgsOldValue	annotations	door	LiveObject<IPropertyChangeEventArgsOldValueAnnotations>
+IPropertyChangeEventArgsOldValue	enableCollaborativeEditing	door	Property<bool>
+IPropertyChangeEventArgsOldValue	height	door	Property<double>
+IPropertyChangeEventArgsOldValue	isExpanded	door	Property<bool>
+IPropertyChangeEventArgsOldValue	margin	door	LiveObject<IPropertyChangeEventArgsOldValueMargin>
+IPropertyChangeEventArgsOldValue	offsetX	door	Property<double>
+IPropertyChangeEventArgsOldValue	offsetY	door	Property<double>
+IPropertyChangeEventArgsOldValue	rotateAngle	door	Property<double>
+IPropertyChangeEventArgsOldValue	scrollSettings	door	LiveObject<IPropertyChangeEventArgsOldValueScrollSettings>
+IPropertyChangeEventArgsOldValue	segments	skip	the probe saw array
+IPropertyChangeEventArgsOldValue	selectedItems	door	LiveObject<IPropertyChangeEventArgsOldValueSelectedItems>
+IPropertyChangeEventArgsOldValue	snapSettings	door	LiveObject<IPropertyChangeEventArgsOldValueSnapSettings>
+IPropertyChangeEventArgsOldValue	style	door	LiveObject<IPropertyChangeEventArgsOldValueStyle>
+IPropertyChangeEventArgsOldValue	targetID	door	Property<string>
+IPropertyChangeEventArgsOldValue	targetPoint	door	LiveObject<IPropertyChangeEventArgsOldValueTargetPoint>
+IPropertyChangeEventArgsOldValue	targetPortID	door	Property<string>
+IPropertyChangeEventArgsOldValue	version	skip	the probe saw null
+IPropertyChangeEventArgsOldValue	visible	door	Property<bool>
+IPropertyChangeEventArgsOldValue	width	door	Property<double>
+IPropertyChangeEventArgsOldValue	zIndex	door	Property<int>
+DiagramRulerModel	arrangeTick	door	WriteOnly<string>
+DiagramRulerModel	arrangeTick as a function	skip	a template the probe never saw called
+DiagramRulerModel	interval	door	Property<double>
+DiagramRulerModel	markerColor	door	Property<string>
+DiagramRulerModel	orientation	door	Property<FusionDiagramOrientation>
+DiagramRulerModel	segmentWidth	door	Property<double>
+DiagramRulerModel	thickness	door	Property<double>
+DiagramRulerModel	tickAlignment	door	Property<FusionDiagramTickAlignment>
+ScrollValues	CurrentZoom	door	Property<double>
+ScrollValues	HorizontalOffset	door	Property<double>
+ScrollValues	VerticalOffset	door	Property<double>
+ScrollValues	ViewportHeight	door	Property<double>
+ScrollValues	ViewportWidth	door	Property<double>
+IScrollChangeEventArgsSource	annotationTemplate	skip	the probe saw null
+IScrollChangeEventArgsSource	backgroundColor	door	Property<string>
+IScrollChangeEventArgsSource	basicElements	skip	@hidden
+IScrollChangeEventArgsSource	bridgeDirection	door	Property<string>
+IScrollChangeEventArgsSource	commandManager	door	LiveObject<IScrollChangeEventArgsSourceCommandManager>
+IScrollChangeEventArgsSource	connectorDefaults	skip	the probe saw null
+IScrollChangeEventArgsSource	connectors	skip	the probe saw array
+IScrollChangeEventArgsSource	constraints	door	Property<double>
+IScrollChangeEventArgsSource	contextMenuSettings	door	LiveObject<IScrollChangeEventArgsSourceContextMenuSettings>
+IScrollChangeEventArgsSource	customCursor	skip	the probe saw array
+IScrollChangeEventArgsSource	dataSourceSettings	door	LiveObject<IScrollChangeEventArgsSourceDataSourceSettings>
+IScrollChangeEventArgsSource	diagramSettings	door	LiveObject<IScrollChangeEventArgsSourceDiagramSettings>
+IScrollChangeEventArgsSource	drawingObject	skip	the probe saw null
+IScrollChangeEventArgsSource	enableCollaborativeEditing	door	Property<bool?>
+IScrollChangeEventArgsSource	enablePersistence	door	Property<bool>
+IScrollChangeEventArgsSource	enableRtl	door	Property<bool>
+IScrollChangeEventArgsSource	fixedUserHandleTemplate	skip	the probe saw null
+IScrollChangeEventArgsSource	getConnectorDefaults	skip	the probe saw null
+IScrollChangeEventArgsSource	getCustomCursor	skip	the probe saw null
+IScrollChangeEventArgsSource	getCustomProperty	skip	the probe saw null
+IScrollChangeEventArgsSource	getCustomTool	skip	the probe saw null
+IScrollChangeEventArgsSource	getDescription	skip	the probe saw null
+IScrollChangeEventArgsSource	getNodeDefaults	skip	the probe saw null
+IScrollChangeEventArgsSource	height	door	Property<string>
+IScrollChangeEventArgsSource	historyManager	door	LiveObject<IScrollChangeEventArgsSourceHistoryManager>
+IScrollChangeEventArgsSource	layers	skip	the probe saw array
+IScrollChangeEventArgsSource	layout	door	LiveObject<IScrollChangeEventArgsSourceLayout>
+IScrollChangeEventArgsSource	locale	door	Property<string>
+IScrollChangeEventArgsSource	mode	door	Property<string>
+IScrollChangeEventArgsSource	model	door	LiveObject<IScrollChangeEventArgsSourceModel>
+IScrollChangeEventArgsSource	nodeDefaults	skip	the probe saw null
+IScrollChangeEventArgsSource	nodeTemplate	skip	the probe saw null
+IScrollChangeEventArgsSource	nodes	skip	the probe saw array
+IScrollChangeEventArgsSource	pageSettings	door	LiveObject<IScrollChangeEventArgsSourcePageSettings>
+IScrollChangeEventArgsSource	rulerSettings	door	LiveObject<IScrollChangeEventArgsSourceRulerSettings>
+IScrollChangeEventArgsSource	scrollSettings	door	LiveObject<IScrollChangeEventArgsSourceScrollSettings>
+IScrollChangeEventArgsSource	selectedItems	door	LiveObject<IScrollChangeEventArgsSourceSelectedItems>
+IScrollChangeEventArgsSource	serializationSettings	door	LiveObject<IScrollChangeEventArgsSourceSerializationSettings>
+IScrollChangeEventArgsSource	setNodeTemplate	skip	the probe saw null
+IScrollChangeEventArgsSource	snapSettings	door	LiveObject<IScrollChangeEventArgsSourceSnapSettings>
+IScrollChangeEventArgsSource	tool	door	Property<double>
+IScrollChangeEventArgsSource	tooltip	door	LiveObject<IScrollChangeEventArgsSourceTooltip>
+IScrollChangeEventArgsSource	userHandleTemplate	skip	the probe saw null
+IScrollChangeEventArgsSource	width	door	Property<string>
+ISegmentChangeEventArgsNewValue	allowDrag	door	Property<bool>
+ISegmentChangeEventArgsNewValue	direction	door	Property<string>
+ISegmentChangeEventArgsNewValue	length	door	Property<int>
+ISegmentChangeEventArgsNewValue	type	door	Property<string>
+ISegmentChangeEventArgsNewValue	version	skip	the probe saw null
+ISegmentChangeEventArgsOldValue	allowDrag	door	Property<bool>
+ISegmentChangeEventArgsOldValue	direction	door	Property<string>
+ISegmentChangeEventArgsOldValue	length	door	Property<int>
+ISegmentChangeEventArgsOldValue	type	door	Property<string>
+ISegmentChangeEventArgsOldValue	version	skip	the probe saw null
+ISegmentChangeEventArgsSegment	allowDrag	door	Property<bool>
+ISegmentChangeEventArgsSegment	direction	door	Property<string>
+ISegmentChangeEventArgsSegment	length	door	Property<int>
+ISegmentChangeEventArgsSegment	type	door	Property<string>
+GridlinesModel	dotIntervals	door	Property<IReadOnlyList<double>>
+GridlinesModel	lineColor	door	Property<string>
+GridlinesModel	lineDashArray	door	Property<string>
+GridlinesModel	lineIntervals	door	Property<IReadOnlyList<double>>
+GridlinesModel	snapIntervals	door	Property<IReadOnlyList<double>>
+ITextEditEventArgsAnnotation	annotationType	door	Property<string>
+ITextEditEventArgsAnnotation	constraints	door	Property<double>
+ITextEditEventArgsAnnotation	content	door	Property<string>
+ITextEditEventArgsAnnotation	height	skip	the probe saw null
+ITextEditEventArgsAnnotation	horizontalAlignment	door	Property<string>
+ITextEditEventArgsAnnotation	hyperlink	door	LiveObject<ITextEditEventArgsAnnotationHyperlink>
+ITextEditEventArgsAnnotation	id	door	Property<string>
+ITextEditEventArgsAnnotation	margin	door	LiveObject<ITextEditEventArgsAnnotationMargin>
+ITextEditEventArgsAnnotation	offset	door	LiveObject<ITextEditEventArgsAnnotationOffset>
+ITextEditEventArgsAnnotation	rotateAngle	door	Property<double>
+ITextEditEventArgsAnnotation	rotationReference	door	Property<string>
+ITextEditEventArgsAnnotation	style	door	LiveObject<ITextEditEventArgsAnnotationStyle>
+ITextEditEventArgsAnnotation	template	skip	the probe saw null
+ITextEditEventArgsAnnotation	tooltip	door	LiveObject<ITextEditEventArgsAnnotationTooltip>
+ITextEditEventArgsAnnotation	verticalAlignment	door	Property<string>
+ITextEditEventArgsAnnotation	visibility	door	Property<bool>
+ITextEditEventArgsAnnotation	width	skip	the probe saw null
+ITextEditEventArgsElement	annotations	skip	the probe saw array
+ITextEditEventArgsElement	backgroundColor	door	Property<string>
+ITextEditEventArgsElement	borderColor	door	Property<string>
+ITextEditEventArgsElement	borderWidth	door	Property<double>
+ITextEditEventArgsElement	children	skip	the probe saw null
+ITextEditEventArgsElement	constraints	door	Property<double>
+ITextEditEventArgsElement	container	skip	the probe saw null
+ITextEditEventArgsElement	expandIcon	door	LiveObject<ITextEditEventArgsElementExpandIcon>
+ITextEditEventArgsElement	fixedUserHandles	skip	the probe saw array
+ITextEditEventArgsElement	flip	door	Property<double>
+ITextEditEventArgsElement	flipMode	door	Property<string>
+ITextEditEventArgsElement	height	door	Property<double>
+ITextEditEventArgsElement	horizontalAlignment	door	Property<string>
+ITextEditEventArgsElement	id	door	Property<string>
+ITextEditEventArgsElement	isExpanded	door	Property<bool>
+ITextEditEventArgsElement	margin	door	LiveObject<ITextEditEventArgsElementMargin>
+ITextEditEventArgsElement	maxHeight	skip	the probe saw null
+ITextEditEventArgsElement	maxWidth	skip	the probe saw null
+ITextEditEventArgsElement	minHeight	skip	the probe saw null
+ITextEditEventArgsElement	minWidth	skip	the probe saw null
+ITextEditEventArgsElement	offsetX	door	Property<double>
+ITextEditEventArgsElement	offsetY	door	Property<double>
+ITextEditEventArgsElement	pivot	door	LiveObject<ITextEditEventArgsElementPivot>
+ITextEditEventArgsElement	ports	skip	the probe saw array
+ITextEditEventArgsElement	rotateAngle	door	Property<double>
+ITextEditEventArgsElement	shape	door	LiveObject<ITextEditEventArgsElementShape>
+ITextEditEventArgsElement	style	door	LiveObject<ITextEditEventArgsElementStyle>
+ITextEditEventArgsElement	tooltip	door	LiveObject<ITextEditEventArgsElementTooltip>
+ITextEditEventArgsElement	verticalAlignment	door	Property<string>
+ITextEditEventArgsElement	visible	door	Property<bool>
+ITextEditEventArgsElement	width	door	Property<double>
+ITextEditEventArgsElement	wrapper	door	LiveObject<ITextEditEventArgsElementWrapper>
+ITextEditEventArgsElement	zIndex	door	Property<int>
+AnimationModel	close	door	LiveObject<TooltipAnimationSettings>
+AnimationModel	open	door	LiveObject<TooltipAnimationSettings>
+UserHandleTemplateArgsMargin	left	door	Property<double>
+UserHandleTemplateArgsMargin	version	skip	the probe saw null
+HyperlinkModel	color	door	Property<string>
+HyperlinkModel	content	door	Property<string>
+HyperlinkModel	hyperlinkOpenState	door	Property<FusionDiagramLinkTarget>
+HyperlinkModel	link	door	Property<string>
+HyperlinkModel	textDecoration	door	Property<FusionDiagramTextDecoration>
+TextStyleModel	bold	door	Property<bool>
+TextStyleModel	color	door	Property<string>
+TextStyleModel	fill	door	Property<string>
+TextStyleModel	fontFamily	door	Property<string>
+TextStyleModel	fontSize	door	Property<double>
+TextStyleModel	gradient	skip	a union of object %40syncfusion%2Fej2-diagrams:DiagramGradientModel@1, object %40syncfusion%2Fej2-diagrams:GradientModel@1, object %40syncfusion%2Fej2-diagrams:LinearGradientModel@1, object %40syncfusion%2Fej2-diagrams:RadialGradientModel@1
+TextStyleModel	italic	door	Property<bool>
+TextStyleModel	opacity	door	Property<double>
+TextStyleModel	strokeColor	door	Property<string>
+TextStyleModel	strokeDashArray	door	Property<string>
+TextStyleModel	strokeWidth	door	Property<double>
+TextStyleModel	textAlign	door	Property<FusionDiagramTextAlign>
+TextStyleModel	textDecoration	door	Property<FusionDiagramTextDecoration>
+TextStyleModel	textOverflow	door	Property<FusionDiagramTextOverflow>
+TextStyleModel	textWrapping	door	Property<FusionDiagramTextWrap>
+TextStyleModel	whiteSpace	door	Property<FusionDiagramWhiteSpace>
+ShapeStyleModel	fill	door	Property<string>
+ShapeStyleModel	gradient	skip	a union of object %40syncfusion%2Fej2-diagrams:DiagramGradientModel@1, object %40syncfusion%2Fej2-diagrams:GradientModel@1, object %40syncfusion%2Fej2-diagrams:LinearGradientModel@1, object %40syncfusion%2Fej2-diagrams:RadialGradientModel@1
+ShapeStyleModel	opacity	door	Property<double>
+ShapeStyleModel	strokeColor	door	Property<string>
+ShapeStyleModel	strokeDashArray	door	Property<string>
+ShapeStyleModel	strokeWidth	door	Property<double>
+SymbolDescription	bold	door	Property<bool>
+SymbolDescription	color	door	Property<string>
+SymbolDescription	fill	door	Property<string>
+SymbolDescription	fontFamily	door	Property<string>
+SymbolDescription	fontSize	door	Property<double>
+SymbolDescription	italic	door	Property<bool>
+SymbolDescription	margin	door	LiveObject<MarginModel>
+SymbolDescription	overflow	door	Property<FusionDiagramTextOverflow>
+SymbolDescription	text	door	Property<string>
+SymbolDescription	textDecoration	door	Property<FusionDiagramTextDecoration>
+SymbolDescription	wrap	door	Property<FusionDiagramTextWrap>
+DiagramElement	actualSize	door	LiveObject<Size>
+DiagramElement	bounds	door	LiveObject<Rect>
+DiagramElement	connectionDirection	door	Property<FusionDiagramPortConnectionDirection>
+DiagramElement	cornerRadius	door	Property<double>
+DiagramElement	corners	door	LiveObject<Corners>
+DiagramElement	description	door	Property<string>
+DiagramElement	desiredSize	door	LiveObject<Size>
+DiagramElement	flip	door	Property<FusionDiagramFlipDirection>
+DiagramElement	flipMode	door	Property<FusionDiagramFlipMode>
+DiagramElement	height	door	Property<double>
+DiagramElement	horizontalAlignment	door	Property<FusionDiagramHorizontalAlignment>
+DiagramElement	id	door	Property<string>
+DiagramElement	isRectElement	door	Property<bool>
+DiagramElement	isSvgRender	door	Property<bool>
+DiagramElement	margin	door	LiveObject<MarginModel>
+DiagramElement	maxHeight	door	Property<double>
+DiagramElement	maxWidth	door	Property<double>
+DiagramElement	minHeight	door	Property<double>
+DiagramElement	minWidth	door	Property<double>
+DiagramElement	offsetX	door	Property<double>
+DiagramElement	offsetY	door	Property<double>
+DiagramElement	parentId	door	Property<string>
+DiagramElement	parentTransform	door	Property<double>
+DiagramElement	pivot	door	LiveObject<PointModel>
+DiagramElement	relativeMode	door	Property<FusionDiagramRelativeMode>
+DiagramElement	rotateAngle	door	Property<double>
+DiagramElement	shadow	door	LiveObject<ShadowModel>
+DiagramElement	shapeType	door	Property<string>
+DiagramElement	staticSize	door	Property<bool>
+DiagramElement	style	door	LiveObject<ShapeStyleModel>
+DiagramElement	transform	door	Property<FusionDiagramTransform>
+DiagramElement	verticalAlignment	door	Property<FusionDiagramVerticalAlignment>
+DiagramElement	visible	door	Property<bool>
+DiagramElement	width	door	Property<double>
+DiagramElement	arrange	skip	@private
+DiagramElement	canApplyStyle	skip	@private
+DiagramElement	elementActions	skip	@private
+DiagramElement	exportScaleOffset	skip	@private
+DiagramElement	exportScaleValue	skip	@private
+DiagramElement	flipOffset	skip	@private
+DiagramElement	float	skip	@private
+DiagramElement	getAbsolutePosition	skip	@private
+DiagramElement	inversedAlignment	skip	@private
+DiagramElement	isCalculateDesiredSize	skip	@private
+DiagramElement	isExport	skip	@private
+DiagramElement	measure	skip	@private
+DiagramElement	outerBounds	skip	@private
+DiagramElement	preventContainer	skip	@private
+DiagramElement	setOffsetWithRespectToBounds	skip	@private
+DiagramElement	updateBounds	skip	@private
+Corners	bottom	door	Property<double>
+Corners	bottomCenter	door	LiveObject<PointModel>
+Corners	bottomLeft	door	LiveObject<PointModel>
+Corners	bottomRight	door	LiveObject<PointModel>
+Corners	center	door	LiveObject<PointModel>
+Corners	height	door	Property<double>
+Corners	left	door	Property<double>
+Corners	middleLeft	door	LiveObject<PointModel>
+Corners	middleRight	door	LiveObject<PointModel>
+Corners	right	door	Property<double>
+Corners	top	door	Property<double>
+Corners	topCenter	door	LiveObject<PointModel>
+Corners	topLeft	door	LiveObject<PointModel>
+Corners	topRight	door	LiveObject<PointModel>
+Corners	width	door	Property<double>
+Thickness	bottom	door	Property<double>
+Thickness	left	door	Property<double>
+Thickness	right	door	Property<double>
+Thickness	top	door	Property<double>
+PhaseModel	addInfo	skip	untyped (any or Object), not observed by the probe
+PhaseModel	header	door	LiveObject<HeaderModel>
+PhaseModel	id	door	Property<string>
+PhaseModel	offset	door	Property<double>
+PhaseModel	style	door	LiveObject<ShapeStyleModel>
+PhaseModel	initialOffset	skip	@private
+PathAnnotation	addInfo	skip	untyped (any or Object), not observed by the probe
+PathAnnotation	alignment	door	Property<FusionDiagramAnnotationAlignment>
+PathAnnotation	annotationType	door	Property<FusionDiagramAnnotationType>
+PathAnnotation	constraints	door	Property<FusionDiagramAnnotationConstraints>
+PathAnnotation	content	door	Property<string>
+PathAnnotation	displacement	door	LiveObject<PointModel>
+PathAnnotation	dragLimit	door	LiveObject<MarginModel>
+PathAnnotation	height	door	Property<double>
+PathAnnotation	horizontalAlignment	door	Property<FusionDiagramHorizontalAlignment>
+PathAnnotation	hyperlink	door	LiveObject<HyperlinkModel>
+PathAnnotation	id	door	Property<string>
+PathAnnotation	margin	door	LiveObject<MarginModel>
+PathAnnotation	offset	door	Property<double>
+PathAnnotation	rotateAngle	door	Property<double>
+PathAnnotation	rotationReference	door	Property<FusionDiagramRotationReference>
+PathAnnotation	segmentAngle	door	Property<bool>
+PathAnnotation	style	door	LiveObject<TextStyleModel>
+PathAnnotation	template	door	WriteOnly<string>
+PathAnnotation	template as a function	skip	a template the probe never saw called
+PathAnnotation	tooltip	door	LiveObject<DiagramTooltipModel>
+PathAnnotation	type	door	Property<FusionDiagramAnnotationTypes>
+PathAnnotation	verticalAlignment	door	Property<FusionDiagramVerticalAlignment>
+PathAnnotation	visibility	door	Property<bool>
+PathAnnotation	width	door	Property<double>
+PathAnnotation	getClassName	skip	@private
+ShapeAnnotation	addInfo	skip	untyped (any or Object), not observed by the probe
+ShapeAnnotation	annotationType	door	Property<FusionDiagramAnnotationType>
+ShapeAnnotation	constraints	door	Property<FusionDiagramAnnotationConstraints>
+ShapeAnnotation	content	door	Property<string>
+ShapeAnnotation	dragLimit	door	LiveObject<MarginModel>
+ShapeAnnotation	height	door	Property<double>
+ShapeAnnotation	horizontalAlignment	door	Property<FusionDiagramHorizontalAlignment>
+ShapeAnnotation	hyperlink	door	LiveObject<HyperlinkModel>
+ShapeAnnotation	id	door	Property<string>
+ShapeAnnotation	margin	door	LiveObject<MarginModel>
+ShapeAnnotation	offset	door	LiveObject<PointModel>
+ShapeAnnotation	rotateAngle	door	Property<double>
+ShapeAnnotation	rotationReference	door	Property<FusionDiagramRotationReference>
+ShapeAnnotation	style	door	LiveObject<TextStyleModel>
+ShapeAnnotation	template	door	WriteOnly<string>
+ShapeAnnotation	template as a function	skip	a template the probe never saw called
+ShapeAnnotation	tooltip	door	LiveObject<DiagramTooltipModel>
+ShapeAnnotation	type	door	Property<FusionDiagramAnnotationTypes>
+ShapeAnnotation	verticalAlignment	door	Property<FusionDiagramVerticalAlignment>
+ShapeAnnotation	visibility	door	Property<bool>
+ShapeAnnotation	width	door	Property<double>
+ShapeAnnotation	getClassName	skip	@private
+AssistantsDetails	assistants	door	Property<IReadOnlyList<string>>
+AssistantsDetails	root	door	Property<string>
+UmlSequenceFragmentConditionModel	content	door	Property<string>
+UmlSequenceFragmentConditionModel	fragmentIds	door	Property<IReadOnlyList<string>>
+UmlSequenceFragmentConditionModel	messageIds	skip	a union of values IReadOnlyList<double>, values IReadOnlyList<string>
+UmlSequenceActivationBoxModel	endMessageID	door	WriteOnly<double>
+UmlSequenceActivationBoxModel	endMessageID	door	WriteOnly<string>
+UmlSequenceActivationBoxModel	id	door	WriteOnly<double>
+UmlSequenceActivationBoxModel	id	door	WriteOnly<string>
+UmlSequenceActivationBoxModel	startMessageID	door	WriteOnly<double>
+UmlSequenceActivationBoxModel	startMessageID	door	WriteOnly<string>
+TooltipAnimationSettings	delay	door	Property<double>
+TooltipAnimationSettings	duration	door	Property<double>
+TooltipAnimationSettings	effect	door	Property<FusionDiagramEffect>
+HeaderModel	annotation	door	LiveObject<ShapeAnnotationModel>
+HeaderModel	height	door	Property<double>
+HeaderModel	id	door	Property<string>
+HeaderModel	style	door	LiveObject<TextStyleModel>
+HeaderModel	width	door	Property<double>
+FusionDiagram	selectedItems	door	ReadOnly<SelectorModel>
+IDragEnterEventArgs	diagram	door	ReadOnly<DiagramModel>
+IDragLeaveEventArgs	diagram	door	ReadOnly<DiagramModel>
+IDragLeaveEventArgs	element	door	ReadOnly<SelectorModel>
+IDragOverEventArgs	diagram	door	ReadOnly<DiagramModel>
+IDragOverEventArgs	element	door	ReadOnly<SelectorModel>
+IDragOverEventArgs	target	door	ReadOnly<SelectorModel>
+IHistoryChangeArgs	change	door	ReadOnly<SelectorModel>
+IKeyEventArgs	element	door	ReadOnly<SelectorModel?>
+LayoutModel	bounds	door	ReadOnly<Rect?>
+IImageLoadEventArgs	size	door	ReadOnly<Size>
+DiagramModel	selectedItems	door	ReadOnly<SelectorModel?>
+IDraggingEventArgs	newValue	door	ReadOnly<SelectorModel>
+IDraggingEventArgs	oldValue	door	ReadOnly<SelectorModel>
+IDraggingEventArgs	source	door	ReadOnly<SelectorModel>
+IRotationEventArgs	newValue	door	ReadOnly<SelectorModel>
+IRotationEventArgs	oldValue	door	ReadOnly<SelectorModel>
+IRotationEventArgs	source	door	ReadOnly<SelectorModel?>
+ScrollSettingsModel	scrollableArea	door	ReadOnly<Rect?>
+ISizeChangeEventArgs	newValue	door	ReadOnly<SelectorModel>
+ISizeChangeEventArgs	oldValue	door	ReadOnly<SelectorModel>
+ISizeChangeEventArgs	source	door	ReadOnly<SelectorModel?>
+GroupableView	actualSize	door	ReadOnly<Size>
+GroupableView	bounds	door	ReadOnly<Rect>
+GroupableView	desiredSize	door	ReadOnly<Size>
+HistoryChangeEventObject	diagram	door	ReadOnly<DiagramModel?>
+HistoryChangeEventObject	node	door	ReadOnly<Node?>
+HistoryChangeEventObject	selector	door	ReadOnly<SelectorModel?>
+FitOptionsModel	customBounds	door	ReadOnly<Rect?>
+DiagramElement	actualSize	door	ReadOnly<Size>
+DiagramElement	bounds	door	ReadOnly<Rect>
+DiagramElement	desiredSize	door	ReadOnly<Size>

@@ -1,0 +1,19 @@
+@using Alis.Reactive.ArrayLambdas
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model GivenAboveTheChartCheck
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Lines given above the chart";
+    var plan = Html.ReactivePlan<GivenAboveTheChartCheck>();
+}
+<h1>Doses given to @Model.Resident</h1>
+<p>Given above the chart: <span id="above-the-chart"></span></p>
+<button type="button" @Html.Raises(plan, GivenAboveTheChartChecks.Check)>Check the round</button>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(GivenAboveTheChartChecks.Check, pipeline => pipeline.Get(GivenAboveTheChartEndpoints.Round)
+        .OnSuccess<RoundAgainstTheChart>((round, pipeline) =>
+            pipeline.Element("above-the-chart").Text.Set(round.Body.Read(given => given.Lines).Count(line => line.Given > line.Charted)))));
+}
+@Html.RenderPlan(plan)

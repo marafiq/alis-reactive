@@ -1,0 +1,23 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model VisitBooking
+@{
+    Layout = "/Care/Residents/_ScriptedLayout.cshtml";
+    ViewData["Title"] = "Visit booking";
+    var plan = Html.ReactivePlan<VisitBooking>();
+}
+<h1>Visit booking for @Model.Resident</h1>
+<button type="button" @Html.Raises(plan, VisitBookings.Book)>Book the visit</button>
+<p>Booked for: <span id="booked-for">-</span></p>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(VisitBookings.Book, pipeline => pipeline
+        .Get<VisitBooked>(VisitBookingEndpoints.Booked, request => request.Query(sent => sent.Visit, Model.Visit))
+        .OnSuccess(Content.Text, (booked, pipeline) =>
+        {
+            pipeline.Plugin<VisitCalendar>().Mark(booked.Request.Read(sent => sent.Visit));
+            pipeline.Element("booked-for").Text.Set(booked.Request.Read(sent => sent.Visit));
+        })));
+}
+@Html.RenderPlan(plan)

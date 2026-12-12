@@ -1,0 +1,20 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.BarcodeGenerator
+@model WristbandCode
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Wristband code";
+    var plan = Html.ReactivePlan<WristbandCode>();
+}
+<h1>Wristband code</h1>
+@(Html.FusionDataMatrixGenerator(plan, "wristband-code", build => build.Value(Model.Code).Width("120px").Height("120px")))
+<button type="button" @Html.Raises(plan, WristbandCodeReads.Read)>Read code</button>
+<p>Code: <output id="wristband-read">-</output></p>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(WristbandCodeReads.Read, pipeline => pipeline
+        .Element("wristband-read").Text.Set(pipeline.Component<FusionDataMatrixGenerator>("wristband-code").Value)));
+}
+@Html.RenderPlan(plan)

@@ -1,0 +1,13 @@
+probe	1	33.1.47
+observed	beforeSave
+argument	beforeSave	0	object	false
+observed	change
+argument	change	0	object	false
+plain	@syncfusion/ej2-inputs	SignatureBeforeSaveEventArgs
+member	@syncfusion/ej2-inputs	SignatureBeforeSaveEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	SignatureBeforeSaveEventArgs	fileName	property	false	false	false	string
+member	@syncfusion/ej2-inputs	SignatureBeforeSaveEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	SignatureBeforeSaveEventArgs	type	property	false	false	false	string
+plain	@syncfusion/ej2-inputs	SignatureChangeEventArgs
+member	@syncfusion/ej2-inputs	SignatureChangeEventArgs	actionName	property	false	false	false	string
+member	@syncfusion/ej2-inputs	SignatureChangeEventArgs	name	property	false	false	false	string

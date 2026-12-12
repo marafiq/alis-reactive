@@ -1,0 +1,23 @@
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model InvoiceLinesChoice
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Invoice lines";
+    var plan = Html.ReactivePlan<InvoiceLinesChoice>();
+    var issued = new Dictionary<string, object> { [InvoiceLinesSent.Cents] = Model.IssuedCents };
+    var corrected = new Dictionary<string, object> { [InvoiceLinesSent.Cents] = Model.CorrectedCents };
+}
+<h1>@Model.Resident's invoice lines</h1>
+<button type="button" @Html.Raises(plan, InvoiceLinesButtons.Send)>Send the invoice</button>
+<p>Sent cents: <span id="sent-cents"></span></p>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(InvoiceLinesButtons.Send, pipeline => pipeline
+        .Post<InvoiceLinesSent>(InvoiceLinesEndpoints.Sent, request => request.Json(body => body.Set(sent => sent.Lines,
+            pipeline.PageUrl<InvoiceQuery>().Read(page => page.Corrected).Choose(corrected, issued))))
+        .OnSuccess(Content.Text, (sent, pipeline) => pipeline.Element("sent-cents").Text.Set(sent.Body))));
+}
+@Html.RenderPlan(plan)

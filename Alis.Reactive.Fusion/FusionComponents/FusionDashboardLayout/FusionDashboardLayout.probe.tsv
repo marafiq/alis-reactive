@@ -1,0 +1,52 @@
+probe	1	33.1.47
+observed	change
+argument	change	0	object	false
+observed	destroyed
+argument	destroyed	0	object	false
+observed	drag
+argument	drag	0	object	false
+observed	dragStart
+argument	dragStart	0	object	false
+observed	dragStop
+argument	dragStop	0	object	false
+observed	resize
+argument	resize	0	object	false
+observed	resizeStart
+argument	resizeStart	0	object	false
+observed	resizeStop
+argument	resizeStop	0	object	false
+plain	@syncfusion/ej2-layouts	ChangeEventArgs
+member	@syncfusion/ej2-layouts	ChangeEventArgs	addedPanels	property	false	false	false	array
+member	@syncfusion/ej2-layouts	ChangeEventArgs	changedPanels	property	false	false	false	array
+member	@syncfusion/ej2-layouts	ChangeEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-layouts	ChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-layouts	ChangeEventArgs	removedPanels	property	false	false	false	array
+type	@syncfusion/ej2-layouts	DashboardLayout.destroyed
+plain	@syncfusion/ej2-layouts	DashboardLayout.destroyed
+member	@syncfusion/ej2-layouts	DashboardLayout.destroyed	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-layouts	DashboardLayout.destroyed	name	property	false	false	false	string
+plain	@syncfusion/ej2-layouts	DraggedEventArgs
+member	@syncfusion/ej2-layouts	DraggedEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-layouts	DraggedEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-layouts	DraggedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-layouts	DraggedEventArgs	target	property	false	true	false	element
+plain	@syncfusion/ej2-layouts	DragStartArgs
+member	@syncfusion/ej2-layouts	DragStartArgs	bindEvents	property	false	true	false	null
+member	@syncfusion/ej2-layouts	DragStartArgs	dragElement	property	false	false	false	element
+member	@syncfusion/ej2-layouts	DragStartArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-layouts	DragStartArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-layouts	DragStartArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-layouts	DragStartArgs	target	property	false	false	false	element
+plain	@syncfusion/ej2-layouts	DragStopArgs
+member	@syncfusion/ej2-layouts	DragStopArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-layouts	DragStopArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-layouts	DragStopArgs	helper	property	false	false	false	element
+member	@syncfusion/ej2-layouts	DragStopArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-layouts	DragStopArgs	panels	property	false	false	false	array
+member	@syncfusion/ej2-layouts	DragStopArgs	target	property	false	false	false	element
+plain	@syncfusion/ej2-layouts	ResizeArgs
+member	@syncfusion/ej2-layouts	ResizeArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-layouts	ResizeArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-layouts	ResizeArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-layouts	ResizeArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-layouts	ResizeArgs	panels	property	true	false	false	array

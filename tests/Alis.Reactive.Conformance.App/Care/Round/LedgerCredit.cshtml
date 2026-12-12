@@ -1,0 +1,35 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model LedgerCredit
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Ledger credit";
+    var plan = Html.ReactivePlan<LedgerCredit>();
+}
+<h1>Ledger credit</h1>
+@using (var credit = Html.BeginRequestContainer(plan, "ledger-credit"))
+{
+    <fieldset>
+        <legend>Resident</legend>
+        @(Html.InputField(plan, m => m.Resident, options => options.Label("Resident")).NativeTextBox())
+    </fieldset>
+    <fieldset>
+        <legend>Cents</legend>
+        @(Html.InputField(plan, m => m.Cents, options => options.Label("Cents")).NativeTextBox())
+    </fieldset>
+    <fieldset>
+        <legend>Adjustment</legend>
+        @(Html.InputField(plan, m => m.Adjustment, options => options.Label("Adjustment")).NativeTextBox())
+    </fieldset>
+    @(Html.NativeButton("save-credit", "Save").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+        .Post<LedgerCredit>(CareEndpoints.LedgerCredits, request => request.Inputs(credit.Container))
+        .Validate<LedgerCreditRules>()
+        .OnSuccess(Content.Text, (saved, pipeline) => pipeline.Element("saved").Text.Set(saved.Body))
+        .OnError<ValidationProblem>(400, (refused, pipeline) => pipeline.ShowValidationErrors(refused.Body))))
+}
+<p>Saved: <span id="saved"></span></p>
+@Html.RenderPlan(plan)

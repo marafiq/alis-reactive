@@ -1,0 +1,18 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using System
+@using System.Collections.Generic
+@using Syncfusion.EJ2.Charts
+@model CareDisplay
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = Model.Title;
+    var plan = Html.ReactivePlan<CareDisplay>();
+}
+<h1>@Model.Title</h1>
+@(Html.FusionAccumulationChart(plan, "meals-eaten", build => build.Title(Model.Title).Width("600px").Height("400px").Series(new List<AccumulationSeries> { new AccumulationSeries { Type = AccumulationType.Pie, Name = "Meals", XName = "meal", YName = "share", DataSource = new[] { new { meal = "Breakfast", share = 40 }, new { meal = "Lunch", share = 35 }, new { meal = "Supper", share = 25 } } } }))
+    .Reactive(chart => chart.PointClick, (clicked, pipeline) => pipeline.Element("meals-eaten-point").Text.Set(clicked.Point.Percentage)))
+<p>Share of the meals: <output id="meals-eaten-point" aria-label="Share">No share</output></p>
+@Html.RenderPlan(plan)

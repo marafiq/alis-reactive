@@ -1,0 +1,27 @@
+probe	1	33.1.47
+observed	close
+argument	close	0	object	false
+observed	open
+argument	open	0	object	false
+observed	promptRequest
+argument	promptRequest	0	object	false
+observed	editorTemplate
+argument	editorTemplate	0	object	false
+argument	editorTemplate	1	object	false
+observed	responseTemplate
+argument	responseTemplate	0	object	false
+argument	responseTemplate	1	object	false
+plain	@syncfusion/ej2-popups	CloseEventArgs
+member	@syncfusion/ej2-popups	CloseEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-popups	OpenEventArgs
+member	@syncfusion/ej2-popups	OpenEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-interactive-chat	InlinePromptRequestEventArgs
+member	@syncfusion/ej2-interactive-chat	InlinePromptRequestEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-interactive-chat	InlinePromptRequestEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	InlinePromptRequestEventArgs	prompt	property	false	false	false	string
+type	@syncfusion/ej2-interactive-chat	InlineAIAssist.editorTemplate
+plain	@syncfusion/ej2-interactive-chat	InlineAIAssist.editorTemplate
+type	@syncfusion/ej2-interactive-chat	InlineAIAssist.responseTemplate
+plain	@syncfusion/ej2-interactive-chat	InlineAIAssist.responseTemplate
+member	@syncfusion/ej2-interactive-chat	InlineAIAssist.responseTemplate	response	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	InlineAIAssist.responseTemplate	responseItems	property	false	false	false	array

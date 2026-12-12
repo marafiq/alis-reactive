@@ -1,0 +1,1809 @@
+coverage	1
+FusionPivotFieldList	actionBegin	door	Event<PivotActionBeginEventArgs>
+FusionPivotFieldList	actionBeginMethod	skip	@hidden
+FusionPivotFieldList	actionComplete	door	Event<PivotActionCompleteEventArgs>
+FusionPivotFieldList	actionCompleteMethod	skip	@hidden
+FusionPivotFieldList	actionFailure	door	Event<PivotActionFailureEventArgs>
+FusionPivotFieldList	actionFailureMethod	skip	@hidden
+FusionPivotFieldList	actionObj	skip	@hidden
+FusionPivotFieldList	addEventListener	skip	EJ2 base plumbing
+FusionPivotFieldList	afterServiceInvoke	door	Event<AfterServiceInvokeEventArgs>
+FusionPivotFieldList	aggregateCellInfo	door	Event<AggregateEventArgs>
+FusionPivotFieldList	aggregateMenuOpen	door	Event<AggregateMenuOpenEventArgs>
+FusionPivotFieldList	aggregateTypes	door	Property<IReadOnlyList<FusionPivotFieldListAggregateTypes>>
+FusionPivotFieldList	allowCalculatedField	door	Property<bool>
+FusionPivotFieldList	allowDeferLayoutUpdate	door	Property<bool>
+FusionPivotFieldList	allowServerDataBinding	skip	EJ2 base plumbing
+FusionPivotFieldList	appendTo	skip	EJ2 base plumbing
+FusionPivotFieldList	axisFieldModule	skip	@hidden
+FusionPivotFieldList	axisTableModule	skip	@hidden
+FusionPivotFieldList	beforeServiceInvoke	door	Event<BeforeServiceInvokeEventArgs>
+FusionPivotFieldList	calculatedFieldCreate	door	Event<CalculatedFieldCreateEventArgs>
+FusionPivotFieldList	calculatedFieldModule	skip	@hidden
+FusionPivotFieldList	clonedDataSet	skip	@hidden
+FusionPivotFieldList	clonedDataSource	skip	@hidden
+FusionPivotFieldList	clonedFieldList	skip	@hidden
+FusionPivotFieldList	clonedFieldListData	skip	@hidden
+FusionPivotFieldList	clonedReport	skip	@hidden
+FusionPivotFieldList	contextMenuModule	skip	@hidden
+FusionPivotFieldList	created	skip	EJ2 base plumbing
+FusionPivotFieldList	cssClass	door	Property<string>
+FusionPivotFieldList	currentAction	skip	@hidden
+FusionPivotFieldList	currentContext	skip	EJ2 base plumbing
+FusionPivotFieldList	dataBind	door	1 overload
+FusionPivotFieldList	dataBound	door	Event<DataBoundEventArgs>
+FusionPivotFieldList	dataSourceSettings	door	LiveObject<DataSourceSettingsModel>
+FusionPivotFieldList	dataType	skip	@hidden
+FusionPivotFieldList	defaultFieldListOrder	skip	@hidden
+FusionPivotFieldList	destroy	door	1 overload
+FusionPivotFieldList	destroyEngine	skip	@hidden
+FusionPivotFieldList	destroyed	skip	the probe's gestures did not raise it
+FusionPivotFieldList	dialogRenderer	skip	@hidden
+FusionPivotFieldList	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionPivotFieldList	element	door	LiveObject<HTMLElement>
+FusionPivotFieldList	enableFieldSearching	door	Property<bool>
+FusionPivotFieldList	enableHtmlSanitizer	door	Property<bool>
+FusionPivotFieldList	enablePersistence	door	Property<bool>
+FusionPivotFieldList	enableRtl	door	Property<bool>
+FusionPivotFieldList	enableValueSorting	skip	@hidden
+FusionPivotFieldList	engineModule	skip	@hidden
+FusionPivotFieldList	enginePopulated	door	Event<EnginePopulatedEventArgs>
+FusionPivotFieldList	enginePopulating	door	Event<EnginePopulatingEventArgs>
+FusionPivotFieldList	fieldDragStart	door	Event<FieldDragStartEventArgs>
+FusionPivotFieldList	fieldDrop	door	Event<FieldDropEventArgs>
+FusionPivotFieldList	fieldListSpinnerElement	skip	@hidden
+FusionPivotFieldList	fieldRemove	door	Event<FieldRemoveEventArgs>
+FusionPivotFieldList	filterTargetID	skip	@hidden
+FusionPivotFieldList	frameCustomProperties	skip	@hidden
+FusionPivotFieldList	getActionCompleteName	skip	@hidden
+FusionPivotFieldList	getAfterServiceInvoke	skip	@hidden
+FusionPivotFieldList	getAllSummaryType	skip	@hidden
+FusionPivotFieldList	getBeforeServiceInvoke	skip	@hidden
+FusionPivotFieldList	getEngine	skip	@hidden
+FusionPivotFieldList	getHeaderSortInfo	skip	@hidden
+FusionPivotFieldList	getPersistData	door	1 overload
+FusionPivotFieldList	getRootElement	door	1 overload
+FusionPivotFieldList	globalize	skip	@hidden
+FusionPivotFieldList	guid	skip	@hidden
+FusionPivotFieldList	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionPivotFieldList	isAdaptive	skip	@hidden
+FusionPivotFieldList	isAngular	skip	EJ2 base plumbing
+FusionPivotFieldList	isDeferLayoutUpdate	skip	@hidden
+FusionPivotFieldList	isDeferUpdateApplied	skip	@hidden
+FusionPivotFieldList	isDestroyed	door	Property<bool>
+FusionPivotFieldList	isDragging	skip	@hidden
+FusionPivotFieldList	isPopupView	skip	@hidden
+FusionPivotFieldList	isReact	skip	EJ2 base plumbing
+FusionPivotFieldList	isRequiredUpdate	door	Property<bool>
+FusionPivotFieldList	isServerRendered	skip	EJ2 base plumbing
+FusionPivotFieldList	isVue	skip	EJ2 base plumbing
+FusionPivotFieldList	lastAggregationInfo	skip	@hidden
+FusionPivotFieldList	lastCalcFieldInfo	skip	@hidden
+FusionPivotFieldList	lastFilterInfo	skip	@hidden
+FusionPivotFieldList	lastSortInfo	skip	@hidden
+FusionPivotFieldList	load	skip	a page never hears it: PivotFieldList.render raises it as the field list is built (field-list.js:588), and a page listens once the field list is built
+FusionPivotFieldList	loadOnDemandInMemberEditor	door	Property<bool>
+FusionPivotFieldList	locale	door	Property<string>
+FusionPivotFieldList	localeObj	skip	@hidden
+FusionPivotFieldList	maxNodeLimitInMemberEditor	door	Property<double>
+FusionPivotFieldList	memberEditorOpen	door	Event<MemberEditorOpenEventArgs>
+FusionPivotFieldList	memberFiltering	door	Event<MemberFilteringEventArgs>
+FusionPivotFieldList	olapEngineModule	skip	@hidden
+FusionPivotFieldList	onFieldDropped	door	Event<FieldDroppedEventArgs>
+FusionPivotFieldList	onHeadersSort	door	Event<HeadersSortEventArgs>
+FusionPivotFieldList	onPropertyChanged	skip	@hidden
+FusionPivotFieldList	pageSettings	skip	@hidden
+FusionPivotFieldList	pivotButtonModule	skip	@hidden
+FusionPivotFieldList	pivotChange	skip	@hidden
+FusionPivotFieldList	pivotCommon	skip	@hidden
+FusionPivotFieldList	pivotFieldList	skip	@hidden
+FusionPivotFieldList	pivotGridModule	skip	@hidden
+FusionPivotFieldList	portals	skip	EJ2 base plumbing
+FusionPivotFieldList	refresh	door	1 overload
+FusionPivotFieldList	removeEventListener	skip	EJ2 base plumbing
+FusionPivotFieldList	renderMode	door	Property<FusionPivotFieldListMode>
+FusionPivotFieldList	renderModule	skip	@hidden
+FusionPivotFieldList	requiredModules	skip	@hidden
+FusionPivotFieldList	root	skip	EJ2 base plumbing
+FusionPivotFieldList	serverDataBind	skip	EJ2 base plumbing
+FusionPivotFieldList	showValuesButton	door	Property<bool>
+FusionPivotFieldList	spinnerTemplate	door	WriteOnly<string>
+FusionPivotFieldList	spinnerTemplate as a function	skip	a template the probe never saw called
+FusionPivotFieldList	staticPivotGridModule	skip	@hidden
+FusionPivotFieldList	target	door	Property<string?>
+FusionPivotFieldList	target	door	LiveObject<HTMLElement>
+FusionPivotFieldList	treeViewModule	skip	@hidden
+FusionPivotFieldList	triggerPopulateEvent	skip	@hidden
+FusionPivotFieldList	update	door	1 overload
+FusionPivotFieldList	updateDataSource	skip	@hidden
+FusionPivotFieldList	updateView	door	1 overload
+FusionPivotFieldList	attachUnloadEvent	skip	@private
+FusionPivotFieldList	createElement	skip	@private
+FusionPivotFieldList	detachUnloadEvent	skip	@private
+FusionPivotFieldList	getInjectedModules	skip	@private
+FusionPivotFieldList	getLocalData	skip	@private
+FusionPivotFieldList	getModuleName	skip	@private
+FusionPivotFieldList	handleUnload	skip	@private
+FusionPivotFieldList	isStringTemplate	skip	@private
+FusionPivotFieldList	notify	skip	@private
+FusionPivotFieldList	off	skip	@private
+FusionPivotFieldList	on	skip	@private
+FusionPivotFieldList	render	skip	@private
+FusionPivotFieldList	setProperties	skip	@private
+FusionPivotFieldList	trigger	skip	@private
+FusionPivotFieldList	triggerStateChange	skip	@private
+PivotActionBeginEventArgs	actionName	door	Property<string>
+PivotActionBeginEventArgs	cancel	door	Property<bool>
+PivotActionBeginEventArgs	dataSourceSettings	door	LiveObject<IDataOptions>
+PivotActionBeginEventArgs	fieldInfo	door	LiveObject<FieldItemInfo>
+PivotActionBeginEventArgs	name	door	Property<string>
+PivotActionCompleteEventArgs	actionInfo	door	LiveObject<PivotActionInfo>
+PivotActionCompleteEventArgs	actionName	door	Property<string>
+PivotActionCompleteEventArgs	dataSourceSettings	door	LiveObject<IDataOptions>
+PivotActionCompleteEventArgs	fieldInfo	door	LiveObject<FieldItemInfo>
+PivotActionCompleteEventArgs	name	door	Property<string>
+PivotActionFailureEventArgs	actionName	door	Property<string>
+PivotActionFailureEventArgs	errorInfo	skip	holds other Error
+AfterServiceInvokeEventArgs	action	door	Property<string>
+AfterServiceInvokeEventArgs	response	door	Property<string>
+AfterServiceInvokeEventArgs	name	door	Property<string>
+AggregateEventArgs	aggregateType	door	Property<FusionPivotFieldListSummaryTypes>
+AggregateEventArgs	cellSets	door	LiveObjects<IDataSet>
+AggregateEventArgs	column	door	LiveObject<IAxisSet>
+AggregateEventArgs	columnCellType	door	Property<string>
+AggregateEventArgs	fieldName	door	Property<string>
+AggregateEventArgs	row	door	LiveObject<IAxisSet>
+AggregateEventArgs	rowCellType	door	Property<string>
+AggregateEventArgs	skipFormatting	door	Property<bool>
+AggregateEventArgs	value	door	ReadOnly<double?>
+AggregateEventArgs	name	door	Property<string>
+AggregateMenuOpenEventArgs	aggregateTypes	door	Property<IReadOnlyList<FusionPivotFieldListAggregateTypes>>
+AggregateMenuOpenEventArgs	cancel	door	Property<bool>
+AggregateMenuOpenEventArgs	displayMenuCount	door	Property<int>
+AggregateMenuOpenEventArgs	fieldName	door	Property<string>
+AggregateMenuOpenEventArgs	name	door	Property<string>
+BeforeServiceInvokeEventArgs	action	door	Property<string>
+BeforeServiceInvokeEventArgs	aggregatedItem	door	LiveObject<IFieldOptions>
+BeforeServiceInvokeEventArgs	calculatedItem	door	LiveObject<ICalculatedFields>
+BeforeServiceInvokeEventArgs	customProperties	skip	untyped (any or Object), not observed by the probe
+BeforeServiceInvokeEventArgs	dataSourceSettings	door	LiveObject<IDataOptions>
+BeforeServiceInvokeEventArgs	drillItem	door	LiveObject<IDrilledItem>
+BeforeServiceInvokeEventArgs	editArgs	door	LiveObject<UpdateRawDataArgs>
+BeforeServiceInvokeEventArgs	excelExportProperties	door	LiveObject<ExcelExportProperties>
+BeforeServiceInvokeEventArgs	exportAllPages	door	Property<bool>
+BeforeServiceInvokeEventArgs	fetchRawDataArgs	door	LiveObject<FetchRawDataArgs>
+BeforeServiceInvokeEventArgs	filterItem	door	LiveObject<IFilter>
+BeforeServiceInvokeEventArgs	hash	door	Property<string>
+BeforeServiceInvokeEventArgs	internalProperties	skip	untyped (any or Object), not observed by the probe
+BeforeServiceInvokeEventArgs	isGroupingUpdated	door	Property<bool>
+BeforeServiceInvokeEventArgs	memberName	door	Property<string>
+BeforeServiceInvokeEventArgs	request	skip	holds other XMLHttpRequest
+BeforeServiceInvokeEventArgs	sortItem	door	LiveObject<ISort>
+CalculatedFieldCreateEventArgs	calculatedField	door	LiveObject<ICalculatedFields>
+CalculatedFieldCreateEventArgs	calculatedFieldSettings	door	LiveObjects<ICalculatedFieldSettings>
+CalculatedFieldCreateEventArgs	cancel	door	Property<bool>
+CalculatedFieldCreateEventArgs	dataSourceSettings	door	LiveObject<IDataOptions>
+CalculatedFieldCreateEventArgs	fieldName	door	Property<string>
+CalculatedFieldCreateEventArgs	name	door	Property<string>
+DataSourceSettingsModel	allowLabelFilter	door	Property<bool>
+DataSourceSettingsModel	allowMemberFilter	door	Property<bool>
+DataSourceSettingsModel	allowValueFilter	door	Property<bool>
+DataSourceSettingsModel	alwaysShowValueHeader	door	Property<bool>
+DataSourceSettingsModel	authentication	door	LiveObject<AuthenticationModel>
+DataSourceSettingsModel	calculatedFieldSettings	door	LiveObjects<CalculatedFieldSettingsModel>
+DataSourceSettingsModel	catalog	door	Property<string>
+DataSourceSettingsModel	columns	door	LiveObjects<FieldOptionsModel>
+DataSourceSettingsModel	conditionalFormatSettings	door	LiveObjects<ConditionalFormatSettingsModel>
+DataSourceSettingsModel	cube	door	Property<string>
+DataSourceSettingsModel	dataSource	skip	a union of objects %40syncfusion%2Fej2-pivotview:IDataSet@1, other string[]
+DataSourceSettingsModel	drilledMembers	door	LiveObjects<DrillOptionsModel>
+DataSourceSettingsModel	emptyCellsTextContent	door	Property<string>
+DataSourceSettingsModel	enableSorting	door	Property<bool>
+DataSourceSettingsModel	excludeFields	door	Property<IReadOnlyList<string>>
+DataSourceSettingsModel	expandAll	door	Property<bool>
+DataSourceSettingsModel	fieldMapping	door	LiveObjects<FieldOptionsModel>
+DataSourceSettingsModel	filterSettings	door	LiveObjects<FilterModel>
+DataSourceSettingsModel	filters	door	LiveObjects<FieldOptionsModel>
+DataSourceSettingsModel	formatSettings	door	LiveObjects<FormatSettingsModel>
+DataSourceSettingsModel	grandTotalsPosition	door	Property<FusionPivotFieldListGrandTotalsPosition>
+DataSourceSettingsModel	groupSettings	door	LiveObjects<GroupSettingsModel>
+DataSourceSettingsModel	localeIdentifier	door	Property<double>
+DataSourceSettingsModel	mode	door	Property<FusionPivotFieldListRenderMode>
+DataSourceSettingsModel	providerType	door	Property<FusionPivotFieldListProviderType>
+DataSourceSettingsModel	roles	door	Property<string>
+DataSourceSettingsModel	rows	door	LiveObjects<FieldOptionsModel>
+DataSourceSettingsModel	showAggregationOnValueField	door	Property<bool>
+DataSourceSettingsModel	showColumnGrandTotals	door	Property<bool>
+DataSourceSettingsModel	showColumnSubTotals	door	Property<bool>
+DataSourceSettingsModel	showGrandTotals	door	Property<bool>
+DataSourceSettingsModel	showHeaderWhenEmpty	door	Property<bool>
+DataSourceSettingsModel	showRowGrandTotals	door	Property<bool>
+DataSourceSettingsModel	showRowSubTotals	door	Property<bool>
+DataSourceSettingsModel	showSubTotals	door	Property<bool>
+DataSourceSettingsModel	sortSettings	door	LiveObjects<SortModel>
+DataSourceSettingsModel	subTotalsPosition	door	Property<FusionPivotFieldListSubTotalsPosition>
+DataSourceSettingsModel	type	door	Property<FusionPivotFieldListDataSourceType>
+DataSourceSettingsModel	url	door	Property<string>
+DataSourceSettingsModel	valueAxis	door	Property<string>
+DataSourceSettingsModel	valueIndex	door	Property<int>
+DataSourceSettingsModel	valueSortSettings	door	LiveObject<ValueSortSettingsModel>
+DataSourceSettingsModel	values	door	LiveObjects<FieldOptionsModel>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+EnginePopulatedEventArgs	dataSourceSettings	door	LiveObject<IDataOptions>
+EnginePopulatedEventArgs	pivotFieldList	door	LiveObject<IFieldListOptions>
+EnginePopulatedEventArgs	pivotValues	door	LiveObjects<IAxisSet>
+EnginePopulatedEventArgs	name	door	Property<string>
+EnginePopulatingEventArgs	dataSourceSettings	door	LiveObject<IDataOptions>
+EnginePopulatingEventArgs	name	door	Property<string>
+FieldDragStartEventArgs	axis	door	Property<string>
+FieldDragStartEventArgs	cancel	door	Property<bool>
+FieldDragStartEventArgs	dataSourceSettings	door	LiveObject<IDataOptions>
+FieldDragStartEventArgs	fieldItem	door	LiveObject<IFieldOptions>
+FieldDragStartEventArgs	fieldName	door	Property<string>
+FieldDragStartEventArgs	name	door	Property<string>
+FieldDropEventArgs	cancel	door	Property<bool>
+FieldDropEventArgs	dataSourceSettings	door	LiveObject<IDataOptions>
+FieldDropEventArgs	draggedAxis	door	Property<string>
+FieldDropEventArgs	dropAxis	door	Property<string>
+FieldDropEventArgs	dropField	door	LiveObject<IFieldOptions>
+FieldDropEventArgs	dropPosition	door	Property<double>
+FieldDropEventArgs	fieldName	door	Property<string>
+FieldDropEventArgs	name	door	Property<string>
+FieldRemoveEventArgs	axis	door	Property<string>
+FieldRemoveEventArgs	cancel	door	Property<bool>
+FieldRemoveEventArgs	dataSourceSettings	door	LiveObject<IDataOptions>
+FieldRemoveEventArgs	fieldItem	door	LiveObject<IFieldOptions>
+FieldRemoveEventArgs	fieldName	door	Property<string>
+FieldRemoveEventArgs	name	door	Property<string>
+MemberEditorOpenEventArgs	cancel	door	Property<bool>
+MemberEditorOpenEventArgs	fieldMembers	skip	the probe saw array
+MemberEditorOpenEventArgs	fieldName	door	Property<string>
+MemberEditorOpenEventArgs	filterSetting	door	LiveObject<IFilter>
+MemberEditorOpenEventArgs	name	door	Property<string>
+MemberFilteringEventArgs	cancel	door	Property<bool>
+MemberFilteringEventArgs	dataSourceSettings	door	LiveObject<IDataOptions>
+MemberFilteringEventArgs	filterSettings	door	LiveObject<IFilter>
+MemberFilteringEventArgs	name	door	Property<string>
+FieldDroppedEventArgs	dataSourceSettings	door	LiveObject<IDataOptions>
+FieldDroppedEventArgs	droppedAxis	door	Property<string>
+FieldDroppedEventArgs	droppedField	door	LiveObject<IFieldOptions>
+FieldDroppedEventArgs	droppedPosition	door	Property<double>
+FieldDroppedEventArgs	fieldName	door	Property<string>
+FieldDroppedEventArgs	name	door	Property<string>
+HeadersSortEventArgs	IsOrderChanged	door	Property<bool>
+HeadersSortEventArgs	fieldName	door	Property<string>
+HeadersSortEventArgs	levelName	door	Property<string>
+HeadersSortEventArgs	members	skip	the probe saw array
+HeadersSortEventArgs	sortOrder	door	Property<FusionPivotFieldListSorting>
+HeadersSortEventArgs	name	door	Property<string>
+PivotView	actionBegin	skip	an event of a nested object: only the component's own events are listened to
+PivotView	actionBeginMethod	skip	@hidden
+PivotView	actionComplete	skip	an event of a nested object: only the component's own events are listened to
+PivotView	actionCompleteMethod	skip	@hidden
+PivotView	actionFailure	skip	an event of a nested object: only the component's own events are listened to
+PivotView	actionFailureMethod	skip	@hidden
+PivotView	actionObj	skip	@hidden
+PivotView	addEventListener	skip	parameter handler has no usable type
+PivotView	addInternalEvents	skip	@hidden
+PivotView	afterServiceInvoke	skip	an event of a nested object: only the component's own events are listened to
+PivotView	aggregateCellInfo	skip	an event of a nested object: only the component's own events are listened to
+PivotView	aggregateMenuOpen	skip	an event of a nested object: only the component's own events are listened to
+PivotView	aggregateTypes	door	Property<IReadOnlyList<FusionPivotFieldListAggregateTypes>>
+PivotView	allowCalculatedField	door	Property<bool>
+PivotView	allowConditionalFormatting	door	Property<bool>
+PivotView	allowDataCompression	door	Property<bool>
+PivotView	allowDeferLayoutUpdate	door	Property<bool>
+PivotView	allowDrillThrough	door	Property<bool>
+PivotView	allowEngineExport	skip	@hidden
+PivotView	allowExcelExport	door	Property<bool>
+PivotView	allowGrouping	door	Property<bool>
+PivotView	allowNumberFormatting	door	Property<bool>
+PivotView	allowPdfExport	door	Property<bool>
+PivotView	allowServerDataBinding	door	Property<bool>
+PivotView	appendChartElement	skip	@hidden
+PivotView	appendHtml	skip	@hidden
+PivotView	appendTo	door	3 overloads
+PivotView	applyColumnSelection	skip	@hidden
+PivotView	applyFormatting	skip	@hidden
+PivotView	applyRowSelection	skip	@hidden
+PivotView	axisFieldModule	skip	@hidden
+PivotView	beforeColumnsRender	skip	@hidden
+PivotView	beforeExport	skip	an event of a nested object: only the component's own events are listened to
+PivotView	beforeServiceInvoke	skip	an event of a nested object: only the component's own events are listened to
+PivotView	beginDrillThrough	skip	an event of a nested object: only the component's own events are listened to
+PivotView	bindTriggerEvents	skip	@hidden
+PivotView	calculatedFieldCreate	skip	an event of a nested object: only the component's own events are listened to
+PivotView	calculatedFieldModule	skip	@hidden
+PivotView	cellClick	skip	an event of a nested object: only the component's own events are listened to
+PivotView	cellDeselected	skip	@hidden
+PivotView	cellSelected	skip	an event of a nested object: only the component's own events are listened to
+PivotView	cellSelecting	skip	an event of a nested object: only the component's own events are listened to
+PivotView	cellTemplate	door	WriteOnly<string>
+PivotView	cellTemplate as a function	skip	a template the probe never saw called
+PivotView	chart	skip	@hidden
+FusionPivotFieldListPdfHeaderFooterContent	font	skip	a union of object %40syncfusion%2Fej2-pdf-export:PdfStandardFont@1, object %40syncfusion%2Fej2-pdf-export:PdfTrueTypeFont@1
+FusionPivotFieldListPdfHeaderFooterContent	stringFormat	skip	holds object %40syncfusion%2Fej2-pdf-export:PdfStringFormat@1
+FusionPivotFieldListPdfHeaderFooterContent	value	skip	holds weak
+FusionPivotFieldListPdfThemeStyle	font	skip	a union of object %40syncfusion%2Fej2-pdf-export:PdfStandardFont@1, object %40syncfusion%2Fej2-pdf-export:PdfTrueTypeFont@1
+FusionPivotFieldListPdfExportProperties	columns	skip	holds objects %40syncfusion%2Fej2-grids:Column@1
+FusionPivotFieldListPdfExportProperties	query	skip	holds object %40syncfusion%2Fej2-data:Query@1
+PivotView	chartExport	door	3 overloads
+PivotView	chartExportModule	skip	@hidden
+PivotView	chartSeriesCreated	skip	an event of a nested object: only the component's own events are listened to
+PivotView	chartSettings	door	LiveObject<ChartSettingsModel>
+PivotView	chartTypes	door	Property<IReadOnlyList<FusionPivotFieldListChartSeriesType>>
+PivotView	clearSelection	skip	@hidden
+PivotView	clonedDataSet	skip	@hidden
+PivotView	clonedReport	skip	@hidden
+PivotView	commonModule	skip	@hidden
+PivotView	conditionalFormatting	skip	an event of a nested object: only the component's own events are listened to
+PivotView	conditionalFormattingModule	skip	@hidden
+PivotView	contextMenuClick	skip	@hidden
+PivotView	contextMenuModule	skip	@hidden
+PivotView	contextMenuOpen	skip	@hidden
+PivotView	copy	skip	@hidden
+PivotView	createCalculatedFieldDialog	door	1 overload
+PivotView	created	skip	an event of a nested object: only the component's own events are listened to
+PivotView	cssClass	door	Property<string>
+FusionPivotFieldListExcelCell	value	skip	a union of value DateTime, value bool, value double, value string
+FusionPivotFieldListExcelRow	grouping	skip	holds weak
+FusionPivotFieldListExcelExportProperties	columns	skip	holds objects %40syncfusion%2Fej2-grids:Column@1
+FusionPivotFieldListExcelExportProperties	query	skip	holds object %40syncfusion%2Fej2-data:Query@1
+PivotView	csvExport	door	5 overloads
+PivotView	currencyCode	skip	@hidden
+PivotView	currentAction	skip	@hidden
+PivotView	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+PivotView	currentView	skip	@hidden
+PivotView	dataBind	door	1 overload
+PivotView	dataBound	skip	an event of a nested object: only the component's own events are listened to
+PivotView	dataSourceSettings	door	LiveObject<DataSourceSettingsModel>
+PivotView	dataType	skip	@hidden
+PivotView	defaultFieldListOrder	skip	@hidden
+PivotView	destroy	door	1 overload
+PivotView	destroyEngine	skip	@hidden
+PivotView	destroyed	skip	an event of a nested object: only the component's own events are listened to
+PivotView	displayOption	door	LiveObject<DisplayOptionModel>
+PivotView	drill	skip	an event of a nested object: only the component's own events are listened to
+PivotView	drillThrough	skip	an event of a nested object: only the component's own events are listened to
+PivotView	drillThroughElement	skip	@hidden
+PivotView	drillThroughModule	skip	@hidden
+PivotView	drillThroughValue	skip	@hidden
+PivotView	editCompleted	skip	an event of a nested object: only the component's own events are listened to
+PivotView	editSettings	door	LiveObject<CellEditSettingsModel>
+PivotView	ej2StatePersistenceVersion	door	Property<string>
+PivotView	element	door	LiveObject<HTMLElement>
+PivotView	enableFieldSearching	door	Property<bool>
+PivotView	enableHtmlSanitizer	door	Property<bool>
+PivotView	enablePaging	door	Property<bool>
+PivotView	enablePersistence	door	Property<bool>
+PivotView	enableRtl	door	Property<bool>
+PivotView	enableValueSorting	door	Property<bool>
+PivotView	enableVirtualization	door	Property<bool>
+PivotView	encodeHtml	door	1 overload
+PivotView	engineModule	skip	@hidden
+PivotView	enginePopulated	skip	an event of a nested object: only the component's own events are listened to
+PivotView	enginePopulating	skip	an event of a nested object: only the component's own events are listened to
+PivotView	excelExport	door	5 overloads
+PivotView	excelExportModule	skip	@hidden
+PivotView	exportAllPages	door	Property<bool>
+PivotView	exportAsPivot	door	2 overloads
+PivotView	exportComplete	skip	an event of a nested object: only the component's own events are listened to
+PivotView	exportSpecifiedPages	skip	@hidden
+PivotView	exportType	skip	@hidden
+PivotView	fetchReport	skip	an event of a nested object: only the component's own events are listened to
+PivotView	fieldDragStart	skip	an event of a nested object: only the component's own events are listened to
+PivotView	fieldDrop	skip	an event of a nested object: only the component's own events are listened to
+PivotView	fieldListModule	skip	@hidden
+PivotView	fieldListRefreshed	skip	an event of a nested object: only the component's own events are listened to
+PivotView	fieldListSpinnerElement	skip	@hidden
+PivotView	fieldRemove	skip	an event of a nested object: only the component's own events are listened to
+PivotView	fillGridColumns	skip	@hidden
+PivotView	filterTargetID	skip	@hidden
+PivotView	firstColWidth	skip	@hidden
+PivotView	getActionCompleteName	skip	@hidden
+PivotView	getAfterServiceInvoke	skip	@hidden
+PivotView	getAllSummaryType	skip	@hidden
+PivotView	getBeforeServiceInvoke	skip	@hidden
+PivotView	getChartSettings	skip	@hidden
+PivotView	getEngine	skip	@hidden
+PivotView	getGridWidthAsNumber	skip	@hidden
+PivotView	getHeaderField	skip	@hidden
+PivotView	getHeaderSortInfo	skip	@hidden
+PivotView	getHeightAsNumber	skip	@hidden
+PivotView	getModuleName	skip	@hidden
+PivotView	getPageSettings	skip	@hidden
+PivotView	getPersistData	door	2 overloads
+PivotView	getRootElement	door	1 overload
+PivotView	getRowText	skip	@hidden
+PivotView	getStackedColumns	skip	@hidden
+PivotView	getTooltipTemplate	skip	@hidden
+PivotView	getValuesHeader	skip	@hidden
+PivotView	getWidthAsNumber	skip	@hidden
+PivotView	globalize	skip	@hidden
+PivotView	grid	skip	@hidden
+PivotView	gridCellCollection	skip	@hidden
+PivotView	gridSettings	door	LiveObject<GridSettingsModel>
+PivotView	groupingBarModule	skip	@hidden
+PivotView	groupingBarSettings	door	LiveObject<GroupingBarSettingsModel>
+PivotView	groupingModule	skip	@hidden
+PivotView	guid	skip	@hidden
+PivotView	height	door	WriteOnly<double>
+PivotView	height	door	WriteOnly<string>
+PivotView	hideWaitingPopup	skip	@hidden
+PivotView	horizontalScrollScale	skip	@hidden
+PivotView	hyperlinkCellClick	skip	an event of a nested object: only the component's own events are listened to
+PivotView	hyperlinkSettings	door	LiveObject<HyperlinkSettingsModel>
+PivotView	ignoreCollectionWatch	door	Property<bool>
+PivotView	initEngine	skip	@hidden
+PivotView	isAdaptive	skip	@hidden
+PivotView	isAngular	door	Property<bool>
+PivotView	isChartLoaded	skip	@hidden
+PivotView	isColumnCellHyperlink	skip	@hidden
+PivotView	isDestroyed	door	Property<bool>
+PivotView	isDragging	skip	@hidden
+PivotView	isEmptyGrid	skip	@hidden
+PivotView	isInitial	skip	@hidden
+PivotView	isModified	skip	@hidden
+PivotView	isReact	door	Property<bool>
+PivotView	isRowCellHyperlink	skip	@hidden
+PivotView	isScrolling	skip	@hidden
+PivotView	isServerRendered	door	Property<bool>
+PivotView	isServerWaitingPopup	skip	@hidden
+PivotView	isStaticFieldList	skip	@hidden
+PivotView	isStaticRefresh	skip	@hidden
+PivotView	isSummaryCellHyperlink	skip	@hidden
+PivotView	isTabular	skip	@hidden
+PivotView	isTouchMode	skip	@hidden
+PivotView	isValueCellHyperlink	skip	@hidden
+PivotView	isVue	door	Property<bool>
+PivotView	isWindowResized	skip	@hidden
+PivotView	keyboardModule	skip	@hidden
+PivotView	lastAggregationInfo	skip	@hidden
+PivotView	lastCalcFieldInfo	skip	@hidden
+PivotView	lastCellClicked	skip	@hidden
+PivotView	lastColumn	skip	@hidden
+PivotView	lastFilterInfo	skip	@hidden
+PivotView	lastGridSettings	skip	@hidden
+PivotView	lastSortInfo	skip	@hidden
+PivotView	layoutRefresh	skip	@hidden
+PivotView	load	skip	an event of a nested object: only the component's own events are listened to
+PivotView	loadOnDemandInMemberEditor	door	Property<bool>
+PivotView	loadPersistData	door	1 overload
+PivotView	loadReport	skip	an event of a nested object: only the component's own events are listened to
+PivotView	locale	door	Property<string>
+PivotView	localeObj	skip	@hidden
+PivotView	maxNodeLimitInMemberEditor	door	Property<double>
+PivotView	maxRowsInDrillThrough	door	Property<double>
+PivotView	memberEditorOpen	skip	an event of a nested object: only the component's own events are listened to
+PivotView	memberFiltering	skip	an event of a nested object: only the component's own events are listened to
+PivotView	minHeight	skip	@hidden
+PivotView	minWidth	skip	@hidden
+PivotView	mouseEventArgs	skip	@hidden
+PivotView	newReport	skip	an event of a nested object: only the component's own events are listened to
+PivotView	notEmpty	skip	@hidden
+PivotView	numberFormatting	skip	an event of a nested object: only the component's own events are listened to
+PivotView	numberFormattingModule	skip	@hidden
+PivotView	olapEngineModule	skip	@hidden
+PivotView	onContentReady	skip	@hidden
+PivotView	onDrill	skip	@hidden
+PivotView	onFieldDropped	skip	an event of a nested object: only the component's own events are listened to
+PivotView	onHeadersSort	skip	an event of a nested object: only the component's own events are listened to
+PivotView	onPdfCellRender	skip	an event of a nested object: only the component's own events are listened to
+PivotView	onPropertyChanged	skip	@hidden
+PivotView	onWindowResize	skip	@hidden
+PivotView	pageSettings	door	LiveObject<PageSettingsModel>
+PivotView	pagerModule	skip	@hidden
+PivotView	pagerSettings	door	LiveObject<PagerSettingsModel>
+PivotView	pdfExport	door	3 overloads
+PivotView	pdfExportModule	skip	@hidden
+PivotView	pivotButtonModule	skip	@hidden
+PivotView	pivotChartModule	skip	@hidden
+PivotView	pivotColumns	skip	@hidden
+PivotView	pivotCommon	skip	@hidden
+PivotView	pivotDeferLayoutUpdate	skip	@hidden
+PivotView	pivotFieldListModule	skip	@hidden
+PivotView	pivotValues	door	LiveObjects<IAxisSet>
+PivotView	pivotView	door	LiveObject<PivotView>
+PivotView	portals	skip	untyped (any or Object), not observed by the probe
+PivotView	posCount	skip	@hidden
+PivotView	printChart	door	1 overload
+PivotView	refresh	door	1 overload
+PivotView	refreshData	skip	@hidden
+PivotView	removeEventListener	skip	parameter handler has no usable type
+PivotView	removeInternalEvents	skip	@hidden
+PivotView	removeReport	skip	an event of a nested object: only the component's own events are listened to
+PivotView	renameReport	skip	an event of a nested object: only the component's own events are listened to
+PivotView	render	skip	@hidden
+PivotView	renderContextMenu	skip	@hidden
+PivotView	renderModule	skip	@hidden
+PivotView	renderPivotGrid	skip	@hidden
+PivotView	requiredModules	skip	@hidden
+PivotView	resizeInfo	skip	@hidden
+PivotView	resizedValue	skip	@hidden
+PivotView	root	skip	untyped (any or Object), not observed by the probe
+PivotView	rowDeselected	skip	@hidden
+PivotView	rowRangeSelection	skip	@hidden
+PivotView	rowSelected	skip	@hidden
+PivotView	saveReport	skip	an event of a nested object: only the component's own events are listened to
+PivotView	scrollDirection	skip	@hidden
+PivotView	scrollPosObject	skip	@hidden
+PivotView	scrollerBrowserLimit	skip	@hidden
+PivotView	selected	skip	@hidden
+PivotView	serverDataBind	door	1 overload
+PivotView	setCommonColumnsWidth	skip	@hidden
+PivotView	setGridColumns	skip	@hidden
+PivotView	showConditionalFormattingDialog	door	1 overload
+PivotView	showFieldList	door	Property<bool>
+PivotView	showGroupingBar	door	Property<bool>
+PivotView	showNumberFormattingDialog	door	1 overload
+PivotView	showToolbar	door	Property<bool>
+PivotView	showTooltip	door	Property<bool>
+PivotView	showValuesButton	door	Property<bool>
+PivotView	showWaitingPopup	skip	@hidden
+PivotView	spinnerTemplate	door	WriteOnly<string>
+PivotView	spinnerTemplate as a function	skip	a template the probe never saw called
+PivotView	toolbar	door	Property<IReadOnlyList<FusionPivotFieldListToolbar>?>
+PivotView	toolbar	door	LiveObjects<ItemModel>
+PivotView	toolbarClick	skip	an event of a nested object: only the component's own events are listened to
+PivotView	toolbarModule	skip	@hidden
+PivotView	toolbarRender	skip	an event of a nested object: only the component's own events are listened to
+PivotView	toolbarTemplate	door	WriteOnly<string>
+PivotView	toolbarTemplate as a function	skip	a template the probe never saw called
+PivotView	tooltip	skip	@hidden
+PivotView	tooltipTemplate	door	WriteOnly<string>
+PivotView	tooltipTemplate as a function	skip	a template the probe never saw called
+PivotView	totColWidth	skip	@hidden
+PivotView	triggerColumnRenderEvent	skip	@hidden
+PivotView	updateDataSource	skip	@hidden
+PivotView	updateGroupingReport	skip	@hidden
+PivotView	updatePageSettings	skip	@hidden
+PivotView	verticalScrollScale	skip	@hidden
+PivotView	virtualDiv	skip	@hidden
+PivotView	virtualHeaderDiv	skip	@hidden
+PivotView	virtualScrollSettings	door	LiveObject<VirtualScrollSettingsModel>
+PivotView	virtualscrollModule	skip	@hidden
+PivotView	width	door	WriteOnly<double>
+PivotView	width	door	WriteOnly<string>
+PivotView	attachUnloadEvent	skip	@private
+PivotView	createElement	skip	@private
+PivotView	detachUnloadEvent	skip	@private
+PivotView	getCellTemplate	skip	@private
+PivotView	getInjectedModules	skip	@private
+PivotView	getLocalData	skip	@private
+PivotView	handleUnload	skip	@private
+PivotView	isStringTemplate	skip	@private
+PivotView	notify	skip	@private
+PivotView	off	skip	@private
+PivotView	on	skip	@private
+PivotView	setProperties	skip	@private
+PivotView	templateParser	skip	@private
+PivotView	trigger	skip	@private
+PivotView	triggerStateChange	skip	@private
+IDataOptions	allowLabelFilter	door	Property<bool>
+IDataOptions	allowMemberFilter	door	Property<bool>
+IDataOptions	allowValueFilter	door	Property<bool>
+IDataOptions	alwaysShowValueHeader	door	Property<bool>
+IDataOptions	authentication	door	LiveObject<IAuthenticationInfo>
+IDataOptions	calculatedFieldSettings	door	LiveObjects<ICalculatedFieldSettings>
+IDataOptions	catalog	door	Property<string>
+IDataOptions	columns	door	LiveObjects<IFieldOptions>
+IDataOptions	conditionalFormatSettings	door	LiveObjects<IConditionalFormatSettings>
+IDataOptions	cube	door	Property<string>
+IDataOptions	dataSource	skip	a union of objects %40syncfusion%2Fej2-pivotview:IDataSet@1, other string[]
+IDataOptions	drilledMembers	door	LiveObjects<IDrillOptions>
+IDataOptions	emptyCellsTextContent	door	Property<string>
+IDataOptions	enableSorting	door	Property<bool>
+IDataOptions	excludeFields	door	Property<IReadOnlyList<string>>
+IDataOptions	expandAll	door	Property<bool>
+IDataOptions	fieldMapping	door	LiveObjects<IFieldOptions>
+IDataOptions	filterSettings	door	LiveObjects<IFilter>
+IDataOptions	filters	door	LiveObjects<IFieldOptions>
+IDataOptions	formatSettings	door	LiveObjects<IFormatSettings>
+IDataOptions	grandTotalsPosition	door	Property<FusionPivotFieldListGrandTotalsPosition>
+IDataOptions	groupSettings	door	LiveObjects<IGroupSettings>
+IDataOptions	localeIdentifier	door	Property<double>
+IDataOptions	mode	door	Property<FusionPivotFieldListRenderMode>
+IDataOptions	providerType	door	Property<FusionPivotFieldListProviderType>
+IDataOptions	roles	door	Property<string>
+IDataOptions	rows	door	LiveObjects<IFieldOptions>
+IDataOptions	showAggregationOnValueField	door	Property<bool>
+IDataOptions	showColumnGrandTotals	door	Property<bool>
+IDataOptions	showColumnSubTotals	door	Property<bool>
+IDataOptions	showGrandTotals	door	Property<bool>
+IDataOptions	showHeaderWhenEmpty	door	Property<bool>
+IDataOptions	showRowGrandTotals	door	Property<bool>
+IDataOptions	showRowSubTotals	door	Property<bool>
+IDataOptions	showSubTotals	door	Property<bool>
+IDataOptions	sortSettings	door	LiveObjects<ISort>
+IDataOptions	subTotalsPosition	door	Property<FusionPivotFieldListSubTotalsPosition>
+IDataOptions	type	door	Property<FusionPivotFieldListDataSourceType>
+IDataOptions	url	door	Property<string>
+IDataOptions	valueAxis	door	Property<string>
+IDataOptions	valueIndex	door	Property<int>
+IDataOptions	valueSortSettings	door	LiveObject<IValueSortSettings>
+IDataOptions	values	door	LiveObjects<IFieldOptions>
+FieldItemInfo	axis	door	Property<string>
+FieldItemInfo	fieldItem	door	LiveObject<IFieldOptions>
+FieldItemInfo	fieldName	door	Property<string>
+FieldItemInfo	position	door	Property<double>
+PivotActionInfo	calculatedFieldInfo	door	LiveObject<ICalculatedFieldSettings>
+PivotActionInfo	conditionalFormattingInfo	door	LiveObjects<IConditionalFormatSettings>
+PivotActionInfo	drillInfo	door	LiveObject<IDrillOptions>
+PivotActionInfo	editInfo	door	LiveObject<PivotEditInfo>
+PivotActionInfo	exportInfo	door	LiveObject<PivotExportInfo>
+PivotActionInfo	filterInfo	door	LiveObject<IFilter>
+PivotActionInfo	numberFormattingInfo	door	LiveObjects<IFormatSettings>
+PivotActionInfo	reportName	door	Property<string>
+PivotActionInfo	reportName	door	WriteOnly<FusionPivotFieldListPivotReportInfo>
+PivotActionInfo	sortInfo	door	LiveObject<ISort>
+PivotActionInfo	toolbarInfo	door	LiveObject<PivotToolbarInfo>
+PivotActionInfo	valueSortInfo	door	LiveObject<IValueSortSettings>
+IDataSet	[index]	skip	not a C# identifier
+IAxisSet	actualText	door	WriteOnly<double>
+IAxisSet	actualText	door	WriteOnly<string>
+IAxisSet	actualValue	door	Property<double>
+IAxisSet	axis	door	Property<string>
+IAxisSet	colIndex	door	Property<int>
+IAxisSet	colOrdinal	door	Property<double>
+IAxisSet	colSpan	door	Property<double>
+IAxisSet	columnHeaders	door	WriteOnly<DateTime>
+IAxisSet	columnHeaders	door	WriteOnly<double>
+IAxisSet	columnHeaders	door	WriteOnly<string>
+IAxisSet	cssClass	door	Property<string>
+IAxisSet	dateText	door	WriteOnly<double>
+IAxisSet	dateText	door	WriteOnly<string>
+IAxisSet	depth	door	Property<double>
+IAxisSet	enableHyperlink	door	Property<bool>
+IAxisSet	formattedText	door	Property<string>
+IAxisSet	hasChild	door	Property<bool>
+IAxisSet	hierarchy	door	Property<string>
+IAxisSet	hierarchyName	skip	@hidden
+IAxisSet	index	door	Property<IReadOnlyList<int>>
+IAxisSet	indexObject	door	LiveObject<INumberIndex>
+IAxisSet	isDrilled	door	Property<bool>
+IAxisSet	isGrandSum	door	Property<bool>
+IAxisSet	isLevelFiltered	door	Property<bool>
+IAxisSet	isNamedSet	door	Property<bool>
+IAxisSet	isSum	door	Property<bool>
+IAxisSet	level	door	Property<double>
+IAxisSet	levelUniqueName	door	Property<string>
+IAxisSet	memberType	door	Property<double>
+IAxisSet	members	skip	holds other this[]
+IAxisSet	ordinal	door	Property<double>
+IAxisSet	parentUniqueName	door	Property<string>
+IAxisSet	rowHeaders	door	WriteOnly<DateTime>
+IAxisSet	rowHeaders	door	WriteOnly<double>
+IAxisSet	rowHeaders	door	WriteOnly<string>
+IAxisSet	rowIndex	door	Property<int>
+IAxisSet	rowOrdinal	door	Property<double>
+IAxisSet	rowSpan	door	Property<double>
+IAxisSet	showSubTotals	door	Property<bool>
+IAxisSet	style	door	LiveObject<IStyle>
+IAxisSet	type	door	Property<string>
+IAxisSet	value	door	Property<double>
+IAxisSet	valueSort	door	LiveObject<IDataSet>
+IFieldOptions	allowDragAndDrop	door	Property<bool>
+IFieldOptions	axis	door	Property<string>
+IFieldOptions	baseField	door	Property<string>
+IFieldOptions	baseItem	door	Property<string>
+IFieldOptions	caption	door	Property<string>
+IFieldOptions	dataType	door	Property<string>
+IFieldOptions	expandAll	door	Property<bool>
+IFieldOptions	groupName	door	Property<string>
+IFieldOptions	isCalculatedField	door	Property<bool>
+IFieldOptions	isNamedSet	door	Property<bool>
+IFieldOptions	name	door	Property<string>
+IFieldOptions	showEditIcon	door	Property<bool>
+IFieldOptions	showFilterIcon	door	Property<bool>
+IFieldOptions	showNoDataItems	door	Property<bool>
+IFieldOptions	showRemoveIcon	door	Property<bool>
+IFieldOptions	showSortIcon	door	Property<bool>
+IFieldOptions	showSubTotals	door	Property<bool>
+IFieldOptions	showValueTypeIcon	door	Property<bool>
+IFieldOptions	type	door	Property<FusionPivotFieldListSummaryTypes>
+ICalculatedFields	actualFormula	door	Property<string>
+ICalculatedFields	caption	door	Property<string>
+ICalculatedFields	formatString	door	Property<string>
+ICalculatedFields	formula	door	Property<string>
+ICalculatedFields	hierarchyUniqueName	door	Property<string>
+ICalculatedFields	name	door	Property<string>
+IDrilledItem	action	door	Property<string>
+IDrilledItem	axis	door	Property<string>
+IDrilledItem	currentCell	door	LiveObject<IAxisSet>
+IDrilledItem	delimiter	door	Property<string>
+IDrilledItem	fieldName	door	Property<string>
+IDrilledItem	memberName	door	Property<string>
+UpdateRawDataArgs	addedData	door	LiveObjects<IDataSet>
+UpdateRawDataArgs	indexObject	skip	untyped (any or Object), not observed by the probe
+UpdateRawDataArgs	removedData	skip	untyped (any or Object), not observed by the probe
+UpdateRawDataArgs	updatedData	door	LiveObjects<IDataSet>
+ExcelExportProperties	columns	door	LiveObjects<Column>
+ExcelExportProperties	dataSource	door	Property<IReadOnlyList<TRow>>
+ExcelExportProperties	enableFilter	door	Property<bool>
+ExcelExportProperties	exportType	door	Property<FusionPivotFieldListExcelExportPropertiesExportType>
+ExcelExportProperties	fileName	door	Property<string>
+ExcelExportProperties	footer	door	LiveObject<ExcelFooter>
+ExcelExportProperties	header	door	LiveObject<ExcelHeader>
+ExcelExportProperties	hierarchyExportMode	door	Property<FusionPivotFieldListHierarchyExportMode>
+ExcelExportProperties	includeHiddenColumn	door	Property<bool>
+ExcelExportProperties	multipleExport	door	LiveObject<MultipleExport>
+ExcelExportProperties	pivotTableIds	door	Property<IReadOnlyList<string>>
+ExcelExportProperties	query	door	LiveObject<Query>
+ExcelExportProperties	separator	door	Property<string>
+ExcelExportProperties	theme	door	LiveObject<ExcelTheme>
+FetchRawDataArgs	columnIndex	door	Property<int>
+FetchRawDataArgs	rowIndex	door	Property<int>
+IFilter	condition	door	Property<FusionPivotFieldListOperators>
+IFilter	items	door	Property<IReadOnlyList<string>>
+IFilter	levelCount	door	Property<int>
+IFilter	measure	door	Property<string>
+IFilter	name	door	Property<string>
+IFilter	selectedField	door	Property<string>
+IFilter	showDateFilter	door	Property<bool>
+IFilter	showLabelFilter	door	Property<bool>
+IFilter	showNumberFilter	door	Property<bool>
+IFilter	type	door	Property<FusionPivotFieldListFilterType>
+IFilter	value1	door	WriteOnly<DateTime>
+IFilter	value1	door	WriteOnly<string>
+IFilter	value2	door	WriteOnly<DateTime>
+IFilter	value2	door	WriteOnly<string>
+ISort	membersOrder	skip	a union of values IReadOnlyList<double>, values IReadOnlyList<string>
+ISort	name	door	Property<string>
+ISort	order	door	Property<FusionPivotFieldListSorting>
+ICalculatedFieldSettings	formatString	door	Property<string>
+ICalculatedFieldSettings	formula	door	Property<string>
+ICalculatedFieldSettings	hierarchyUniqueName	door	Property<string>
+ICalculatedFieldSettings	name	door	Property<string>
+AuthenticationModel	password	door	Property<string>
+AuthenticationModel	userName	door	Property<string>
+CalculatedFieldSettingsModel	formatString	door	Property<string>
+CalculatedFieldSettingsModel	formula	door	Property<string>
+CalculatedFieldSettingsModel	hierarchyUniqueName	door	Property<string>
+CalculatedFieldSettingsModel	name	door	Property<string>
+FieldOptionsModel	allowDragAndDrop	door	Property<bool>
+FieldOptionsModel	axis	door	Property<string>
+FieldOptionsModel	baseField	door	Property<string>
+FieldOptionsModel	baseItem	door	Property<string>
+FieldOptionsModel	caption	door	Property<string>
+FieldOptionsModel	dataType	door	Property<string>
+FieldOptionsModel	expandAll	door	Property<bool>
+FieldOptionsModel	groupName	door	Property<string>
+FieldOptionsModel	isCalculatedField	door	Property<bool>
+FieldOptionsModel	isNamedSet	door	Property<bool>
+FieldOptionsModel	name	door	Property<string>
+FieldOptionsModel	showEditIcon	door	Property<bool>
+FieldOptionsModel	showFilterIcon	door	Property<bool>
+FieldOptionsModel	showNoDataItems	door	Property<bool>
+FieldOptionsModel	showRemoveIcon	door	Property<bool>
+FieldOptionsModel	showSortIcon	door	Property<bool>
+FieldOptionsModel	showSubTotals	door	Property<bool>
+FieldOptionsModel	showValueTypeIcon	door	Property<bool>
+FieldOptionsModel	type	door	Property<FusionPivotFieldListSummaryTypes>
+ConditionalFormatSettingsModel	applyGrandTotals	door	Property<bool>
+ConditionalFormatSettingsModel	conditions	door	Property<FusionPivotFieldListCondition>
+ConditionalFormatSettingsModel	label	door	Property<string>
+ConditionalFormatSettingsModel	measure	door	Property<string>
+ConditionalFormatSettingsModel	style	door	LiveObject<IStyle>
+ConditionalFormatSettingsModel	value1	door	Property<double>
+ConditionalFormatSettingsModel	value2	door	Property<double>
+DrillOptionsModel	delimiter	door	Property<string>
+DrillOptionsModel	items	door	Property<IReadOnlyList<string>>
+DrillOptionsModel	name	door	Property<string>
+FilterModel	condition	door	Property<FusionPivotFieldListOperators>
+FilterModel	items	door	Property<IReadOnlyList<string>>
+FilterModel	levelCount	door	Property<int>
+FilterModel	measure	door	Property<string>
+FilterModel	name	door	Property<string>
+FilterModel	selectedField	door	Property<string>
+FilterModel	type	door	Property<FusionPivotFieldListFilterType>
+FilterModel	value1	door	WriteOnly<DateTime>
+FilterModel	value1	door	WriteOnly<string>
+FilterModel	value2	door	WriteOnly<DateTime>
+FilterModel	value2	door	WriteOnly<string>
+FormatSettingsModel	currency	door	Property<string>
+FormatSettingsModel	format	door	Property<string>
+FormatSettingsModel	maximumFractionDigits	door	Property<double>
+FormatSettingsModel	maximumSignificantDigits	door	Property<double>
+FormatSettingsModel	minimumFractionDigits	door	Property<double>
+FormatSettingsModel	minimumIntegerDigits	door	Property<double>
+FormatSettingsModel	minimumSignificantDigits	door	Property<double>
+FormatSettingsModel	name	door	Property<string>
+FormatSettingsModel	skeleton	door	Property<string>
+FormatSettingsModel	type	door	Property<string>
+FormatSettingsModel	useGrouping	door	Property<bool>
+GroupSettingsModel	caption	door	Property<string>
+GroupSettingsModel	customGroups	door	LiveObjects<ICustomGroups>
+GroupSettingsModel	endingAt	door	WriteOnly<DateTime>
+GroupSettingsModel	endingAt	door	WriteOnly<double>
+GroupSettingsModel	endingAt	door	WriteOnly<string>
+GroupSettingsModel	groupInterval	door	Property<IReadOnlyList<FusionPivotFieldListGroupInterval>>
+GroupSettingsModel	name	door	Property<string>
+GroupSettingsModel	rangeInterval	door	Property<double>
+GroupSettingsModel	startingAt	door	WriteOnly<DateTime>
+GroupSettingsModel	startingAt	door	WriteOnly<double>
+GroupSettingsModel	startingAt	door	WriteOnly<string>
+GroupSettingsModel	type	door	Property<FusionPivotFieldListGroupType>
+SortModel	membersOrder	skip	a union of values IReadOnlyList<double>, values IReadOnlyList<string>
+SortModel	name	door	Property<string>
+SortModel	order	door	Property<FusionPivotFieldListSorting>
+ValueSortSettingsModel	columnHeaderText	door	Property<string>
+ValueSortSettingsModel	columnSortOrder	door	Property<FusionPivotFieldListSorting>
+ValueSortSettingsModel	headerDelimiter	door	Property<string>
+ValueSortSettingsModel	headerText	door	Property<string>
+ValueSortSettingsModel	measure	door	Property<string>
+ValueSortSettingsModel	rowHeaderText	door	Property<string>
+ValueSortSettingsModel	rowSortOrder	door	Property<FusionPivotFieldListSorting>
+ValueSortSettingsModel	sortOrder	door	Property<FusionPivotFieldListSorting>
+IFieldListOptions	[index]	skip	not a C# identifier
+ChartSettingsModel	accumulationSelectionMode	door	Property<FusionPivotFieldListAccumulationSelectionMode>
+ChartSettingsModel	animationComplete	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	axisLabelRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	background	door	Property<string?>
+ChartSettingsModel	beforePrint	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	border	door	LiveObject<BorderModel>
+ChartSettingsModel	chartArea	door	LiveObject<ChartAreaModel>
+ChartSettingsModel	chartMouseClick	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	chartMouseDown	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	chartMouseLeave	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	chartMouseMove	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	chartMouseUp	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	chartSeries	door	LiveObject<PivotSeriesModel>
+ChartSettingsModel	columnDelimiter	door	Property<string>
+ChartSettingsModel	columnHeader	door	Property<string>
+ChartSettingsModel	crosshair	door	LiveObject<CrosshairSettingsModel>
+ChartSettingsModel	description	door	Property<string?>
+ChartSettingsModel	dragComplete	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	enableAnimation	door	Property<bool>
+ChartSettingsModel	enableBorderOnMouseMove	door	Property<bool>
+ChartSettingsModel	enableCanvas	door	Property<bool>
+ChartSettingsModel	enableExport	door	Property<bool>
+ChartSettingsModel	enableMultipleAxis	door	Property<bool>
+ChartSettingsModel	enableScrollOnMultiAxis	door	Property<bool>
+ChartSettingsModel	enableSideBySidePlacement	door	Property<bool>
+ChartSettingsModel	enableSmartLabels	door	Property<bool>
+ChartSettingsModel	highlightMode	door	Property<FusionPivotFieldListAccumulationSelectionMode>
+ChartSettingsModel	highlightPattern	door	Property<FusionPivotFieldListSelectionPattern>
+ChartSettingsModel	isMultiSelect	door	Property<bool>
+ChartSettingsModel	isTransposed	door	Property<bool>
+ChartSettingsModel	legendClick	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	legendRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	legendSettings	door	LiveObject<LegendSettingsModel>
+ChartSettingsModel	load	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	loaded	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	margin	door	LiveObject<MarginModel>
+ChartSettingsModel	multiLevelLabelClick	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	multiLevelLabelRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	multipleAxisMode	door	Property<FusionPivotFieldListMultipleAxisMode>
+ChartSettingsModel	palettes	door	Property<IReadOnlyList<string>>
+ChartSettingsModel	pieCenter	door	LiveObject<PivotPieChartCenterModel>
+ChartSettingsModel	pointClick	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	pointMove	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	pointRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	primaryXAxis	door	LiveObject<PivotAxisModel>
+ChartSettingsModel	primaryYAxis	door	LiveObject<PivotAxisModel>
+ChartSettingsModel	resized	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	scrollChanged	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	scrollEnd	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	scrollStart	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	selectedDataIndexes	door	LiveObjects<IndexesModel>
+ChartSettingsModel	selectionMode	door	Property<FusionPivotFieldListChartSelectionMode>
+ChartSettingsModel	seriesRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	showMemberSeries	door	Property<bool>
+ChartSettingsModel	showMultiLevelLabels	door	Property<bool>
+ChartSettingsModel	showPointColorByMembers	door	Property<bool>
+ChartSettingsModel	subTitle	door	Property<string>
+ChartSettingsModel	subTitleStyle	door	LiveObject<TitleSettingsModel>
+ChartSettingsModel	tabIndex	door	Property<int>
+ChartSettingsModel	textRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	theme	door	Property<FusionPivotFieldListChartTheme>
+ChartSettingsModel	title	door	Property<string>
+ChartSettingsModel	titleStyle	door	LiveObject<TitleSettingsModel>
+ChartSettingsModel	tooltip	door	LiveObject<PivotTooltipSettingsModel>
+ChartSettingsModel	tooltipRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	useGroupingSeparator	door	Property<bool>
+ChartSettingsModel	value	door	Property<string>
+ChartSettingsModel	zoomComplete	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	zoomSettings	door	LiveObject<PivotZoomSettingsModel>
+Workbook	cellStyles	skip	holds other Map
+Workbook	csvLineSeparator	door	Property<FusionPivotFieldListCsvLineSeparator>
+Workbook	csvQualifier	door	Property<string>
+Workbook	isLeapYear	door	1 overload
+Workbook	mergedCellsStyle	skip	holds other Map
+Workbook	save	door	2 overloads
+Workbook	saveAsBlob	door	2 overloads
+DisplayOptionModel	primary	door	Property<FusionPivotFieldListPrimary>
+DisplayOptionModel	view	door	Property<FusionPivotFieldListView>
+CellEditSettingsModel	allowAdding	door	Property<bool>
+CellEditSettingsModel	allowCommandColumns	door	Property<bool>
+CellEditSettingsModel	allowDeleting	door	Property<bool>
+CellEditSettingsModel	allowEditOnDblClick	door	Property<bool>
+CellEditSettingsModel	allowEditing	door	Property<bool>
+CellEditSettingsModel	allowInlineEditing	door	Property<bool>
+CellEditSettingsModel	mode	door	Property<FusionPivotFieldListEditMode>
+CellEditSettingsModel	showConfirmDialog	door	Property<bool>
+CellEditSettingsModel	showDeleteConfirmDialog	door	Property<bool>
+GridSettingsModel	allowAutoResizing	door	Property<bool>
+GridSettingsModel	allowReordering	door	Property<bool>
+GridSettingsModel	allowResizing	door	Property<bool>
+GridSettingsModel	allowSelection	door	Property<bool>
+GridSettingsModel	allowTextWrap	door	Property<bool>
+GridSettingsModel	beforeCopy	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	beforeExcelExport	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	beforePdfExport	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	beforePrint	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	cellDeselected	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	cellDeselecting	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	cellSelected	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	cellSelecting	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	clipMode	door	Property<FusionPivotFieldListClipMode>
+GridSettingsModel	columnDrag	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	columnDragStart	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	columnDrop	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	columnRender	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	columnWidth	door	Property<double>
+GridSettingsModel	contextMenuClick	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	contextMenuItems	door	Property<IReadOnlyList<FusionPivotFieldListContextMenuItems>?>
+FusionPivotFieldListMenuItemModel	htmlAttributes	skip	holds weak
+FusionPivotFieldListMenuItemModel	items	skip	holds objects %40syncfusion%2Fej2-navigations:MenuItemModel@1
+FusionPivotFieldListContextMenuItemModel	htmlAttributes	skip	holds weak
+GridSettingsModel	contextMenuItems	door	WriteOnly<IReadOnlyList<FusionPivotFieldListContextMenuItemModel>?>
+GridSettingsModel	contextMenuOpen	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	excelHeaderQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	excelQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	gridLines	door	Property<FusionPivotFieldListGridLine>
+GridSettingsModel	headerCellInfo	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	height	door	WriteOnly<double>
+GridSettingsModel	height	door	WriteOnly<string>
+GridSettingsModel	layout	door	Property<FusionPivotFieldListGridLayout>
+GridSettingsModel	pdfHeaderQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	pdfQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	printComplete	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	printMode	door	Property<FusionPivotFieldListExcelExportPropertiesExportType>
+GridSettingsModel	queryCellInfo	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	resizeStart	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	resizeStop	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	resizing	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	rowDeselected	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	rowDeselecting	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	rowHeight	door	Property<double?>
+GridSettingsModel	rowSelected	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	rowSelecting	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	selectedRowIndex	door	Property<int>
+GridSettingsModel	selectionSettings	skip	a union of object %40syncfusion%2Fej2-pivotview:SelectionSettings@1, object %40syncfusion%2Fej2-grids:SelectionSettingsModel@1
+GridSettingsModel	textWrapSettings	door	LiveObject<TextWrapSettings>
+GridSettingsModel	width	door	WriteOnly<double>
+GridSettingsModel	width	door	WriteOnly<string>
+GroupingBarSettingsModel	allowDragAndDrop	door	Property<bool>
+GroupingBarSettingsModel	displayMode	door	Property<FusionPivotFieldListView>
+GroupingBarSettingsModel	showFieldsPanel	door	Property<bool>
+GroupingBarSettingsModel	showFilterIcon	door	Property<bool>
+GroupingBarSettingsModel	showRemoveIcon	door	Property<bool>
+GroupingBarSettingsModel	showSortIcon	door	Property<bool>
+GroupingBarSettingsModel	showValueTypeIcon	door	Property<bool>
+HyperlinkSettingsModel	conditionalSettings	door	LiveObjects<ConditionalSettingsModel>
+HyperlinkSettingsModel	cssClass	door	Property<string>
+HyperlinkSettingsModel	headerText	door	Property<string>
+HyperlinkSettingsModel	showColumnHeaderHyperlink	door	Property<bool>
+HyperlinkSettingsModel	showHyperlink	door	Property<bool>
+HyperlinkSettingsModel	showRowHeaderHyperlink	door	Property<bool>
+HyperlinkSettingsModel	showSummaryCellHyperlink	door	Property<bool>
+HyperlinkSettingsModel	showValueCellHyperlink	door	Property<bool>
+PageSettingsModel	columnPageSize	door	Property<double>
+PageSettingsModel	currentColumnPage	door	Property<double>
+PageSettingsModel	currentRowPage	door	Property<double>
+PageSettingsModel	rowPageSize	door	Property<double>
+PagerSettingsModel	columnPageSizes	door	Property<IReadOnlyList<double>>
+PagerSettingsModel	enableCompactView	door	Property<bool>
+PagerSettingsModel	isInversed	door	Property<bool>
+PagerSettingsModel	position	door	Property<FusionPivotFieldListGrandTotalsPosition>
+PagerSettingsModel	rowPageSizes	door	Property<IReadOnlyList<double>>
+PagerSettingsModel	showColumnPageSize	door	Property<bool>
+PagerSettingsModel	showColumnPager	door	Property<bool>
+PagerSettingsModel	showRowPageSize	door	Property<bool>
+PagerSettingsModel	showRowPager	door	Property<bool>
+PagerSettingsModel	template	door	WriteOnly<string>
+PagerSettingsModel	template as a function	skip	a template the probe never saw called
+ItemModel	align	door	Property<FusionPivotFieldListItemAlign>
+ItemModel	click	skip	an event of a nested object: only the component's own events are listened to
+ItemModel	cssClass	door	Property<string>
+ItemModel	disabled	door	Property<bool>
+ItemModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>?>
+ItemModel	id	door	Property<string>
+ItemModel	overflow	door	Property<FusionPivotFieldListOverflowOption>
+ItemModel	prefixIcon	door	Property<string>
+ItemModel	showAlwaysInPopup	door	Property<bool>
+ItemModel	showTextOn	door	Property<FusionPivotFieldListDisplayMode>
+ItemModel	suffixIcon	door	Property<string>
+ItemModel	tabIndex	door	Property<int>
+ItemModel	template	door	WriteOnly<string>
+ItemModel	template as a function	skip	a template the probe never saw called
+ItemModel	text	door	Property<string>
+ItemModel	tooltipText	door	Property<string>
+ItemModel	type	door	Property<FusionPivotFieldListItemType>
+ItemModel	visible	door	Property<bool>
+ItemModel	width	door	WriteOnly<double>
+ItemModel	width	door	WriteOnly<string>
+VirtualScrollSettingsModel	allowSinglePage	door	Property<bool>
+IAuthenticationInfo	password	door	Property<string>
+IAuthenticationInfo	userName	door	Property<string>
+IConditionalFormatSettings	applyGrandTotals	door	Property<bool>
+IConditionalFormatSettings	conditions	door	Property<FusionPivotFieldListCondition>
+IConditionalFormatSettings	label	door	Property<string>
+IConditionalFormatSettings	measure	door	Property<string>
+IConditionalFormatSettings	style	door	LiveObject<IStyle>
+IConditionalFormatSettings	value1	door	Property<double>
+IConditionalFormatSettings	value2	door	Property<double>
+IDrillOptions	delimiter	door	Property<string>
+IDrillOptions	items	door	Property<IReadOnlyList<string>>
+IDrillOptions	name	door	Property<string>
+IFormatSettings	altSymbol	door	Property<string>
+IFormatSettings	calendar	door	Property<string>
+IFormatSettings	currency	door	Property<string>
+IFormatSettings	format	door	Property<string>
+IFormatSettings	ignoreCurrency	door	Property<bool>
+IFormatSettings	isServerRendered	door	Property<bool>
+IFormatSettings	maximumFractionDigits	door	Property<double>
+IFormatSettings	maximumSignificantDigits	door	Property<double>
+IFormatSettings	minimumFractionDigits	door	Property<double>
+IFormatSettings	minimumIntegerDigits	door	Property<double>
+IFormatSettings	minimumSignificantDigits	door	Property<double>
+IFormatSettings	name	door	Property<string>
+IFormatSettings	skeleton	door	Property<string>
+IFormatSettings	type	door	Property<string>
+IFormatSettings	useGrouping	door	Property<bool>
+IGroupSettings	caption	door	Property<string>
+IGroupSettings	customGroups	door	LiveObjects<ICustomGroups>
+IGroupSettings	endingAt	door	WriteOnly<DateTime>
+IGroupSettings	endingAt	door	WriteOnly<double>
+IGroupSettings	endingAt	door	WriteOnly<string>
+IGroupSettings	groupInterval	door	Property<IReadOnlyList<FusionPivotFieldListGroupInterval>>
+IGroupSettings	name	door	Property<string>
+IGroupSettings	rangeInterval	door	Property<double>
+IGroupSettings	startingAt	door	WriteOnly<DateTime>
+IGroupSettings	startingAt	door	WriteOnly<double>
+IGroupSettings	startingAt	door	WriteOnly<string>
+IGroupSettings	type	door	Property<FusionPivotFieldListGroupType>
+IValueSortSettings	columnHeaderText	door	Property<string>
+IValueSortSettings	columnIndex	door	Property<int>
+IValueSortSettings	columnSortOrder	door	Property<FusionPivotFieldListSorting>
+IValueSortSettings	headerDelimiter	door	Property<string>
+IValueSortSettings	headerText	door	Property<string>
+IValueSortSettings	measure	door	Property<string>
+IValueSortSettings	rowHeaderText	door	Property<string>
+IValueSortSettings	rowIndex	door	Property<int>
+IValueSortSettings	rowSortOrder	door	Property<FusionPivotFieldListSorting>
+IValueSortSettings	sortOrder	door	Property<FusionPivotFieldListSorting>
+PivotEditInfo	action	door	Property<string>
+PivotEditInfo	currentData	door	LiveObjects<IDataSet>
+PivotEditInfo	data	door	LiveObjects<IDataSet>
+PivotEditInfo	previousData	door	LiveObjects<IDataSet>
+PivotEditInfo	previousPosition	door	Property<IReadOnlyList<double>>
+PivotEditInfo	type	door	Property<string>
+PivotExportInfo	info	skip	a union of object %40syncfusion%2Fej2-pivotview:ExcelExportProperties@1, object %40syncfusion%2Fej2-pivotview:PdfExportProperties@1, value string
+PivotExportInfo	type	door	Property<string>
+PivotToolbarInfo	chartSettings	door	LiveObject<ChartSettings>
+PivotToolbarInfo	displayOption	door	LiveObject<DisplayOption>
+PivotToolbarInfo	gridSettings	door	LiveObject<GridSettings>
+INumberIndex	[index]	skip	not a C# identifier
+IStyle	backgroundColor	door	Property<string>
+IStyle	color	door	Property<string>
+IStyle	fontFamily	door	Property<string>
+IStyle	fontSize	door	Property<string>
+Column	allowEditing	door	Property<bool>
+Column	allowFiltering	door	Property<bool>
+Column	allowGrouping	door	Property<bool>
+Column	allowReordering	door	Property<bool>
+Column	allowResizing	door	Property<bool>
+Column	allowSearching	door	Property<bool>
+Column	allowSorting	door	Property<bool>
+Column	autoFit	door	Property<bool>
+Column	clipMode	door	Property<FusionPivotFieldListClipMode>
+Column	columnData	skip	@hidden
+Column	columns	skip	a union of objects %40syncfusion%2Fej2-grids:ColumnModel@1, objects %40syncfusion%2Fej2-grids:Column@1, values IReadOnlyList<string>
+Column	commands	door	LiveObjects<CommandModel>
+Column	commandsTemplate	skip	@hidden
+Column	customAttributes	skip	untyped (any or Object), not observed by the probe
+FusionPivotFieldListDataResult	aggregates	skip	holds weak
+Column	dataSource	door	Property<IReadOnlyList<TRow>?>
+Column	dataSource	door	WriteOnly<FusionPivotFieldListDataResult<TRow>>
+Column	defaultValue	door	WriteOnly<DateTime>
+Column	defaultValue	door	WriteOnly<bool>
+Column	defaultValue	door	WriteOnly<double>
+Column	defaultValue	door	WriteOnly<string>
+Column	disableHtmlEncode	door	Property<bool>
+Column	displayAsCheckBox	door	Property<bool>
+Column	edit	skip	a live object of a type EJ2 marks @hidden
+Column	editTemplate	door	WriteOnly<string>
+Column	editTemplate as a function	skip	a template the probe never saw called
+Column	editType	door	Property<string>
+Column	enableColumnSpan	door	Property<bool>
+Column	enableGroupByFormat	door	Property<bool>
+Column	enableRowSpan	door	Property<bool>
+Column	field	door	Property<string>
+Column	filter	skip	a live object of a type EJ2 marks @hidden
+Column	filterBarTemplate	skip	a live object of a type EJ2 marks @hidden
+Column	filterTemplate	door	WriteOnly<string>
+Column	filterTemplate as a function	skip	a template the probe never saw called
+Column	foreignKeyField	door	Property<string?>
+Column	foreignKeyValue	door	Property<string?>
+Column	format	skip	a union of object %40syncfusion%2Fej2-base:DateFormatOptions@1, object %40syncfusion%2Fej2-base:NumberFormatOptions@1, value string
+Column	formatter	skip	a Function EJ2 gives no signature
+Column	freeze	door	Property<FusionPivotFieldListFreeze>
+Column	freezeTable	skip	@hidden
+Column	getColumnTemplate	skip	@hidden
+Column	getDomSetter	skip	@hidden
+Column	getEditTemplate	skip	@hidden
+Column	getFilterItemTemplate	skip	@hidden
+Column	getFilterTemplate	skip	@hidden
+Column	getFormatter	skip	@hidden
+Column	getFreezeTableName	skip	@hidden
+Column	getHeaderTemplate	skip	@hidden
+Column	getParser	skip	@hidden
+Column	getSortDirection	skip	@hidden
+Column	headerTemplate	door	WriteOnly<string>
+Column	headerTemplate as a function	skip	a template the probe never saw called
+Column	headerText	door	Property<string?>
+Column	headerTextAlign	door	Property<FusionPivotFieldListPdfHAlign?>
+Column	headerValueAccessor	skip	a callback whose answer or argument has no single type
+Column	hideAtMedia	door	Property<string>
+Column	index	door	Property<int?>
+Column	isForeignColumn	skip	@hidden
+Column	isFrozen	door	Property<bool>
+Column	isIdentity	door	Property<bool>
+Column	isPrimaryKey	door	Property<bool>
+Column	isSelected	skip	@hidden
+Column	lockColumn	door	Property<bool>
+Column	maxWidth	door	WriteOnly<double>
+Column	maxWidth	door	WriteOnly<string>
+Column	minWidth	door	WriteOnly<double>
+Column	minWidth	door	WriteOnly<string>
+Column	setFormatter	skip	@hidden
+Column	setParser	skip	@hidden
+Column	setProperties	skip	@hidden
+Column	setSortDirection	skip	@hidden
+Column	showColumnMenu	door	Property<bool>
+Column	showInColumnChooser	door	Property<bool>
+Column	sortComparer	skip	a callback whose answer or argument has no single type
+Column	template	door	WriteOnly<string>
+Column	template as a function	skip	a template the probe never saw called
+Column	templateOptions	door	LiveObject<TemplateProps>
+Column	textAlign	door	Property<FusionPivotFieldListPdfHAlign>
+Column	toJSON	skip	@hidden
+Column	toolTip	skip	@hidden
+Column	type	door	Property<string?>
+Column	uid	door	Property<string>
+Column	validationRules	skip	untyped (any or Object), not observed by the probe
+Column	valueAccessor	skip	a callback whose answer or argument has no single type
+Column	visible	door	Property<bool>
+Column	width	door	WriteOnly<double>
+Column	width	door	WriteOnly<string>
+ExcelFooter	footerRows	door	Property<double>
+ExcelFooter	rows	door	LiveObjects<ExcelRow>
+ExcelHeader	headerRows	door	Property<double>
+ExcelHeader	rows	door	LiveObjects<ExcelRow>
+MultipleExport	blankRows	door	Property<double>
+MultipleExport	type	door	Property<FusionPivotFieldListMultipleExportType>
+Query	addParams	door	1 overload
+Query	aggregate	door	1 overload
+Query	clone	door	1 overload
+Query	dataManager	skip	@hidden
+Query	distinct	skip	@hidden
+Query	distincts	skip	@hidden
+Query	execute	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+Query	executeLocal	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+Query	expand	door	1 overload
+Query	expands	skip	@hidden
+Query	fKey	skip	@hidden
+Query	foreignKey	door	1 overload
+Query	from	door	1 overload
+Query	fromTable	skip	@hidden
+Query	group	door	1 overload
+Query	groupedColumns	skip	@hidden
+Query	hierarchy	skip	parameter selectorFn has no usable type
+Query	isChild	skip	@hidden
+Query	isCountRequired	skip	@hidden
+Query	key	skip	@hidden
+Query	lazyLoad	skip	@hidden
+Query	lookups	skip	@hidden
+Query	moduleName	skip	@hidden
+Query	page	door	1 overload
+Query	params	skip	@hidden
+Query	queries	skip	@hidden
+Query	range	door	1 overload
+Query	requiresCount	door	1 overload
+Query	search	door	15 overloads
+Query	select	door	1 overload
+Query	setKey	door	1 overload
+Query	skip	door	1 overload
+Query	sortBy	door	3 overloads
+Query	sortByDesc	door	1 overload
+Query	sortByForeignKey	door	5 overloads
+Query	sortedColumns	skip	@hidden
+Query	subQuery	skip	@hidden
+Query	subQuerySelector	skip	@hidden
+Query	take	door	1 overload
+Query	using	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+Query	where	door	36 overloads
+ExcelTheme	caption	door	LiveObject<ExcelStyle>
+ExcelTheme	header	door	LiveObject<ExcelStyle>
+ExcelTheme	record	door	LiveObject<ExcelStyle>
+ICustomGroups	groupName	door	Property<string>
+ICustomGroups	items	door	Property<IReadOnlyList<string>>
+BorderModel	color	door	Property<string>
+BorderModel	dashArray	door	Property<string>
+BorderModel	width	door	Property<double>
+ChartAreaModel	background	door	Property<string>
+ChartAreaModel	backgroundImage	door	Property<string?>
+ChartAreaModel	border	door	LiveObject<BorderModel>
+ChartAreaModel	margin	door	LiveObject<MarginModel>
+ChartAreaModel	opacity	door	Property<double>
+ChartAreaModel	width	door	Property<string?>
+PivotSeriesModel	animation	door	LiveObject<AnimationModel>
+PivotSeriesModel	border	door	LiveObject<BorderModel>
+PivotSeriesModel	cardinalSplineTension	door	Property<double>
+PivotSeriesModel	columnSpacing	door	Property<double>
+PivotSeriesModel	columnWidth	door	Property<double?>
+PivotSeriesModel	cornerRadius	door	LiveObject<CornerRadiusModel>
+PivotSeriesModel	dashArray	door	Property<string>
+PivotSeriesModel	dataLabel	door	LiveObject<PivotChartDataLabelModel>
+PivotSeriesModel	drawType	door	Property<FusionPivotFieldListChartDrawType>
+PivotSeriesModel	emptyPointSettings	door	LiveObject<EmptyPointSettingsModel>
+PivotSeriesModel	enableTooltip	door	Property<bool>
+PivotSeriesModel	endAngle	door	Property<double?>
+PivotSeriesModel	errorBar	door	LiveObject<ErrorBarSettingsModel>
+PivotSeriesModel	explode	door	Property<bool>
+PivotSeriesModel	explodeAll	door	Property<bool>
+PivotSeriesModel	explodeIndex	door	Property<int?>
+PivotSeriesModel	explodeOffset	door	Property<string>
+PivotSeriesModel	fill	door	Property<string?>
+PivotSeriesModel	gapRatio	door	Property<double>
+PivotSeriesModel	groupMode	door	Property<FusionPivotFieldListGroupModes>
+PivotSeriesModel	groupTo	door	Property<string?>
+PivotSeriesModel	innerRadius	door	Property<string?>
+PivotSeriesModel	isClosed	door	Property<bool>
+PivotSeriesModel	legendShape	door	Property<FusionPivotFieldListLegendShape>
+PivotSeriesModel	marker	door	LiveObject<MarkerSettingsModel>
+PivotSeriesModel	maxRadius	door	Property<double>
+PivotSeriesModel	minRadius	door	Property<double>
+PivotSeriesModel	neckHeight	door	Property<string>
+PivotSeriesModel	neckWidth	door	Property<string>
+PivotSeriesModel	opacity	door	Property<double>
+PivotSeriesModel	palettes	door	Property<IReadOnlyList<string>>
+PivotSeriesModel	pyramidMode	door	Property<FusionPivotFieldListPyramidModes>
+PivotSeriesModel	segmentAxis	door	Property<FusionPivotFieldListSegment>
+PivotSeriesModel	segments	door	LiveObjects<ChartSegmentModel>
+PivotSeriesModel	selectionStyle	door	Property<string?>
+PivotSeriesModel	splineType	door	Property<FusionPivotFieldListSplineType>
+PivotSeriesModel	stackingGroup	door	Property<string>
+PivotSeriesModel	startAngle	door	Property<double>
+PivotSeriesModel	tooltipMappingName	door	Property<string>
+PivotSeriesModel	trendlines	door	LiveObjects<TrendlineModel>
+PivotSeriesModel	type	door	Property<FusionPivotFieldListChartSeriesType>
+PivotSeriesModel	visible	door	Property<bool>
+PivotSeriesModel	width	door	Property<double>
+CrosshairSettingsModel	dashArray	door	Property<string>
+CrosshairSettingsModel	enable	door	Property<bool>
+CrosshairSettingsModel	highlightCategory	door	Property<bool>
+CrosshairSettingsModel	horizontalLineColor	door	Property<string>
+CrosshairSettingsModel	line	door	LiveObject<BorderModel>
+CrosshairSettingsModel	lineType	door	Property<FusionPivotFieldListLineType>
+CrosshairSettingsModel	opacity	door	Property<double>
+CrosshairSettingsModel	snapToData	door	Property<bool>
+CrosshairSettingsModel	verticalLineColor	door	Property<string>
+LegendSettingsModel	accessibility	door	LiveObject<AccessibilityModel>
+LegendSettingsModel	alignment	door	Property<FusionPivotFieldListAlignment>
+LegendSettingsModel	background	door	Property<string>
+LegendSettingsModel	border	door	LiveObject<BorderModel>
+LegendSettingsModel	containerPadding	door	LiveObject<ContainerPaddingModel>
+LegendSettingsModel	description	door	Property<string?>
+LegendSettingsModel	enableHighlight	door	Property<bool>
+LegendSettingsModel	enablePages	door	Property<bool>
+LegendSettingsModel	fixedWidth	door	Property<bool>
+LegendSettingsModel	height	door	Property<string?>
+LegendSettingsModel	isInversed	door	Property<bool>
+LegendSettingsModel	itemPadding	door	Property<double?>
+LegendSettingsModel	layout	door	Property<FusionPivotFieldListLegendLayout>
+LegendSettingsModel	location	door	LiveObject<LocationModel>
+LegendSettingsModel	margin	door	LiveObject<MarginModel>
+LegendSettingsModel	maximumColumns	door	Property<double?>
+LegendSettingsModel	maximumLabelWidth	door	Property<double?>
+LegendSettingsModel	maximumTitleWidth	door	Property<double>
+LegendSettingsModel	mode	door	Property<FusionPivotFieldListLegendMode>
+LegendSettingsModel	opacity	door	Property<double>
+LegendSettingsModel	padding	door	Property<double>
+LegendSettingsModel	position	door	Property<FusionPivotFieldListLegendPosition>
+LegendSettingsModel	reverse	door	Property<bool>
+LegendSettingsModel	shapeHeight	door	Property<double>
+LegendSettingsModel	shapePadding	door	Property<double>
+LegendSettingsModel	shapeWidth	door	Property<double>
+LegendSettingsModel	tabIndex	door	Property<int>
+LegendSettingsModel	template	door	WriteOnly<string>
+LegendSettingsModel	template as a function	skip	a template the probe never saw called
+LegendSettingsModel	textOverflow	door	Property<FusionPivotFieldListLabelOverflow>
+LegendSettingsModel	textStyle	door	LiveObject<FontModel>
+LegendSettingsModel	textWrap	door	Property<FusionPivotFieldListTextWrap>
+LegendSettingsModel	title	door	Property<string?>
+LegendSettingsModel	titlePosition	door	Property<FusionPivotFieldListLegendTitlePosition>
+LegendSettingsModel	titleStyle	door	LiveObject<FontModel>
+LegendSettingsModel	toggleVisibility	door	Property<bool>
+LegendSettingsModel	visible	door	Property<bool>
+LegendSettingsModel	width	door	Property<string?>
+MarginModel	bottom	door	Property<double>
+MarginModel	left	door	Property<double>
+MarginModel	right	door	Property<double>
+MarginModel	top	door	Property<double>
+PivotPieChartCenterModel	x	door	Property<string>
+PivotPieChartCenterModel	y	door	Property<string>
+PivotAxisModel	border	door	LiveObject<LabelBorderModel>
+PivotAxisModel	coefficient	door	Property<double>
+PivotAxisModel	crosshairTooltip	door	LiveObject<CrosshairTooltipModel>
+PivotAxisModel	description	door	Property<string?>
+PivotAxisModel	edgeLabelPlacement	door	Property<FusionPivotFieldListEdgeLabelPlacement>
+PivotAxisModel	enableTrim	door	Property<bool>
+PivotAxisModel	interval	door	Property<double?>
+PivotAxisModel	isIndexed	door	Property<bool>
+PivotAxisModel	isInversed	door	Property<bool>
+PivotAxisModel	labelFormat	door	Property<string>
+PivotAxisModel	labelIntersectAction	door	Property<FusionPivotFieldListLabelIntersectAction>
+PivotAxisModel	labelPlacement	door	Property<FusionPivotFieldListLabelPlacement>
+PivotAxisModel	labelPosition	door	Property<FusionPivotFieldListAccumulationLabelPosition>
+PivotAxisModel	labelRotation	door	Property<double>
+PivotAxisModel	labelStyle	door	LiveObject<FontModel>
+PivotAxisModel	lineStyle	door	LiveObject<AxisLineModel>
+PivotAxisModel	majorGridLines	door	LiveObject<MajorGridLinesModel>
+PivotAxisModel	majorTickLines	door	LiveObject<MajorTickLinesModel>
+PivotAxisModel	maximum	skip	untyped (any or Object), not observed by the probe
+PivotAxisModel	maximumLabelWidth	door	Property<double>
+PivotAxisModel	minimum	skip	untyped (any or Object), not observed by the probe
+PivotAxisModel	minorGridLines	door	LiveObject<MinorGridLinesModel>
+PivotAxisModel	minorTickLines	door	LiveObject<MinorTickLinesModel>
+PivotAxisModel	minorTicksPerInterval	door	Property<double>
+PivotAxisModel	opposedPosition	door	Property<bool>
+PivotAxisModel	plotOffset	door	Property<double>
+PivotAxisModel	startAngle	door	Property<double>
+PivotAxisModel	stripLines	door	LiveObjects<StripLineSettingsModel>
+PivotAxisModel	tabIndex	door	Property<int>
+PivotAxisModel	tickPosition	door	Property<FusionPivotFieldListAccumulationLabelPosition>
+PivotAxisModel	title	door	Property<string>
+PivotAxisModel	titleStyle	door	LiveObject<FontModel>
+PivotAxisModel	visible	door	Property<bool>
+PivotAxisModel	zoomFactor	door	Property<double?>
+IndexesModel	point	door	Property<double>
+IndexesModel	series	door	Property<double>
+TitleSettingsModel	accessibility	door	LiveObject<AccessibilityModel>
+TitleSettingsModel	background	door	Property<string>
+TitleSettingsModel	border	door	LiveObject<TitleBorderModel>
+TitleSettingsModel	color	door	Property<string>
+TitleSettingsModel	fontFamily	door	Property<string>
+TitleSettingsModel	fontStyle	door	Property<string>
+TitleSettingsModel	fontWeight	door	Property<string>
+TitleSettingsModel	opacity	door	Property<double>
+TitleSettingsModel	position	door	Property<FusionPivotFieldListTitlePosition>
+TitleSettingsModel	size	door	Property<string>
+TitleSettingsModel	textAlignment	door	Property<FusionPivotFieldListAlignment>
+TitleSettingsModel	textOverflow	door	Property<FusionPivotFieldListTextOverflow>
+TitleSettingsModel	x	door	Property<double>
+TitleSettingsModel	y	door	Property<double>
+PivotTooltipSettingsModel	border	door	LiveObject<BorderModel>
+PivotTooltipSettingsModel	enable	door	Property<bool>
+PivotTooltipSettingsModel	enableAnimation	door	Property<bool>
+PivotTooltipSettingsModel	enableMarker	door	Property<bool>
+PivotTooltipSettingsModel	fill	door	Property<string?>
+PivotTooltipSettingsModel	format	door	Property<string>
+PivotTooltipSettingsModel	header	door	Property<string?>
+PivotTooltipSettingsModel	opacity	door	Property<double>
+PivotTooltipSettingsModel	shared	door	Property<bool>
+PivotTooltipSettingsModel	template	door	WriteOnly<string>
+PivotTooltipSettingsModel	template as a function	skip	a template the probe never saw called
+PivotTooltipSettingsModel	textStyle	door	LiveObject<FontModel>
+PivotZoomSettingsModel	enableDeferredZooming	door	Property<bool>
+PivotZoomSettingsModel	enableMouseWheelZooming	door	Property<bool>
+PivotZoomSettingsModel	enablePan	door	Property<bool>
+PivotZoomSettingsModel	enablePinchZooming	door	Property<bool>
+PivotZoomSettingsModel	enableScrollbar	door	Property<bool>
+PivotZoomSettingsModel	enableSelectionZooming	door	Property<bool>
+PivotZoomSettingsModel	mode	door	Property<FusionPivotFieldListZoomMode>
+PivotZoomSettingsModel	toolbarItems	door	Property<IReadOnlyList<FusionPivotFieldListToolbarItems>>
+TextWrapSettings	wrapMode	door	Property<FusionPivotFieldListWrapMode>
+ConditionalSettingsModel	conditions	door	Property<FusionPivotFieldListCondition>
+ConditionalSettingsModel	label	door	Property<string>
+ConditionalSettingsModel	measure	door	Property<string>
+ConditionalSettingsModel	value1	door	Property<double>
+ConditionalSettingsModel	value2	door	Property<double>
+ChartSettings	accumulationSelectionMode	door	Property<FusionPivotFieldListAccumulationSelectionMode>
+ChartSettings	animationComplete	skip	an event of a nested object: only the component's own events are listened to
+ChartSettings	axisLabelRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettings	background	door	Property<string?>
+ChartSettings	beforePrint	skip	an event of a nested object: only the component's own events are listened to
+ChartSettings	border	door	LiveObject<BorderModel>
+ChartSettings	chartArea	door	LiveObject<ChartAreaModel>
+ChartSettings	chartMouseClick	skip	an event of a nested object: only the component's own events are listened to
+ChartSettings	chartMouseDown	skip	an event of a nested object: only the component's own events are listened to
+ChartSettings	chartMouseLeave	skip	an event of a nested object: only the component's own events are listened to
+ChartSettings	chartMouseMove	skip	an event of a nested object: only the component's own events are listened to
+ChartSettings	chartMouseUp	skip	an event of a nested object: only the component's own events are listened to
+ChartSettings	chartSeries	door	LiveObject<PivotSeriesModel>
+ChartSettings	columnDelimiter	door	Property<string>
+ChartSettings	columnHeader	door	Property<string>
+ChartSettings	crosshair	door	LiveObject<CrosshairSettingsModel>
+ChartSettings	description	door	Property<string?>
+ChartSettings	dragComplete	skip	an event of a nested object: only the component's own events are listened to
+ChartSettings	enableAnimation	door	Property<bool>
+ChartSettings	enableBorderOnMouseMove	door	Property<bool>
+ChartSettings	enableCanvas	door	Property<bool>
+ChartSettings	enableExport	door	Property<bool>
+ChartSettings	enableMultipleAxis	door	Property<bool>
+ChartSettings	enableScrollOnMultiAxis	door	Property<bool>
+ChartSettings	enableSideBySidePlacement	door	Property<bool>
+ChartSettings	enableSmartLabels	door	Property<bool>
+ChartSettings	highlightMode	door	Property<FusionPivotFieldListAccumulationSelectionMode>
+ChartSettings	highlightPattern	door	Property<FusionPivotFieldListSelectionPattern>
+ChartSettings	isMultiSelect	door	Property<bool>
+ChartSettings	isTransposed	door	Property<bool>
+ChartSettings	legendClick	skip	an event of a nested object: only the component's own events are listened to
+ChartSettings	legendRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettings	legendSettings	door	LiveObject<LegendSettingsModel>
+ChartSettings	load	skip	an event of a nested object: only the component's own events are listened to
+ChartSettings	loaded	skip	an event of a nested object: only the component's own events are listened to
+ChartSettings	margin	door	LiveObject<MarginModel>
+ChartSettings	multiLevelLabelClick	skip	an event of a nested object: only the component's own events are listened to
+ChartSettings	multiLevelLabelRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettings	multipleAxisMode	door	Property<FusionPivotFieldListMultipleAxisMode>
+ChartSettings	palettes	door	Property<IReadOnlyList<string>>
+ChartSettings	pieCenter	door	LiveObject<PivotPieChartCenterModel>
+ChartSettings	pointClick	skip	an event of a nested object: only the component's own events are listened to
+ChartSettings	pointMove	skip	an event of a nested object: only the component's own events are listened to
+ChartSettings	pointRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettings	primaryXAxis	door	LiveObject<PivotAxisModel>
+ChartSettings	primaryYAxis	door	LiveObject<PivotAxisModel>
+ChartSettings	resized	skip	an event of a nested object: only the component's own events are listened to
+ChartSettings	scrollChanged	skip	an event of a nested object: only the component's own events are listened to
+ChartSettings	scrollEnd	skip	an event of a nested object: only the component's own events are listened to
+ChartSettings	scrollStart	skip	an event of a nested object: only the component's own events are listened to
+ChartSettings	selectedDataIndexes	door	LiveObjects<IndexesModel>
+ChartSettings	selectionMode	door	Property<FusionPivotFieldListChartSelectionMode>
+ChartSettings	seriesRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettings	showMemberSeries	door	Property<bool>
+ChartSettings	showMultiLevelLabels	door	Property<bool>
+ChartSettings	showPointColorByMembers	door	Property<bool>
+ChartSettings	subTitle	door	Property<string>
+ChartSettings	subTitleStyle	door	LiveObject<TitleSettingsModel>
+ChartSettings	tabIndex	door	Property<int>
+ChartSettings	textRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettings	theme	door	Property<FusionPivotFieldListChartTheme>
+ChartSettings	title	door	Property<string>
+ChartSettings	titleStyle	door	LiveObject<TitleSettingsModel>
+ChartSettings	tooltip	door	LiveObject<PivotTooltipSettingsModel>
+ChartSettings	tooltipRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettings	useGroupingSeparator	door	Property<bool>
+ChartSettings	value	door	Property<string>
+ChartSettings	zoomComplete	skip	an event of a nested object: only the component's own events are listened to
+ChartSettings	zoomSettings	door	LiveObject<PivotZoomSettingsModel>
+DisplayOption	primary	door	Property<FusionPivotFieldListPrimary>
+DisplayOption	view	door	Property<FusionPivotFieldListView>
+GridSettings	allowAutoResizing	door	Property<bool>
+GridSettings	allowReordering	door	Property<bool>
+GridSettings	allowResizing	door	Property<bool>
+GridSettings	allowSelection	door	Property<bool>
+GridSettings	allowTextWrap	door	Property<bool>
+GridSettings	beforeCopy	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	beforeExcelExport	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	beforePdfExport	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	beforePrint	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	cellDeselected	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	cellDeselecting	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	cellSelected	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	cellSelecting	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	clipMode	door	Property<FusionPivotFieldListClipMode>
+GridSettings	columnDrag	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	columnDragStart	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	columnDrop	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	columnRender	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	columnWidth	door	Property<double>
+GridSettings	contextMenuClick	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	contextMenuItems	door	Property<IReadOnlyList<FusionPivotFieldListContextMenuItems>?>
+GridSettings	contextMenuItems	door	WriteOnly<IReadOnlyList<FusionPivotFieldListContextMenuItemModel>?>
+GridSettings	contextMenuOpen	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	excelHeaderQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	excelQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	gridLines	door	Property<FusionPivotFieldListGridLine>
+GridSettings	headerCellInfo	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	height	door	WriteOnly<double>
+GridSettings	height	door	WriteOnly<string>
+GridSettings	layout	door	Property<FusionPivotFieldListGridLayout>
+GridSettings	pdfHeaderQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	pdfQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	printComplete	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	printMode	door	Property<FusionPivotFieldListExcelExportPropertiesExportType>
+GridSettings	queryCellInfo	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	resizeStart	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	resizeStop	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	resizing	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	rowDeselected	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	rowDeselecting	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	rowHeight	door	Property<double?>
+GridSettings	rowSelected	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	rowSelecting	skip	an event of a nested object: only the component's own events are listened to
+GridSettings	selectedRowIndex	door	Property<int>
+GridSettings	selectionSettings	skip	a union of object %40syncfusion%2Fej2-pivotview:SelectionSettings@1, object %40syncfusion%2Fej2-grids:SelectionSettingsModel@1
+GridSettings	textWrapSettings	door	LiveObject<TextWrapSettings>
+GridSettings	width	door	WriteOnly<double>
+GridSettings	width	door	WriteOnly<string>
+CommandModel	buttonOption	door	LiveObject<CommandButtonOptions>
+CommandModel	title	door	Property<string>
+CommandModel	type	door	Property<FusionPivotFieldListCommandButtonType>
+TemplateProps	enableAriaLabel	door	Property<bool>
+ExcelRow	cells	door	LiveObjects<ExcelCell>
+ExcelRow	grouping	skip	untyped (any or Object), not observed by the probe
+ExcelRow	index	door	Property<int>
+Predicate	[index]	skip	not a C# identifier
+Predicate	and	door	28 overloads
+Predicate	andnot	door	28 overloads
+Predicate	comparer	skip	@hidden
+Predicate	condition	skip	@hidden
+Predicate	field	skip	@hidden
+Predicate	ignoreAccent	skip	@hidden
+Predicate	ignoreCase	skip	@hidden
+Predicate	isComplex	skip	@hidden
+Predicate	matchCase	skip	@hidden
+Predicate	operator	skip	@hidden
+Predicate	or	door	28 overloads
+Predicate	ornot	door	28 overloads
+Predicate	predicates	skip	@hidden
+Predicate	toJson	door	1 overload
+Predicate	validate	door	1 overload
+Predicate	value	skip	@hidden
+ExcelStyle	backColor	door	Property<string>
+ExcelStyle	bold	door	Property<bool>
+ExcelStyle	borders	door	LiveObject<ExcelBorder>
+ExcelStyle	fontColor	door	Property<string>
+ExcelStyle	fontName	door	Property<string>
+ExcelStyle	fontSize	door	Property<double>
+ExcelStyle	hAlign	door	Property<FusionPivotFieldListExcelHAlign>
+ExcelStyle	indent	door	Property<double>
+ExcelStyle	italic	door	Property<bool>
+ExcelStyle	numberFormat	door	Property<string>
+ExcelStyle	rotation	door	Property<double>
+ExcelStyle	strikeThrough	door	Property<bool>
+ExcelStyle	type	door	Property<string>
+ExcelStyle	underline	door	Property<bool>
+ExcelStyle	vAlign	door	Property<FusionPivotFieldListExcelVAlign>
+ExcelStyle	wrapText	door	Property<bool>
+AnimationModel	delay	door	Property<double>
+AnimationModel	duration	door	Property<double>
+AnimationModel	enable	door	Property<bool>
+CornerRadiusModel	bottomLeft	door	Property<double>
+CornerRadiusModel	bottomRight	door	Property<double>
+CornerRadiusModel	topLeft	door	Property<double>
+CornerRadiusModel	topRight	door	Property<double>
+PivotChartDataLabelModel	angle	door	Property<double>
+PivotChartDataLabelModel	border	door	LiveObject<BorderModel>
+PivotChartDataLabelModel	connectorStyle	door	LiveObject<PivotChartConnectorStyleModel>
+PivotChartDataLabelModel	enableRotation	door	Property<bool>
+PivotChartDataLabelModel	fill	door	Property<string>
+PivotChartDataLabelModel	font	door	LiveObject<FontModel>
+PivotChartDataLabelModel	position	door	Property<FusionPivotFieldListAccumulationLabelPosition>
+PivotChartDataLabelModel	rx	door	Property<double>
+PivotChartDataLabelModel	ry	door	Property<double>
+PivotChartDataLabelModel	template	door	WriteOnly<string>
+PivotChartDataLabelModel	template as a function	skip	a template the probe never saw called
+PivotChartDataLabelModel	visible	door	Property<bool>
+EmptyPointSettingsModel	border	door	LiveObject<BorderModel>
+EmptyPointSettingsModel	fill	door	Property<string?>
+EmptyPointSettingsModel	mode	door	Property<FusionPivotFieldListEmptyPointMode>
+ErrorBarSettingsModel	color	door	Property<string?>
+ErrorBarSettingsModel	direction	door	Property<FusionPivotFieldListErrorBarDirection>
+ErrorBarSettingsModel	errorBarCap	door	LiveObject<ErrorBarCapSettingsModel>
+ErrorBarSettingsModel	errorBarColorMapping	door	Property<string>
+ErrorBarSettingsModel	horizontalError	door	WriteOnly<double>
+ErrorBarSettingsModel	horizontalError	door	WriteOnly<string>
+ErrorBarSettingsModel	horizontalNegativeError	door	WriteOnly<double>
+ErrorBarSettingsModel	horizontalNegativeError	door	WriteOnly<string>
+ErrorBarSettingsModel	horizontalPositiveError	door	WriteOnly<double>
+ErrorBarSettingsModel	horizontalPositiveError	door	WriteOnly<string>
+ErrorBarSettingsModel	mode	door	Property<FusionPivotFieldListErrorBarMode>
+ErrorBarSettingsModel	type	door	Property<FusionPivotFieldListErrorBarType>
+ErrorBarSettingsModel	verticalError	door	WriteOnly<double>
+ErrorBarSettingsModel	verticalError	door	WriteOnly<string>
+ErrorBarSettingsModel	verticalNegativeError	door	WriteOnly<double>
+ErrorBarSettingsModel	verticalNegativeError	door	WriteOnly<string>
+ErrorBarSettingsModel	verticalPositiveError	door	WriteOnly<double>
+ErrorBarSettingsModel	verticalPositiveError	door	WriteOnly<string>
+ErrorBarSettingsModel	visible	door	Property<bool>
+ErrorBarSettingsModel	width	door	Property<double>
+MarkerSettingsModel	allowHighlight	door	Property<bool>
+MarkerSettingsModel	border	door	LiveObject<BorderModel>
+MarkerSettingsModel	dataLabel	door	LiveObject<DataLabelSettingsModel>
+MarkerSettingsModel	fill	door	Property<string?>
+MarkerSettingsModel	height	door	Property<double>
+MarkerSettingsModel	imageUrl	door	Property<string>
+MarkerSettingsModel	isFilled	door	Property<bool>
+MarkerSettingsModel	offset	door	LiveObject<OffsetModel>
+MarkerSettingsModel	opacity	door	Property<double>
+MarkerSettingsModel	shape	door	Property<FusionPivotFieldListChartShape?>
+MarkerSettingsModel	visible	door	Property<bool>
+MarkerSettingsModel	width	door	Property<double>
+ChartSegmentModel	color	door	Property<string?>
+ChartSegmentModel	dashArray	door	Property<string>
+ChartSegmentModel	value	skip	untyped (any or Object), not observed by the probe
+TrendlineModel	accessibility	door	LiveObject<AccessibilityModel>
+TrendlineModel	animation	door	LiveObject<AnimationModel>
+TrendlineModel	backwardForecast	door	Property<double>
+TrendlineModel	dashArray	door	Property<string>
+TrendlineModel	enableTooltip	door	Property<bool>
+TrendlineModel	fill	door	Property<string>
+TrendlineModel	forwardForecast	door	Property<double>
+TrendlineModel	intercept	door	Property<double?>
+TrendlineModel	legendShape	door	Property<FusionPivotFieldListLegendShape>
+TrendlineModel	linearGradient	door	LiveObject<LinearGradientModel>
+TrendlineModel	marker	door	LiveObject<MarkerSettingsModel>
+TrendlineModel	name	door	Property<string>
+TrendlineModel	period	door	Property<double>
+TrendlineModel	polynomialOrder	door	Property<double>
+TrendlineModel	radialGradient	door	LiveObject<RadialGradientModel>
+TrendlineModel	type	door	Property<FusionPivotFieldListTrendlineTypes>
+TrendlineModel	visible	door	Property<bool>
+TrendlineModel	width	door	Property<double>
+AccessibilityModel	accessibilityDescription	door	Property<string?>
+AccessibilityModel	accessibilityRole	door	Property<string?>
+AccessibilityModel	focusable	door	Property<bool>
+AccessibilityModel	tabIndex	door	Property<int>
+ContainerPaddingModel	bottom	door	Property<double>
+ContainerPaddingModel	left	door	Property<double>
+ContainerPaddingModel	right	door	Property<double>
+ContainerPaddingModel	top	door	Property<double>
+LocationModel	x	door	Property<double>
+LocationModel	y	door	Property<double>
+FontModel	color	door	Property<string>
+FontModel	fontFamily	door	Property<string>
+FontModel	fontStyle	door	Property<string>
+FontModel	fontWeight	door	Property<string>
+FontModel	opacity	door	Property<double>
+FontModel	size	door	Property<string>
+FontModel	textAlignment	door	Property<FusionPivotFieldListAlignment>
+FontModel	textOverflow	door	Property<FusionPivotFieldListTextOverflow>
+LabelBorderModel	color	door	Property<string>
+LabelBorderModel	type	door	Property<FusionPivotFieldListBorderType>
+LabelBorderModel	width	door	Property<double>
+CrosshairTooltipModel	enable	door	Property<bool>
+CrosshairTooltipModel	fill	door	Property<string?>
+CrosshairTooltipModel	textStyle	door	LiveObject<FontModel>
+AxisLineModel	color	door	Property<string?>
+AxisLineModel	dashArray	door	Property<string>
+AxisLineModel	width	door	Property<double>
+MajorGridLinesModel	color	door	Property<string?>
+MajorGridLinesModel	dashArray	door	Property<string>
+MajorGridLinesModel	width	door	Property<double>
+MajorTickLinesModel	color	door	Property<string?>
+MajorTickLinesModel	height	door	Property<double>
+MajorTickLinesModel	width	door	Property<double>
+MinorGridLinesModel	color	door	Property<string?>
+MinorGridLinesModel	dashArray	door	Property<string>
+MinorGridLinesModel	width	door	Property<double>
+MinorTickLinesModel	color	door	Property<string?>
+MinorTickLinesModel	height	door	Property<double>
+MinorTickLinesModel	width	door	Property<double>
+StripLineSettingsModel	border	door	LiveObject<BorderModel>
+StripLineSettingsModel	color	door	Property<string>
+StripLineSettingsModel	dashArray	door	Property<string?>
+StripLineSettingsModel	end	skip	a union of value DateTime, weak, value double
+StripLineSettingsModel	horizontalAlignment	door	Property<FusionPivotFieldListAnchor>
+StripLineSettingsModel	imageUrl	door	Property<string>
+StripLineSettingsModel	isRepeat	door	Property<bool>
+StripLineSettingsModel	isSegmented	door	Property<bool>
+StripLineSettingsModel	opacity	door	Property<double>
+StripLineSettingsModel	repeatEvery	skip	a union of value DateTime, weak, value double
+StripLineSettingsModel	repeatUntil	skip	a union of value DateTime, weak, value double
+StripLineSettingsModel	rotation	door	Property<double?>
+StripLineSettingsModel	segmentAxisName	door	Property<string?>
+StripLineSettingsModel	segmentEnd	skip	a union of value DateTime, weak, value double
+StripLineSettingsModel	segmentStart	skip	a union of value DateTime, weak, value double
+StripLineSettingsModel	size	door	Property<double?>
+StripLineSettingsModel	sizeType	door	Property<FusionPivotFieldListSizeType>
+StripLineSettingsModel	start	skip	a union of value DateTime, weak, value double
+StripLineSettingsModel	startFromAxis	door	Property<bool>
+StripLineSettingsModel	text	door	Property<string>
+StripLineSettingsModel	textStyle	door	LiveObject<FontModel>
+StripLineSettingsModel	verticalAlignment	door	Property<FusionPivotFieldListAnchor>
+StripLineSettingsModel	visible	door	Property<bool>
+StripLineSettingsModel	zIndex	door	Property<FusionPivotFieldListZIndex>
+TitleBorderModel	color	door	Property<string>
+TitleBorderModel	cornerRadius	door	Property<double>
+TitleBorderModel	width	door	Property<double>
+CommandButtonOptions	click	skip	an event of a nested object: only the component's own events are listened to
+CommandButtonOptions	content	door	Property<string>
+CommandButtonOptions	created	skip	an event of a nested object: only the component's own events are listened to
+CommandButtonOptions	cssClass	door	Property<string>
+CommandButtonOptions	disabled	door	Property<bool>
+CommandButtonOptions	enableHtmlSanitizer	door	Property<bool>
+CommandButtonOptions	enablePersistence	door	Property<bool>
+CommandButtonOptions	enableRtl	door	Property<bool>
+CommandButtonOptions	iconCss	door	Property<string>
+CommandButtonOptions	iconPosition	door	Property<FusionPivotFieldListIconPosition>
+CommandButtonOptions	isPrimary	door	Property<bool>
+CommandButtonOptions	isToggle	door	Property<bool>
+CommandButtonOptions	locale	skip	@private
+ExcelCell	colSpan	door	Property<double>
+ExcelCell	hyperlink	door	LiveObject<Hyperlink>
+ExcelCell	index	door	Property<int>
+ExcelCell	rowSpan	door	Property<double>
+ExcelCell	style	door	LiveObject<ExcelStyle>
+ExcelCell	value	door	WriteOnly<DateTime>
+ExcelCell	value	door	WriteOnly<bool>
+ExcelCell	value	door	WriteOnly<double>
+ExcelCell	value	door	WriteOnly<string>
+ExcelBorder	color	door	Property<string>
+ExcelBorder	lineStyle	door	Property<FusionPivotFieldListExcelBorderLineStyle>
+PivotChartConnectorStyleModel	color	door	Property<string?>
+PivotChartConnectorStyleModel	dashArray	door	Property<string>
+PivotChartConnectorStyleModel	length	door	Property<string>
+PivotChartConnectorStyleModel	type	door	Property<FusionPivotFieldListConnectorType>
+PivotChartConnectorStyleModel	width	door	Property<double>
+ErrorBarCapSettingsModel	color	door	Property<string?>
+ErrorBarCapSettingsModel	length	door	Property<int>
+ErrorBarCapSettingsModel	opacity	door	Property<double>
+ErrorBarCapSettingsModel	width	door	Property<double>
+DataLabelSettingsModel	alignment	door	Property<FusionPivotFieldListAlignment>
+DataLabelSettingsModel	angle	door	Property<double>
+DataLabelSettingsModel	border	door	LiveObject<BorderModel>
+DataLabelSettingsModel	enableRotation	door	Property<bool>
+DataLabelSettingsModel	fill	door	Property<string>
+DataLabelSettingsModel	font	door	LiveObject<FontModel>
+DataLabelSettingsModel	format	door	Property<string?>
+DataLabelSettingsModel	labelIntersectAction	door	Property<FusionPivotFieldListDataLabelIntersectAction>
+DataLabelSettingsModel	margin	door	LiveObject<MarginModel>
+DataLabelSettingsModel	name	door	Property<string?>
+DataLabelSettingsModel	opacity	door	Property<double>
+DataLabelSettingsModel	position	door	Property<FusionPivotFieldListLabelPosition>
+DataLabelSettingsModel	rx	door	Property<double>
+DataLabelSettingsModel	ry	door	Property<double>
+DataLabelSettingsModel	showZero	door	Property<bool>
+DataLabelSettingsModel	template	door	WriteOnly<string>
+DataLabelSettingsModel	template as a function	skip	a template the probe never saw called
+DataLabelSettingsModel	visible	door	Property<bool>
+OffsetModel	x	door	Property<double>
+OffsetModel	y	door	Property<double>
+LinearGradientModel	gradientColorStop	door	LiveObjects<GradientColorStopModel>
+LinearGradientModel	x1	door	Property<double>
+LinearGradientModel	x2	door	Property<double>
+LinearGradientModel	y1	door	Property<double>
+LinearGradientModel	y2	door	Property<double>
+RadialGradientModel	cx	door	Property<double>
+RadialGradientModel	cy	door	Property<double>
+RadialGradientModel	fx	door	Property<double?>
+RadialGradientModel	fy	door	Property<double?>
+RadialGradientModel	gradientColorStop	door	LiveObjects<GradientColorStopModel>
+RadialGradientModel	r	door	Property<double>
+Hyperlink	displayText	door	Property<string>
+Hyperlink	target	door	Property<string>
+GradientColorStopModel	brighten	door	Property<double>
+GradientColorStopModel	color	door	Property<string>
+GradientColorStopModel	lighten	door	Property<double>
+GradientColorStopModel	offset	door	Property<double>
+GradientColorStopModel	opacity	door	Property<double>
+FusionPivotFieldList	element	door	ReadOnly<HTMLElement>
+FusionPivotFieldList	target	door	ReadOnly<HTMLElement?>
+PivotView	element	door	ReadOnly<HTMLElement>
+PivotView	pivotView	door	ReadOnly<PivotView>

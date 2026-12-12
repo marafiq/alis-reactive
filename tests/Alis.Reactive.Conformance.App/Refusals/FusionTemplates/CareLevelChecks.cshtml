@@ -1,0 +1,23 @@
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.Fusion.FusionTemplates
+@using Alis.Reactive.RenderingAndDelivery
+@using Syncfusion.EJ2.Grids
+@model CareLevelChecks
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Care level checks";
+    var plan = Html.ReactivePlan<CareLevelChecks>();
+    var columns = FusionGridColumns.Of<HyphenedCareLevel>();
+    var nursing = FusionTemplate.Create<HyphenedCareLevel>()
+        .When(m => m.CareLevel == "nursing", then: t => t.Badge("Nursing"), @else: e => e.Span("Residential"))
+        .Render(plan);
+}
+<h1>Care level checks</h1>
+@(Html.FusionGrid(plan, "care-level-checks", Model.Residents, build => build
+    .Columns(new List<GridColumn>
+    {
+        new() { Field = columns.Field(r => r.Name), HeaderText = "Name" },
+        new() { HeaderText = "Nursing", Template = nursing },
+    })))
+@Html.RenderPlan(plan)

@@ -1,0 +1,16 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Layouts
+@model WardDashboard
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Ward dashboard";
+    var plan = Html.ReactivePlan<WardDashboard>();
+}
+<h1>Ward dashboard</h1>
+@(Html.FusionDashboardLayout(plan, "ward-dashboard", build => build.Columns(4).CellSpacing(new double[] { 10, 10 }).Panels(new List<DashboardLayoutPanel> { new() { Id = "census", Header = "<div>Census</div>", Content = Model.Census, SizeX = 2, SizeY = 1, Row = 0, Col = 0 }, new() { Id = "falls", Header = "<div>Falls</div>", Content = Model.Falls, SizeX = 2, SizeY = 1, Row = 0, Col = 2 } }))
+    .Reactive(dashboard => dashboard.DragStop, (_, pipeline) => pipeline.Element("dashboard-state").Text.Set("Panel moved")))
+<p>Dashboard: <output id="dashboard-state">Not moved</output></p>
+@Html.RenderPlan(plan)

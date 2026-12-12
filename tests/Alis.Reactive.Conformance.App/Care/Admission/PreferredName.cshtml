@@ -1,0 +1,26 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model PreferredName
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Preferred name";
+    var plan = Html.ReactivePlan<PreferredName>();
+}
+<h1>Preferred name</h1>
+@(Html.InputField(plan, m => m.UseTheTypedName, options => options.Label("Use the typed name")).NativeCheckBox())
+@(Html.InputField(plan, m => m.Name, options => options.Label("Name")).NativeTextBox())
+<button type="button" @Html.Raises(plan, PreferredNameButtons.Save)>Save the name</button>
+<p>Saved: <span id="saved-name">-</span></p>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(PreferredNameButtons.Save, pipeline => pipeline
+        .Get<PreferredNameQuery>(CareEndpoints.PreferredNames, request => request
+            .Set(sent => sent.Name, "Ada")
+            .When(pipeline.Input(m => m.UseTheTypedName).Component<NativeCheckBox>().Checked)
+            .Then(parts => parts.Input(sent => sent.Name, pipeline.Input(m => m.Name))))
+        .OnSuccess(Content.Text, (saved, pipeline) => pipeline.Element("saved-name").Text.Set(saved.Body))));
+}
+@Html.RenderPlan(plan)

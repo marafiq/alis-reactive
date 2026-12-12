@@ -1,0 +1,17 @@
+@using Alis.Reactive.ArrayLambdas
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model RoutedRound
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "The round's units";
+    var plan = Html.ReactivePlan<RoutedRound>();
+}
+<h1>The @Model.Round round's units</h1>
+<p>Total of the units: <span id="total">-</span></p>
+@{
+    Html.On(plan, trigger => trigger.DomReady(pipeline => pipeline.Get(ArrayLambdaEndpoints.RoutedDoses)
+        .OnSuccess<List<RoutedDose>>((doses, pipeline) => pipeline.Element("total").Text.Set(doses.Body.Sum(d => (decimal)d.Units)))));
+}
+@Html.RenderPlan(plan)

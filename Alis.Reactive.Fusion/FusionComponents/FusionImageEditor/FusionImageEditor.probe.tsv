@@ -1,0 +1,336 @@
+probe	1	33.1.47
+observed	beforeSave
+argument	beforeSave	0	object	false
+observed	click
+argument	click	0	object	false
+observed	cropping
+argument	cropping	0	object	false
+observed	destroyed
+argument	destroyed	0	object	false
+observed	editComplete
+argument	editComplete	0	object	false
+observed	fileOpened
+argument	fileOpened	0	object	false
+observed	finetuneValueChanging
+argument	finetuneValueChanging	0	object	false
+observed	flipping
+argument	flipping	0	object	false
+observed	frameChange
+argument	frameChange	0	object	false
+observed	imageFiltering
+argument	imageFiltering	0	object	false
+observed	panning
+argument	panning	0	object	false
+observed	quickAccessToolbarItemClick
+argument	quickAccessToolbarItemClick	0	object	false
+observed	quickAccessToolbarOpen
+argument	quickAccessToolbarOpen	0	object	false
+observed	resizing
+argument	resizing	0	object	false
+observed	rotating
+argument	rotating	0	object	false
+observed	saved
+argument	saved	0	object	false
+observed	selectionChanging
+argument	selectionChanging	0	object	false
+observed	shapeChange
+argument	shapeChange	0	object	false
+observed	shapeChanging
+argument	shapeChanging	0	object	false
+observed	toolbarCreated
+argument	toolbarCreated	0	object	false
+observed	toolbarItemClicked
+argument	toolbarItemClicked	0	object	false
+observed	toolbarUpdating
+argument	toolbarUpdating	0	object	false
+observed	zooming
+argument	zooming	0	object	false
+observed	quickAccessToolbarTemplate
+argument	quickAccessToolbarTemplate	0	object	false
+argument	quickAccessToolbarTemplate	1	object	false
+argument	quickAccessToolbarTemplate	2	string	false
+observed	toolbarTemplate
+argument	toolbarTemplate	0	object	false
+argument	toolbarTemplate	1	object	false
+argument	toolbarTemplate	2	string	false
+plain	@syncfusion/ej2-image-editor	BeforeSaveEventArgs
+member	@syncfusion/ej2-image-editor	BeforeSaveEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-image-editor	BeforeSaveEventArgs	fileName	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	BeforeSaveEventArgs	fileType	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	BeforeSaveEventArgs	imageQuality	property	false	true	false	null
+member	@syncfusion/ej2-image-editor	BeforeSaveEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-image-editor	ImageEditorClickEventArgs
+member	@syncfusion/ej2-image-editor	ImageEditorClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	ImageEditorClickEventArgs	point	property	false	false	false	object
+type	@syncfusion/ej2-image-editor	ImageEditor.ImageEditorClickEventArgs.point
+plain	@syncfusion/ej2-image-editor	ImageEditor.ImageEditorClickEventArgs.point
+member	@syncfusion/ej2-image-editor	ImageEditor.ImageEditorClickEventArgs.point	x	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ImageEditorClickEventArgs.point	y	property	false	false	false	number
+plain	@syncfusion/ej2-image-editor	CropEventArgs
+member	@syncfusion/ej2-image-editor	CropEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-image-editor	CropEventArgs	endPoint	property	false	false	false	object
+type	@syncfusion/ej2-image-editor	ImageEditor.CropEventArgs.endPoint
+plain	@syncfusion/ej2-image-editor	ImageEditor.CropEventArgs.endPoint
+member	@syncfusion/ej2-image-editor	ImageEditor.CropEventArgs.endPoint	x	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.CropEventArgs.endPoint	y	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	CropEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	CropEventArgs	preventScaling	property	false	false	false	boolean
+member	@syncfusion/ej2-image-editor	CropEventArgs	startPoint	property	false	false	false	object
+type	@syncfusion/ej2-image-editor	ImageEditor.CropEventArgs.startPoint
+plain	@syncfusion/ej2-image-editor	ImageEditor.CropEventArgs.startPoint
+member	@syncfusion/ej2-image-editor	ImageEditor.CropEventArgs.startPoint	x	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.CropEventArgs.startPoint	y	property	false	false	false	number
+type	@syncfusion/ej2-image-editor	ImageEditor.destroyed
+plain	@syncfusion/ej2-image-editor	ImageEditor.destroyed
+member	@syncfusion/ej2-image-editor	ImageEditor.destroyed	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-image-editor	ImageEditor.destroyed	name	property	false	false	false	string
+plain	@syncfusion/ej2-image-editor	EditCompleteEventArgs
+member	@syncfusion/ej2-image-editor	EditCompleteEventArgs	action	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	EditCompleteEventArgs	actionEventArgs	property	false	true	false	object
+type	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs
+plain	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs
+member	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs	action	property	true	false	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs	currentDegree	property	true	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs	currentSelectionSettings	property	true	false	false	object
+type	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs.currentSelectionSettings
+member	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs	currentShapeSettings	property	true	false	false	object
+type	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs.currentShapeSettings
+member	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs	currentZoomFactor	property	true	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs	direction	property	true	false	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs	endPoint	property	true	false	false	object
+type	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs.endPoint
+member	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs	fileName	property	true	false	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs	fileType	property	true	false	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs	isValidImage	property	true	false	false	boolean
+member	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs	preventScaling	property	true	false	false	boolean
+member	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs	previousDegree	property	true	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs	previousDirection	property	true	false	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs	previousSelectionSettings	property	true	false	false	object
+type	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs.previousSelectionSettings
+member	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs	previousShapeSettings	property	true	false	false	object
+type	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs.previousShapeSettings
+member	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs	previousZoomFactor	property	true	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs	startPoint	property	true	false	false	object
+type	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs.startPoint
+member	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs	zoomPoint	property	true	false	false	object
+type	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs.zoomPoint
+member	@syncfusion/ej2-image-editor	ImageEditor.EditCompleteEventArgs.actionEventArgs	zoomTrigger	property	true	false	false	string
+member	@syncfusion/ej2-image-editor	EditCompleteEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-image-editor	OpenEventArgs
+member	@syncfusion/ej2-image-editor	OpenEventArgs	fileName	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	OpenEventArgs	fileType	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	OpenEventArgs	isValidImage	property	false	false	false	boolean
+member	@syncfusion/ej2-image-editor	OpenEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-image-editor	FinetuneEventArgs
+member	@syncfusion/ej2-image-editor	FinetuneEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-image-editor	FinetuneEventArgs	finetune	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	FinetuneEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	FinetuneEventArgs	value	property	false	false	false	number
+plain	@syncfusion/ej2-image-editor	FlipEventArgs
+member	@syncfusion/ej2-image-editor	FlipEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-image-editor	FlipEventArgs	direction	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	FlipEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	FlipEventArgs	previousDirection	property	false	false	false	string
+plain	@syncfusion/ej2-image-editor	FrameChangeEventArgs
+member	@syncfusion/ej2-image-editor	FrameChangeEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-image-editor	FrameChangeEventArgs	currentFrameSetting	property	false	false	false	object
+type	@syncfusion/ej2-image-editor	ImageEditor.FrameChangeEventArgs.currentFrameSetting
+plain	@syncfusion/ej2-image-editor	ImageEditor.FrameChangeEventArgs.currentFrameSetting
+member	@syncfusion/ej2-image-editor	ImageEditor.FrameChangeEventArgs.currentFrameSetting	borderRadius	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.FrameChangeEventArgs.currentFrameSetting	color	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.FrameChangeEventArgs.currentFrameSetting	frameLineStyle	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.FrameChangeEventArgs.currentFrameSetting	gradientColor	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.FrameChangeEventArgs.currentFrameSetting	inset	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.FrameChangeEventArgs.currentFrameSetting	lineCount	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.FrameChangeEventArgs.currentFrameSetting	offset	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.FrameChangeEventArgs.currentFrameSetting	size	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.FrameChangeEventArgs.currentFrameSetting	type	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	FrameChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	FrameChangeEventArgs	previousFrameSetting	property	false	false	false	object
+type	@syncfusion/ej2-image-editor	ImageEditor.FrameChangeEventArgs.previousFrameSetting
+plain	@syncfusion/ej2-image-editor	ImageEditor.FrameChangeEventArgs.previousFrameSetting
+member	@syncfusion/ej2-image-editor	ImageEditor.FrameChangeEventArgs.previousFrameSetting	amount	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.FrameChangeEventArgs.previousFrameSetting	border	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.FrameChangeEventArgs.previousFrameSetting	color	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.FrameChangeEventArgs.previousFrameSetting	gradientColor	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.FrameChangeEventArgs.previousFrameSetting	inset	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.FrameChangeEventArgs.previousFrameSetting	offset	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.FrameChangeEventArgs.previousFrameSetting	radius	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.FrameChangeEventArgs.previousFrameSetting	size	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.FrameChangeEventArgs.previousFrameSetting	type	property	false	false	false	string
+plain	@syncfusion/ej2-image-editor	ImageFilterEventArgs
+member	@syncfusion/ej2-image-editor	ImageFilterEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-image-editor	ImageFilterEventArgs	filter	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	ImageFilterEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-image-editor	PanEventArgs
+member	@syncfusion/ej2-image-editor	PanEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-image-editor	PanEventArgs	endPoint	property	false	false	false	object
+type	@syncfusion/ej2-image-editor	ImageEditor.PanEventArgs.endPoint
+plain	@syncfusion/ej2-image-editor	ImageEditor.PanEventArgs.endPoint
+member	@syncfusion/ej2-image-editor	ImageEditor.PanEventArgs.endPoint	x	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.PanEventArgs.endPoint	y	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	PanEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	PanEventArgs	startPoint	property	false	false	false	object
+type	@syncfusion/ej2-image-editor	ImageEditor.PanEventArgs.startPoint
+plain	@syncfusion/ej2-image-editor	ImageEditor.PanEventArgs.startPoint
+member	@syncfusion/ej2-image-editor	ImageEditor.PanEventArgs.startPoint	x	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.PanEventArgs.startPoint	y	property	false	false	false	number
+plain	@syncfusion/ej2-navigations	ClickEventArgs
+member	@syncfusion/ej2-navigations	ClickEventArgs	item	property	false	false	false	object
+type	@syncfusion/ej2-navigations	ImageEditor.ClickEventArgs.item
+chain	@syncfusion/ej2-navigations	ImageEditor.ClickEventArgs.item	navigations.Item base.ChildProperty
+chain	@syncfusion/ej2-navigations	ImageEditor.ClickEventArgs.item	splitbuttons.Item base.ChildProperty
+member	@syncfusion/ej2-navigations	ImageEditor.ClickEventArgs.item	align	property	true	false	false	string
+member	@syncfusion/ej2-navigations	ImageEditor.ClickEventArgs.item	click	property	true	true	false	null
+member	@syncfusion/ej2-navigations	ImageEditor.ClickEventArgs.item	cssClass	property	true	false	false	string
+member	@syncfusion/ej2-navigations	ImageEditor.ClickEventArgs.item	disabled	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	ImageEditor.ClickEventArgs.item	htmlAttributes	property	true	true	false	null
+member	@syncfusion/ej2-navigations	ImageEditor.ClickEventArgs.item	iconCss	property	true	false	false	string
+member	@syncfusion/ej2-navigations	ImageEditor.ClickEventArgs.item	id	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ImageEditor.ClickEventArgs.item	overflow	property	true	false	false	string
+member	@syncfusion/ej2-navigations	ImageEditor.ClickEventArgs.item	prefixIcon	property	true	false	false	string
+member	@syncfusion/ej2-navigations	ImageEditor.ClickEventArgs.item	separator	property	true	false	false	boolean
+member	@syncfusion/ej2-navigations	ImageEditor.ClickEventArgs.item	showAlwaysInPopup	property	true	false	false	boolean
+member	@syncfusion/ej2-navigations	ImageEditor.ClickEventArgs.item	showTextOn	property	true	false	false	string
+member	@syncfusion/ej2-navigations	ImageEditor.ClickEventArgs.item	suffixIcon	property	true	false	false	string
+member	@syncfusion/ej2-navigations	ImageEditor.ClickEventArgs.item	tabIndex	property	true	false	false	number
+member	@syncfusion/ej2-navigations	ImageEditor.ClickEventArgs.item	template	property	true	false	false	string
+member	@syncfusion/ej2-navigations	ImageEditor.ClickEventArgs.item	text	property	true	false	false	string
+member	@syncfusion/ej2-navigations	ImageEditor.ClickEventArgs.item	tooltipText	property	true	false	false	string
+member	@syncfusion/ej2-navigations	ImageEditor.ClickEventArgs.item	type	property	true	false	false	string
+member	@syncfusion/ej2-navigations	ImageEditor.ClickEventArgs.item	url	property	true	false	false	string
+member	@syncfusion/ej2-navigations	ImageEditor.ClickEventArgs.item	visible	property	true	false	false	boolean
+member	@syncfusion/ej2-navigations	ImageEditor.ClickEventArgs.item	width	property	true	false	false	string
+member	@syncfusion/ej2-navigations	ClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ClickEventArgs	originalEvent	property	false	false	false	event:PointerEvent
+plain	@syncfusion/ej2-image-editor	QuickAccessToolbarEventArgs
+member	@syncfusion/ej2-image-editor	QuickAccessToolbarEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-image-editor	QuickAccessToolbarEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	QuickAccessToolbarEventArgs	shape	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	QuickAccessToolbarEventArgs	toolbarItems	property	false	false	false	array
+plain	@syncfusion/ej2-image-editor	ResizeEventArgs
+member	@syncfusion/ej2-image-editor	ResizeEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-image-editor	ResizeEventArgs	height	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ResizeEventArgs	isAspectRatio	property	false	false	false	boolean
+member	@syncfusion/ej2-image-editor	ResizeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	ResizeEventArgs	previousHeight	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ResizeEventArgs	previousWidth	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ResizeEventArgs	width	property	false	false	false	number
+plain	@syncfusion/ej2-image-editor	RotateEventArgs
+member	@syncfusion/ej2-image-editor	RotateEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-image-editor	RotateEventArgs	currentDegree	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	RotateEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	RotateEventArgs	previousDegree	property	false	false	false	number
+plain	@syncfusion/ej2-image-editor	SaveEventArgs
+member	@syncfusion/ej2-image-editor	SaveEventArgs	fileName	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	SaveEventArgs	fileType	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	SaveEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-image-editor	SelectionChangeEventArgs
+member	@syncfusion/ej2-image-editor	SelectionChangeEventArgs	action	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	SelectionChangeEventArgs	currentSelectionSettings	property	false	false	false	object
+type	@syncfusion/ej2-image-editor	ImageEditor.SelectionChangeEventArgs.currentSelectionSettings
+plain	@syncfusion/ej2-image-editor	ImageEditor.SelectionChangeEventArgs.currentSelectionSettings
+member	@syncfusion/ej2-image-editor	ImageEditor.SelectionChangeEventArgs.currentSelectionSettings	height	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.SelectionChangeEventArgs.currentSelectionSettings	startX	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.SelectionChangeEventArgs.currentSelectionSettings	startY	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.SelectionChangeEventArgs.currentSelectionSettings	type	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.SelectionChangeEventArgs.currentSelectionSettings	width	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	SelectionChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	SelectionChangeEventArgs	previousSelectionSettings	property	false	false	false	object
+type	@syncfusion/ej2-image-editor	ImageEditor.SelectionChangeEventArgs.previousSelectionSettings
+plain	@syncfusion/ej2-image-editor	ImageEditor.SelectionChangeEventArgs.previousSelectionSettings
+member	@syncfusion/ej2-image-editor	ImageEditor.SelectionChangeEventArgs.previousSelectionSettings	height	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.SelectionChangeEventArgs.previousSelectionSettings	startX	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.SelectionChangeEventArgs.previousSelectionSettings	startY	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.SelectionChangeEventArgs.previousSelectionSettings	type	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.SelectionChangeEventArgs.previousSelectionSettings	width	property	false	false	false	number
+plain	@syncfusion/ej2-image-editor	ShapeChangeEventArgs
+member	@syncfusion/ej2-image-editor	ShapeChangeEventArgs	action	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	ShapeChangeEventArgs	allowShapeOverflow	property	true	false	false	boolean
+member	@syncfusion/ej2-image-editor	ShapeChangeEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-image-editor	ShapeChangeEventArgs	currentShapeSettings	property	false	false	false	object
+type	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings
+plain	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	arrowHead	property	false	true	false	null
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	arrowTail	property	false	true	false	null
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	color	property	false	true	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	degree	property	false	true	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	endX	property	false	true	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	endY	property	false	true	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	fillColor	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	fontFamily	property	false	true	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	fontSize	property	false	true	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	fontStyle	property	false	true	false	array
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	height	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	id	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	imageData	property	false	true	false	null
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	index	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	length	property	false	true	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	opacity	property	false	true	false	null
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	points	property	false	true	false	null
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	radius	property	false	true	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	radiusX	property	false	true	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	radiusY	property	false	true	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	startX	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	startY	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	strokeColor	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	strokeWidth	property	false	true	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	text	property	false	true	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	transformCollection	property	false	true	false	null
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	type	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.currentShapeSettings	width	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ShapeChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	ShapeChangeEventArgs	previousShapeSettings	property	true	false	false	object
+type	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings
+plain	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	arrowHead	property	false	true	false	null
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	arrowTail	property	false	true	false	null
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	color	property	false	true	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	degree	property	false	true	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	endX	property	false	true	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	endY	property	false	true	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	fillColor	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	fontFamily	property	false	true	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	fontSize	property	false	true	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	fontStyle	property	false	true	false	array
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	height	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	id	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	imageData	property	false	true	false	null
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	index	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	length	property	false	true	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	opacity	property	false	true	false	null
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	points	property	false	true	false	null
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	radius	property	false	true	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	radiusX	property	false	true	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	radiusY	property	false	true	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	startX	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	startY	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	strokeColor	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	strokeWidth	property	false	true	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	text	property	false	true	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	transformCollection	property	false	true	false	null
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	type	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	ImageEditor.ShapeChangeEventArgs.previousShapeSettings	width	property	false	false	false	number
+plain	@syncfusion/ej2-image-editor	ToolbarEventArgs
+member	@syncfusion/ej2-image-editor	ToolbarEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	ToolbarEventArgs	toolbarItems	property	true	false	false	array
+member	@syncfusion/ej2-image-editor	ToolbarEventArgs	toolbarType	property	false	false	false	string
+plain	@syncfusion/ej2-image-editor	ZoomEventArgs
+member	@syncfusion/ej2-image-editor	ZoomEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-image-editor	ZoomEventArgs	currentZoomFactor	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ZoomEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-image-editor	ZoomEventArgs	previousZoomFactor	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ZoomEventArgs	zoomPoint	property	false	false	false	object
+type	@syncfusion/ej2-image-editor	ImageEditor.ZoomEventArgs.zoomPoint
+plain	@syncfusion/ej2-image-editor	ImageEditor.ZoomEventArgs.zoomPoint
+member	@syncfusion/ej2-image-editor	ImageEditor.ZoomEventArgs.zoomPoint	x	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ImageEditor.ZoomEventArgs.zoomPoint	y	property	false	false	false	number
+member	@syncfusion/ej2-image-editor	ZoomEventArgs	zoomTrigger	property	false	false	false	string
+type	@syncfusion/ej2-image-editor	ImageEditor.quickAccessToolbarTemplate
+plain	@syncfusion/ej2-image-editor	ImageEditor.quickAccessToolbarTemplate
+member	@syncfusion/ej2-image-editor	ImageEditor.quickAccessToolbarTemplate	type	property	false	false	false	string
+type	@syncfusion/ej2-image-editor	ImageEditor.toolbarTemplate
+plain	@syncfusion/ej2-image-editor	ImageEditor.toolbarTemplate
+member	@syncfusion/ej2-image-editor	ImageEditor.toolbarTemplate	type	property	false	false	false	string

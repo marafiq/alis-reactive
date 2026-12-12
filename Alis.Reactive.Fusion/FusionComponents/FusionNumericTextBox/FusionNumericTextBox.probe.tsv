@@ -1,0 +1,43 @@
+probe	1	33.1.47
+observed	blur
+argument	blur	0	object	false
+observed	change
+argument	change	0	object	false
+observed	destroyed
+argument	destroyed	0	object	false
+observed	focus
+argument	focus	0	object	false
+observed	appendTemplate
+argument	appendTemplate	1	object	false
+argument	appendTemplate	2	string	false
+argument	appendTemplate	3	element	false
+observed	prependTemplate
+argument	prependTemplate	1	object	false
+argument	prependTemplate	2	string	false
+argument	prependTemplate	3	element	false
+plain	@syncfusion/ej2-inputs	NumericBlurEventArgs
+member	@syncfusion/ej2-inputs	NumericBlurEventArgs	container	property	false	false	false	element
+member	@syncfusion/ej2-inputs	NumericBlurEventArgs	event	property	false	false	false	event:FocusEvent
+member	@syncfusion/ej2-inputs	NumericBlurEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	NumericBlurEventArgs	value	property	false	false	false	value
+plain	@syncfusion/ej2-inputs	ChangeEventArgs
+member	@syncfusion/ej2-inputs	ChangeEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-inputs	ChangeEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	ChangeEventArgs	isInteraction	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	ChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChangeEventArgs	previousValue	property	false	true	false	value
+member	@syncfusion/ej2-inputs	ChangeEventArgs	value	property	false	false	false	value
+type	@syncfusion/ej2-inputs	NumericTextBox.destroyed
+plain	@syncfusion/ej2-inputs	NumericTextBox.destroyed
+member	@syncfusion/ej2-inputs	NumericTextBox.destroyed	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	NumericTextBox.destroyed	name	property	false	false	false	string
+plain	@syncfusion/ej2-inputs	NumericFocusEventArgs
+member	@syncfusion/ej2-inputs	NumericFocusEventArgs	container	property	false	false	false	element
+member	@syncfusion/ej2-inputs	NumericFocusEventArgs	event	property	false	false	false	event:FocusEvent
+member	@syncfusion/ej2-inputs	NumericFocusEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	NumericFocusEventArgs	value	property	false	true	false	value
+type	@syncfusion/ej2-inputs	NumericTextBox.appendTemplate
+type	@syncfusion/ej2-inputs	NumericTextBox.prependTemplate
+takes-null	@syncfusion/ej2-inputs	NumericTextBox	prependTemplate
+takes-null	@syncfusion/ej2-inputs	NumericTextBox	appendTemplate
+takes-null	@syncfusion/ej2-inputs	NumericTextBox	width

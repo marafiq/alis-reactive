@@ -1,0 +1,20 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Notifications
+@model CensusLoading
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Census loading";
+    var plan = Html.ReactivePlan<CensusLoading>();
+}
+<h1>Census loading</h1>
+@(Html.FusionSkeleton(plan, "census-loading", build => build.Shape(SkeletonType.Rectangle).Width("240px").Height("20px").Label(Model.Label)))
+<button type="button" @Html.Raises(plan, CensusLoadingReads.Read)>Read status</button>
+<p>Status: <output id="census-status">-</output></p>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(CensusLoadingReads.Read, pipeline => pipeline
+        .Element("census-status").Text.Set(pipeline.Component<FusionSkeleton>("census-loading").Label)));
+}
+@Html.RenderPlan(plan)

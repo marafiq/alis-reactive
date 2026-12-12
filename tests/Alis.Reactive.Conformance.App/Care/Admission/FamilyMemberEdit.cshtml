@@ -1,0 +1,30 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model FamilyMemberEdit
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Family members";
+    var plan = Html.ReactivePlan<FamilyMemberEdit>();
+}
+<h1>Family of @Model.Resident</h1>
+@using (var family = Html.BeginRequestContainer(plan, "family-members"))
+{
+    @if (Model.WithTheFirst)
+    {
+        @(Html.InputField(plan, m => m.Members[0].Name, options => options.Label("First member")).NativeTextBox())
+    }
+    @(Html.InputField(plan, m => m.Members[1].Name, options => options.Label("Second member")).NativeTextBox())
+    <button type="button" @Html.Raises(plan, FamilyMemberEdits.Save)>Save the family</button>
+    Html.On(plan, trigger => trigger.CustomEvent(FamilyMemberEdits.Save, pipeline =>
+    {
+        pipeline.Element("family-sending").Text.Set("Sending");
+        pipeline.Post<FamilyMemberEdit>(FamilyMemberEditEndpoints.Saved, request => request.UrlEncoded(family.Container, body => { }))
+            .OnSuccess(Content.Text, (saved, pipeline) => pipeline.Element("family-saved").Text.Set(saved.Body));
+    }));
+}
+<p>Sending: <span id="family-sending">-</span></p>
+<p>Saved: <span id="family-saved">-</span></p>
+@Html.RenderPlan(plan)

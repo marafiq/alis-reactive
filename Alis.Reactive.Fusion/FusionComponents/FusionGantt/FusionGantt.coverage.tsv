@@ -1,0 +1,2607 @@
+coverage	1
+FusionGantt	actionBegin	door	Event<ActionBeginEventArgs>
+FusionGantt	actionComplete	door	Event<ActionCompleteEventArgs>
+FusionGantt	actionFailure	door	Event<FailureEventArgs>
+FusionGantt	addDeleteRecord	skip	@hidden
+FusionGantt	addDialogFields	door	LiveObjects<AddDialogFieldSettingsModel>
+FusionGantt	addEventListener	skip	EJ2 base plumbing
+FusionGantt	addPredecessor	door	2 overloads
+FusionGanttIndicator	date	skip	a union of value DateTime, value string
+FusionGanttWorkTimelineRanges	task	skip	holds object %40syncfusion%2Fej2-gantt:IGanttData@1
+FusionGanttTaskData	calendarContext	skip	holds object %40syncfusion%2Fej2-gantt:CalendarContext@1
+FusionGanttTaskData	predecessorsName	skip	a union of value double, weak, value string
+FusionGanttTaskData	resourceInfo	skip	holds weak
+FusionGanttTaskData	slack	skip	a union of value double, value string
+FusionGanttGanttData	childRecords	skip	holds objects %40syncfusion%2Fej2-gantt:IGanttData@1
+FusionGanttGanttData	slack	skip	a union of value double, value string
+FusionGanttGanttData	taskData	skip	holds weak
+FusionGantt	addRecord	door	10 overloads
+FusionGantt	allowExcelExport	door	Property<bool>
+FusionGantt	allowFiltering	door	Property<bool>
+FusionGantt	allowKeyboard	door	Property<bool>
+FusionGantt	allowParentDependency	door	Property<bool>
+FusionGantt	allowPdfExport	door	Property<bool>
+FusionGantt	allowReordering	door	Property<bool>
+FusionGantt	allowResizing	door	Property<bool>
+FusionGantt	allowRowDragAndDrop	door	Property<bool>
+FusionGantt	allowSelection	door	Property<bool>
+FusionGantt	allowServerDataBinding	skip	EJ2 base plumbing
+FusionGantt	allowSorting	door	Property<bool>
+FusionGantt	allowTaskbarDragAndDrop	door	Property<bool>
+FusionGantt	allowTaskbarOverlap	door	Property<bool>
+FusionGantt	allowUnscheduledTasks	door	Property<bool>
+FusionGantt	appendTo	skip	EJ2 base plumbing
+FusionGantt	autoCalculateDateScheduling	door	Property<bool>
+FusionGantt	autoFitColumns	door	2 overloads
+FusionGantt	autoFocusTasks	door	Property<bool>
+FusionGantt	autoUpdatePredecessorOffset	door	Property<bool>
+FusionGantt	baselineColor	door	Property<string?>
+FusionGantt	beforeDataBound	door	Event<BeforeDataBoundArgs>
+FusionGantt	beforeExcelExport	door	Event<BeforeExcelExportEventArgs>
+FusionGantt	beforePdfExport	door	Event<BeforePdfExportEventArgs>
+FusionGantt	beforeTooltipRender	door	Event<BeforeTooltipRenderEventArgs>
+FusionGantt	calendarSettings	door	LiveObject<CalendarSettingsModel>
+FusionGantt	cancelEdit	door	1 overload
+FusionGantt	cellDeselected	door	Event<CellDeselectEventArgs>
+FusionGantt	cellDeselecting	door	Event<CellDeselectEventArgs>
+FusionGantt	cellEdit	door	Event<CellEditArgs>
+FusionGantt	cellSave	door	Event<CellSaveArgs>
+FusionGantt	cellSelected	door	Event<CellSelectEventArgs>
+FusionGantt	cellSelecting	door	Event<CellSelectingEventArgs>
+FusionGantt	changeTaskMode	door	1 overload
+FusionGantt	chartPane	skip	@hidden
+FusionGantt	chartRowsModule	skip	@hidden
+FusionGantt	chartVerticalLineContainer	skip	@hidden
+FusionGantt	clearFiltering	door	2 overloads
+FusionGantt	clearRedoCollection	door	1 overload
+FusionGantt	clearSelection	door	1 overload
+FusionGantt	clearSorting	door	1 overload
+FusionGantt	clearUndoCollection	door	1 overload
+FusionGantt	cloneProjectEndDate	skip	@hidden
+FusionGantt	cloneProjectStartDate	skip	@hidden
+FusionGantt	cloneTimelineEndDate	skip	@hidden
+FusionGantt	cloneTimelineStartDate	skip	@hidden
+FusionGantt	collapseAll	door	1 overload
+FusionGantt	collapseAllParentTasks	door	Property<bool>
+FusionGantt	collapseByID	door	2 overloads
+FusionGantt	collapseByIndex	door	1 overload
+FusionGantt	collapsed	door	Event<ICollapsingEventArgs>
+FusionGantt	collapsing	door	Event<ICollapsingEventArgs>
+FusionGantt	columnByField	skip	@hidden
+FusionGantt	columnDrag	door	Event<ColumnDragEventArgs>
+FusionGantt	columnDragStart	door	Event<ColumnDragEventArgs>
+FusionGantt	columnDrop	door	Event<ColumnDragEventArgs>
+FusionGantt	columnLoop	door	Property<double>
+FusionGantt	columnMapping	skip	@hidden
+FusionGantt	columnMenuClick	door	Event<ColumnMenuClickEventArgs>
+FusionGantt	columnMenuItems	door	Property<IReadOnlyList<FusionGanttColumnMenuItems>?>
+FusionGanttMenuItemModel	htmlAttributes	skip	holds weak
+FusionGanttMenuItemModel	items	skip	holds objects %40syncfusion%2Fej2-navigations:MenuItemModel@1
+FusionGanttColumnMenuItemModel	htmlAttributes	skip	holds weak
+FusionGantt	columnMenuItems	door	WriteOnly<IReadOnlyList<FusionGanttColumnMenuItemModel>?>
+FusionGantt	columnMenuModule	skip	a live object of a type EJ2 marks @hidden
+FusionGantt	columnMenuOpen	door	Event<ColumnMenuOpenEventArgs>
+FusionGantt	columns	skip	a union of objects %40syncfusion%2Fej2-gantt:ColumnModel@1, objects %40syncfusion%2Fej2-gantt:Column@1, values IReadOnlyList<string>
+FusionGantt	connectorLineBackground	door	Property<string?>
+FusionGantt	connectorLineEditModule	skip	@hidden
+FusionGantt	connectorLineIds	skip	@hidden
+FusionGantt	connectorLineModule	skip	@hidden
+FusionGantt	connectorLineWidth	door	Property<double>
+FusionGantt	constraintViolationType	skip	@hidden
+FusionGantt	contentHeight	skip	@hidden
+FusionGantt	contextMenuClick	door	Event<ContextMenuClickEventArgs>
+FusionGantt	contextMenuItems	door	Property<IReadOnlyList<FusionGanttContextMenuItems>?>
+FusionGanttContextMenuItemModel	htmlAttributes	skip	holds weak
+FusionGantt	contextMenuItems	door	WriteOnly<IReadOnlyList<FusionGanttContextMenuItemModel>?>
+FusionGantt	contextMenuModule	door	LiveObject<ContextMenu>
+FusionGantt	contextMenuOpen	door	Event<ContextMenuOpenEventArgs>
+FusionGantt	controlId	skip	@hidden
+FusionGantt	convertToMilestone	door	1 overload
+FusionGantt	created	skip	EJ2 base plumbing
+FusionGantt	criticalPathModule	skip	a live object of a type EJ2 marks @hidden
+FusionGanttExcelCell	value	skip	a union of value DateTime, value bool, value double, value string
+FusionGanttExcelRow	grouping	skip	holds weak
+FusionGanttExcelExportProperties	columns	skip	holds objects %40syncfusion%2Fej2-grids:Column@1
+FusionGanttExcelExportProperties	query	skip	holds object %40syncfusion%2Fej2-data:Query@1
+FusionGantt	csvExport	door	3 overloads
+FusionGantt	currentContext	skip	EJ2 base plumbing
+FusionGantt	currentEditedArgs	skip	@hidden
+FusionGantt	currentSelection	skip	untyped (any or Object), not observed by the probe
+FusionGantt	currentViewData	skip	@hidden
+FusionGantt	currentZoomingLevel	door	LiveObject<ZoomTimelineSettings>
+FusionGantt	customColumns	skip	@hidden
+FusionGantt	dataBind	door	1 overload
+FusionGantt	dataBound	door	Event<DataBoundEventArgs>
+FusionGantt	dataMap	skip	holds other Map
+FusionGantt	dataOperation	skip	@hidden
+FusionGantt	dataSource	door	Property<IReadOnlyList<TRow>>
+FusionGantt	dataStateChange	door	Event<DataStateChangeEventArgs>
+FusionGantt	dateFormat	door	Property<string>
+FusionGantt	dayMarkersModule	door	LiveObject<DayMarkers>
+FusionGantt	dayWorkingTime	door	LiveObjects<DayWorkingTimeModel>
+FusionGantt	defaultCalendarContext	skip	@hidden
+FusionGantt	defaultEndTime	skip	@hidden
+FusionGantt	defaultStartTime	skip	@hidden
+FusionGantt	deleteRecord	door	6 overloads
+FusionGantt	destroyed	door	Event<DestroyedEventArgs>
+FusionGantt	dialogValidateMode	skip	@hidden
+FusionGantt	disableHtmlEncode	door	Property<bool>
+FusionGantt	durationUnit	door	Property<FusionGanttDurationUnit>
+FusionGantt	durationUnitEditText	skip	@hidden
+FusionGantt	durationUnitTexts	skip	@hidden
+FusionGantt	editDialogFields	door	LiveObjects<EditDialogFieldSettingsModel>
+FusionGantt	editModule	door	LiveObject<Edit>
+FusionGantt	editSettings	door	LiveObject<EditSettingsModel>
+FusionGantt	editedPredecessorRecords	skip	@hidden
+FusionGantt	editedRecords	skip	@hidden
+FusionGantt	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionGantt	element	door	LiveObject<HTMLElement>
+FusionGantt	emptyRecordTemplate	door	WriteOnly<string>
+EmptyRecordTemplateArgs	data	skip	argument 0 holds rows
+EmptyRecordTemplateArgs	propName	door	Argument
+FusionGantt	emptyRecordTemplate	door	Callback<EmptyRecordTemplateArgs, string>
+FusionGantt	enableAdaptiveUI	door	Property<bool>
+FusionGantt	enableAutoWbsUpdate	door	Property<bool>
+FusionGantt	enableContextMenu	door	Property<bool>
+FusionGantt	enableCriticalPath	door	Property<bool>
+FusionGantt	enableHeaderFocus	skip	@hidden
+FusionGantt	enableHover	door	Property<bool>
+FusionGantt	enableHtmlSanitizer	door	Property<bool>
+FusionGantt	enableImmutableMode	door	Property<bool>
+FusionGantt	enableItems	door	1 overload
+FusionGantt	enableMultiTaskbar	door	Property<bool>
+FusionGantt	enablePersistence	door	Property<bool>
+FusionGantt	enablePredecessorValidation	door	Property<bool>
+FusionGantt	enableRtl	door	Property<bool>
+FusionGantt	enableTimelineVirtualization	door	Property<bool>
+FusionGantt	enableUndoRedo	door	Property<bool>
+FusionGantt	enableValidation	skip	@hidden
+FusionGantt	enableVirtualMaskRow	door	Property<bool>
+FusionGantt	enableVirtualization	door	Property<bool>
+FusionGantt	enableWBS	door	Property<bool>
+FusionGantt	endEdit	door	Event<ITaskbarEditedEventArgs>
+FusionGantt	eventMarkers	door	LiveObjects<EventMarkerModel>
+FusionGantt	excelExport	door	3 overloads
+FusionGantt	excelExportComplete	door	Event<ExcelExportCompleteArgs>
+FusionGantt	excelExportModule	door	LiveObject<ExcelExportObject>
+FusionGantt	excelHeaderQueryCellInfo	door	Event<ExcelHeaderQueryCellInfoEventArgs>
+FusionGantt	excelQueryCellInfo	door	Event<ExcelQueryCellInfoEventArgs>
+FusionGantt	expandAll	door	1 overload
+FusionGantt	expandByID	door	2 overloads
+FusionGantt	expandByIndex	door	2 overloads
+FusionGantt	expanded	door	Event<ICollapsingEventArgs>
+FusionGantt	expandedRecords	door	LiveObjects<IGanttData>
+FusionGantt	expanding	door	Event<ICollapsingEventArgs>
+FusionGantt	filterByColumn	door	32 overloads
+FusionGantt	filterModule	door	LiveObject<Filter>
+FusionGantt	filterSettings	door	LiveObject<FilterSettingsModel>
+FusionGantt	fitToProject	door	1 overload
+FusionGantt	flatData	skip	@hidden
+FusionGantt	focusModule	skip	@hidden
+FusionGantt	fridayDefaultEndTime	skip	@hidden
+FusionGantt	fridayDefaultStartTime	skip	@hidden
+FusionGantt	fridayNonWorkingHours	skip	@hidden
+FusionGantt	fridayNonWorkingTimeRanges	skip	@hidden
+FusionGantt	fridaySeconds	skip	@hidden
+FusionGantt	fridayWorkingTimeRanges	skip	@hidden
+FusionGantt	frozenColumns	door	Property<double>
+FusionGantt	ganttChartModule	skip	@hidden
+FusionGantt	ganttColumns	skip	@hidden
+FusionGantt	ganttHeight	skip	@hidden
+FusionGantt	ganttWidth	skip	@hidden
+FusionGantt	generateWBSCodes	door	1 overload
+FusionGantt	getCriticalTasks	door	1 overload
+FusionGantt	getCurrentViewData	door	1 overload
+FusionGantt	getDefaultLocale	skip	@hidden
+FusionGantt	getDurationString	door	1 overload
+FusionGantt	getExpandedRecords	door	1 overload
+FusionGantt	getFormatedDate	door	2 overloads
+FusionGantt	getGanttColumns	door	1 overload
+FusionGantt	getGridColumns	door	1 overload
+FusionGantt	getMaxRootWBSCode	door	2 overloads
+FusionGantt	getModuleName	door	1 overload
+FusionGantt	getOffsetRect	skip	@hidden
+FusionGantt	getParentTask	skip	@hidden
+FusionGantt	getRecordByID	door	1 overload
+FusionGantt	getRedoActions	door	1 overload
+FusionGantt	getRootElement	door	1 overload
+FusionGantt	getRootParent	skip	@hidden
+FusionGantt	getRowByID	door	2 overloads
+FusionGantt	getRowByIndex	door	1 overload
+FusionGantt	getTaskByUniqueID	door	1 overload
+FusionGanttGanttTaskInfo	slack	skip	a union of value double, value string
+FusionGantt	getTaskInfo	door	1 overload
+FusionGantt	getTaskbarHeight	door	1 overload
+FusionGantt	getUndoActions	door	1 overload
+FusionGantt	getWorkString	door	1 overload
+FusionGantt	globalize	skip	@hidden
+FusionGantt	gridLines	door	Property<FusionGanttGridLine>
+FusionGantt	headerCellInfo	door	Event<HeaderCellInfoEventArgs>
+FusionGantt	height	door	WriteOnly<double>
+FusionGantt	height	door	WriteOnly<string>
+FusionGantt	hideColumn	door	2 overloads
+FusionGantt	hideMaskRow	door	1 overload
+FusionGantt	hideSpinner	door	1 overload
+FusionGantt	highlightWeekends	door	Property<bool>
+FusionGantt	holidays	door	LiveObjects<HolidayModel>
+FusionGantt	ids	skip	@hidden
+FusionGantt	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionGantt	includeWeekend	door	Property<bool>
+FusionGantt	indent	door	1 overload
+FusionGantt	initialChartRowElements	skip	@hidden
+FusionGantt	initialLoadData	skip	untyped (any or Object), not observed by the probe
+FusionGantt	isAdaptive	skip	@hidden
+FusionGantt	isAngular	skip	EJ2 base plumbing
+FusionGantt	isCancelled	skip	@hidden
+FusionGantt	isCollapseAll	skip	@hidden
+FusionGantt	isConnectorLineUpdate	skip	@hidden
+FusionGantt	isDestroyed	door	Property<bool>
+FusionGantt	isDynamicData	skip	@hidden
+FusionGantt	isExpandCollapseLevelMethod	skip	@hidden
+FusionGantt	isInPredecessorValidation	skip	@hidden
+FusionGantt	isLoad	skip	@hidden
+FusionGantt	isLocaleChanged	door	Property<bool>
+FusionGantt	isMileStoneEdited	skip	@hidden
+FusionGantt	isOnAdded	skip	@hidden
+FusionGantt	isOnDelete	skip	@hidden
+FusionGantt	isOnEdit	skip	@hidden
+FusionGantt	isReact	skip	EJ2 base plumbing
+FusionGantt	isServerRendered	skip	EJ2 base plumbing
+FusionGantt	isTimelineRoundOff	skip	@hidden
+FusionGantt	isToolBarClick	door	Property<bool>
+FusionGantt	isValidationEnabled	skip	@hidden
+FusionGantt	isVirtualScroll	door	Property<bool>
+FusionGantt	isVue	skip	EJ2 base plumbing
+FusionGantt	keyActionHandler	door	1 overload
+FusionGantt	keyConfig	skip	@hidden
+FusionGantt	keyboardModule	door	LiveObject<KeyboardEvents>
+FusionGantt	labelSettings	door	LiveObject<LabelSettingsModel>
+FusionGantt	load	skip	a page never hears it: Gantt.render raises it as the Gantt chart is built (gantt.js:676), and a page listens once the Gantt chart is built
+FusionGantt	loadChildOnDemand	door	Property<bool>
+FusionGantt	loadingIndicator	door	LiveObject<LoadingIndicatorModel>
+FusionGantt	locale	door	Property<string>
+FusionGantt	localeObj	skip	@hidden
+FusionGantt	mergeTask	skip	parameter segmentIndexes has no usable type
+FusionGantt	milestoneTemplate	door	WriteOnly<string>
+MilestoneTemplateArgs	data	door	Argument
+MilestoneTemplateArgs	propName	door	Argument
+FusionGantt	milestoneTemplate	door	Callback<MilestoneTemplateArgs, string>
+FusionGantt	modifiedRecords	skip	@hidden
+FusionGantt	mondayDefaultEndTime	skip	@hidden
+FusionGantt	mondayDefaultStartTime	skip	@hidden
+FusionGantt	mondayNonWorkingHours	skip	@hidden
+FusionGantt	mondayNonWorkingTimeRanges	skip	@hidden
+FusionGantt	mondaySeconds	skip	@hidden
+FusionGantt	mondayWorkingTimeRanges	skip	@hidden
+FusionGantt	nextTimeSpan	door	2 overloads
+FusionGantt	nonWorkingDayIndex	skip	@hidden
+FusionGantt	nonWorkingHours	skip	@hidden
+FusionGantt	nonWorkingTimeRanges	skip	@hidden
+FusionGantt	onMouseMove	door	Event<IMouseMoveEventArgs>
+FusionGantt	onTaskbarClick	door	Event<ITaskbarClickEventArgs>
+FusionGantt	openAddDialog	door	1 overload
+FusionGantt	openEditDialog	door	3 overloads
+FusionGantt	outdent	door	1 overload
+FusionGantt	parentTaskbarTemplate	door	WriteOnly<string>
+ParentTaskbarTemplateArgs	data	door	Argument
+ParentTaskbarTemplateArgs	propName	door	Argument
+FusionGantt	parentTaskbarTemplate	door	Callback<ParentTaskbarTemplateArgs, string>
+FusionGantt	pdfColumnHeaderQueryCellInfo	door	Event<PdfColumnHeaderQueryCellInfoEventArgs>
+FusionGanttPdfHeaderFooterContent	font	skip	a union of object %40syncfusion%2Fej2-pdf-export:PdfStandardFont@1, object %40syncfusion%2Fej2-pdf-export:PdfTrueTypeFont@1
+FusionGanttPdfHeaderFooterContent	stringFormat	skip	holds object %40syncfusion%2Fej2-pdf-export:PdfStringFormat@1
+FusionGanttPdfHeaderFooterContent	value	skip	holds weak
+FusionGanttPdfGanttCellStyle	backgroundColor	skip	holds object %40syncfusion%2Fej2-pdf-export:PdfColor@1
+FusionGanttPdfGanttCellStyle	borderColor	skip	holds object %40syncfusion%2Fej2-pdf-export:PdfColor@1
+FusionGanttPdfGanttCellStyle	borders	skip	holds object %40syncfusion%2Fej2-gantt:PdfBorders@1
+FusionGanttPdfGanttCellStyle	fontBrush	skip	holds object %40syncfusion%2Fej2-pdf-export:PdfColor@1
+FusionGanttPdfGanttCellStyle	fontColor	skip	holds object %40syncfusion%2Fej2-pdf-export:PdfColor@1
+FusionGanttPdfGanttCellStyle	format	skip	holds object %40syncfusion%2Fej2-pdf-export:PdfStringFormat@1
+FusionGanttPdfGanttCellStyle	padding	skip	holds object %40syncfusion%2Fej2-gantt:PdfPaddings@1
+FusionGanttPdfEventMarkerStyle	lineStyle	skip	holds object %40syncfusion%2Fej2-pdf-export:PdfPen@1
+FusionGanttGanttStyle	chartGridLineColor	skip	holds object %40syncfusion%2Fej2-pdf-export:PdfColor@1
+FusionGanttGanttStyle	connectorLineColor	skip	holds object %40syncfusion%2Fej2-pdf-export:PdfColor@1
+FusionGanttGanttStyle	criticalConnectorLineColor	skip	holds object %40syncfusion%2Fej2-pdf-export:PdfColor@1
+FusionGanttGanttStyle	font	skip	holds object %40syncfusion%2Fej2-pdf-export:PdfTrueTypeFont@1
+FusionGanttGanttStyle	taskbar	skip	holds object %40syncfusion%2Fej2-gantt:ITaskbarStyle@1
+FusionGantt	pdfExport	door	3 overloads
+FusionGantt	pdfExportComplete	door	Event<PdfExportCompleteEventArgs>
+FusionGantt	pdfExportModule	skip	a live object of a type EJ2 marks @hidden
+FusionGantt	pdfQueryCellInfo	door	Event<PdfQueryCellInfoEventArgs>
+FusionGantt	pdfQueryTaskbarInfo	door	Event<PdfQueryTaskbarInfoEventArgs>
+FusionGantt	pdfQueryTimelineCellInfo	door	Event<PdfQueryTimelineCellInfoEventArgs>
+FusionGantt	perDayWidth	skip	@hidden
+FusionGantt	portals	skip	EJ2 base plumbing
+FusionGantt	predecessorModule	skip	@hidden
+FusionGantt	predecessorsCollection	skip	@hidden
+FusionGantt	previousFlatData	door	LiveObjects<IGanttData>
+FusionGantt	previousGanttColumns	door	LiveObjects<ColumnModel>
+FusionGantt	previousRecords	skip	@hidden
+FusionGantt	previousTimeSpan	door	2 overloads
+FusionGantt	previousZoomingLevel	skip	untyped (any or Object), not observed by the probe
+FusionGantt	projectEndDate	door	WriteOnly<DateTime>
+FusionGantt	projectEndDate	door	WriteOnly<string>
+FusionGantt	projectStartDate	door	WriteOnly<DateTime>
+FusionGantt	projectStartDate	door	WriteOnly<string>
+FusionGantt	query	door	LiveObject<QueryObject>
+FusionGantt	queryCellInfo	skip	a page never hears it: Gantt hands its tree grid a queryCellInfo handler only if its queryCellInfo property holds one as the tree grid is built (tree-grid.js:246, bindEvents from renderTreeGrid at gantt.js:1386 and :1524), and a page listens once the Gantt chart is built
+FusionGantt	queryTaskbarInfo	door	Event<IQueryTaskbarInfoEventArgs>
+FusionGantt	readOnly	door	Property<bool>
+FusionGantt	recordDoubleClick	door	Event<RecordDoubleClickEventArgs>
+FusionGantt	redo	door	1 overload
+FusionGantt	refresh	door	1 overload
+FusionGantt	refreshColumns	door	2 overloads
+FusionGantt	removeCriticalPathStyles	door	1 overload
+FusionGantt	removeEventListener	skip	EJ2 base plumbing
+FusionGantt	removeFilteredColsByField	skip	@hidden
+FusionGantt	removePredecessor	door	2 overloads
+FusionGantt	removeSortColumn	door	1 overload
+FusionGantt	renderBaseline	door	Property<bool>
+FusionGantt	renderChartGridLines	skip	@hidden
+FusionGantt	renderTemplates	skip	@hidden
+FusionGantt	reorderColumns	door	1 overload
+FusionGantt	reorderRows	door	1 overload
+FusionGantt	requiredModules	skip	@hidden
+FusionGantt	resetTemplates	skip	@hidden
+FusionGantt	resizeStart	door	Event<ResizeArgs>
+FusionGantt	resizeStop	door	Event<ResizeArgs>
+FusionGantt	resizing	door	Event<ResizeArgs>
+FusionGantt	resourceFields	door	LiveObject<ResourceFieldsModel>
+FusionGantt	resourceIDMapping	door	Property<string?>
+FusionGantt	resourceNameMapping	door	Property<string?>
+FusionGantt	resources	skip	untyped (any or Object), not observed by the probe
+FusionGantt	root	skip	EJ2 base plumbing
+FusionGantt	rowDataBound	door	Event<RowDataBoundEventArgs>
+FusionGantt	rowDeselected	door	Event<RowDeselectEventArgs>
+FusionGantt	rowDeselecting	door	Event<RowDeselectEventArgs>
+FusionGantt	rowDrag	door	Event<RowDragEventArgs>
+FusionGantt	rowDragAndDropModule	door	LiveObject<RowDD>
+FusionGantt	rowDragStart	door	Event<RowDragEventArgs>
+FusionGantt	rowDragStartHelper	door	Event<RowDragEventArgs>
+FusionGantt	rowDrop	door	Event<RowDragEventArgs>
+FusionGantt	rowHeight	door	Property<double>
+FusionGantt	rowSelected	door	Event<RowSelectEventArgs>
+FusionGantt	rowSelecting	door	Event<RowSelectingEventArgs>
+FusionGantt	saturdayDefaultEndTime	skip	@hidden
+FusionGantt	saturdayDefaultStartTime	skip	@hidden
+FusionGantt	saturdayNonWorkingHours	skip	@hidden
+FusionGantt	saturdayNonWorkingTimeRanges	skip	@hidden
+FusionGantt	saturdaySeconds	skip	@hidden
+FusionGantt	saturdayWorkingTimeRanges	skip	@hidden
+FusionGantt	scrollBarLeft	skip	@hidden
+FusionGantt	scrollLeftValue	door	Property<double>
+FusionGantt	scrollToDate	door	2 overloads
+FusionGantt	scrollToTask	door	1 overload
+FusionGantt	search	door	1 overload
+FusionGantt	searchSettings	door	LiveObject<SearchSettingsModel>
+FusionGantt	secondsPerDay	skip	@hidden
+FusionGantt	segmentData	skip	untyped (any or Object), not observed by the probe
+FusionGantt	selectCell	door	2 overloads
+FusionGantt	selectCells	door	1 overload
+FusionGantt	selectRow	door	2 overloads
+FusionGantt	selectRows	door	1 overload
+FusionGantt	selectedRowIndex	door	Property<int>
+FusionGantt	selectionModule	door	LiveObject<Selection>
+FusionGantt	selectionSettings	door	LiveObject<SelectionSettingsModel>
+FusionGantt	serverDataBind	skip	EJ2 base plumbing
+FusionGantt	setScrollTop	door	1 overload
+FusionGantt	setSplitterPosition	door	2 overloads
+FusionGantt	showActiveElement	skip	@hidden
+FusionGantt	showColumn	door	2 overloads
+FusionGantt	showColumnMenu	door	Property<bool>
+FusionGantt	showIndicator	door	Property<bool>
+FusionGantt	showInlineNotes	door	Property<bool>
+FusionGantt	showMaskRow	door	1 overload
+FusionGantt	showOverAllocation	door	Property<bool>
+FusionGantt	showSpinner	door	1 overload
+FusionGantt	singleTier	door	Property<double>
+FusionGantt	sortColumn	door	2 overloads
+FusionGantt	sortModule	door	LiveObject<Sort>
+FusionGantt	sortSettings	door	LiveObject<SortSettingsModel>
+FusionGantt	splitTask	door	4 overloads
+FusionGantt	splitterElement	skip	@hidden
+FusionGantt	splitterModule	skip	@hidden
+FusionGantt	splitterResizeStart	door	Event<ResizeEventArgs>
+FusionGantt	splitterResized	door	Event<ISplitterResizedEventArgs>
+FusionGantt	splitterResizing	door	Event<ResizingEventArgs>
+FusionGantt	splitterSettings	door	LiveObject<SplitterSettingsModel>
+FusionGantt	staticSelectedRowIndex	skip	@hidden
+FusionGantt	sundayDefaultEndTime	skip	@hidden
+FusionGantt	sundayDefaultStartTime	skip	@hidden
+FusionGantt	sundayNonWorkingHours	skip	@hidden
+FusionGantt	sundayNonWorkingTimeRanges	skip	@hidden
+FusionGantt	sundaySeconds	skip	@hidden
+FusionGantt	sundayWorkingTimeRanges	skip	@hidden
+FusionGantt	taskFields	door	LiveObject<TaskFieldsModel>
+FusionGantt	taskIds	skip	@hidden
+FusionGantt	taskMode	door	Property<FusionGanttScheduleMode>
+FusionGantt	taskType	door	Property<FusionGanttTaskType>
+FusionGantt	taskbarEditModule	door	LiveObject<TaskbarEdit>
+FusionGantt	taskbarEdited	door	Event<ITaskbarEditedEventArgs>
+FusionGantt	taskbarEditing	door	Event<ITaskbarEditedEventArgs>
+FusionGantt	taskbarHeight	door	Property<double?>
+FusionGantt	taskbarTemplate	door	WriteOnly<string>
+TaskbarTemplateArgs	data	door	Argument
+TaskbarTemplateArgs	propName	door	Argument
+FusionGantt	taskbarTemplate	door	Callback<TaskbarTemplateArgs, string>
+FusionGantt	thursdayDefaultEndTime	skip	@hidden
+FusionGantt	thursdayDefaultStartTime	skip	@hidden
+FusionGantt	thursdayNonWorkingHours	skip	@hidden
+FusionGantt	thursdayNonWorkingTimeRanges	skip	@hidden
+FusionGantt	thursdaySeconds	skip	@hidden
+FusionGantt	thursdayWorkingTimeRanges	skip	@hidden
+FusionGantt	timelineSettings	door	LiveObject<TimelineSettingsModel>
+FusionGantt	timelineTemplate	door	WriteOnly<string>
+TimelineTemplateArgs	propName	door	Argument
+TimelineTemplateArgs	data	door	Argument
+FusionGantt	timelineTemplate	door	Callback<TimelineTemplateArgs, string>
+FusionGantt	timezone	door	Property<string?>
+FusionGantt	toolbar	door	Property<IReadOnlyList<string>?>
+FusionGantt	toolbar	door	LiveObjects<ItemModel>
+FusionGantt	toolbarClick	door	Event<ClickEventArgs>
+FusionGantt	toolbarModule	skip	@hidden
+FusionGantt	tooltipModule	skip	@hidden
+FusionGantt	tooltipSettings	door	LiveObject<TooltipSettingsModel>
+FusionGantt	topBottomHeader	skip	@hidden
+FusionGantt	totalHolidayDates	skip	@hidden
+FusionGantt	treeColumnIndex	door	Property<int>
+FusionGantt	treeGrid	skip	@hidden
+FusionGantt	treeGridModule	skip	@hidden
+FusionGantt	treeGridPane	skip	@hidden
+FusionGantt	tuesdayDefaultEndTime	skip	@hidden
+FusionGantt	tuesdayDefaultStartTime	skip	@hidden
+FusionGantt	tuesdayNonWorkingHours	skip	@hidden
+FusionGantt	tuesdayNonWorkingTimeRanges	skip	@hidden
+FusionGantt	tuesdaySeconds	skip	@hidden
+FusionGantt	tuesdayWorkingTimeRanges	skip	@hidden
+FusionGantt	undo	door	1 overload
+FusionGantt	undoRedoActions	door	Property<IReadOnlyList<FusionGanttUndoRedoActions>>
+FusionGantt	undoRedoModule	door	LiveObject<UndoRedo>
+FusionGantt	undoRedoStepsCount	door	Property<int>
+FusionGantt	updateChartScrollOffset	door	1 overload
+FusionGantt	updateDataArgs	skip	@hidden
+FusionGantt	updateDataSource	skip	parameter args has no usable type
+FusionGantt	updateOffsetOnTaskbarEdit	door	Property<bool>
+FusionGantt	updatePredecessor	door	2 overloads
+FusionGantt	updateProjectDates	door	2 overloads
+FusionGantt	updateRecordByID	door	1 overload
+FusionGantt	updateRecordByIndex	door	1 overload
+FusionGantt	updateTaskId	door	4 overloads
+FusionGantt	updatedConnectorLineCollection	skip	@hidden
+FusionGantt	updatedRecords	skip	@hidden
+FusionGantt	validateManualTasksOnLinking	door	Property<bool>
+FusionGantt	validationDialogElement	skip	@hidden
+FusionGantt	viewType	door	Property<FusionGanttViewType>
+FusionGantt	virtualScrollModule	door	LiveObject<VirtualScroll>
+FusionGantt	wednesdayDefaultEndTime	skip	@hidden
+FusionGantt	wednesdayDefaultStartTime	skip	@hidden
+FusionGantt	wednesdayNonWorkingHours	skip	@hidden
+FusionGantt	wednesdayNonWorkingTimeRanges	skip	@hidden
+FusionGantt	wednesdaySeconds	skip	@hidden
+FusionGantt	wednesdayWorkingTimeRanges	skip	@hidden
+FusionGantt	weekWorkingTime	door	LiveObjects<WeekWorkingTimeModel>
+FusionGantt	width	door	WriteOnly<double>
+FusionGantt	width	door	WriteOnly<string>
+FusionGantt	workUnit	door	Property<FusionGanttDurationUnit>
+FusionGantt	workWeek	door	Property<IReadOnlyList<string>>
+FusionGantt	workingTimeRanges	skip	@hidden
+FusionGantt	zoomIn	door	1 overload
+FusionGantt	zoomOut	door	1 overload
+FusionGantt	zoomingLevels	door	LiveObjects<ZoomTimelineSettings>
+FusionGantt	zoomingProjectEndDate	skip	@hidden
+FusionGantt	zoomingProjectStartDate	skip	@hidden
+FusionGantt	actionBeginTask	skip	@private
+FusionGantt	attachUnloadEvent	skip	@private
+FusionGantt	calendarModule	skip	@private
+FusionGantt	createElement	skip	@private
+FusionGantt	dateValidationModule	skip	@private
+FusionGantt	destroy	skip	@private
+FusionGantt	detachUnloadEvent	skip	@private
+FusionGantt	eventMarkerColloction	skip	@private
+FusionGantt	expandAtLevel	skip	@private
+FusionGantt	getColumnByField	skip	@private
+FusionGantt	getContentHeight	skip	@private
+FusionGantt	getDateFormat	skip	@private
+FusionGantt	getExpandStatus	skip	@private
+FusionGantt	getInjectedModules	skip	@private
+FusionGantt	getLocalData	skip	@private
+FusionGantt	getPersistData	skip	@private
+FusionGantt	getPredecessorTextValue	skip	@private
+FusionGantt	getRecordFromFlatdata	skip	@private
+FusionGantt	getTaskIds	skip	@private
+FusionGantt	getUnscheduledTaskClass	skip	@private
+FusionGantt	getZoomingLevels	skip	@private
+FusionGantt	handleUnload	skip	@private
+FusionGantt	initiateEditAction	skip	@private
+FusionGantt	insertRecord	skip	@private
+FusionGantt	isEdit	skip	@private
+FusionGantt	isFromOnPropertyChange	skip	@private
+FusionGantt	isFromRenderBaseline	skip	@private
+FusionGantt	isGanttChartRendered	skip	@private
+FusionGantt	isInDst	skip	@private
+FusionGantt	isStringTemplate	skip	@private
+FusionGantt	isTreeGridRendered	skip	@private
+FusionGantt	isUnscheduledTask	skip	@private
+FusionGantt	notify	skip	@private
+FusionGantt	off	skip	@private
+FusionGantt	on	skip	@private
+FusionGantt	onPropertyChanged	skip	@private
+FusionGantt	processTimeline	skip	@private
+FusionGantt	reUpdateDimention	skip	@private
+FusionGantt	removeCalendarContext	skip	@private
+FusionGantt	removeRecords	skip	@private
+FusionGantt	renderGantt	skip	@private
+FusionGantt	renderWorkingDayCell	skip	@private
+FusionGantt	setProperties	skip	@private
+FusionGantt	setRecordValue	skip	@private
+FusionGantt	setTaskIds	skip	@private
+FusionGantt	timelineModule	skip	@private
+FusionGantt	treeDataBound	skip	@private
+FusionGantt	trigger	skip	@private
+FusionGantt	triggerStateChange	skip	@private
+FusionGantt	updateContentHeight	skip	@private
+FusionGantt	updateGridLineContainerHeight	skip	@private
+FusionGantt	windowResize	skip	@private
+ActionBeginEventArgs	General	door	Property<TRow>
+ActionBeginEventArgs	cancel	door	Property<bool>
+ActionBeginEventArgs	cell	door	LiveObject<HTMLElement>
+ActionBeginEventArgs	column	door	LiveObject<ActionBeginEventArgsColumn>
+ActionBeginEventArgs	columnName	door	Property<string>
+ActionBeginEventArgs	columnObject	door	LiveObject<ActionBeginEventArgsColumnObject>
+ActionBeginEventArgs	data	skip	the probe saw mixed:row|rows
+ActionBeginEventArgs	dialogModel	door	LiveObject<ActionBeginEventArgsDialogModel>
+ActionBeginEventArgs	direction	door	Property<string>
+ActionBeginEventArgs	draggableType	door	Property<string>
+ActionBeginEventArgs	dropIndex	door	Property<int>
+ActionBeginEventArgs	dropPosition	door	Property<string>
+ActionBeginEventArgs	dropRecord	door	Property<TRow>
+ActionBeginEventArgs	foreignKeyData	door	LiveObject<ActionBeginEventArgsForeignKeyData>
+ActionBeginEventArgs	fromIndex	door	Property<int>
+ActionBeginEventArgs	isForeignKey	door	Property<bool>
+ActionBeginEventArgs	modifiedRecords	door	Property<IReadOnlyList<TRow>>
+ActionBeginEventArgs	modifiedTaskData	door	Property<IReadOnlyList<TRow>>
+ActionBeginEventArgs	name	door	Property<string>
+ActionBeginEventArgs	previousValue	door	Property<string>
+ActionBeginEventArgs	primaryKey	skip	the probe saw array
+ActionBeginEventArgs	requestType	door	Property<string>
+ActionBeginEventArgs	row	door	LiveObject<HTMLElement>
+ActionBeginEventArgs	rowData	door	Property<TRow>
+ActionBeginEventArgs	rowIndex	door	Property<int>
+ActionBeginEventArgs	rows	door	LiveObjects<HTMLElement>
+ActionBeginEventArgs	tabModel	door	LiveObject<ActionBeginEventArgsTabModel>
+ActionBeginEventArgs	target	door	LiveObject<HTMLElement>
+ActionBeginEventArgs	taskBarEditAction	door	Property<string>
+ActionBeginEventArgs	toColumnUid	door	Property<string>
+ActionBeginEventArgs	toIndex	door	Property<int>
+ActionBeginEventArgs	type	door	Property<string>
+ActionBeginEventArgs	validationRules	door	LiveObject<ActionBeginEventArgsValidationRules>
+ActionBeginEventArgs	value	door	Property<string>
+ActionCompleteEventArgs	action	door	Property<string>
+ActionCompleteEventArgs	cancel	door	Property<bool>
+ActionCompleteEventArgs	column	door	LiveObject<ActionCompleteEventArgsColumn>
+ActionCompleteEventArgs	columnName	door	Property<string>
+ActionCompleteEventArgs	data	skip	the probe saw mixed:array|row
+ActionCompleteEventArgs	direction	door	Property<string>
+ActionCompleteEventArgs	draggableType	door	Property<string>
+ActionCompleteEventArgs	dropIndex	door	Property<int>
+ActionCompleteEventArgs	dropPosition	door	Property<string>
+ActionCompleteEventArgs	dropRecord	door	LiveObject<ActionCompleteEventArgsDropRecord>
+ActionCompleteEventArgs	element	door	LiveObject<HTMLElement>
+ActionCompleteEventArgs	fromIndex	door	Property<int>
+ActionCompleteEventArgs	modifiedRecords	skip	the probe saw mixed:array|rows
+ActionCompleteEventArgs	modifiedTaskData	door	Property<IReadOnlyList<TRow>>
+ActionCompleteEventArgs	modifiedTasks	door	Property<IReadOnlyList<TRow>>
+ActionCompleteEventArgs	name	door	Property<string>
+ActionCompleteEventArgs	previousData	door	Property<string>
+ActionCompleteEventArgs	promise	skip	the probe saw null
+ActionCompleteEventArgs	requestType	door	Property<string>
+ActionCompleteEventArgs	row	door	LiveObject<HTMLElement>
+ActionCompleteEventArgs	rows	skip	the probe saw mixed:array|elements
+ActionCompleteEventArgs	target	door	LiveObject<HTMLElement>
+ActionCompleteEventArgs	taskBarEditAction	door	Property<string>
+ActionCompleteEventArgs	toColumnUid	door	Property<string>
+ActionCompleteEventArgs	toIndex	door	Property<int>
+ActionCompleteEventArgs	type	door	Property<string>
+FailureEventArgs	error	skip	holds other Error
+AddDialogFieldSettingsModel	additionalParams	skip	a union of object %40syncfusion%2Fej2-grids:GridModel@1, object %40syncfusion%2Fej2-richtexteditor:RichTextEditorModel@1, object %40syncfusion%2Fej2-treegrid:TreeGridModel@1
+AddDialogFieldSettingsModel	fields	door	Property<IReadOnlyList<string>?>
+AddDialogFieldSettingsModel	headerText	door	Property<string?>
+AddDialogFieldSettingsModel	type	door	Property<FusionGanttDialogFieldType?>
+BeforeDataBoundArgs	actionArgs	skip	untyped (any or Object), not observed by the probe
+BeforeDataBoundArgs	actual	skip	untyped (any or Object), not observed by the probe
+BeforeDataBoundArgs	aggregates	skip	untyped (any or Object), not observed by the probe
+BeforeDataBoundArgs	cancel	door	Property<bool>
+BeforeDataBoundArgs	count	door	Property<int>
+BeforeDataBoundArgs	name	door	Property<string>
+BeforeDataBoundArgs	query	door	LiveObject<QueryObject>
+BeforeDataBoundArgs	request	door	Property<string>
+BeforeDataBoundArgs	result	skip	the probe saw mixed:array|rows
+BeforeDataBoundArgs	virtualSelectRecords	door	LiveObject<VirtualInfo>
+BeforeExcelExportEventArgs	cancel	door	Property<bool>
+BeforeExcelExportEventArgs	isCsv	door	Property<bool>
+BeforeExcelExportEventArgs	name	door	Property<string>
+BeforePdfExportEventArgs	cancel	door	Property<bool>
+BeforePdfExportEventArgs	ganttObject	door	LiveObject<BeforePdfExportEventArgsGanttObject>
+BeforePdfExportEventArgs	name	door	Property<string>
+BeforePdfExportEventArgs	requestType	door	Property<string>
+BeforeTooltipRenderEventArgs	args	door	LiveObject<TooltipEventArgs>
+BeforeTooltipRenderEventArgs	cancel	door	Property<bool>
+BeforeTooltipRenderEventArgs	content	door	WriteOnly<string>
+BeforeTooltipRenderEventArgs	content as a function	skip	a template the probe never saw called
+BeforeTooltipRenderEventArgs	data	door	Property<TRow>
+BeforeTooltipRenderEventArgs	name	door	Property<string>
+CalendarSettingsModel	projectCalendar	door	LiveObject<ProjectCalendarModel>
+CalendarSettingsModel	taskCalendars	door	LiveObjects<TaskCalendarModel>
+CellDeselectEventArgs	cancel	door	Property<bool>
+CellDeselectEventArgs	cellIndexes	door	LiveObjects<ISelectedCell>
+CellDeselectEventArgs	cells	door	LiveObjects<ElementObject>
+CellDeselectEventArgs	data	door	Property<IReadOnlyList<TRow>>
+CellDeselectEventArgs	foreignKeyData	skip	the probe saw array
+CellDeselectEventArgs	name	door	Property<string>
+CellEditArgs	cancel	door	Property<bool>
+CellEditArgs	cell	door	LiveObject<ElementObject>
+CellEditArgs	columnName	door	Property<string>
+CellEditArgs	columnObject	door	LiveObject<Column>
+CellEditArgs	foreignKeyData	door	LiveObject<CellEditArgsForeignKeyData>
+CellEditArgs	isForeignKey	door	Property<bool>
+CellEditArgs	primaryKey	door	Property<IReadOnlyList<string>>
+CellEditArgs	row	door	LiveObject<ElementObject>
+CellEditArgs	rowData	door	Property<TRow>
+CellEditArgs	type	door	Property<string>
+CellEditArgs	validationRules	door	LiveObject<CellEditArgsValidationRules>
+CellEditArgs	value	door	Property<string>
+CellEditArgs	name	door	Property<string>
+CellSaveArgs	cancel	door	Property<bool>
+CellSaveArgs	cell	door	LiveObject<ElementObject>
+CellSaveArgs	column	door	LiveObject<ColumnObject>
+CellSaveArgs	columnName	door	Property<string>
+CellSaveArgs	columnObject	door	LiveObject<ColumnObject>
+CellSaveArgs	isForeignKey	door	Property<bool>
+CellSaveArgs	previousValue	door	Property<string>
+CellSaveArgs	rowData	door	Property<TRow>
+CellSaveArgs	value	door	Property<string>
+CellSaveArgs	direction	door	Property<string>
+CellSaveArgs	foreignKeyData	door	LiveObject<CellSaveArgsForeignKeyData>
+CellSaveArgs	fromIndex	door	Property<int>
+CellSaveArgs	name	door	Property<string>
+CellSaveArgs	primaryKey	skip	the probe saw array
+CellSaveArgs	requestType	door	Property<string>
+CellSaveArgs	row	door	LiveObject<HTMLElement>
+CellSaveArgs	target	door	LiveObject<HTMLElement>
+CellSaveArgs	toColumnUid	door	Property<string>
+CellSaveArgs	toIndex	door	Property<int>
+CellSaveArgs	type	door	Property<string>
+CellSaveArgs	validationRules	door	LiveObject<CellSaveArgsValidationRules>
+CellSelectEventArgs	cancel	door	Property<bool>
+CellSelectEventArgs	cellIndex	door	LiveObject<IIndex>
+CellSelectEventArgs	cellIndexes	door	LiveObjects<ISelectedCell>
+CellSelectEventArgs	cells	door	LiveObjects<ElementObject>
+CellSelectEventArgs	currentCell	door	LiveObject<ElementObject>
+CellSelectEventArgs	data	door	Property<TRow>
+CellSelectEventArgs	previousRowCell	door	LiveObject<ElementObject>
+CellSelectEventArgs	previousRowCellIndex	door	LiveObject<CellSelectEventArgsPreviousRowCellIndex>
+CellSelectEventArgs	foreignKeyData	door	LiveObject<CellSelectEventArgsForeignKeyData>
+CellSelectEventArgs	name	door	Property<string>
+CellSelectEventArgs	selectedRowCellIndex	skip	the probe saw array
+CellSelectingEventArgs	cancel	door	Property<bool>
+CellSelectingEventArgs	cellIndex	door	LiveObject<IIndex>
+CellSelectingEventArgs	cellIndexes	door	LiveObjects<ISelectedCell>
+CellSelectingEventArgs	cells	door	LiveObjects<ElementObject>
+CellSelectingEventArgs	currentCell	door	LiveObject<ElementObject>
+CellSelectingEventArgs	data	door	Property<TRow>
+CellSelectingEventArgs	isCtrlPressed	door	Property<bool>
+CellSelectingEventArgs	isShiftPressed	door	Property<bool>
+CellSelectingEventArgs	previousRowCell	door	LiveObject<ElementObject>
+CellSelectingEventArgs	previousRowCellIndex	door	LiveObject<CellSelectingEventArgsPreviousRowCellIndex>
+CellSelectingEventArgs	foreignKeyData	door	LiveObject<CellSelectingEventArgsForeignKeyData>
+CellSelectingEventArgs	name	door	Property<string>
+ICollapsingEventArgs	cancel	door	Property<bool>
+ICollapsingEventArgs	chartRow	door	LiveObject<Node>
+ICollapsingEventArgs	data	door	LiveObject<IGanttData>
+ICollapsingEventArgs	gridRow	door	LiveObject<Node>
+ICollapsingEventArgs	name	door	Property<string>
+ICollapsingEventArgs	row	door	LiveObject<HTMLElement>
+ColumnDragEventArgs	column	door	LiveObject<ColumnObject>
+ColumnDragEventArgs	draggableType	door	Property<string>
+ColumnDragEventArgs	target	door	LiveObject<ElementObject>
+ColumnDragEventArgs	name	door	Property<string>
+ColumnMenuClickEventArgs	column	door	LiveObject<ColumnObject>
+ColumnMenuClickEventArgs	element	door	LiveObject<HTMLElement>
+ColumnMenuClickEventArgs	event	door	LiveObject<EventObject>
+ColumnMenuClickEventArgs	item	door	LiveObject<MenuItemModel>
+ColumnMenuClickEventArgs	name	door	Property<string>
+ColumnMenuOpenEventArgs	cancel	door	Property<bool>
+ColumnMenuOpenEventArgs	column	door	LiveObject<ColumnObject>
+ColumnMenuOpenEventArgs	element	door	LiveObject<HTMLElement>
+ColumnMenuOpenEventArgs	event	door	LiveObject<EventObject>
+ColumnMenuOpenEventArgs	isFocused	door	Property<bool>
+ColumnMenuOpenEventArgs	items	door	LiveObjects<MenuItemModel>
+ColumnMenuOpenEventArgs	left	door	Property<double>
+ColumnMenuOpenEventArgs	name	door	Property<string>
+ColumnMenuOpenEventArgs	parentItem	door	LiveObject<MenuItemModel>
+ColumnMenuOpenEventArgs	showSubMenuOn	door	Property<FusionGanttMenuOpenType>
+ColumnMenuOpenEventArgs	top	door	Property<double>
+ContextMenuClickEventArgs	chartType	door	Property<FusionGanttChartType>
+ContextMenuClickEventArgs	column	door	LiveObject<ColumnObject>
+ContextMenuClickEventArgs	element	door	LiveObject<HTMLElement>
+ContextMenuClickEventArgs	event	door	LiveObject<EventObject>
+ContextMenuClickEventArgs	gridInstance	skip	a live object of a type EJ2 marks @hidden
+ContextMenuClickEventArgs	item	door	LiveObject<MenuItemModel>
+ContextMenuClickEventArgs	name	door	Property<string>
+ContextMenuClickEventArgs	records	door	Property<IReadOnlyList<TRow>>
+ContextMenuClickEventArgs	rowData	door	Property<TRow>
+ContextMenuClickEventArgs	rowInfo	door	LiveObject<RowInfo>
+ContextMenuClickEventArgs	type	door	Property<FusionGanttContextMenuType>
+ContextMenu	getModuleName	door	1 overload
+ContextMenu	segmentIndex	door	Property<int>
+ContextMenu	contextMenu	skip	@private
+ContextMenu	destroy	skip	@private
+ContextMenu	isOpen	skip	@private
+ContextMenu	item	skip	@private
+ContextMenuOpenEventArgs	cancel	door	Property<bool>
+ContextMenuOpenEventArgs	chartRow	door	LiveObject<ElementObject>
+ContextMenuOpenEventArgs	column	door	LiveObject<ColumnObject>
+ContextMenuOpenEventArgs	disableItems	door	Property<IReadOnlyList<string>>
+ContextMenuOpenEventArgs	element	door	LiveObject<HTMLElement>
+ContextMenuOpenEventArgs	event	door	LiveObject<EventObject>
+ContextMenuOpenEventArgs	gridRow	door	LiveObject<ElementObject>
+ContextMenuOpenEventArgs	hideChildItems	door	Property<IReadOnlyList<string>>
+ContextMenuOpenEventArgs	hideItems	door	Property<IReadOnlyList<string>>
+ContextMenuOpenEventArgs	isFocused	door	Property<bool>
+ContextMenuOpenEventArgs	items	door	LiveObjects<MenuItemModel>
+ContextMenuOpenEventArgs	left	door	Property<double>
+ContextMenuOpenEventArgs	name	door	Property<string>
+ContextMenuOpenEventArgs	parentItem	door	LiveObject<MenuItemModel>
+ContextMenuOpenEventArgs	rowData	door	Property<TRow>
+ContextMenuOpenEventArgs	rowInfo	door	LiveObject<RowInfo>
+ContextMenuOpenEventArgs	showSubMenuOn	door	Property<FusionGanttMenuOpenType>
+ContextMenuOpenEventArgs	target	door	LiveObject<ElementObject>
+ContextMenuOpenEventArgs	top	door	Property<double>
+ContextMenuOpenEventArgs	type	door	Property<FusionGanttContextMenuType>
+ZoomTimelineSettings	bottomTier	door	LiveObject<TimelineTierSettingsModel>
+ZoomTimelineSettings	level	door	Property<double>
+ZoomTimelineSettings	perDayWidth	door	Property<double>
+ZoomTimelineSettings	showTooltip	door	Property<bool>
+ZoomTimelineSettings	timelineUnitSize	door	Property<double>
+ZoomTimelineSettings	timelineViewMode	door	Property<FusionGanttTimelineViewMode>
+ZoomTimelineSettings	topTier	door	LiveObject<TimelineTierSettingsModel>
+ZoomTimelineSettings	updateTimescaleView	door	Property<bool>
+ZoomTimelineSettings	weekStartDay	door	Property<double>
+ZoomTimelineSettings	weekendBackground	door	Property<string>
+DataBoundEventArgs	isGanttCreated	door	Property<bool>
+DataBoundEventArgs	name	door	Property<string>
+DataStateChangeEventArgs	action	skip	a union of object %40syncfusion%2Fej2-grids:FilterEventArgs@1, object %40syncfusion%2Fej2-grids:GroupEventArgs@1, object %40syncfusion%2Fej2-grids:LazyLoadGroupArgs@1, object %40syncfusion%2Fej2-grids:PageEventArgs@1, object %40syncfusion%2Fej2-grids:SearchEventArgs@1, object %40syncfusion%2Fej2-grids:SortEventArgs@1
+DataStateChangeEventArgs	aggregates	skip	untyped (any or Object), not observed by the probe
+DataStateChangeEventArgs	cancel	door	Property<bool>
+DataStateChangeEventArgs	childData	door	LiveObjects<ITreeData>
+DataStateChangeEventArgs	childDataBind	skip	a Function EJ2 gives no signature
+DataStateChangeEventArgs	data	door	Property<TRow>
+DataStateChangeEventArgs	dataSource	skip	a Function EJ2 gives no signature
+DataStateChangeEventArgs	group	door	Property<IReadOnlyList<string>>
+DataStateChangeEventArgs	isLazyLoad	door	Property<bool>
+DataStateChangeEventArgs	onDemandGroupInfo	door	Property<bool>
+DataStateChangeEventArgs	requestType	door	Property<string>
+DataStateChangeEventArgs	requiresCounts	door	Property<bool>
+DataStateChangeEventArgs	row	door	LiveObject<HTMLTableRowElement>
+DataStateChangeEventArgs	search	door	LiveObjects<SearchSettingsModelObject>
+DataStateChangeEventArgs	select	door	Property<IReadOnlyList<string>>
+DataStateChangeEventArgs	skip	door	Property<int>
+DataStateChangeEventArgs	sorted	door	LiveObjects<Sorts>
+DataStateChangeEventArgs	table	door	Property<string>
+DataStateChangeEventArgs	take	door	Property<int>
+DataStateChangeEventArgs	where	door	LiveObjects<Predicate>
+DataStateChangeEventArgs	name	door	Property<string>
+DayMarkers	getModuleName	door	1 overload
+DayMarkers	nonworkingDayRender	door	LiveObject<NonWorkingDay>
+DayMarkers	destroy	skip	@private
+DayWorkingTimeModel	from	door	Property<double?>
+DayWorkingTimeModel	to	door	Property<double?>
+DestroyedEventArgs	cancel	door	Property<bool>
+DestroyedEventArgs	name	door	Property<string>
+EditDialogFieldSettingsModel	additionalParams	skip	a union of object %40syncfusion%2Fej2-grids:GridModel@1, object %40syncfusion%2Fej2-richtexteditor:RichTextEditorModel@1, object %40syncfusion%2Fej2-treegrid:TreeGridModel@1
+EditDialogFieldSettingsModel	fields	door	Property<IReadOnlyList<string>?>
+EditDialogFieldSettingsModel	headerText	door	Property<string?>
+EditDialogFieldSettingsModel	type	door	Property<FusionGanttDialogFieldType?>
+Edit	add	door	1 overload
+Edit	addRowIndex	skip	@hidden
+Edit	addRowPosition	skip	@hidden
+Edit	addRowSelectedItem	door	LiveObject<IGanttData>
+Edit	cellEditModule	door	LiveObject<CellEditObject>
+Edit	confirmDialog	door	LiveObject<Dialog>
+Edit	createNewRecord	door	1 overload
+Edit	deleteRecord	door	6 overloads
+Edit	deletedRecord	door	LiveObjects<IGanttData>
+Edit	dialogModule	skip	a live object of a type EJ2 marks @hidden
+Edit	indent	door	1 overload
+Edit	isAdded	door	Property<bool>
+Edit	isBreakLoop	door	Property<bool>
+Edit	isDialogEditing	door	Property<bool>
+Edit	isFirstCall	door	Property<bool>
+Edit	isaddtoBottom	skip	@hidden
+Edit	newlyAddedRecordBackup	door	LiveObject<IGanttData>
+Edit	outdent	door	1 overload
+Edit	removeFromDataSource	door	1 overload
+Edit	removePredecessorOnDelete	door	1 overload
+Edit	taskbarEditModule	door	LiveObject<TaskbarEdit>
+FusionGanttTaskAddedEventArgs	data	skip	a union of object %40syncfusion%2Fej2-gantt:IGanttData@1, objects %40syncfusion%2Fej2-gantt:IGanttData@1
+FusionGanttTaskAddedEventArgs	modifiedTaskData	skip	holds weak
+FusionGanttTaskAddedEventArgs	newTaskData	skip	holds weak
+FusionGanttTaskAddedEventArgs	recordIndex	skip	a union of value int, values IReadOnlyList<int>
+Edit	updateClientDataFromServer	skip	parameter e has no usable type
+Edit	updateRecordByID	door	1 overload
+Edit	updateResourceRelatedFields	door	1 overload
+Edit	updateTaskId	door	4 overloads
+Edit	addRecord	skip	@private
+Edit	checkWithUnassignedTask	skip	@private
+Edit	deletedTaskDetails	skip	@private
+Edit	destroy	skip	@private
+Edit	endEditAction	skip	@private
+Edit	getChildCount	skip	@private
+Edit	getNewTaskId	skip	@private
+Edit	initiateSaveAction	skip	@private
+Edit	initiateUpdateAction	skip	@private
+Edit	reUpdateEditModules	skip	@private
+Edit	reUpdatePreviousRecords	skip	@private
+Edit	refreshRecord	skip	@private
+Edit	revertCellEdit	skip	@private
+Edit	startDeleteAction	skip	@private
+Edit	updateEditedTask	skip	@private
+Edit	updateGanttProperties	skip	@private
+Edit	updateParentChildRecord	skip	@private
+Edit	updateParentProgress	skip	@private
+Edit	updatePredecessorOnIndentOutdent	skip	@private
+Edit	updateRealDataSource	skip	@private
+Edit	updateTaskScheduleModes	skip	@private
+Edit	validateTaskPosition	skip	@private
+Edit	validateUpdateValues	skip	@private
+EditSettingsModel	allowAdding	door	Property<bool>
+EditSettingsModel	allowDeleting	door	Property<bool>
+EditSettingsModel	allowEditing	door	Property<bool>
+EditSettingsModel	allowNextRowEdit	door	Property<bool>
+EditSettingsModel	allowTaskbarEditing	door	Property<bool>
+EditSettingsModel	mode	door	Property<FusionGanttEditMode>
+EditSettingsModel	newRowPosition	door	Property<FusionGanttRowPosition>
+EditSettingsModel	showDeleteConfirmDialog	door	Property<bool>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+ITaskbarEditedEventArgs	action	door	Property<string>
+ITaskbarEditedEventArgs	cancel	door	Property<bool>
+ITaskbarEditedEventArgs	data	door	Property<TRow>
+ITaskbarEditedEventArgs	editingFields	door	LiveObject<ITaskData>
+ITaskbarEditedEventArgs	previousData	door	LiveObject<ITaskData>
+ITaskbarEditedEventArgs	recordIndex	door	Property<int>
+ITaskbarEditedEventArgs	roundOffDuration	door	Property<bool>
+ITaskbarEditedEventArgs	segmentIndex	door	Property<int>
+ITaskbarEditedEventArgs	target	door	LiveObject<ElementObject>
+ITaskbarEditedEventArgs	taskBarEditAction	door	Property<string>
+ITaskbarEditedEventArgs	name	door	Property<string>
+EventMarkerModel	cssClass	door	Property<string?>
+EventMarkerModel	day	door	WriteOnly<DateTime>
+EventMarkerModel	day	door	WriteOnly<string>
+EventMarkerModel	label	door	Property<string?>
+EventMarkerModel	top	door	Property<string>
+ExcelExportCompleteArgs	promise	skip	holds a promise: a member that holds a promise is not supported
+ExcelExportCompleteArgs	gridInstance	door	LiveObject<ExcelExportCompleteArgsGridInstance>
+ExcelExportCompleteArgs	name	door	Property<string>
+ExcelExportObject	destroy	skip	@private
+ExcelHeaderQueryCellInfoEventArgs	cell	door	LiveObject<ExcelHeaderQueryCellInfoEventArgsCell>
+ExcelHeaderQueryCellInfoEventArgs	gridCell	door	LiveObject<ExcelHeaderQueryCellInfoEventArgsGridCell>
+ExcelHeaderQueryCellInfoEventArgs	hyperLink	door	LiveObject<Hyperlink>
+ExcelHeaderQueryCellInfoEventArgs	image	door	LiveObject<Image>
+ExcelHeaderQueryCellInfoEventArgs	style	door	LiveObject<ExcelStyle>
+ExcelHeaderQueryCellInfoEventArgs	name	door	Property<string>
+ExcelQueryCellInfoEventArgs	cell	door	LiveObject<ExcelQueryCellInfoEventArgsCell>
+ExcelQueryCellInfoEventArgs	colSpan	door	Property<double>
+ExcelQueryCellInfoEventArgs	column	door	LiveObject<ColumnObject>
+ExcelQueryCellInfoEventArgs	data	door	Property<TRow>
+ExcelQueryCellInfoEventArgs	hyperLink	door	LiveObject<Hyperlink>
+ExcelQueryCellInfoEventArgs	image	door	LiveObject<Image>
+ExcelQueryCellInfoEventArgs	style	door	LiveObject<ExcelStyle>
+ExcelQueryCellInfoEventArgs	value	door	WriteOnly<DateTime>
+ExcelQueryCellInfoEventArgs	value	door	WriteOnly<bool>
+ExcelQueryCellInfoEventArgs	value	door	WriteOnly<double>
+ExcelQueryCellInfoEventArgs	value	door	WriteOnly<string>
+ExcelQueryCellInfoEventArgs	foreignKeyData	skip	the probe saw null
+ExcelQueryCellInfoEventArgs	name	door	Property<string>
+IGanttData	childRecords	door	LiveObjects<IGanttData>
+IGanttData	expanded	door	Property<bool>
+IGanttData	ganttProperties	door	LiveObject<ITaskData>
+IGanttData	hasChildRecords	door	Property<bool>
+IGanttData	index	door	Property<int>
+IGanttData	indicators	door	LiveObjects<IIndicator>
+IGanttData	isCritical	door	Property<bool>
+IGanttData	isDelete	door	Property<bool>
+IGanttData	level	door	Property<double>
+IGanttData	parentItem	door	LiveObject<IParent>
+IGanttData	parentUniqueID	door	Property<string>
+IGanttData	slack	door	WriteOnly<double>
+IGanttData	slack	door	WriteOnly<string>
+IGanttData	taskData	skip	untyped (any or Object), not observed by the probe
+IGanttData	uniqueID	door	Property<string>
+Filter	closeFilterOnContextClick	door	1 overload
+Filter	destroy	door	1 overload
+Filter	filterMenuElement	door	LiveObject<HTMLElement>
+Filter	filteredResult	skip	untyped (any or Object), not observed by the probe
+Filter	parent	skip	the component itself
+FilterSettingsModel	columns	door	LiveObjects<PredicateModel>
+FilterSettingsModel	hierarchyMode	door	Property<FusionGanttFilterHierarchyMode>
+FilterSettingsModel	ignoreAccent	door	Property<bool>
+FilterSettingsModel	operators	door	LiveObject<ICustomOptr>
+FilterSettingsModel	type	door	Property<FusionGanttFilterType>
+ColumnModel	allowEditing	door	Property<bool>
+ColumnModel	allowFiltering	door	Property<bool>
+ColumnModel	allowReordering	door	Property<bool>
+ColumnModel	allowResizing	door	Property<bool>
+ColumnModel	allowSorting	door	Property<bool>
+ColumnModel	clipMode	door	Property<FusionGanttClipMode>
+ColumnModel	customAttributes	skip	untyped (any or Object), not observed by the probe
+ColumnModel	disableHtmlEncode	door	Property<bool>
+ColumnModel	displayAsCheckBox	door	Property<bool>
+ColumnModel	edit	skip	a live object of a type EJ2 marks @hidden
+ColumnModel	editType	door	Property<string>
+ColumnModel	field	door	Property<string?>
+ColumnModel	filter	skip	a live object of a type EJ2 marks @hidden
+ColumnModel	filterTemplate	door	WriteOnly<string>
+ColumnModel	filterTemplate as a function	skip	a template the probe never saw called
+ColumnModel	format	skip	a union of object %40syncfusion%2Fej2-base:DateFormatOptions@1, object %40syncfusion%2Fej2-base:NumberFormatOptions@1, value string
+ColumnModel	formatter	skip	a Function EJ2 gives no signature
+ColumnModel	freeze	door	Property<FusionGanttFreeze>
+ColumnModel	headerTemplate	door	WriteOnly<string>
+ColumnModel	headerTemplate as a function	skip	a template the probe never saw called
+ColumnModel	headerText	door	Property<string?>
+ColumnModel	headerTextAlign	door	Property<FusionGanttPdfHAlign>
+ColumnModel	hideAtMedia	door	Property<string?>
+ColumnModel	isFrozen	door	Property<bool>
+ColumnModel	isPrimaryKey	door	Property<bool>
+ColumnModel	lockColumn	door	Property<bool>
+ColumnModel	maxWidth	door	WriteOnly<double>
+ColumnModel	maxWidth	door	WriteOnly<string>
+ColumnModel	minWidth	door	WriteOnly<double>
+ColumnModel	minWidth	door	WriteOnly<string>
+ColumnModel	showColumnMenu	door	Property<bool>
+ColumnModel	sortComparer	skip	a callback whose answer or argument has no single type
+ColumnModel	template	door	WriteOnly<string>
+ColumnModel	template as a function	skip	a template the probe never saw called
+ColumnModel	textAlign	door	Property<FusionGanttPdfHAlign>
+ColumnModel	validationRules	skip	untyped (any or Object), not observed by the probe
+ColumnModel	valueAccessor	skip	a callback whose answer or argument has no single type
+ColumnModel	visible	door	Property<bool>
+ColumnModel	width	door	WriteOnly<double>
+ColumnModel	width	door	WriteOnly<string>
+ColumnModel	type	skip	@private
+Column	allowEditing	door	Property<bool>
+Column	allowFiltering	door	Property<bool>
+Column	allowReordering	door	Property<bool>
+Column	allowResizing	door	Property<bool>
+Column	allowSorting	door	Property<bool>
+Column	clipMode	door	Property<FusionGanttClipMode>
+Column	customAttributes	skip	untyped (any or Object), not observed by the probe
+Column	disableHtmlEncode	door	Property<bool>
+Column	displayAsCheckBox	door	Property<bool>
+Column	edit	skip	a live object of a type EJ2 marks @hidden
+Column	editType	door	Property<string>
+Column	field	door	Property<string>
+Column	filter	skip	a live object of a type EJ2 marks @hidden
+Column	filterTemplate	door	WriteOnly<string>
+Column	filterTemplate as a function	skip	a template the probe never saw called
+Column	format	skip	a union of object %40syncfusion%2Fej2-base:DateFormatOptions@1, object %40syncfusion%2Fej2-base:NumberFormatOptions@1, value string
+Column	formatter	skip	a Function EJ2 gives no signature
+Column	freeze	door	Property<FusionGanttFreeze>
+Column	headerTemplate	door	WriteOnly<string>
+Column	headerTemplate as a function	skip	a template the probe never saw called
+Column	headerText	door	Property<string?>
+Column	headerTextAlign	door	Property<FusionGanttPdfHAlign>
+Column	hideAtMedia	door	Property<string?>
+Column	isFrozen	door	Property<bool>
+Column	isPrimaryKey	door	Property<bool>
+Column	lockColumn	door	Property<bool>
+Column	maxWidth	door	WriteOnly<double>
+Column	maxWidth	door	WriteOnly<string>
+Column	minWidth	door	WriteOnly<double>
+Column	minWidth	door	WriteOnly<string>
+Column	showColumnMenu	door	Property<bool>
+Column	sortComparer	skip	a callback whose answer or argument has no single type
+Column	template	door	WriteOnly<string>
+Column	template as a function	skip	a template the probe never saw called
+Column	textAlign	door	Property<FusionGanttPdfHAlign>
+Column	validationRules	skip	untyped (any or Object), not observed by the probe
+Column	valueAccessor	skip	a callback whose answer or argument has no single type
+Column	visible	door	Property<bool>
+Column	width	door	WriteOnly<double>
+Column	width	door	WriteOnly<string>
+HeaderCellInfoEventArgs	cell	skip	holds other Cell<Column>
+HeaderCellInfoEventArgs	node	door	LiveObject<ElementObject>
+HeaderCellInfoEventArgs	name	door	Property<string>
+HolidayModel	cssClass	door	Property<string?>
+HolidayModel	from	door	WriteOnly<DateTime>
+HolidayModel	from	door	WriteOnly<string>
+HolidayModel	label	door	Property<string?>
+HolidayModel	to	door	WriteOnly<DateTime>
+HolidayModel	to	door	WriteOnly<string>
+KeyboardEventArgs	AT_TARGET	skip	not a C# identifier
+KeyboardEventArgs	BUBBLING_PHASE	skip	not a C# identifier
+KeyboardEventArgs	CAPTURING_PHASE	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_LEFT	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_NUMPAD	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_RIGHT	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_STANDARD	skip	not a C# identifier
+KeyboardEventArgs	NONE	door	ReadOnly<double>
+KeyboardEventArgs	action	door	Property<string>
+KeyboardEventArgs	altKey	door	ReadOnly<bool>
+KeyboardEventArgs	bubbles	door	ReadOnly<bool>
+KeyboardEventArgs	cancelBubble	skip	@deprecated
+KeyboardEventArgs	cancelable	door	ReadOnly<bool>
+KeyboardEventArgs	charCode	skip	@deprecated
+KeyboardEventArgs	code	door	ReadOnly<string>
+KeyboardEventArgs	composed	door	ReadOnly<bool>
+KeyboardEventArgs	composedPath	door	1 overload
+KeyboardEventArgs	ctrlKey	door	ReadOnly<bool>
+KeyboardEventArgs	currentTarget	door	LiveObject<EventTarget>
+KeyboardEventArgs	defaultPrevented	door	ReadOnly<bool>
+KeyboardEventArgs	detail	door	ReadOnly<double>
+KeyboardEventArgs	eventPhase	door	ReadOnly<double>
+KeyboardEventArgs	getModifierState	door	1 overload
+KeyboardEventArgs	initEvent	skip	@deprecated
+KeyboardEventArgs	initKeyboardEvent	skip	@deprecated
+KeyboardEventArgs	initUIEvent	skip	@deprecated
+KeyboardEventArgs	isComposing	door	ReadOnly<bool>
+KeyboardEventArgs	isTrusted	door	ReadOnly<bool>
+KeyboardEventArgs	key	door	ReadOnly<string>
+KeyboardEventArgs	keyCode	skip	@deprecated
+KeyboardEventArgs	location	door	ReadOnly<double>
+KeyboardEventArgs	metaKey	door	ReadOnly<bool>
+KeyboardEventArgs	preventDefault	door	1 overload
+KeyboardEventArgs	repeat	door	ReadOnly<bool>
+KeyboardEventArgs	returnValue	skip	@deprecated
+KeyboardEventArgs	shiftKey	door	ReadOnly<bool>
+KeyboardEventArgs	srcElement	skip	@deprecated
+KeyboardEventArgs	stopImmediatePropagation	door	1 overload
+KeyboardEventArgs	stopPropagation	door	1 overload
+KeyboardEventArgs	target	door	LiveObject<EventTarget>
+KeyboardEventArgs	timeStamp	door	ReadOnly<double>
+KeyboardEventArgs	type	door	ReadOnly<string>
+KeyboardEventArgs	view	skip	holds other Window
+KeyboardEventArgs	which	skip	@deprecated
+KeyboardEvents	addEventListener	skip	parameter handler has no usable type
+KeyboardEvents	allowServerDataBinding	door	Property<bool>
+KeyboardEvents	dataBind	door	1 overload
+KeyboardEvents	destroy	door	1 overload
+KeyboardEvents	element	door	LiveObject<HTMLElement>
+KeyboardEvents	eventName	door	Property<string>
+KeyboardEvents	ignoreCollectionWatch	door	Property<bool>
+KeyboardEvents	isDestroyed	door	Property<bool>
+KeyboardEvents	isServerRendered	door	Property<bool>
+KeyboardEvents	keyAction	skip	an event of a nested object: only the component's own events are listened to
+KeyboardEvents	keyConfigs	door	Property<IReadOnlyDictionary<string, string>?>
+KeyboardEvents	removeEventListener	skip	parameter handler has no usable type
+KeyboardEvents	serverDataBind	door	1 overload
+KeyboardEvents	getModuleName	skip	@private
+KeyboardEvents	onPropertyChanged	skip	@private
+KeyboardEvents	setProperties	skip	@private
+KeyboardEvents	trigger	skip	@private
+LabelSettingsModel	leftLabel	door	Property<string?>
+LabelSettingsModel	rightLabel	door	Property<string?>
+LabelSettingsModel	taskLabel	door	Property<string?>
+LoadingIndicatorModel	indicatorType	door	Property<FusionGanttIndicatorType>
+IMouseMoveEventArgs	column	door	LiveObject<IMouseMoveEventArgsColumn>
+IMouseMoveEventArgs	data	door	Property<TRow>
+IMouseMoveEventArgs	date	door	Property<DateTime>
+IMouseMoveEventArgs	eventMarkers	door	LiveObject<EventMarkerModel>
+IMouseMoveEventArgs	indicator	door	LiveObject<IIndicator>
+IMouseMoveEventArgs	originalEvent	door	LiveObject<MouseEvent>
+IMouseMoveEventArgs	predecessor	door	LiveObject<PredecessorTooltip>
+IMouseMoveEventArgs	name	door	Property<string>
+ITaskbarClickEventArgs	data	door	Property<TRow>
+ITaskbarClickEventArgs	rowIndex	door	Property<int>
+ITaskbarClickEventArgs	target	door	LiveObject<ElementObject>
+ITaskbarClickEventArgs	taskbarElement	door	LiveObject<ElementObject>
+ITaskbarClickEventArgs	name	door	Property<string>
+PdfColumnHeaderQueryCellInfoEventArgs	cell	door	LiveObject<PdfTreeGridCell>
+PdfColumnHeaderQueryCellInfoEventArgs	column	door	LiveObject<ColumnModel>
+PdfColumnHeaderQueryCellInfoEventArgs	headerTemplate	door	LiveObject<ITemplateDetails>
+PdfColumnHeaderQueryCellInfoEventArgs	image	door	LiveObject<PdfImage>
+PdfColumnHeaderQueryCellInfoEventArgs	style	door	LiveObject<PdfGanttCellStyle>
+PdfColumnHeaderQueryCellInfoEventArgs	value	door	Property<string>
+PdfColumnHeaderQueryCellInfoEventArgs	name	door	Property<string>
+PdfExportCompleteEventArgs	name	door	Property<string>
+PdfQueryCellInfoEventArgs	cell	door	LiveObject<PdfTreeGridCell>
+PdfQueryCellInfoEventArgs	column	door	LiveObject<ColumnModel>
+PdfQueryCellInfoEventArgs	data	door	Property<TRow>
+PdfQueryCellInfoEventArgs	hyperLink	door	LiveObject<HyperlinkObject>
+PdfQueryCellInfoEventArgs	image	door	LiveObject<ImageObject>
+PdfQueryCellInfoEventArgs	style	door	LiveObject<PdfGanttCellStyle>
+PdfQueryCellInfoEventArgs	value	door	Property<string>
+PdfQueryCellInfoEventArgs	name	door	Property<string>
+PdfQueryTaskbarInfoEventArgs	data	door	Property<TRow>
+PdfQueryTaskbarInfoEventArgs	indicators	skip	the probe saw null
+PdfQueryTaskbarInfoEventArgs	labelSettings	door	LiveObject<PdfQueryTaskbarInfoEventArgsLabelSettings>
+PdfQueryTaskbarInfoEventArgs	name	door	Property<string>
+PdfQueryTaskbarInfoEventArgs	taskbar	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbar>
+PdfQueryTaskbarInfoEventArgs	taskbarTemplate	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarTemplate>
+PdfQueryTimelineCellInfoEventArgs	timelineCell	door	LiveObject<PdfGanttCellStyle>
+PdfQueryTimelineCellInfoEventArgs	value	door	Property<string>
+PdfQueryTimelineCellInfoEventArgs	name	door	Property<string>
+QueryObject	addParams	door	1 overload
+QueryObject	aggregate	door	1 overload
+QueryObject	clone	door	1 overload
+QueryObject	dataManager	skip	@hidden
+QueryObject	distinct	skip	@hidden
+QueryObject	distincts	skip	@hidden
+QueryObject	execute	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+QueryObject	executeLocal	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+QueryObject	expand	door	1 overload
+QueryObject	expands	skip	@hidden
+QueryObject	fKey	skip	@hidden
+QueryObject	foreignKey	door	1 overload
+QueryObject	from	door	1 overload
+QueryObject	fromTable	skip	@hidden
+QueryObject	group	door	1 overload
+QueryObject	groupedColumns	skip	@hidden
+QueryObject	hierarchy	skip	parameter selectorFn has no usable type
+QueryObject	isChild	skip	@hidden
+QueryObject	isCountRequired	skip	@hidden
+QueryObject	key	skip	@hidden
+QueryObject	lazyLoad	skip	@hidden
+QueryObject	lookups	skip	@hidden
+QueryObject	moduleName	skip	@hidden
+QueryObject	page	door	1 overload
+QueryObject	params	skip	@hidden
+QueryObject	queries	skip	@hidden
+QueryObject	range	door	1 overload
+QueryObject	requiresCount	door	1 overload
+QueryObject	search	door	15 overloads
+QueryObject	select	door	1 overload
+QueryObject	setKey	door	1 overload
+QueryObject	skip	door	1 overload
+QueryObject	sortBy	door	3 overloads
+QueryObject	sortByDesc	door	1 overload
+QueryObject	sortByForeignKey	door	5 overloads
+QueryObject	sortedColumns	skip	@hidden
+QueryObject	subQuery	skip	@hidden
+QueryObject	subQuerySelector	skip	@hidden
+QueryObject	take	door	1 overload
+QueryObject	using	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+QueryObject	where	door	36 overloads
+IQueryTaskbarInfoEventArgs	baselineColor	door	ReadOnly<string?>
+IQueryTaskbarInfoEventArgs	data	door	LiveObject<IGanttData>
+IQueryTaskbarInfoEventArgs	leftLabelColor	door	ReadOnly<string?>
+IQueryTaskbarInfoEventArgs	milestoneColor	door	Property<string>
+IQueryTaskbarInfoEventArgs	progressBarBgColor	door	Property<string>
+IQueryTaskbarInfoEventArgs	rightLabelColor	door	ReadOnly<string?>
+IQueryTaskbarInfoEventArgs	rowElement	door	LiveObject<ElementObject>
+IQueryTaskbarInfoEventArgs	taskLabelColor	door	Property<string>
+IQueryTaskbarInfoEventArgs	taskbarBgColor	door	Property<string>
+IQueryTaskbarInfoEventArgs	taskbarBorderColor	door	Property<string>
+IQueryTaskbarInfoEventArgs	taskbarElement	door	LiveObject<ElementObject>
+IQueryTaskbarInfoEventArgs	taskbarType	door	Property<string>
+IQueryTaskbarInfoEventArgs	name	door	Property<string>
+RecordDoubleClickEventArgs	cell	door	LiveObject<ElementObject>
+RecordDoubleClickEventArgs	cellIndex	door	Property<int>
+RecordDoubleClickEventArgs	column	door	LiveObject<ColumnObject>
+RecordDoubleClickEventArgs	event	door	LiveObject<EventObject>
+RecordDoubleClickEventArgs	foreignKeyData	skip	untyped (any or Object), not observed by the probe
+RecordDoubleClickEventArgs	name	door	Property<string>
+RecordDoubleClickEventArgs	row	door	LiveObject<ElementObject>
+RecordDoubleClickEventArgs	rowData	door	Property<TRow>
+RecordDoubleClickEventArgs	rowIndex	door	Property<int>
+RecordDoubleClickEventArgs	target	door	LiveObject<ElementObject>
+ResizeArgs	cancel	door	Property<bool>
+ResizeArgs	column	door	LiveObject<ColumnObject>
+ResizeArgs	e	skip	@hidden
+ResizeArgs	name	door	Property<string>
+ResourceFieldsModel	group	door	Property<string?>
+ResourceFieldsModel	id	door	Property<string?>
+ResourceFieldsModel	name	door	Property<string?>
+ResourceFieldsModel	unit	door	Property<string?>
+RowDataBoundEventArgs	data	door	LiveObject<IGanttData>
+RowDataBoundEventArgs	isSelectable	door	Property<bool>
+RowDataBoundEventArgs	row	door	LiveObject<ElementObject>
+RowDataBoundEventArgs	rowHeight	door	Property<double>
+RowDataBoundEventArgs	isPrinting	door	Property<bool>
+RowDataBoundEventArgs	name	door	Property<string>
+RowDeselectEventArgs	data	door	LiveObjects<IGanttData>
+RowDeselectEventArgs	foreignKeyData	skip	the probe saw mixed:array|object
+RowDeselectEventArgs	isHeaderCheckboxClicked	door	Property<bool>
+RowDeselectEventArgs	isInteracted	door	Property<bool>
+RowDeselectEventArgs	row	door	LiveObject<ElementObject>
+RowDeselectEventArgs	rowIndex	door	Property<int>
+RowDeselectEventArgs	rowIndexes	door	Property<IReadOnlyList<int>>
+RowDeselectEventArgs	target	door	LiveObject<ElementObject>
+RowDeselectEventArgs	cancel	door	Property<bool>
+RowDeselectEventArgs	name	door	Property<string>
+RowDragEventArgs	cancel	door	Property<bool>
+RowDragEventArgs	data	skip	the probe saw mixed:row|rows
+RowDragEventArgs	draggableType	skip	@hidden
+RowDragEventArgs	dropIndex	door	Property<int>
+RowDragEventArgs	fromIndex	door	Property<int>
+RowDragEventArgs	originalEvent	door	LiveObject<RowDragEventArgsOriginalEvent>
+RowDragEventArgs	rows	door	LiveObjects<ElementObject>
+RowDragEventArgs	target	door	LiveObject<ElementObject>
+RowDragEventArgs	cloneElement	door	LiveObject<HTMLElement>
+RowDragEventArgs	dragelement	door	LiveObject<HTMLElement>
+RowDragEventArgs	dropPosition	door	Property<string>
+RowDragEventArgs	dropRecord	door	Property<TRow>
+RowDragEventArgs	name	door	Property<string>
+RowDragEventArgs	selectedRow	door	LiveObjects<HTMLElement>
+RowDD	isTest	door	Property<bool>
+RowDD	isaddtoBottom	skip	@hidden
+RowDD	reorderRows	door	1 overload
+RowDD	destroy	skip	@private
+RowSelectEventArgs	data	door	Property<TRow>
+RowSelectEventArgs	foreignKeyData	skip	untyped (any or Object), not observed by the probe
+RowSelectEventArgs	isHeaderCheckboxClicked	door	Property<bool>
+RowSelectEventArgs	isInteracted	door	Property<bool>
+RowSelectEventArgs	previousRow	door	LiveObject<ElementObject>
+RowSelectEventArgs	previousRowIndex	door	ReadOnly<int?>
+RowSelectEventArgs	row	door	LiveObject<ElementObject>
+RowSelectEventArgs	row	skip	the probe saw element
+RowSelectEventArgs	rowIndex	door	Property<int>
+RowSelectEventArgs	rowIndexes	door	Property<IReadOnlyList<int>>
+RowSelectEventArgs	target	door	LiveObject<ElementObject>
+RowSelectEventArgs	isHeaderCheckBoxClicked	door	Property<bool>
+RowSelectEventArgs	name	door	Property<string>
+RowSelectingEventArgs	cancel	door	Property<bool>
+RowSelectingEventArgs	data	door	Property<TRow>
+RowSelectingEventArgs	foreignKeyData	skip	untyped (any or Object), not observed by the probe
+RowSelectingEventArgs	isCtrlPressed	door	Property<bool>
+RowSelectingEventArgs	isHeaderCheckboxClicked	door	Property<bool>
+RowSelectingEventArgs	isInteracted	door	Property<bool>
+RowSelectingEventArgs	isShiftPressed	door	Property<bool>
+RowSelectingEventArgs	previousRow	door	LiveObject<ElementObject>
+RowSelectingEventArgs	previousRowIndex	door	ReadOnly<int?>
+RowSelectingEventArgs	row	door	LiveObject<ElementObject>
+RowSelectingEventArgs	row	skip	the probe saw element
+RowSelectingEventArgs	rowIndex	door	Property<int>
+RowSelectingEventArgs	rowIndexes	door	Property<IReadOnlyList<int>>
+RowSelectingEventArgs	target	door	LiveObject<ElementObject>
+RowSelectingEventArgs	name	door	Property<string>
+SearchSettingsModel	fields	door	Property<IReadOnlyList<string>>
+SearchSettingsModel	hierarchyMode	door	Property<FusionGanttFilterHierarchyMode>
+SearchSettingsModel	ignoreCase	door	Property<bool>
+SearchSettingsModel	key	door	Property<string>
+SearchSettingsModel	operator	door	Property<string>
+Selection	clearSelection	door	1 overload
+Selection	enableSelectMultiTouch	door	Property<bool>
+Selection	endIndex	door	Property<int>
+Selection	getCellSelectedRecords	door	1 overload
+Selection	getSelectedRecords	door	1 overload
+Selection	getSelectedRowCellIndexes	door	1 overload
+Selection	getSelectedRowIndexes	door	1 overload
+Selection	getSelectedRows	door	1 overload
+Selection	isMultiCtrlRequest	door	Property<bool>
+Selection	isMultiShiftRequest	door	Property<bool>
+Selection	isSelectionFromChart	door	Property<bool>
+Selection	maintainSelectedRecords	skip	@hidden
+Selection	parent	skip	the component itself
+Selection	selectCell	door	2 overloads
+Selection	selectCells	door	1 overload
+Selection	selectRow	door	3 overloads
+Selection	selectRows	door	1 overload
+Selection	selectRowsByRange	door	2 overloads
+Selection	selectedRowIndex	door	Property<int>
+Selection	selectedRowIndexes	door	Property<IReadOnlyList<int>>
+Selection	startIndex	door	Property<int>
+Selection	destroy	skip	@private
+Selection	hidePopUp	skip	@private
+Selection	selectRowByIndex	skip	@private
+SelectionSettingsModel	cellSelectionMode	door	Property<FusionGanttCellSelectionMode>
+SelectionSettingsModel	enableToggle	door	Property<bool>
+SelectionSettingsModel	mode	door	Property<FusionGanttSelectionMode>
+SelectionSettingsModel	persistSelection	door	Property<bool>
+SelectionSettingsModel	type	door	Property<FusionGanttSelectionType>
+Sort	clearSorting	door	1 overload
+Sort	parent	skip	the component itself
+Sort	removeSortColumn	door	1 overload
+Sort	sortColumn	door	2 overloads
+Sort	destroy	skip	@private
+SortSettingsModel	allowUnsort	door	Property<bool>
+SortSettingsModel	columns	door	LiveObjects<SortDescriptorModel>
+ResizeEventArgs	cancel	door	Property<bool>
+ResizeEventArgs	element	door	LiveObject<HTMLElement>
+ResizeEventArgs	event	door	LiveObject<EventObject>
+ResizeEventArgs	index	door	Property<IReadOnlyList<int>>
+ResizeEventArgs	pane	door	LiveObjects<HTMLElement>
+ResizeEventArgs	separator	door	LiveObject<HTMLElement>
+ResizeEventArgs	name	door	Property<string>
+ISplitterResizedEventArgs	cancel	door	Property<bool>
+ISplitterResizedEventArgs	element	door	LiveObject<HTMLElement>
+ISplitterResizedEventArgs	event	door	LiveObject<EventObject>
+ISplitterResizedEventArgs	index	door	Property<IReadOnlyList<int>>
+ISplitterResizedEventArgs	pane	door	LiveObjects<HTMLElement>
+ISplitterResizedEventArgs	paneSize	door	Property<IReadOnlyList<double>>
+ISplitterResizedEventArgs	separator	door	LiveObject<HTMLElement>
+ISplitterResizedEventArgs	name	door	Property<string>
+ResizingEventArgs	element	door	LiveObject<HTMLElement>
+ResizingEventArgs	event	door	LiveObject<EventObject>
+ResizingEventArgs	index	door	Property<IReadOnlyList<int>>
+ResizingEventArgs	pane	door	LiveObjects<HTMLElement>
+ResizingEventArgs	paneSize	door	Property<IReadOnlyList<double>>
+ResizingEventArgs	separator	door	LiveObject<HTMLElement>
+ResizingEventArgs	name	door	Property<string>
+SplitterSettingsModel	columnIndex	door	Property<int>
+SplitterSettingsModel	minimum	door	Property<string?>
+SplitterSettingsModel	position	door	Property<string?>
+SplitterSettingsModel	separatorSize	door	Property<double>
+SplitterSettingsModel	view	door	Property<FusionGanttSplitterView>
+TaskFieldsModel	baselineDuration	door	Property<string>
+TaskFieldsModel	baselineEndDate	door	Property<string>
+TaskFieldsModel	baselineStartDate	door	Property<string>
+TaskFieldsModel	calendarId	door	Property<string?>
+TaskFieldsModel	child	door	Property<string?>
+TaskFieldsModel	constraintDate	door	Property<string?>
+TaskFieldsModel	constraintType	door	Property<string?>
+TaskFieldsModel	cssClass	door	Property<string>
+TaskFieldsModel	dependency	door	Property<string?>
+TaskFieldsModel	duration	door	Property<string?>
+TaskFieldsModel	durationUnit	door	Property<string>
+TaskFieldsModel	endDate	door	Property<string?>
+TaskFieldsModel	expandState	door	Property<string>
+TaskFieldsModel	hasChildMapping	door	Property<string?>
+TaskFieldsModel	id	door	Property<string?>
+TaskFieldsModel	indicators	door	Property<string?>
+TaskFieldsModel	manual	door	Property<string?>
+TaskFieldsModel	milestone	door	Property<string?>
+TaskFieldsModel	name	door	Property<string?>
+TaskFieldsModel	notes	door	Property<string?>
+TaskFieldsModel	parentID	door	Property<string?>
+TaskFieldsModel	progress	door	Property<string?>
+TaskFieldsModel	resourceInfo	door	Property<string>
+TaskFieldsModel	segmentId	door	Property<string?>
+TaskFieldsModel	segments	door	Property<string?>
+TaskFieldsModel	startDate	door	Property<string?>
+TaskFieldsModel	type	door	Property<string?>
+TaskFieldsModel	work	door	Property<string?>
+TaskbarEdit	calculateDuration	door	2 overloads
+TaskbarEdit	calculateEndDate	door	2 overloads
+TaskbarEdit	connectorSecondAction	door	Property<string>
+TaskbarEdit	connectorSecondElement	door	LiveObject<ElementObject>
+TaskbarEdit	connectorSecondRecord	door	LiveObject<IGanttData>
+TaskbarEdit	currentItemPrevTop	door	Property<double>
+TaskbarEdit	currentItemTop	door	Property<double>
+TaskbarEdit	dependencyCancel	door	Property<bool>
+TaskbarEdit	dragMouseLeave	door	Property<bool>
+TaskbarEdit	dragMoveY	door	Property<double>
+TaskbarEdit	draggedRecordMarginTop	door	Property<string>
+TaskbarEdit	drawPredecessor	door	Property<bool>
+TaskbarEdit	ensurePosition	door	1 overload
+TaskbarEdit	finalPredecessor	door	Property<string>
+TaskbarEdit	fromPredecessorText	door	Property<string>
+TaskbarEdit	getDateByConstraint	door	2 overloads
+TaskbarEdit	getFieldMappings	door	1 overload
+TaskbarEdit	isMouseDragged	door	Property<bool>
+TaskbarEdit	leftValue	door	Property<double>
+TaskbarEdit	mouseMoveX	door	Property<double>
+TaskbarEdit	mouseMoveY	door	Property<double>
+TaskbarEdit	previousFlatData	skip	untyped (any or Object), not observed by the probe
+TaskbarEdit	previousIds	door	Property<IReadOnlyList<string>>
+TaskbarEdit	previousItem	door	LiveObject<ITaskData>
+TaskbarEdit	previousItemProperty	door	Property<IReadOnlyList<string>>
+TaskbarEdit	remove	door	1 overload
+TaskbarEdit	removeFirstBorder	skip	parameter element has no usable type
+TaskbarEdit	removeLastBorder	door	1 overload
+TaskbarEdit	reverse	door	4 overloads
+TaskbarEdit	roundOffDuration	door	Property<bool>
+TaskbarEdit	segmentIndex	door	Property<int>
+TaskbarEdit	sumOfDuration	door	1 overload
+TaskbarEdit	taskBarEditAction	door	Property<string>
+TaskbarEdit	taskBarEditElement	door	LiveObject<HTMLElement>
+TaskbarEdit	taskBarEditRecord	door	LiveObject<IGanttData>
+TaskbarEdit	taskbarEditedArgs	door	LiveObject<ITaskbarEditedEventArgs>
+TaskbarEdit	timerCount	door	Property<int>
+TaskbarEdit	toPredecessorText	door	Property<string>
+TaskbarEdit	tooltipPositionX	door	Property<double>
+TaskbarEdit	topValue	door	Property<double>
+TaskbarEdit	totalDuration	door	1 overload
+TaskbarEdit	touchEdit	door	Property<bool>
+TaskbarEdit	updateSegmentProgress	door	1 overload
+TaskbarEdit	calculateProjectDates	skip	@private
+TaskbarEdit	calculateProjectDatesForValidatedTasks	skip	@private
+TaskbarEdit	calculateStartDate	skip	@private
+TaskbarEdit	cancelTaskbarEditActionInMouseLeave	skip	@private
+TaskbarEdit	checkBaselineEndDate	skip	@private
+TaskbarEdit	checkBaselineStartDate	skip	@private
+TaskbarEdit	checkEndDate	skip	@private
+TaskbarEdit	checkStartDate	skip	@private
+TaskbarEdit	compareDates	skip	@private
+TaskbarEdit	convert	skip	@private
+TaskbarEdit	destroy	skip	@private
+TaskbarEdit	getDateByLeft	skip	@private
+TaskbarEdit	getDateFromFormat	skip	@private
+TaskbarEdit	getDuration	skip	@private
+TaskbarEdit	getDurationString	skip	@private
+TaskbarEdit	getDurationValue	skip	@private
+TaskbarEdit	getEndDate	skip	@private
+TaskbarEdit	getHolidayDates	skip	@private
+TaskbarEdit	getNonWorkingDayIndex	skip	@private
+TaskbarEdit	getRoundOffStartLeft	skip	@private
+TaskbarEdit	getSecondsPerDay	skip	@private
+TaskbarEdit	getStartDate	skip	@private
+TaskbarEdit	getValidEndDate	skip	@private
+TaskbarEdit	getValidStartDate	skip	@private
+TaskbarEdit	getWorkString	skip	@private
+TaskbarEdit	isOnHolidayOrWeekEnd	skip	@private
+TaskbarEdit	mouseMoveAction	skip	@private
+TaskbarEdit	mouseUpHandler	skip	@private
+TaskbarEdit	offset	skip	@private
+TaskbarEdit	removeFalseLine	skip	@private
+TaskbarEdit	setTime	skip	@private
+TaskbarEdit	showHideTaskBarEditingElements	skip	@private
+TaskbarEdit	splitTasksDuration	skip	@private
+TaskbarEdit	startScrollTimer	skip	@private
+TaskbarEdit	stopScrollTimer	skip	@private
+TaskbarEdit	tapPointOnFocus	skip	@private
+TaskbarEdit	taskBarEditedAction	skip	@private
+TaskbarEdit	taskBarEditingAction	skip	@private
+TaskbarEdit	taskbarEdited	skip	@private
+TaskbarEdit	updateConnectorLineSecondProperties	skip	@private
+TaskbarEdit	updateTaskBarEditElement	skip	@private
+TimelineSettingsModel	bottomTier	door	LiveObject<TimelineTierSettingsModel>
+TimelineSettingsModel	showTooltip	door	Property<bool>
+TimelineSettingsModel	showWeekend	door	Property<bool>
+TimelineSettingsModel	timelineUnitSize	door	Property<double>
+TimelineSettingsModel	timelineViewMode	door	Property<FusionGanttTimelineViewMode>
+TimelineSettingsModel	topTier	door	LiveObject<TimelineTierSettingsModel>
+TimelineSettingsModel	updateTimescaleView	door	Property<bool>
+TimelineSettingsModel	viewEndDate	door	WriteOnly<DateTime>
+TimelineSettingsModel	viewEndDate	door	WriteOnly<string>
+TimelineSettingsModel	viewStartDate	door	WriteOnly<DateTime>
+TimelineSettingsModel	viewStartDate	door	WriteOnly<string>
+TimelineSettingsModel	weekStartDay	door	Property<double>
+TimelineSettingsModel	weekendBackground	door	Property<string?>
+TimelineTemplateArgs	date	door	Property<string>
+TimelineTemplateArgs	tier	door	Property<string>
+TimelineTemplateArgs	value	door	Property<string>
+ItemModel	align	door	Property<FusionGanttItemAlign>
+ItemModel	click	skip	an event of a nested object: only the component's own events are listened to
+ItemModel	cssClass	door	Property<string>
+ItemModel	disabled	door	Property<bool>
+ItemModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>?>
+ItemModel	id	door	Property<string>
+ItemModel	overflow	door	Property<FusionGanttOverflowOption>
+ItemModel	prefixIcon	door	Property<string>
+ItemModel	showAlwaysInPopup	door	Property<bool>
+ItemModel	showTextOn	door	Property<FusionGanttDisplayMode>
+ItemModel	suffixIcon	door	Property<string>
+ItemModel	tabIndex	door	Property<int>
+ItemModel	template	door	WriteOnly<string>
+ItemModel	template as a function	skip	a template the probe never saw called
+ItemModel	text	door	Property<string>
+ItemModel	tooltipText	door	Property<string>
+ItemModel	type	door	Property<FusionGanttItemType>
+ItemModel	visible	door	Property<bool>
+ItemModel	width	door	WriteOnly<double>
+ItemModel	width	door	WriteOnly<string>
+ClickEventArgs	cancel	door	Property<bool>
+ClickEventArgs	item	door	LiveObject<ItemModel>
+ClickEventArgs	name	door	Property<string>
+ClickEventArgs	originalEvent	door	LiveObject<EventObject>
+TooltipSettingsModel	baseline	door	WriteOnly<string>
+TooltipSettingsModel	baseline as a function	skip	a template the probe never saw called
+TooltipSettingsModel	connectorLine	door	WriteOnly<string>
+TooltipSettingsModel	connectorLine as a function	skip	a template the probe never saw called
+TooltipSettingsModel	editing	door	WriteOnly<string>
+TooltipSettingsModel	editing as a function	skip	a template the probe never saw called
+TooltipSettingsModel	showTooltip	door	Property<bool>
+TooltipSettingsModel	taskbar	door	WriteOnly<string>
+TooltipSettingsModel	taskbar as a function	skip	a template the probe never saw called
+TooltipSettingsModel	timeline	door	WriteOnly<string>
+TooltipSettingsModel	timeline as a function	skip	a template the probe never saw called
+UndoRedo	getModuleName	door	1 overload
+UndoRedo	previousZoomingLevel	skip	untyped (any or Object), not observed by the probe
+UndoRedo	destroy	skip	@private
+VirtualScroll	destroy	skip	@private
+VirtualScroll	getTopPosition	skip	@private
+WeekWorkingTimeModel	dayOfWeek	door	Property<FusionGanttDayOfWeek?>
+WeekWorkingTimeModel	timeRange	door	LiveObjects<DayWorkingTimeModel>
+ActionBeginEventArgsColumn	allowEditing	door	Property<bool>
+ActionBeginEventArgsColumn	allowFiltering	door	Property<bool>
+ActionBeginEventArgsColumn	allowGrouping	door	Property<bool>
+ActionBeginEventArgsColumn	allowReordering	door	Property<bool>
+ActionBeginEventArgsColumn	allowResizing	door	Property<bool>
+ActionBeginEventArgsColumn	allowSearching	door	Property<bool>
+ActionBeginEventArgsColumn	allowSorting	door	Property<bool>
+ActionBeginEventArgsColumn	autoFit	door	Property<bool>
+ActionBeginEventArgsColumn	clipMode	door	Property<string>
+ActionBeginEventArgsColumn	disableHtmlEncode	door	Property<bool>
+ActionBeginEventArgsColumn	edit	door	LiveObject<ActionBeginEventArgsColumnEdit>
+ActionBeginEventArgsColumn	editType	door	Property<string>
+ActionBeginEventArgsColumn	enableColumnSpan	door	Property<bool>
+ActionBeginEventArgsColumn	enableGroupByFormat	door	Property<bool>
+ActionBeginEventArgsColumn	enableRowSpan	door	Property<bool>
+ActionBeginEventArgsColumn	field	door	Property<string>
+ActionBeginEventArgsColumn	filter	door	LiveObject<ActionBeginEventArgsColumnFilter>
+ActionBeginEventArgsColumn	foreignKeyField	door	Property<string>
+ActionBeginEventArgsColumn	freeze	skip	the probe saw null
+ActionBeginEventArgsColumn	getEditTemplate	skip	@hidden
+ActionBeginEventArgsColumn	getFilterTemplate	skip	@hidden
+ActionBeginEventArgsColumn	headerText	door	Property<string>
+ActionBeginEventArgsColumn	headerValueAccessor	skip	the probe saw null
+ActionBeginEventArgsColumn	index	door	Property<int>
+ActionBeginEventArgsColumn	isFrozen	skip	the probe saw null
+ActionBeginEventArgsColumn	parent	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsColumn	showColumnMenu	door	Property<bool>
+ActionBeginEventArgsColumn	showInColumnChooser	door	Property<bool>
+ActionBeginEventArgsColumn	sortDirection	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsColumn	templateOptions	door	LiveObject<ActionBeginEventArgsColumnTemplateOptions>
+ActionBeginEventArgsColumn	toJSON	skip	@hidden
+ActionBeginEventArgsColumn	type	door	Property<string>
+ActionBeginEventArgsColumn	uid	door	Property<string>
+ActionBeginEventArgsColumn	valueAccessor	door	Method
+ActionBeginEventArgsColumn	visible	door	Property<bool>
+ActionBeginEventArgsColumn	width	skip	the probe saw mixed:number|string
+ActionBeginEventArgsColumnObject	allowEditing	door	Property<bool>
+ActionBeginEventArgsColumnObject	allowFiltering	door	Property<bool>
+ActionBeginEventArgsColumnObject	allowGrouping	door	Property<bool>
+ActionBeginEventArgsColumnObject	allowReordering	door	Property<bool>
+ActionBeginEventArgsColumnObject	allowResizing	door	Property<bool>
+ActionBeginEventArgsColumnObject	allowSearching	door	Property<bool>
+ActionBeginEventArgsColumnObject	allowSorting	door	Property<bool>
+ActionBeginEventArgsColumnObject	autoFit	door	Property<bool>
+ActionBeginEventArgsColumnObject	clipMode	door	Property<string>
+ActionBeginEventArgsColumnObject	disableHtmlEncode	door	Property<bool>
+ActionBeginEventArgsColumnObject	edit	door	LiveObject<ActionBeginEventArgsColumnObjectEdit>
+ActionBeginEventArgsColumnObject	editType	door	Property<string>
+ActionBeginEventArgsColumnObject	enableColumnSpan	door	Property<bool>
+ActionBeginEventArgsColumnObject	enableGroupByFormat	door	Property<bool>
+ActionBeginEventArgsColumnObject	enableRowSpan	door	Property<bool>
+ActionBeginEventArgsColumnObject	field	door	Property<string>
+ActionBeginEventArgsColumnObject	filter	door	LiveObject<ActionBeginEventArgsColumnObjectFilter>
+ActionBeginEventArgsColumnObject	foreignKeyField	door	Property<string>
+ActionBeginEventArgsColumnObject	freeze	skip	the probe saw null
+ActionBeginEventArgsColumnObject	getEditTemplate	skip	@hidden
+ActionBeginEventArgsColumnObject	getFilterTemplate	skip	@hidden
+ActionBeginEventArgsColumnObject	headerText	door	Property<string>
+ActionBeginEventArgsColumnObject	headerValueAccessor	skip	the probe saw null
+ActionBeginEventArgsColumnObject	index	door	Property<int>
+ActionBeginEventArgsColumnObject	isFrozen	skip	the probe saw null
+ActionBeginEventArgsColumnObject	parent	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsColumnObject	showColumnMenu	door	Property<bool>
+ActionBeginEventArgsColumnObject	showInColumnChooser	door	Property<bool>
+ActionBeginEventArgsColumnObject	sortDirection	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsColumnObject	templateOptions	door	LiveObject<ActionBeginEventArgsColumnObjectTemplateOptions>
+ActionBeginEventArgsColumnObject	toJSON	skip	@hidden
+ActionBeginEventArgsColumnObject	type	door	Property<string>
+ActionBeginEventArgsColumnObject	uid	door	Property<string>
+ActionBeginEventArgsColumnObject	valueAccessor	door	Method
+ActionBeginEventArgsColumnObject	visible	door	Property<bool>
+ActionBeginEventArgsColumnObject	width	skip	the probe saw mixed:number|string
+ActionBeginEventArgsDialogModel	allowDragging	door	Property<bool>
+ActionBeginEventArgsDialogModel	animationSettings	door	LiveObject<ActionBeginEventArgsDialogModelAnimationSettings>
+ActionBeginEventArgsDialogModel	beforeClose	door	Method
+ActionBeginEventArgsDialogModel	buttons	skip	the probe saw array
+ActionBeginEventArgsDialogModel	close	door	Method
+ActionBeginEventArgsDialogModel	closeOnEscape	door	Property<bool>
+ActionBeginEventArgsDialogModel	enableRtl	door	Property<bool>
+ActionBeginEventArgsDialogModel	header	door	Property<string>
+ActionBeginEventArgsDialogModel	height	door	Property<string>
+ActionBeginEventArgsDialogModel	isModal	door	Property<bool>
+ActionBeginEventArgsDialogModel	locale	door	Property<string>
+ActionBeginEventArgsDialogModel	open	door	Method
+ActionBeginEventArgsDialogModel	position	door	LiveObject<ActionBeginEventArgsDialogModelPosition>
+ActionBeginEventArgsDialogModel	showCloseIcon	door	Property<bool>
+ActionBeginEventArgsDialogModel	target	door	LiveObject<HTMLElement>
+ActionBeginEventArgsTabModel	enableRtl	door	Property<bool>
+ActionBeginEventArgsTabModel	items	skip	the probe saw array
+ActionBeginEventArgsTabModel	locale	door	Property<string>
+ActionBeginEventArgsTabModel	swipeMode	door	Property<string>
+ActionCompleteEventArgsColumn	allowEditing	door	Property<bool>
+ActionCompleteEventArgsColumn	allowFiltering	door	Property<bool>
+ActionCompleteEventArgsColumn	allowGrouping	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsColumn	allowReordering	door	Property<bool>
+ActionCompleteEventArgsColumn	allowResizing	door	Property<bool>
+ActionCompleteEventArgsColumn	allowSearching	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsColumn	allowSorting	door	Property<bool>
+ActionCompleteEventArgsColumn	autoFit	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsColumn	clipMode	door	Property<string>
+ActionCompleteEventArgsColumn	disableHtmlEncode	door	Property<bool>
+ActionCompleteEventArgsColumn	edit	door	LiveObject<ActionCompleteEventArgsColumnEdit>
+ActionCompleteEventArgsColumn	editType	door	Property<string>
+ActionCompleteEventArgsColumn	enableColumnSpan	door	Property<bool>
+ActionCompleteEventArgsColumn	enableGroupByFormat	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsColumn	enableRowSpan	door	Property<bool>
+ActionCompleteEventArgsColumn	field	door	Property<string>
+ActionCompleteEventArgsColumn	filter	door	LiveObject<ActionCompleteEventArgsColumnFilter>
+ActionCompleteEventArgsColumn	foreignKeyField	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsColumn	freeze	skip	the probe saw null
+ActionCompleteEventArgsColumn	getEditTemplate	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsColumn	getFilterTemplate	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsColumn	headerText	door	Property<string>
+ActionCompleteEventArgsColumn	headerValueAccessor	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsColumn	index	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsColumn	isFrozen	skip	the probe saw null
+ActionCompleteEventArgsColumn	parent	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsColumn	showColumnMenu	door	Property<bool>
+ActionCompleteEventArgsColumn	showInColumnChooser	door	Property<bool>
+ActionCompleteEventArgsColumn	sortDirection	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsColumn	templateOptions	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsColumn	toJSON	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsColumn	type	door	Property<string>
+ActionCompleteEventArgsColumn	uid	door	Property<string>
+ActionCompleteEventArgsColumn	valueAccessor	door	Method
+ActionCompleteEventArgsColumn	visible	door	Property<bool>
+ActionCompleteEventArgsColumn	width	door	Property<double>
+ActionCompleteEventArgsDropRecord	Duration	door	Property<double>
+ActionCompleteEventArgsDropRecord	EndDate	skip	the probe saw date
+ActionCompleteEventArgsDropRecord	StartDate	skip	the probe saw date
+ActionCompleteEventArgsDropRecord	TaskID	door	Property<double>
+ActionCompleteEventArgsDropRecord	TaskName	door	Property<string>
+ActionCompleteEventArgsDropRecord	childRecords	skip	the probe saw array
+ActionCompleteEventArgsDropRecord	expanded	door	Property<bool>
+ActionCompleteEventArgsDropRecord	ganttProperties	door	LiveObject<ActionCompleteEventArgsDropRecordGanttProperties>
+ActionCompleteEventArgsDropRecord	hasChildRecords	door	Property<bool>
+ActionCompleteEventArgsDropRecord	index	door	Property<int>
+ActionCompleteEventArgsDropRecord	level	door	Property<double>
+ActionCompleteEventArgsDropRecord	parentItem	skip	the probe saw null
+ActionCompleteEventArgsDropRecord	parentUniqueID	skip	the probe saw null
+ActionCompleteEventArgsDropRecord	taskData	door	Property<TRow>
+ActionCompleteEventArgsDropRecord	uniqueID	door	Property<string>
+VirtualInfo	block	door	Property<double>
+VirtualInfo	blockIndexes	door	Property<IReadOnlyList<int>>
+VirtualInfo	columnBlocks	door	Property<IReadOnlyList<double>>
+VirtualInfo	columnIndexes	door	Property<IReadOnlyList<int>>
+VirtualInfo	currentPage	door	Property<int>
+VirtualInfo	data	door	Property<bool>
+VirtualInfo	direction	door	Property<string>
+VirtualInfo	endIndex	door	Property<int>
+VirtualInfo	event	door	Property<string>
+VirtualInfo	loadNext	door	Property<bool>
+VirtualInfo	loadSelf	door	Property<bool>
+VirtualInfo	nextInfo	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+VirtualInfo	offsets	door	LiveObject<Offsets>
+VirtualInfo	page	door	Property<int>
+VirtualInfo	sentinelInfo	door	LiveObject<SentinelType>
+VirtualInfo	startIndex	door	Property<int>
+BeforePdfExportEventArgsGanttObject	addDialogFields	skip	the probe saw array
+BeforePdfExportEventArgsGanttObject	allowExcelExport	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	allowFiltering	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	allowKeyboard	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	allowParentDependency	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	allowPdfExport	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	allowReordering	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	allowResizing	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	allowRowDragAndDrop	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	allowSelection	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	allowSorting	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	allowTaskbarDragAndDrop	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	allowTaskbarOverlap	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	allowUnscheduledTasks	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	autoCalculateDateScheduling	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	baselineColor	skip	the probe saw null
+BeforePdfExportEventArgsGanttObject	calendarSettings	door	LiveObject<BeforePdfExportEventArgsGanttObjectCalendarSettings>
+BeforePdfExportEventArgsGanttObject	collapseAllParentTasks	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	columnMenuItems	skip	the probe saw null
+BeforePdfExportEventArgsGanttObject	columns	skip	the probe saw array
+BeforePdfExportEventArgsGanttObject	connectorLineBackground	skip	the probe saw null
+BeforePdfExportEventArgsGanttObject	connectorLineWidth	door	Property<double>
+BeforePdfExportEventArgsGanttObject	dataSource	door	Property<IReadOnlyList<TRow>>
+BeforePdfExportEventArgsGanttObject	dateFormat	skip	the probe saw null
+BeforePdfExportEventArgsGanttObject	dayWorkingTime	skip	the probe saw array
+BeforePdfExportEventArgsGanttObject	disableHtmlEncode	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	durationUnit	door	Property<string>
+BeforePdfExportEventArgsGanttObject	editDialogFields	skip	the probe saw array
+BeforePdfExportEventArgsGanttObject	editSettings	door	LiveObject<BeforePdfExportEventArgsGanttObjectEditSettings>
+BeforePdfExportEventArgsGanttObject	emptyRecordTemplate	skip	the probe saw null
+BeforePdfExportEventArgsGanttObject	enableAdaptiveUI	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	enableContextMenu	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	enableCriticalPath	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	enableHover	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	enableHtmlSanitizer	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	enableImmutableMode	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	enableMultiTaskbar	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	enablePersistence	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	enablePredecessorValidation	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	enableRtl	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	enableTimelineVirtualization	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	enableUndoRedo	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	enableVirtualMaskRow	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	enableVirtualization	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	enableWBS	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	eventMarkers	skip	the probe saw array
+BeforePdfExportEventArgsGanttObject	filterSettings	door	LiveObject<BeforePdfExportEventArgsGanttObjectFilterSettings>
+BeforePdfExportEventArgsGanttObject	frozenColumns	door	Property<double>
+BeforePdfExportEventArgsGanttObject	gridLines	door	Property<string>
+BeforePdfExportEventArgsGanttObject	height	door	Property<string>
+BeforePdfExportEventArgsGanttObject	highlightWeekends	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	holidays	skip	the probe saw array
+BeforePdfExportEventArgsGanttObject	includeWeekend	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	labelSettings	door	LiveObject<BeforePdfExportEventArgsGanttObjectLabelSettings>
+BeforePdfExportEventArgsGanttObject	loadChildOnDemand	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	loadingIndicator	door	LiveObject<BeforePdfExportEventArgsGanttObjectLoadingIndicator>
+BeforePdfExportEventArgsGanttObject	locale	door	Property<string>
+BeforePdfExportEventArgsGanttObject	milestoneTemplate	skip	the probe saw null
+BeforePdfExportEventArgsGanttObject	parentTaskbarTemplate	skip	the probe saw null
+BeforePdfExportEventArgsGanttObject	projectEndDate	door	Property<string>
+BeforePdfExportEventArgsGanttObject	projectStartDate	door	Property<string>
+BeforePdfExportEventArgsGanttObject	query	skip	the probe saw null
+BeforePdfExportEventArgsGanttObject	readOnly	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	renderBaseline	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	resourceFields	door	LiveObject<BeforePdfExportEventArgsGanttObjectResourceFields>
+BeforePdfExportEventArgsGanttObject	resourceIDMapping	skip	the probe saw null
+BeforePdfExportEventArgsGanttObject	resourceNameMapping	skip	the probe saw null
+BeforePdfExportEventArgsGanttObject	rowHeight	door	Property<double>
+BeforePdfExportEventArgsGanttObject	searchSettings	door	LiveObject<BeforePdfExportEventArgsGanttObjectSearchSettings>
+BeforePdfExportEventArgsGanttObject	selectedRowIndex	door	Property<int>
+BeforePdfExportEventArgsGanttObject	selectionSettings	door	LiveObject<BeforePdfExportEventArgsGanttObjectSelectionSettings>
+BeforePdfExportEventArgsGanttObject	showColumnMenu	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	showOverAllocation	door	Property<bool>
+BeforePdfExportEventArgsGanttObject	sortSettings	door	LiveObject<BeforePdfExportEventArgsGanttObjectSortSettings>
+BeforePdfExportEventArgsGanttObject	splitterSettings	door	LiveObject<BeforePdfExportEventArgsGanttObjectSplitterSettings>
+BeforePdfExportEventArgsGanttObject	taskFields	door	LiveObject<BeforePdfExportEventArgsGanttObjectTaskFields>
+BeforePdfExportEventArgsGanttObject	taskMode	door	Property<string>
+BeforePdfExportEventArgsGanttObject	taskType	door	Property<string>
+BeforePdfExportEventArgsGanttObject	taskbarHeight	skip	the probe saw null
+BeforePdfExportEventArgsGanttObject	taskbarTemplate	skip	the probe saw null
+BeforePdfExportEventArgsGanttObject	timelineSettings	door	LiveObject<BeforePdfExportEventArgsGanttObjectTimelineSettings>
+BeforePdfExportEventArgsGanttObject	timelineTemplate	skip	the probe saw null
+BeforePdfExportEventArgsGanttObject	timezone	skip	the probe saw null
+BeforePdfExportEventArgsGanttObject	toolbar	skip	the probe saw array
+BeforePdfExportEventArgsGanttObject	tooltipSettings	door	LiveObject<BeforePdfExportEventArgsGanttObjectTooltipSettings>
+BeforePdfExportEventArgsGanttObject	treeColumnIndex	door	Property<int>
+BeforePdfExportEventArgsGanttObject	viewType	door	Property<string>
+BeforePdfExportEventArgsGanttObject	weekWorkingTime	skip	the probe saw array
+BeforePdfExportEventArgsGanttObject	width	door	Property<string>
+BeforePdfExportEventArgsGanttObject	workUnit	door	Property<string>
+BeforePdfExportEventArgsGanttObject	workWeek	skip	the probe saw array
+BeforePdfExportEventArgsGanttObject	zoomingLevels	skip	the probe saw array
+TooltipEventArgs	cancel	door	Property<bool>
+TooltipEventArgs	collidedPosition	door	Property<string>
+TooltipEventArgs	element	door	LiveObject<HTMLElement>
+TooltipEventArgs	event	door	LiveObject<EventObject>
+TooltipEventArgs	isInteracted	door	Property<bool>
+TooltipEventArgs	name	door	Property<string>
+TooltipEventArgs	target	door	LiveObject<HTMLElement>
+TooltipEventArgs	type	door	Property<string>
+ProjectCalendarModel	exceptions	door	LiveObjects<CalendarExceptionModel>
+ProjectCalendarModel	holidays	door	LiveObjects<HolidayModel>
+ProjectCalendarModel	workingTime	door	LiveObjects<DayWorkingTimeModel>
+TaskCalendarModel	calendarId	door	Property<string?>
+TaskCalendarModel	exceptions	door	LiveObjects<CalendarExceptionModel>
+TaskCalendarModel	holidays	door	LiveObjects<HolidayModel>
+ISelectedCell	cellIndexes	door	Property<IReadOnlyList<int>>
+ISelectedCell	rowIndex	door	Property<int>
+ElementObject	className	door	Property<string>
+ElementObject	clientHeight	door	ReadOnly<double>
+ElementObject	clientWidth	door	ReadOnly<double>
+ElementObject	getAttribute	door	1 overload
+ElementObject	hasAttribute	door	1 overload
+ElementObject	id	door	Property<string>
+ElementObject	nodeName	door	ReadOnly<string>
+ElementObject	nodeType	door	ReadOnly<double>
+ElementObject	scrollHeight	door	ReadOnly<double>
+ElementObject	scrollLeft	door	Property<double>
+ElementObject	scrollTop	door	Property<double>
+ElementObject	scrollWidth	door	ReadOnly<double>
+ElementObject	tagName	door	ReadOnly<string>
+ElementObject	textContent	door	Property<string>
+ColumnObject	allowEditing	door	Property<bool>
+ColumnObject	allowFiltering	door	Property<bool>
+ColumnObject	allowGrouping	door	Property<bool>
+ColumnObject	allowReordering	door	Property<bool>
+ColumnObject	allowResizing	door	Property<bool>
+ColumnObject	allowSearching	door	Property<bool>
+ColumnObject	allowSorting	door	Property<bool>
+ColumnObject	autoFit	door	Property<bool>
+ColumnObject	clipMode	door	Property<FusionGanttClipMode>
+ColumnObject	columnData	skip	@hidden
+ColumnObject	columns	skip	a union of objects %40syncfusion%2Fej2-grids:ColumnModel@1, objects %40syncfusion%2Fej2-grids:Column@1, values IReadOnlyList<string>
+ColumnObject	commands	door	LiveObjects<CommandModel>
+ColumnObject	commandsTemplate	skip	@hidden
+ColumnObject	customAttributes	skip	untyped (any or Object), not observed by the probe
+FusionGanttDataResult	aggregates	skip	holds weak
+ColumnObject	dataSource	door	Property<IReadOnlyList<TRow>?>
+ColumnObject	dataSource	door	WriteOnly<FusionGanttDataResult<TRow>>
+ColumnObject	defaultValue	door	WriteOnly<DateTime>
+ColumnObject	defaultValue	door	WriteOnly<bool>
+ColumnObject	defaultValue	door	WriteOnly<double>
+ColumnObject	defaultValue	door	WriteOnly<string>
+ColumnObject	disableHtmlEncode	door	Property<bool>
+ColumnObject	displayAsCheckBox	door	Property<bool>
+ColumnObject	edit	skip	a live object of a type EJ2 marks @hidden
+ColumnObject	editTemplate	door	WriteOnly<string>
+ColumnObject	editTemplate as a function	skip	a template the probe never saw called
+ColumnObject	editType	door	Property<string>
+ColumnObject	enableColumnSpan	door	Property<bool>
+ColumnObject	enableGroupByFormat	door	Property<bool>
+ColumnObject	enableRowSpan	door	Property<bool>
+ColumnObject	field	door	Property<string>
+ColumnObject	filter	skip	a live object of a type EJ2 marks @hidden
+ColumnObject	filterBarTemplate	skip	a live object of a type EJ2 marks @hidden
+ColumnObject	filterTemplate	door	WriteOnly<string>
+ColumnObject	filterTemplate as a function	skip	a template the probe never saw called
+ColumnObject	foreignKeyField	door	Property<string?>
+ColumnObject	foreignKeyValue	door	Property<string?>
+ColumnObject	format	skip	a union of object %40syncfusion%2Fej2-base:DateFormatOptions@1, object %40syncfusion%2Fej2-base:NumberFormatOptions@1, value string
+ColumnObject	formatter	skip	a Function EJ2 gives no signature
+ColumnObject	freeze	door	Property<FusionGanttFreeze>
+ColumnObject	freezeTable	skip	@hidden
+ColumnObject	getColumnTemplate	skip	@hidden
+ColumnObject	getDomSetter	skip	@hidden
+ColumnObject	getEditTemplate	skip	@hidden
+ColumnObject	getFilterItemTemplate	skip	@hidden
+ColumnObject	getFilterTemplate	skip	@hidden
+ColumnObject	getFormatter	skip	@hidden
+ColumnObject	getFreezeTableName	skip	@hidden
+ColumnObject	getHeaderTemplate	skip	@hidden
+ColumnObject	getParser	skip	@hidden
+ColumnObject	getSortDirection	skip	@hidden
+ColumnObject	headerTemplate	door	WriteOnly<string>
+ColumnObject	headerTemplate as a function	skip	a template the probe never saw called
+ColumnObject	headerText	door	Property<string?>
+ColumnObject	headerTextAlign	door	Property<FusionGanttPdfHAlign?>
+ColumnObject	headerValueAccessor	skip	a callback whose answer or argument has no single type
+ColumnObject	hideAtMedia	door	Property<string>
+ColumnObject	index	door	Property<int?>
+ColumnObject	isForeignColumn	skip	@hidden
+ColumnObject	isFrozen	door	Property<bool>
+ColumnObject	isIdentity	door	Property<bool>
+ColumnObject	isPrimaryKey	door	Property<bool>
+ColumnObject	isSelected	skip	@hidden
+ColumnObject	lockColumn	door	Property<bool>
+ColumnObject	maxWidth	door	WriteOnly<double>
+ColumnObject	maxWidth	door	WriteOnly<string>
+ColumnObject	minWidth	door	WriteOnly<double>
+ColumnObject	minWidth	door	WriteOnly<string>
+ColumnObject	setFormatter	skip	@hidden
+ColumnObject	setParser	skip	@hidden
+ColumnObject	setProperties	skip	@hidden
+ColumnObject	setSortDirection	skip	@hidden
+ColumnObject	showColumnMenu	door	Property<bool>
+ColumnObject	showInColumnChooser	door	Property<bool>
+ColumnObject	sortComparer	skip	a callback whose answer or argument has no single type
+ColumnObject	template	door	WriteOnly<string>
+ColumnObject	template as a function	skip	a template the probe never saw called
+ColumnObject	templateOptions	door	LiveObject<TemplateProps>
+ColumnObject	textAlign	door	Property<FusionGanttPdfHAlign>
+ColumnObject	toJSON	skip	@hidden
+ColumnObject	toolTip	skip	@hidden
+ColumnObject	type	door	Property<string?>
+ColumnObject	uid	door	Property<string>
+ColumnObject	validationRules	skip	untyped (any or Object), not observed by the probe
+ColumnObject	valueAccessor	skip	a callback whose answer or argument has no single type
+ColumnObject	visible	door	Property<bool>
+ColumnObject	width	door	WriteOnly<double>
+ColumnObject	width	door	WriteOnly<string>
+IIndex	cellIndex	door	Property<int>
+IIndex	rowIndex	door	Property<int>
+CellSelectEventArgsPreviousRowCellIndex	cellIndex	door	Property<int>
+CellSelectEventArgsPreviousRowCellIndex	rowIndex	door	Property<int>
+CellSelectingEventArgsPreviousRowCellIndex	cellIndex	door	Property<int>
+CellSelectingEventArgsPreviousRowCellIndex	rowIndex	door	Property<int>
+Node	nodeName	door	ReadOnly<string>
+Node	nodeType	door	ReadOnly<double>
+Node	textContent	door	Property<string?>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+MenuItemModel	htmlAttributes	skip	untyped (any or Object), not observed by the probe
+MenuItemModel	iconCss	door	Property<string?>
+MenuItemModel	id	door	Property<string>
+MenuItemModel	items	door	LiveObjects<MenuItemModel>
+MenuItemModel	separator	door	Property<bool>
+MenuItemModel	text	door	Property<string>
+MenuItemModel	url	door	Property<string>
+RowInfo	cell	door	LiveObject<ElementObject>
+RowInfo	cellIndex	door	Property<int>
+RowInfo	column	skip	untyped (any or Object), not observed by the probe
+RowInfo	row	door	LiveObject<ElementObject>
+RowInfo	rowData	door	Property<TRow>
+RowInfo	rowIndex	door	Property<int>
+TimelineTierSettingsModel	count	door	Property<int>
+TimelineTierSettingsModel	format	door	Property<string>
+TimelineTierSettingsModel	formatter	skip	a callback whose answer or argument has no single type
+TimelineTierSettingsModel	unit	door	Property<FusionGanttTimelineViewMode>
+ITreeData	checkboxState	door	Property<string>
+ITreeData	childRecords	door	LiveObjects<ITreeData>
+ITreeData	expanded	door	Property<bool>
+ITreeData	filterLevel	door	Property<double>
+ITreeData	hasChildRecords	door	Property<bool>
+ITreeData	hasFilteredChildRecords	door	Property<bool>
+ITreeData	index	door	Property<int>
+ITreeData	isCollapsedChild	door	LiveObject<ITreeData>
+ITreeData	isSummaryRow	door	Property<bool>
+ITreeData	level	door	Property<double>
+ITreeData	parentItem	door	LiveObject<ITreeData>
+ITreeData	parentUniqueID	door	Property<string>
+ITreeData	primaryParent	door	LiveObject<ITreeData>
+ITreeData	taskData	door	LiveObject<ITreeData>
+ITreeData	uniqueID	door	Property<string>
+HTMLTableRowElement	blur	door	1 overload
+HTMLTableRowElement	className	door	Property<string>
+HTMLTableRowElement	click	door	1 overload
+HTMLTableRowElement	clientHeight	door	ReadOnly<double>
+HTMLTableRowElement	clientWidth	door	ReadOnly<double>
+HTMLTableRowElement	focus	door	1 overload
+HTMLTableRowElement	getAttribute	door	1 overload
+HTMLTableRowElement	hasAttribute	door	1 overload
+HTMLTableRowElement	id	door	Property<string>
+HTMLTableRowElement	innerText	door	Property<string>
+HTMLTableRowElement	nodeName	door	ReadOnly<string>
+HTMLTableRowElement	nodeType	door	ReadOnly<double>
+HTMLTableRowElement	offsetHeight	door	ReadOnly<double>
+HTMLTableRowElement	offsetLeft	door	ReadOnly<double>
+HTMLTableRowElement	offsetTop	door	ReadOnly<double>
+HTMLTableRowElement	offsetWidth	door	ReadOnly<double>
+HTMLTableRowElement	scrollHeight	door	ReadOnly<double>
+HTMLTableRowElement	scrollLeft	door	Property<double>
+HTMLTableRowElement	scrollTop	door	Property<double>
+HTMLTableRowElement	scrollWidth	door	ReadOnly<double>
+HTMLTableRowElement	tagName	door	ReadOnly<string>
+HTMLTableRowElement	textContent	door	Property<string>
+HTMLTableRowElement	title	door	Property<string>
+SearchSettingsModelObject	fields	door	Property<IReadOnlyList<string>>
+SearchSettingsModelObject	ignoreAccent	door	Property<bool>
+SearchSettingsModelObject	ignoreCase	door	Property<bool>
+SearchSettingsModelObject	key	door	Property<string>
+SearchSettingsModelObject	operator	door	Property<string>
+Sorts	direction	door	Property<string>
+Sorts	name	door	Property<string>
+Predicate	[index]	skip	not a C# identifier
+Predicate	and	door	28 overloads
+Predicate	andnot	door	28 overloads
+Predicate	comparer	skip	@hidden
+Predicate	condition	skip	@hidden
+Predicate	field	skip	@hidden
+Predicate	ignoreAccent	skip	@hidden
+Predicate	ignoreCase	skip	@hidden
+Predicate	isComplex	skip	@hidden
+Predicate	matchCase	skip	@hidden
+Predicate	operator	skip	@hidden
+Predicate	or	door	28 overloads
+Predicate	ornot	door	28 overloads
+Predicate	predicates	skip	@hidden
+Predicate	toJson	door	1 overload
+Predicate	validate	door	1 overload
+Predicate	value	skip	@hidden
+NonWorkingDay	nonworkingContainer	door	LiveObject<HTMLElement>
+NonWorkingDay	removeContainers	door	1 overload
+NonWorkingDay	renderHolidays	skip	@private
+NonWorkingDay	renderWeekends	skip	@private
+NonWorkingDay	updateContainerHeight	skip	@private
+CellEditObject	currentEditedRowData	door	LiveObject<IGanttData>
+CellEditObject	editedColumn	door	LiveObject<ColumnModel>
+CellEditObject	isResourceCellEdited	door	Property<bool>
+CellEditObject	validateEndDateWithSegments	door	1 overload
+CellEditObject	destroy	skip	@private
+CellEditObject	initiateCellEdit	skip	@private
+CellEditObject	isCellEdit	skip	@private
+Dialog	addEventListener	skip	parameter handler has no usable type
+Dialog	allowDragging	door	Property<bool>
+Dialog	allowServerDataBinding	door	Property<bool>
+Dialog	animationSettings	door	LiveObject<AnimationSettingsModel>
+Dialog	appendTo	door	3 overloads
+Dialog	beforeClose	skip	an event of a nested object: only the component's own events are listened to
+Dialog	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
+Dialog	beforeSanitizeHtml	skip	an event of a nested object: only the component's own events are listened to
+Dialog	buttons	door	LiveObjects<ButtonPropsModel>
+Dialog	close	skip	an event of a nested object: only the component's own events are listened to
+Dialog	closeOnEscape	door	Property<bool>
+Dialog	content	door	WriteOnly<string>
+Dialog	content as a function	skip	a template the probe never saw called
+Dialog	created	skip	an event of a nested object: only the component's own events are listened to
+Dialog	cssClass	door	Property<string>
+Dialog	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+Dialog	dataBind	door	1 overload
+Dialog	destroy	door	1 overload
+Dialog	destroyed	skip	an event of a nested object: only the component's own events are listened to
+Dialog	drag	skip	an event of a nested object: only the component's own events are listened to
+Dialog	dragStart	skip	an event of a nested object: only the component's own events are listened to
+Dialog	dragStop	skip	an event of a nested object: only the component's own events are listened to
+Dialog	ej2StatePersistenceVersion	door	Property<string>
+Dialog	element	door	LiveObject<HTMLElement>
+Dialog	enableHtmlSanitizer	door	Property<bool>
+Dialog	enablePersistence	door	Property<bool>
+Dialog	enableResize	door	Property<bool>
+Dialog	enableRtl	door	Property<bool>
+Dialog	footerTemplate	door	WriteOnly<string>
+Dialog	footerTemplate as a function	skip	a template the probe never saw called
+Dialog	getButtons	skip	a return that is a union
+Dialog	getDimension	door	1 overload
+Dialog	getRootElement	door	1 overload
+Dialog	header	door	WriteOnly<string>
+Dialog	header as a function	skip	a template the probe never saw called
+Dialog	height	door	WriteOnly<double>
+Dialog	height	door	WriteOnly<string>
+Dialog	hide	door	2 overloads
+Dialog	ignoreCollectionWatch	door	Property<bool>
+Dialog	isAngular	door	Property<bool>
+Dialog	isDestroyed	door	Property<bool>
+Dialog	isModal	door	Property<bool>
+Dialog	isReact	door	Property<bool>
+Dialog	isServerRendered	door	Property<bool>
+Dialog	isVue	door	Property<bool>
+Dialog	locale	door	Property<string>
+Dialog	minHeight	door	WriteOnly<double>
+Dialog	minHeight	door	WriteOnly<string>
+Dialog	open	skip	an event of a nested object: only the component's own events are listened to
+Dialog	overlayClick	skip	an event of a nested object: only the component's own events are listened to
+Dialog	portals	skip	untyped (any or Object), not observed by the probe
+Dialog	position	door	LiveObject<PositionDataModel>
+Dialog	refresh	door	1 overload
+Dialog	refreshPosition	door	1 overload
+Dialog	removeEventListener	skip	parameter handler has no usable type
+Dialog	resizeHandles	door	Property<IReadOnlyList<FusionGanttResizeHandles>>
+Dialog	resizeStart	skip	an event of a nested object: only the component's own events are listened to
+Dialog	resizeStop	skip	an event of a nested object: only the component's own events are listened to
+Dialog	resizing	skip	an event of a nested object: only the component's own events are listened to
+Dialog	root	skip	untyped (any or Object), not observed by the probe
+Dialog	sanitizeHelper	door	1 overload
+Dialog	serverDataBind	door	1 overload
+Dialog	show	door	2 overloads
+Dialog	showCloseIcon	door	Property<bool>
+Dialog	target	door	Property<string?>
+Dialog	target	door	LiveObject<HTMLElement>
+Dialog	visible	door	Property<bool>
+Dialog	width	door	WriteOnly<double>
+Dialog	width	door	WriteOnly<string>
+Dialog	zIndex	door	Property<int>
+Dialog	attachUnloadEvent	skip	@private
+Dialog	createElement	skip	@private
+Dialog	detachUnloadEvent	skip	@private
+Dialog	getInjectedModules	skip	@private
+Dialog	getLocalData	skip	@private
+Dialog	getPersistData	skip	@private
+Dialog	handleUnload	skip	@private
+Dialog	isStringTemplate	skip	@private
+Dialog	notify	skip	@private
+Dialog	off	skip	@private
+Dialog	on	skip	@private
+Dialog	onPropertyChanged	skip	@private
+Dialog	render	skip	@private
+Dialog	setProperties	skip	@private
+Dialog	trigger	skip	@private
+Dialog	triggerStateChange	skip	@private
+ITaskData	autoDuration	door	Property<double>
+ITaskData	autoEndDate	door	Property<DateTime>
+ITaskData	autoLeft	door	Property<double>
+ITaskData	autoStartDate	door	Property<DateTime>
+ITaskData	autoWidth	door	Property<double>
+ITaskData	baselineDuration	door	Property<double>
+ITaskData	baselineEndDate	door	Property<DateTime>
+ITaskData	baselineLeft	door	Property<double>
+ITaskData	baselineStartDate	door	Property<DateTime>
+ITaskData	baselineWidth	door	Property<double>
+ITaskData	calendarContext	door	LiveObject<CalendarContext>
+ITaskData	calendarId	door	Property<string>
+ITaskData	constraintDate	door	Property<DateTime>
+ITaskData	constraintType	door	Property<FusionGanttConstraintType>
+ITaskData	cssClass	door	Property<string>
+ITaskData	duration	door	Property<double>
+ITaskData	durationUnit	door	Property<string>
+ITaskData	eOverlapIndex	door	Property<int>
+ITaskData	eOverlapped	door	Property<bool>
+ITaskData	endDate	door	Property<DateTime>
+ITaskData	indicators	door	LiveObjects<IIndicator>
+ITaskData	isAutoSchedule	door	Property<bool>
+ITaskData	isCritical	door	Property<bool>
+ITaskData	isMilestone	door	Property<bool>
+ITaskData	left	door	Property<double>
+ITaskData	notes	door	Property<string>
+ITaskData	parentId	door	Property<string>
+ITaskData	predecessor	door	LiveObjects<IPredecessor>
+ITaskData	predecessorsName	skip	a union of value double, weak, value string
+ITaskData	progress	door	Property<double>
+ITaskData	progressWidth	door	Property<double>
+ITaskData	resourceInfo	skip	untyped (any or Object), not observed by the probe
+ITaskData	resourceNames	door	Property<string>
+ITaskData	rowUniqueID	door	Property<string>
+ITaskData	segments	door	LiveObjects<ITaskSegment>
+ITaskData	sharedTaskUniqueIds	door	Property<IReadOnlyList<string>>
+ITaskData	slack	door	WriteOnly<double>
+ITaskData	slack	door	WriteOnly<string>
+ITaskData	startDate	door	Property<DateTime>
+ITaskData	taskId	door	Property<string>
+ITaskData	taskName	door	Property<string>
+ITaskData	taskType	door	Property<FusionGanttTaskType>
+ITaskData	totalDuration	door	Property<double>
+ITaskData	totalProgress	door	Property<double>
+ITaskData	uniqueID	door	Property<string>
+ITaskData	wbsCode	door	Property<string>
+ITaskData	wbsPredecessor	door	Property<string>
+ITaskData	width	door	Property<double>
+ITaskData	work	door	Property<double>
+ITaskData	workTimelineRanges	door	LiveObjects<IWorkTimelineRanges>
+ITaskData	workUnit	door	Property<string>
+ExcelExportCompleteArgsGridInstance	adaptiveUIMode	door	Property<string>
+ExcelExportCompleteArgsGridInstance	aggregates	skip	the probe saw array
+ExcelExportCompleteArgsGridInstance	allowExcelExport	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	allowFiltering	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	allowGrouping	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	allowKeyboard	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	allowMultiSorting	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	allowPaging	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	allowPdfExport	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	allowReordering	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	allowResizing	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	allowRowDragAndDrop	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	allowSelection	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	allowSorting	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	allowTextWrap	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	autoFit	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	childGrid	skip	the probe saw null
+ExcelExportCompleteArgsGridInstance	clipMode	door	Property<string>
+ExcelExportCompleteArgsGridInstance	columnChooserSettings	door	LiveObject<ExcelExportCompleteArgsGridInstanceColumnChooserSettings>
+ExcelExportCompleteArgsGridInstance	columnQueryMode	door	Property<string>
+ExcelExportCompleteArgsGridInstance	columns	skip	the probe saw array
+ExcelExportCompleteArgsGridInstance	contextMenuItems	skip	the probe saw null
+ExcelExportCompleteArgsGridInstance	cssClass	door	Property<string>
+ExcelExportCompleteArgsGridInstance	currentViewData	door	Property<IReadOnlyList<TRow>>
+ExcelExportCompleteArgsGridInstance	dataSource	door	Property<IReadOnlyList<TRow>>
+ExcelExportCompleteArgsGridInstance	detailTemplate	skip	the probe saw null
+ExcelExportCompleteArgsGridInstance	editSettings	door	LiveObject<ExcelExportCompleteArgsGridInstanceEditSettings>
+ExcelExportCompleteArgsGridInstance	emptyRecordTemplate	skip	the probe saw null
+ExcelExportCompleteArgsGridInstance	enableAdaptiveUI	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	enableAltRow	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	enableAutoFill	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	enableColumnSpan	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	enableColumnVirtualization	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	enableHeaderFocus	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	enableHover	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	enableHtmlSanitizer	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	enableImmutableMode	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	enableInfiniteScrolling	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	enablePersistence	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	enableRowSpan	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	enableRtl	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	enableStickyHeader	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	enableVirtualMaskRow	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	enableVirtualization	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	filterSettings	door	LiveObject<ExcelExportCompleteArgsGridInstanceFilterSettings>
+ExcelExportCompleteArgsGridInstance	frozenColumns	door	Property<double>
+ExcelExportCompleteArgsGridInstance	frozenRows	door	Property<double>
+ExcelExportCompleteArgsGridInstance	gridLines	door	Property<string>
+ExcelExportCompleteArgsGridInstance	groupSettings	door	LiveObject<ExcelExportCompleteArgsGridInstanceGroupSettings>
+ExcelExportCompleteArgsGridInstance	height	door	Property<string>
+ExcelExportCompleteArgsGridInstance	infiniteScrollSettings	door	LiveObject<ExcelExportCompleteArgsGridInstanceInfiniteScrollSettings>
+ExcelExportCompleteArgsGridInstance	isRowPinned	skip	the probe saw null
+ExcelExportCompleteArgsGridInstance	isRowSelectable	skip	the probe saw null
+ExcelExportCompleteArgsGridInstance	loadingIndicator	door	LiveObject<ExcelExportCompleteArgsGridInstanceLoadingIndicator>
+ExcelExportCompleteArgsGridInstance	locale	door	Property<string>
+ExcelExportCompleteArgsGridInstance	pageSettings	door	LiveObject<ExcelExportCompleteArgsGridInstancePageSettings>
+ExcelExportCompleteArgsGridInstance	parentDetails	skip	the probe saw null
+ExcelExportCompleteArgsGridInstance	printMode	door	Property<string>
+ExcelExportCompleteArgsGridInstance	query	door	LiveObject<ExcelExportCompleteArgsGridInstanceQuery>
+ExcelExportCompleteArgsGridInstance	rowDropSettings	door	LiveObject<ExcelExportCompleteArgsGridInstanceRowDropSettings>
+ExcelExportCompleteArgsGridInstance	rowHeight	door	Property<double>
+ExcelExportCompleteArgsGridInstance	rowRenderingMode	door	Property<string>
+ExcelExportCompleteArgsGridInstance	rowTemplate	skip	the probe saw null
+ExcelExportCompleteArgsGridInstance	searchSettings	door	LiveObject<ExcelExportCompleteArgsGridInstanceSearchSettings>
+ExcelExportCompleteArgsGridInstance	selectedRowIndex	door	Property<int>
+ExcelExportCompleteArgsGridInstance	selectionSettings	door	LiveObject<ExcelExportCompleteArgsGridInstanceSelectionSettings>
+ExcelExportCompleteArgsGridInstance	showColumnChooser	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	showColumnMenu	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	showHider	door	LiveObject<ExcelExportCompleteArgsGridInstanceShowHider>
+ExcelExportCompleteArgsGridInstance	sortSettings	door	LiveObject<ExcelExportCompleteArgsGridInstanceSortSettings>
+ExcelExportCompleteArgsGridInstance	textWrapSettings	door	LiveObject<ExcelExportCompleteArgsGridInstanceTextWrapSettings>
+ExcelExportCompleteArgsGridInstance	toolbar	skip	the probe saw null
+ExcelExportCompleteArgsGridInstance	toolbarTemplate	skip	the probe saw null
+ExcelExportCompleteArgsGridInstance	width	door	Property<string>
+ExcelHeaderQueryCellInfoEventArgsCell	index	door	Property<int>
+ExcelHeaderQueryCellInfoEventArgsCell	value	door	Property<string>
+ExcelHeaderQueryCellInfoEventArgsGridCell	cellType	door	Property<double>
+ExcelHeaderQueryCellInfoEventArgsGridCell	column	door	LiveObject<ExcelHeaderQueryCellInfoEventArgsGridCellColumn>
+ExcelHeaderQueryCellInfoEventArgsGridCell	index	door	Property<int>
+ExcelHeaderQueryCellInfoEventArgsGridCell	isDataCell	door	Property<bool>
+ExcelHeaderQueryCellInfoEventArgsGridCell	isRowSpanned	door	Property<bool>
+ExcelHeaderQueryCellInfoEventArgsGridCell	isSpanned	door	Property<bool>
+ExcelHeaderQueryCellInfoEventArgsGridCell	visible	door	Property<bool>
+Hyperlink	displayText	door	Property<string>
+Hyperlink	target	door	Property<string>
+Image	base64	door	Property<string>
+Image	height	door	Property<double>
+Image	width	door	Property<double>
+ExcelStyle	backColor	door	Property<string>
+ExcelStyle	bold	door	Property<bool>
+ExcelStyle	borders	door	LiveObject<ExcelBorder>
+ExcelStyle	fontColor	door	Property<string>
+ExcelStyle	fontName	door	Property<string>
+ExcelStyle	fontSize	door	Property<double>
+ExcelStyle	hAlign	door	Property<FusionGanttExcelHAlign>
+ExcelStyle	indent	door	Property<double>
+ExcelStyle	italic	door	Property<bool>
+ExcelStyle	numberFormat	door	Property<string>
+ExcelStyle	rotation	door	Property<double>
+ExcelStyle	strikeThrough	door	Property<bool>
+ExcelStyle	type	door	Property<string>
+ExcelStyle	underline	door	Property<bool>
+ExcelStyle	vAlign	door	Property<FusionGanttExcelVAlign>
+ExcelStyle	wrapText	door	Property<bool>
+IIndicator	base64	door	Property<string>
+IIndicator	date	door	WriteOnly<DateTime>
+IIndicator	date	door	WriteOnly<string>
+IIndicator	iconClass	door	Property<string>
+IIndicator	name	door	Property<string>
+IIndicator	tooltip	door	Property<string>
+IParent	expanded	door	Property<bool>
+IParent	index	door	Property<int>
+IParent	level	door	Property<double>
+IParent	taskId	door	Property<string>
+IParent	uniqueID	door	Property<string>
+PredicateModel	actualFilterValue	skip	@hidden
+PredicateModel	actualOperator	skip	@hidden
+PredicateModel	condition	door	Property<string>
+PredicateModel	ejpredicate	skip	@hidden
+PredicateModel	field	door	Property<string>
+PredicateModel	ignoreAccent	door	Property<bool>
+PredicateModel	isForeignKey	skip	@hidden
+PredicateModel	matchCase	door	Property<bool?>
+PredicateModel	operator	door	Property<string?>
+PredicateModel	predicate	door	Property<string?>
+PredicateModel	type	skip	@hidden
+PredicateModel	uid	door	Property<string>
+PredicateModel	value	skip	a union of values IReadOnlyList<DateTime>, values IReadOnlyList<bool>, values IReadOnlyList<double>, values IReadOnlyList<string>, value DateTime, value bool, value double, value string
+ICustomOptr	booleanOperator	skip	untyped (any or Object), not observed by the probe
+ICustomOptr	dateOperator	skip	untyped (any or Object), not observed by the probe
+ICustomOptr	datetimeOperator	skip	untyped (any or Object), not observed by the probe
+ICustomOptr	numberOperator	skip	untyped (any or Object), not observed by the probe
+ICustomOptr	stringOperator	skip	untyped (any or Object), not observed by the probe
+IMouseMoveEventArgsColumn	allowEditing	door	Property<bool>
+IMouseMoveEventArgsColumn	allowFiltering	door	Property<bool>
+IMouseMoveEventArgsColumn	allowGrouping	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	allowReordering	door	Property<bool>
+IMouseMoveEventArgsColumn	allowResizing	door	Property<bool>
+IMouseMoveEventArgsColumn	allowSearching	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	allowSorting	door	Property<bool>
+IMouseMoveEventArgsColumn	autoFit	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	clipMode	door	Property<string>
+IMouseMoveEventArgsColumn	disableHtmlEncode	door	Property<bool>
+IMouseMoveEventArgsColumn	edit	door	LiveObject<IMouseMoveEventArgsColumnEdit>
+IMouseMoveEventArgsColumn	editType	door	Property<string>
+IMouseMoveEventArgsColumn	enableColumnSpan	door	Property<bool>
+IMouseMoveEventArgsColumn	enableGroupByFormat	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	enableRowSpan	door	Property<bool>
+IMouseMoveEventArgsColumn	field	door	Property<string>
+IMouseMoveEventArgsColumn	filter	door	LiveObject<IMouseMoveEventArgsColumnFilter>
+IMouseMoveEventArgsColumn	foreignKeyField	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	freeze	skip	the probe saw null
+IMouseMoveEventArgsColumn	getEditTemplate	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	getFilterTemplate	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	headerText	door	Property<string>
+IMouseMoveEventArgsColumn	headerValueAccessor	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	index	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	isFrozen	skip	the probe saw null
+IMouseMoveEventArgsColumn	isPrimaryKey	door	Property<bool>
+IMouseMoveEventArgsColumn	parent	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	parserFn	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	showColumnMenu	door	Property<bool>
+IMouseMoveEventArgsColumn	showInColumnChooser	door	Property<bool>
+IMouseMoveEventArgsColumn	sortDirection	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	templateOptions	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	toJSON	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	type	door	Property<string>
+IMouseMoveEventArgsColumn	uid	door	Property<string>
+IMouseMoveEventArgsColumn	valueAccessor	door	Method
+IMouseMoveEventArgsColumn	visible	door	Property<bool>
+IMouseMoveEventArgsColumn	width	skip	the probe saw mixed:number|string
+MouseEvent	altKey	door	ReadOnly<bool>
+MouseEvent	button	door	ReadOnly<double>
+MouseEvent	clientX	door	ReadOnly<double>
+MouseEvent	clientY	door	ReadOnly<double>
+MouseEvent	ctrlKey	door	ReadOnly<bool>
+MouseEvent	isTrusted	door	ReadOnly<bool>
+MouseEvent	metaKey	door	ReadOnly<bool>
+MouseEvent	pageX	door	ReadOnly<double>
+MouseEvent	pageY	door	ReadOnly<double>
+MouseEvent	preventDefault	door	1 overload
+MouseEvent	shiftKey	door	ReadOnly<bool>
+MouseEvent	stopPropagation	door	1 overload
+MouseEvent	type	door	ReadOnly<string>
+PredecessorTooltip	fromId	door	Property<string>
+PredecessorTooltip	fromName	door	Property<string>
+PredecessorTooltip	linkText	door	Property<string>
+PredecessorTooltip	linkType	door	Property<string>
+PredecessorTooltip	offset	door	Property<double>
+PredecessorTooltip	offsetString	door	Property<string>
+PredecessorTooltip	offsetUnit	door	Property<string>
+PredecessorTooltip	toId	door	Property<string>
+PredecessorTooltip	toName	door	Property<string>
+PdfTreeGridCell	value	skip	untyped (any or Object), not observed by the probe
+PdfTreeGridCell	columnSpan	skip	@private
+PdfTreeGridCell	draw	skip	@private
+PdfTreeGridCell	drawCellBackground	skip	@private
+PdfTreeGridCell	finishedDrawingCell	skip	@private
+PdfTreeGridCell	fontStyle	skip	@private
+PdfTreeGridCell	height	skip	@private
+PdfTreeGridCell	image	skip	@private
+PdfTreeGridCell	isCellMergeContinue	skip	@private
+PdfTreeGridCell	isCellMergeStart	skip	@private
+PdfTreeGridCell	isHeaderCell	skip	@private
+PdfTreeGridCell	isRowMergeContinue	skip	@private
+PdfTreeGridCell	isRowMergeStart	skip	@private
+PdfTreeGridCell	measureHeight	skip	@private
+PdfTreeGridCell	remainingString	skip	@private
+PdfTreeGridCell	row	skip	@private
+PdfTreeGridCell	rowSpan	skip	@private
+PdfTreeGridCell	style	skip	@private
+PdfTreeGridCell	width	skip	@private
+ITemplateDetails	fontStyle	door	LiveObject<PdfGanttFontStyle>
+ITemplateDetails	image	door	LiveObjects<ImageObject>
+ITemplateDetails	value	door	Property<string>
+PdfImage	bitsPerComponent	skip	@private
+PdfImage	element	skip	@private
+PdfImage	getPointSize	skip	@private
+PdfImage	height	skip	@private
+PdfImage	horizontalResolution	skip	@private
+PdfImage	imageStream	skip	@private
+PdfImage	physicalDimension	skip	@private
+PdfImage	save	skip	@private
+PdfImage	size	skip	@private
+PdfImage	verticalResolution	skip	@private
+PdfImage	width	skip	@private
+PdfGanttCellStyle	backgroundColor	door	LiveObject<PdfColor>
+PdfGanttCellStyle	borderColor	door	LiveObject<PdfColor>
+PdfGanttCellStyle	borders	door	LiveObject<PdfBorders>
+PdfGanttCellStyle	fontBrush	door	LiveObject<PdfColor>
+PdfGanttCellStyle	fontColor	door	LiveObject<PdfColor>
+PdfGanttCellStyle	fontFamily	door	Property<FusionGanttPdfFontFamily>
+PdfGanttCellStyle	fontSize	door	Property<double>
+PdfGanttCellStyle	fontStyle	door	Property<FusionGanttPdfFontStyle>
+PdfGanttCellStyle	format	door	LiveObject<PdfStringFormat>
+PdfGanttCellStyle	padding	door	LiveObject<PdfPaddings>
+HyperlinkObject	displayText	door	Property<string>
+HyperlinkObject	target	door	Property<string>
+ImageObject	base64	door	Property<string>
+ImageObject	height	door	Property<double>
+ImageObject	width	door	Property<double>
+PdfQueryTaskbarInfoEventArgsLabelSettings	leftLabel	door	LiveObject<PdfQueryTaskbarInfoEventArgsLabelSettingsLeftLabel>
+PdfQueryTaskbarInfoEventArgsLabelSettings	rightLabel	door	LiveObject<PdfQueryTaskbarInfoEventArgsLabelSettingsRightLabel>
+PdfQueryTaskbarInfoEventArgsLabelSettings	taskLabel	door	LiveObject<PdfQueryTaskbarInfoEventArgsLabelSettingsTaskLabel>
+PdfQueryTaskbarInfoEventArgsTaskbar	baselineBorderColor	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarBaselineBorderColor>
+PdfQueryTaskbarInfoEventArgsTaskbar	baselineColor	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarBaselineColor>
+PdfQueryTaskbarInfoEventArgsTaskbar	manualChildBackground	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarManualChildBackground>
+PdfQueryTaskbarInfoEventArgsTaskbar	manualChildBorder	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarManualChildBorder>
+PdfQueryTaskbarInfoEventArgsTaskbar	manualChildProgress	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarManualChildProgress>
+PdfQueryTaskbarInfoEventArgsTaskbar	manualLineColor	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarManualLineColor>
+PdfQueryTaskbarInfoEventArgsTaskbar	manualParentBackground	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarManualParentBackground>
+PdfQueryTaskbarInfoEventArgsTaskbar	manualParentBorder	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarManualParentBorder>
+PdfQueryTaskbarInfoEventArgsTaskbar	manualParentProgress	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarManualParentProgress>
+PdfQueryTaskbarInfoEventArgsTaskbar	milestoneColor	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarMilestoneColor>
+PdfQueryTaskbarInfoEventArgsTaskbar	progressColor	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarProgressColor>
+PdfQueryTaskbarInfoEventArgsTaskbar	progressFontColor	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarProgressFontColor>
+PdfQueryTaskbarInfoEventArgsTaskbar	splitLineBackground	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarSplitLineBackground>
+PdfQueryTaskbarInfoEventArgsTaskbar	taskBorderColor	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarTaskBorderColor>
+PdfQueryTaskbarInfoEventArgsTaskbar	taskColor	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarTaskColor>
+PdfQueryTaskbarInfoEventArgsTaskbar	taskSegmentStyles	skip	the probe saw null
+PdfQueryTaskbarInfoEventArgsTaskbar	unscheduledTaskBarColor	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarUnscheduledTaskBarColor>
+PdfQueryTaskbarInfoEventArgsTaskbarTemplate	fontStyle	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarTemplateFontStyle>
+PdfQueryTaskbarInfoEventArgsTaskbarTemplate	image	skip	the probe saw null
+PdfQueryTaskbarInfoEventArgsTaskbarTemplate	value	skip	the probe saw null
+RowDragEventArgsOriginalEvent	element	door	LiveObject<HTMLElement>
+RowDragEventArgsOriginalEvent	event	door	LiveObject<MouseEvent>
+RowDragEventArgsOriginalEvent	name	door	Property<string>
+RowDragEventArgsOriginalEvent	target	door	LiveObject<HTMLElement>
+SortDescriptorModel	direction	door	Property<FusionGanttSortDirection?>
+SortDescriptorModel	field	door	Property<string>
+Offsets	left	door	Property<double>
+Offsets	top	door	Property<double>
+SentinelType	axis	door	Property<string>
+SentinelType	check	skip	a callback whose answer or argument has no single type
+SentinelType	entered	door	Property<bool>
+SentinelType	top	door	Property<double>
+CalendarExceptionModel	from	door	WriteOnly<DateTime>
+CalendarExceptionModel	from	door	WriteOnly<string>
+CalendarExceptionModel	label	door	Property<string?>
+CalendarExceptionModel	to	door	WriteOnly<DateTime>
+CalendarExceptionModel	to	door	WriteOnly<string>
+CommandModel	buttonOption	door	LiveObject<CommandButtonOptions>
+CommandModel	title	door	Property<string>
+CommandModel	type	door	Property<FusionGanttCommandButtonType>
+TemplateProps	enableAriaLabel	door	Property<bool>
+AnimationSettingsModel	delay	door	Property<double>
+AnimationSettingsModel	duration	door	Property<double>
+AnimationSettingsModel	effect	door	Property<FusionGanttDialogEffect>
+ButtonPropsModel	buttonModel	door	LiveObject<ButtonModel>
+ButtonPropsModel	click	skip	an event of a nested object: only the component's own events are listened to
+ButtonPropsModel	isFlat	door	Property<bool>
+ButtonPropsModel	type	door	Property<string>
+PositionDataModel	X	door	WriteOnly<double>
+PositionDataModel	X	door	WriteOnly<string>
+PositionDataModel	Y	door	WriteOnly<double>
+PositionDataModel	Y	door	WriteOnly<string>
+CalendarContext	defaultHolidays	door	Property<IReadOnlyList<double>>
+CalendarContext	exceptionsRanges	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+CalendarContext	getExceptionForDate	door	1 overload
+IPredecessor	from	door	Property<string>
+IPredecessor	isDrawn	door	Property<bool>
+IPredecessor	offset	door	Property<double>
+IPredecessor	offsetUnit	door	Property<string>
+IPredecessor	to	door	Property<string>
+IPredecessor	type	door	Property<string>
+ITaskSegment	duration	door	Property<double>
+ITaskSegment	endDate	door	Property<DateTime>
+ITaskSegment	left	door	Property<double>
+ITaskSegment	offsetDuration	door	Property<double>
+ITaskSegment	progressWidth	door	Property<double>
+ITaskSegment	segmentIndex	door	Property<int>
+ITaskSegment	showProgress	door	Property<bool>
+ITaskSegment	startDate	door	Property<DateTime>
+ITaskSegment	width	door	Property<double>
+IWorkTimelineRanges	endDate	door	Property<DateTime>
+IWorkTimelineRanges	from	door	Property<DateTime>
+IWorkTimelineRanges	height	door	Property<double>
+IWorkTimelineRanges	isOverAllocated	door	Property<bool>
+IWorkTimelineRanges	left	door	Property<double>
+IWorkTimelineRanges	startDate	door	Property<DateTime>
+IWorkTimelineRanges	task	door	LiveObject<IGanttData>
+IWorkTimelineRanges	to	door	Property<DateTime>
+IWorkTimelineRanges	width	door	Property<double>
+IWorkTimelineRanges	workPerDay	door	Property<double>
+ExcelBorder	color	door	Property<string>
+ExcelBorder	lineStyle	door	Property<FusionGanttExcelBorderLineStyle>
+PdfGanttFontStyle	backgroundColor	door	LiveObject<PdfColor>
+PdfGanttFontStyle	borderColor	door	LiveObject<PdfColor>
+PdfGanttFontStyle	fontBrush	door	LiveObject<PdfColor>
+PdfGanttFontStyle	fontColor	door	LiveObject<PdfColor>
+PdfGanttFontStyle	fontFamily	door	Property<FusionGanttPdfFontFamily>
+PdfGanttFontStyle	fontSize	door	Property<double>
+PdfGanttFontStyle	fontStyle	door	Property<FusionGanttPdfFontStyle>
+PdfGanttFontStyle	format	door	LiveObject<PdfStringFormat>
+PdfColor	a	skip	@private
+PdfColor	b	skip	@private
+PdfColor	blue	skip	@private
+PdfColor	c	skip	@private
+PdfColor	g	skip	@private
+PdfColor	gray	skip	@private
+PdfColor	green	skip	@private
+PdfColor	isEmpty	skip	@private
+PdfColor	k	skip	@private
+PdfColor	m	skip	@private
+PdfColor	r	skip	@private
+PdfColor	red	skip	@private
+PdfColor	toArray	skip	@private
+PdfColor	toString	skip	@private
+PdfColor	y	skip	@private
+PdfBorders	all	skip	@private
+PdfBorders	bottom	skip	@private
+PdfBorders	isAll	skip	@private
+PdfBorders	left	skip	@private
+PdfBorders	right	skip	@private
+PdfBorders	top	skip	@private
+PdfStringFormat	alignment	door	Property<FusionGanttPdfTextAlignment>
+PdfStringFormat	characterSpacing	door	Property<double>
+PdfStringFormat	lineAlignment	door	Property<FusionGanttPdfVerticalAlignment>
+PdfStringFormat	lineSpacing	door	Property<double>
+PdfStringFormat	textDirection	door	Property<FusionGanttPdfTextDirection>
+PdfStringFormat	wordSpacing	door	Property<double>
+PdfStringFormat	clipPath	skip	@private
+PdfStringFormat	clone	skip	@private
+PdfStringFormat	firstLineIndent	skip	@private
+PdfStringFormat	horizontalScalingFactor	skip	@private
+PdfStringFormat	lineLimit	skip	@private
+PdfStringFormat	measureTrailingSpaces	skip	@private
+PdfStringFormat	noClip	skip	@private
+PdfStringFormat	paragraphIndent	skip	@private
+PdfStringFormat	rightToLeft	skip	@private
+PdfStringFormat	subSuperScript	skip	@private
+PdfStringFormat	wordWrap	skip	@private
+PdfStringFormat	wordWrapType	skip	@private
+PdfPaddings	all	skip	@private
+PdfPaddings	bottom	skip	@private
+PdfPaddings	hasBottomPad	skip	@private
+PdfPaddings	hasLeftPad	skip	@private
+PdfPaddings	hasRightPad	skip	@private
+PdfPaddings	hasTopPad	skip	@private
+PdfPaddings	left	skip	@private
+PdfPaddings	right	skip	@private
+PdfPaddings	top	skip	@private
+CommandButtonOptions	click	skip	an event of a nested object: only the component's own events are listened to
+CommandButtonOptions	content	door	Property<string>
+CommandButtonOptions	created	skip	an event of a nested object: only the component's own events are listened to
+CommandButtonOptions	cssClass	door	Property<string>
+CommandButtonOptions	disabled	door	Property<bool>
+CommandButtonOptions	enableHtmlSanitizer	door	Property<bool>
+CommandButtonOptions	enablePersistence	door	Property<bool>
+CommandButtonOptions	enableRtl	door	Property<bool>
+CommandButtonOptions	iconCss	door	Property<string>
+CommandButtonOptions	iconPosition	door	Property<FusionGanttIconPosition>
+CommandButtonOptions	isPrimary	door	Property<bool>
+CommandButtonOptions	isToggle	door	Property<bool>
+CommandButtonOptions	locale	skip	@private
+ButtonModel	content	door	Property<string>
+ButtonModel	created	skip	an event of a nested object: only the component's own events are listened to
+ButtonModel	cssClass	door	Property<string>
+ButtonModel	disabled	door	Property<bool>
+ButtonModel	enableHtmlSanitizer	door	Property<bool>
+ButtonModel	enablePersistence	door	Property<bool>
+ButtonModel	enableRtl	door	Property<bool>
+ButtonModel	iconCss	door	Property<string>
+ButtonModel	iconPosition	door	Property<FusionGanttIconPosition>
+ButtonModel	isPrimary	door	Property<bool>
+ButtonModel	isToggle	door	Property<bool>
+ButtonModel	locale	skip	@private
+FusionGantt	element	door	ReadOnly<HTMLElement>
+ActionBeginEventArgs	cell	door	ReadOnly<HTMLElement?>
+ActionBeginEventArgs	row	door	ReadOnly<HTMLElement?>
+ActionBeginEventArgs	target	door	ReadOnly<HTMLElement?>
+ActionCompleteEventArgs	element	door	ReadOnly<HTMLElement?>
+ActionCompleteEventArgs	row	door	ReadOnly<HTMLElement?>
+ActionCompleteEventArgs	target	door	ReadOnly<HTMLElement?>
+CellEditArgs	cell	door	ReadOnly<ElementObject?>
+CellEditArgs	row	door	ReadOnly<ElementObject?>
+CellSaveArgs	cell	door	ReadOnly<ElementObject?>
+CellSaveArgs	row	door	ReadOnly<HTMLElement?>
+CellSaveArgs	target	door	ReadOnly<HTMLElement?>
+CellSelectEventArgs	currentCell	door	ReadOnly<ElementObject>
+CellSelectEventArgs	previousRowCell	door	ReadOnly<ElementObject?>
+CellSelectingEventArgs	currentCell	door	ReadOnly<ElementObject>
+CellSelectingEventArgs	previousRowCell	door	ReadOnly<ElementObject?>
+ICollapsingEventArgs	row	door	ReadOnly<HTMLElement?>
+ColumnDragEventArgs	target	door	ReadOnly<ElementObject?>
+ColumnMenuClickEventArgs	element	door	ReadOnly<HTMLElement>
+ColumnMenuClickEventArgs	event	door	ReadOnly<EventObject?>
+ColumnMenuOpenEventArgs	element	door	ReadOnly<HTMLElement>
+ColumnMenuOpenEventArgs	event	door	ReadOnly<EventObject>
+ContextMenuClickEventArgs	element	door	ReadOnly<HTMLElement>
+ContextMenuClickEventArgs	event	door	ReadOnly<EventObject?>
+ContextMenuOpenEventArgs	chartRow	door	ReadOnly<ElementObject?>
+ContextMenuOpenEventArgs	element	door	ReadOnly<HTMLElement>
+ContextMenuOpenEventArgs	event	door	ReadOnly<EventObject>
+ContextMenuOpenEventArgs	gridRow	door	ReadOnly<ElementObject?>
+ContextMenuOpenEventArgs	target	door	ReadOnly<ElementObject?>
+ITaskbarEditedEventArgs	target	door	ReadOnly<ElementObject?>
+Filter	filterMenuElement	door	ReadOnly<HTMLElement>
+HeaderCellInfoEventArgs	node	door	ReadOnly<ElementObject?>
+KeyboardEvents	element	door	ReadOnly<HTMLElement>
+ITaskbarClickEventArgs	target	door	ReadOnly<ElementObject?>
+ITaskbarClickEventArgs	taskbarElement	door	ReadOnly<ElementObject?>
+IQueryTaskbarInfoEventArgs	rowElement	door	ReadOnly<ElementObject>
+IQueryTaskbarInfoEventArgs	taskbarElement	door	ReadOnly<ElementObject>
+RecordDoubleClickEventArgs	cell	door	ReadOnly<ElementObject?>
+RecordDoubleClickEventArgs	event	door	ReadOnly<EventObject?>
+RecordDoubleClickEventArgs	row	door	ReadOnly<ElementObject?>
+RecordDoubleClickEventArgs	target	door	ReadOnly<ElementObject?>
+RowDataBoundEventArgs	row	door	ReadOnly<ElementObject?>
+RowDeselectEventArgs	row	door	ReadOnly<ElementObject?>
+RowDeselectEventArgs	target	door	ReadOnly<ElementObject?>
+RowDragEventArgs	target	door	ReadOnly<ElementObject?>
+RowDragEventArgs	cloneElement	door	ReadOnly<HTMLElement?>
+RowDragEventArgs	dragelement	door	ReadOnly<HTMLElement?>
+RowSelectEventArgs	previousRow	door	ReadOnly<ElementObject?>
+RowSelectEventArgs	row	door	ReadOnly<ElementObject?>
+RowSelectEventArgs	target	door	ReadOnly<ElementObject?>
+RowSelectingEventArgs	previousRow	door	ReadOnly<ElementObject?>
+RowSelectingEventArgs	row	door	ReadOnly<ElementObject?>
+RowSelectingEventArgs	target	door	ReadOnly<ElementObject?>
+ResizeEventArgs	element	door	ReadOnly<HTMLElement?>
+ResizeEventArgs	event	door	ReadOnly<EventObject?>
+ResizeEventArgs	separator	door	ReadOnly<HTMLElement?>
+ISplitterResizedEventArgs	element	door	ReadOnly<HTMLElement?>
+ISplitterResizedEventArgs	event	door	ReadOnly<EventObject?>
+ISplitterResizedEventArgs	separator	door	ReadOnly<HTMLElement?>
+ResizingEventArgs	element	door	ReadOnly<HTMLElement?>
+ResizingEventArgs	event	door	ReadOnly<EventObject?>
+ResizingEventArgs	separator	door	ReadOnly<HTMLElement?>
+TaskbarEdit	connectorSecondElement	door	ReadOnly<ElementObject>
+TaskbarEdit	taskBarEditElement	door	ReadOnly<HTMLElement>
+ClickEventArgs	originalEvent	door	ReadOnly<EventObject>
+ActionBeginEventArgsDialogModel	target	door	ReadOnly<HTMLElement>
+TooltipEventArgs	element	door	ReadOnly<HTMLElement>
+TooltipEventArgs	event	door	ReadOnly<EventObject>
+TooltipEventArgs	target	door	ReadOnly<HTMLElement>
+RowInfo	cell	door	ReadOnly<ElementObject?>
+RowInfo	row	door	ReadOnly<ElementObject?>
+NonWorkingDay	nonworkingContainer	door	ReadOnly<HTMLElement>
+Dialog	element	door	ReadOnly<HTMLElement>
+Dialog	target	door	ReadOnly<HTMLElement?>
+RowDragEventArgsOriginalEvent	element	door	ReadOnly<HTMLElement>
+RowDragEventArgsOriginalEvent	target	door	ReadOnly<HTMLElement>

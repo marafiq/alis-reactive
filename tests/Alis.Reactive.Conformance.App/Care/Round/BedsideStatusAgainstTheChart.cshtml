@@ -1,0 +1,34 @@
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Alis.Reactive.ValuesAndSources
+@model BedsideStatusCheck
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Bedside status";
+    var plan = Html.ReactivePlan<BedsideStatusCheck>();
+}
+<h1>Bedside status of @Model.Resident</h1>
+@using (Html.BeginRequestContainer(plan, "bedside-status"))
+{
+    @(Html.InputField(plan, m => m.Status, options => options.Label("Status")).NativeDropDown(build => build.Items(Model.Statuses)))
+    <button type="button" @Html.Raises(plan, BedsideStatusChecks.Compare)>Compare with the chart</button>
+}
+<p>Compared: <span id="compared"></span></p>
+<p>Allowed: <span id="allowed"></span></p>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(BedsideStatusChecks.Compare, pipeline => pipeline.Get(BedsideStatusEndpoints.Chart)
+        .OnSuccess<BedsideStatusChart>((chart, pipeline) =>
+        {
+            var picked = pipeline.Container<BedsideStatusCheck>("bedside-status").Read(m => m.Status);
+            pipeline.When(chart.Body.Read(charted => charted.Status).Eq(picked))
+                .Then(pipeline => pipeline.Element("compared").Text.Set("matches the chart"))
+                .Else(pipeline => pipeline.Element("compared").Text.Set("differs from the chart"));
+            pipeline.When(picked.In(chart.Body.Read(charted => charted.Allowed)))
+                .Then(pipeline => pipeline.Element("allowed").Text.Set("allowed by the chart"))
+                .Else(pipeline => pipeline.Element("allowed").Text.Set("not allowed by the chart"));
+        })));
+}
+@Html.RenderPlan(plan)

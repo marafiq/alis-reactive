@@ -1,0 +1,23 @@
+[
+ {
+  "name": "the notes are no file of the repo",
+  "edits": [
+   {
+    "file": "spec/NOTES.md",
+    "remove": true
+   }
+  ],
+  "expect": "not started: spec/NOTES.md absent"
+ },
+ {
+  "name": "the notes' heading reworded",
+  "edits": [
+   {
+    "file": "spec/NOTES.md",
+    "old": "# Notes\n",
+    "new": "# The notes\n"
+   }
+  ],
+  "expect": null
+ }
+]

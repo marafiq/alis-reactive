@@ -1,0 +1,1962 @@
+probe	1	33.1.47
+observed	afterExport
+argument	afterExport	0	object	false
+observed	animationComplete
+argument	animationComplete	0	object	false
+observed	annotationRender
+argument	annotationRender	0	object	false
+observed	axisLabelClick
+argument	axisLabelClick	0	object	false
+observed	axisLabelRender
+argument	axisLabelRender	0	object	false
+observed	axisMultiLabelRender
+argument	axisMultiLabelRender	0	object	false
+observed	axisRangeCalculated
+argument	axisRangeCalculated	0	object	false
+observed	beforeExport
+argument	beforeExport	0	object	false
+observed	beforePrint
+argument	beforePrint	0	object	false
+observed	beforeResize
+argument	beforeResize	0	object	false
+observed	chartDoubleClick
+argument	chartDoubleClick	0	object	false
+observed	chartMouseClick
+argument	chartMouseClick	0	object	false
+observed	chartMouseDown
+argument	chartMouseDown	0	object	false
+observed	chartMouseLeave
+argument	chartMouseLeave	0	object	false
+observed	chartMouseMove
+argument	chartMouseMove	0	object	false
+observed	chartMouseUp
+argument	chartMouseUp	0	object	false
+observed	crosshairLabelRender
+argument	crosshairLabelRender	0	object	false
+observed	drag
+argument	drag	0	object	false
+observed	dragComplete
+argument	dragComplete	0	object	false
+observed	dragEnd
+argument	dragEnd	0	object	false
+observed	dragStart
+argument	dragStart	0	object	false
+observed	legendClick
+argument	legendClick	0	object	false
+observed	legendRender
+argument	legendRender	0	object	false
+observed	load
+argument	load	0	object	false
+observed	loaded
+argument	loaded	0	object	false
+observed	multiLevelLabelClick
+argument	multiLevelLabelClick	0	object	false
+observed	onZooming
+argument	onZooming	0	object	false
+observed	pointClick
+argument	pointClick	0	object	false
+observed	pointDoubleClick
+argument	pointDoubleClick	0	object	false
+observed	pointMove
+argument	pointMove	0	object	false
+observed	pointRender
+argument	pointRender	0	object	false
+observed	resized
+argument	resized	0	object	false
+observed	scrollChanged
+argument	scrollChanged	0	object	false
+observed	scrollEnd
+argument	scrollEnd	0	object	false
+observed	scrollStart
+argument	scrollStart	0	object	false
+observed	selectionComplete
+argument	selectionComplete	0	object	false
+observed	seriesRender
+argument	seriesRender	0	object	false
+observed	sharedTooltipRender
+argument	sharedTooltipRender	0	object	false
+observed	textRender
+argument	textRender	0	object	false
+observed	tooltipRender
+argument	tooltipRender	0	object	false
+observed	zoomComplete
+argument	zoomComplete	0	object	false
+observed	noDataTemplate
+argument	noDataTemplate	0	object	false
+argument	noDataTemplate	1	object	false
+argument	noDataTemplate	2	string	false
+plain	@syncfusion/ej2-charts	IAfterExportEventArgs
+member	@syncfusion/ej2-charts	IAfterExportEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IAfterExportEventArgs	dataUrl	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAfterExportEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-charts	IAnimationCompleteEventArgs
+member	@syncfusion/ej2-charts	IAnimationCompleteEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-charts	IAnnotationRenderEventArgs
+member	@syncfusion/ej2-charts	IAnnotationRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IAnnotationRenderEventArgs	content	property	false	false	false	element
+member	@syncfusion/ej2-charts	IAnnotationRenderEventArgs	location	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAnnotationRenderEventArgs.location
+chain	@syncfusion/ej2-charts	Chart.IAnnotationRenderEventArgs.location	charts.ChartLocation
+member	@syncfusion/ej2-charts	Chart.IAnnotationRenderEventArgs.location	x	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAnnotationRenderEventArgs.location	y	property	false	false	false	number
+member	@syncfusion/ej2-charts	IAnnotationRenderEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-charts	IAxisLabelClickEventArgs
+member	@syncfusion/ej2-charts	IAxisLabelClickEventArgs	axis	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis
+chain	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	charts.Axis base.ChildProperty
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis.border
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	columnIndex	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	crossesAt	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	desiredIntervals	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	edgeLabelPlacement	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	enableTrim	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	enableWrap	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	interval	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	isIndexed	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	isInversed	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	labelIntersectAction	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	labelPadding	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	labelPlacement	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	labelPosition	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	labelRotation	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	labelStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis.labelStyle
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	labelTemplate	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	lineBreakAlignment	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	lineStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis.lineStyle
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	majorGridLines	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis.majorGridLines
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	majorTickLines	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis.majorTickLines
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	maximum	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	maximumLabels	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	minimum	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	minorTicksPerInterval	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	multiLevelLabels	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	opposedPosition	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	placeNextToAxisLine	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	plotOffset	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	plotOffsetLeft	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	plotOffsetRight	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	scrollbarSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis.scrollbarSettings
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	span	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	stripLines	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	tickPosition	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	title	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	titlePadding	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	valueType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	zoomFactor	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.axis	zoomPosition	property	false	false	false	number
+member	@syncfusion/ej2-charts	IAxisLabelClickEventArgs	chart	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart
+chain	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	charts.Chart base.Component base.Base
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	accessibility	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart.accessibility
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	allowMultiSelection	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	annotations	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	axes	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	background	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	backgroundImage	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart.border
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	chartArea	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart.chartArea
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	columns	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	crosshair	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart.crosshair
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	enableCanvas	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	enableExport	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	enableSideBySidePlacement	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	height	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	highlightColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	highlightMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	highlightPattern	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	indicators	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	isMultiSelect	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	isTransposed	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart.legendSettings
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	locale	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	margin	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart.margin
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	noDataTemplate	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	palettes	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	primaryXAxis	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart.primaryXAxis
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	primaryYAxis	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart.primaryYAxis
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	rangeColorSettings	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	rows	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	selectedDataIndexes	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	selectionMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	selectionPattern	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	series	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	stackLabels	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart.stackLabels
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	subTitle	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	subTitleStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart.subTitleStyle
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	theme	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	title	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	titleStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart.titleStyle
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart.tooltip
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	useGroupingSeparator	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	width	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.chart.zoomSettings
+member	@syncfusion/ej2-charts	IAxisLabelClickEventArgs	index	property	false	false	false	number
+member	@syncfusion/ej2-charts	IAxisLabelClickEventArgs	labelID	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAxisLabelClickEventArgs	location	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.location
+chain	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.location	charts.ChartLocation
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.location	x	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisLabelClickEventArgs.location	y	property	false	false	false	number
+member	@syncfusion/ej2-charts	IAxisLabelClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAxisLabelClickEventArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAxisLabelClickEventArgs	value	property	false	false	false	number
+plain	@syncfusion/ej2-charts	IAxisLabelRenderEventArgs
+member	@syncfusion/ej2-charts	IAxisLabelRenderEventArgs	axis	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis
+chain	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	charts.Axis base.ChildProperty
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis.border
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	columnIndex	property	true	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	crossesAt	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	desiredIntervals	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	edgeLabelPlacement	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	enableAutoIntervalOnZooming	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	enableScrollbarOnZooming	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	enableTrim	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	enableWrap	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	interval	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	isIndexed	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	isInversed	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	labelFormat	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	labelIntersectAction	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	labelPadding	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	labelPlacement	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	labelPosition	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	labelRotation	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	labelStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis.labelStyle
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	labelTemplate	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	lineBreakAlignment	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	lineStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis.lineStyle
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	majorGridLines	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis.majorGridLines
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	majorTickLines	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis.majorTickLines
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	maximum	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	maximumLabels	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	minimum	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	minorGridLines	property	true	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis.minorGridLines
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	minorTickLines	property	true	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis.minorTickLines
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	minorTicksPerInterval	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	multiLevelLabels	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	opposedPosition	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	placeNextToAxisLine	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	plotOffset	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	plotOffsetBottom	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	plotOffsetLeft	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	plotOffsetRight	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	plotOffsetTop	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	rangePadding	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	rowIndex	property	true	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	scrollbarSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis.scrollbarSettings
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	span	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	startFromZero	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	stripLines	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	tickPosition	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	title	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	titlePadding	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	valueType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	zoomFactor	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.axis	zoomPosition	property	false	false	false	number
+member	@syncfusion/ej2-charts	IAxisLabelRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IAxisLabelRenderEventArgs	labelStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.labelStyle
+plain	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.labelStyle
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.labelStyle	color	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.labelStyle	fontFamily	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.labelStyle	fontStyle	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.labelStyle	fontWeight	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.labelStyle	size	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisLabelRenderEventArgs.labelStyle	textAlignment	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAxisLabelRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAxisLabelRenderEventArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAxisLabelRenderEventArgs	value	property	false	false	false	number
+plain	@syncfusion/ej2-charts	IAxisMultiLabelRenderEventArgs
+member	@syncfusion/ej2-charts	IAxisMultiLabelRenderEventArgs	alignment	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAxisMultiLabelRenderEventArgs	axis	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis
+chain	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	charts.Axis base.ChildProperty
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis.border
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	columnIndex	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	crossesAt	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	desiredIntervals	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	edgeLabelPlacement	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	enableAutoIntervalOnZooming	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	enableScrollbarOnZooming	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	enableTrim	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	enableWrap	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	interval	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	isIndexed	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	isInversed	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	labelIntersectAction	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	labelPadding	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	labelPlacement	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	labelPosition	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	labelRotation	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	labelStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis.labelStyle
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	labelTemplate	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	lineBreakAlignment	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	lineStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis.lineStyle
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	majorGridLines	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis.majorGridLines
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	majorTickLines	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis.majorTickLines
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	maximum	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	maximumLabels	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	minimum	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	minorTicksPerInterval	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	multiLevelLabels	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	opposedPosition	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	placeNextToAxisLine	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	plotOffset	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	plotOffsetLeft	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	plotOffsetRight	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	scrollbarSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis.scrollbarSettings
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	span	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	stripLines	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	tickPosition	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	title	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	titlePadding	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	valueType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	zoomFactor	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.axis	zoomPosition	property	false	false	false	number
+member	@syncfusion/ej2-charts	IAxisMultiLabelRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IAxisMultiLabelRenderEventArgs	customAttributes	property	false	true	false	null
+member	@syncfusion/ej2-charts	IAxisMultiLabelRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAxisMultiLabelRenderEventArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAxisMultiLabelRenderEventArgs	textStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.textStyle
+plain	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.textStyle
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.textStyle	color	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.textStyle	fontFamily	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.textStyle	fontStyle	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.textStyle	fontWeight	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisMultiLabelRenderEventArgs.textStyle	size	property	false	false	false	string
+plain	@syncfusion/ej2-charts	IAxisRangeCalculatedEventArgs
+member	@syncfusion/ej2-charts	IAxisRangeCalculatedEventArgs	axis	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis
+chain	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	charts.Axis base.ChildProperty
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis.border
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	columnIndex	property	true	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	crossesAt	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	desiredIntervals	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	edgeLabelPlacement	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	enableAutoIntervalOnZooming	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	enableScrollbarOnZooming	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	enableTrim	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	enableWrap	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	interval	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	isIndexed	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	isInversed	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	labelFormat	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	labelIntersectAction	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	labelPadding	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	labelPlacement	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	labelPosition	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	labelRotation	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	labelStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis.labelStyle
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	labelTemplate	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	lineBreakAlignment	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	lineStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis.lineStyle
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	majorGridLines	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis.majorGridLines
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	majorTickLines	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis.majorTickLines
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	maximum	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	maximumLabels	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	minimum	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	minorGridLines	property	true	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis.minorGridLines
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	minorTickLines	property	true	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis.minorTickLines
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	minorTicksPerInterval	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	multiLevelLabels	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	opposedPosition	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	placeNextToAxisLine	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	plotOffset	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	plotOffsetBottom	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	plotOffsetLeft	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	plotOffsetRight	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	plotOffsetTop	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	rangePadding	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	rowIndex	property	true	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	scrollbarSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis.scrollbarSettings
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	span	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	startFromZero	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	stripLines	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	tickPosition	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	title	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	titlePadding	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	valueType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	zoomFactor	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IAxisRangeCalculatedEventArgs.axis	zoomPosition	property	false	false	false	number
+member	@syncfusion/ej2-charts	IAxisRangeCalculatedEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IAxisRangeCalculatedEventArgs	interval	property	false	false	false	number
+member	@syncfusion/ej2-charts	IAxisRangeCalculatedEventArgs	maximum	property	false	false	false	number
+member	@syncfusion/ej2-charts	IAxisRangeCalculatedEventArgs	minimum	property	false	false	false	number
+member	@syncfusion/ej2-charts	IAxisRangeCalculatedEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-charts	IExportEventArgs
+member	@syncfusion/ej2-charts	IExportEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IExportEventArgs	excelProperties	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IExportEventArgs.excelProperties
+plain	@syncfusion/ej2-charts	Chart.IExportEventArgs.excelProperties
+member	@syncfusion/ej2-charts	Chart.IExportEventArgs.excelProperties	columns	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IExportEventArgs.excelProperties	rows	property	false	true	false	null
+member	@syncfusion/ej2-charts	IExportEventArgs	height	property	false	true	false	null
+member	@syncfusion/ej2-charts	IExportEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IExportEventArgs	width	property	false	true	false	null
+plain	@syncfusion/ej2-charts	IPrintEventArgs
+member	@syncfusion/ej2-charts	IPrintEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IPrintEventArgs	htmlContent	property	false	false	false	element
+member	@syncfusion/ej2-charts	IPrintEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-charts	IBeforeResizeEventArgs
+member	@syncfusion/ej2-charts	IBeforeResizeEventArgs	cancelResizedEvent	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IBeforeResizeEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-charts	IMouseEventArgs
+member	@syncfusion/ej2-charts	IMouseEventArgs	axisData	property	true	true	false	object
+type	@syncfusion/ej2-charts	Chart.IMouseEventArgs.axisData
+plain	@syncfusion/ej2-charts	Chart.IMouseEventArgs.axisData
+member	@syncfusion/ej2-charts	Chart.IMouseEventArgs.axisData	primaryXAxis	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IMouseEventArgs.axisData	primaryYAxis	property	false	false	false	number
+member	@syncfusion/ej2-charts	IMouseEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IMouseEventArgs	target	property	false	false	false	string
+member	@syncfusion/ej2-charts	IMouseEventArgs	x	property	false	false	false	number
+member	@syncfusion/ej2-charts	IMouseEventArgs	y	property	false	false	false	number
+plain	@syncfusion/ej2-charts	ICrosshairLabelRenderEventArgs
+member	@syncfusion/ej2-charts	ICrosshairLabelRenderEventArgs	axisName	property	false	false	false	string
+member	@syncfusion/ej2-charts	ICrosshairLabelRenderEventArgs	axisOrientation	property	false	false	false	string
+member	@syncfusion/ej2-charts	ICrosshairLabelRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	ICrosshairLabelRenderEventArgs	fill	property	false	false	false	string
+member	@syncfusion/ej2-charts	ICrosshairLabelRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ICrosshairLabelRenderEventArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-charts	ICrosshairLabelRenderEventArgs	textStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ICrosshairLabelRenderEventArgs.textStyle
+chain	@syncfusion/ej2-charts	Chart.ICrosshairLabelRenderEventArgs.textStyle	charts.Font base.ChildProperty
+member	@syncfusion/ej2-charts	Chart.ICrosshairLabelRenderEventArgs.textStyle	color	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ICrosshairLabelRenderEventArgs.textStyle	fontFamily	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ICrosshairLabelRenderEventArgs.textStyle	fontStyle	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ICrosshairLabelRenderEventArgs.textStyle	fontWeight	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ICrosshairLabelRenderEventArgs.textStyle	size	property	false	true	false	null
+member	@syncfusion/ej2-charts	ICrosshairLabelRenderEventArgs	value	property	false	false	false	number
+plain	@syncfusion/ej2-charts	IDataEditingEventArgs
+member	@syncfusion/ej2-charts	IDataEditingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IDataEditingEventArgs	newValue	property	false	false	false	number
+member	@syncfusion/ej2-charts	IDataEditingEventArgs	oldValue	property	false	false	false	number
+member	@syncfusion/ej2-charts	IDataEditingEventArgs	point	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point
+chain	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	charts.Points
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	close	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	color	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	colorValue	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	high	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	horizontalError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	horizontalNegativeError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	horizontalPositiveError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	index	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	interior	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	isPointInRange	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	isSelect	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	low	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	marker	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point.marker
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	open	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	percentage	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	regionData	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	regions	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	series	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point.series
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	size	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	symbolLocations	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	text	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	tooltip	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	verticalError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	verticalNegativeError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	verticalPositiveError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	volume	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	x	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	xValue	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	y	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.point	yValue	property	false	false	false	number
+member	@syncfusion/ej2-charts	IDataEditingEventArgs	pointIndex	property	false	false	false	number
+member	@syncfusion/ej2-charts	IDataEditingEventArgs	series	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series
+chain	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	charts.Series charts.SeriesBase base.ChildProperty
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	accessibility	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series.accessibility
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	animation	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series.animation
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	bearFillColor	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	binInterval	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series.border
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	boxPlotMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	bullFillColor	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	cardinalSplineTension	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	close	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	colorName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	columnFacet	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	columnSpacing	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	columnWidth	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	columnWidthInPixel	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	connector	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series.connector
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	cornerRadius	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series.cornerRadius
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	dashArray	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	dataSource	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	dragSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series.dragSettings
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	drawType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	emptyPointSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series.emptyPointSettings
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	enableComplexProperty	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	enableSolidCandles	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	enableTooltip	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	errorBar	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series.errorBar
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	fill	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	groupName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	high	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	intermediateSumIndexes	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	isClosed	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	labelSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series.labelSettings
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	lastValueLabel	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series.lastValueLabel
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	legendImageUrl	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	legendShape	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	linearGradient	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series.linearGradient
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	low	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	marker	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series.marker
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	maxRadius	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	minRadius	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	negativeFillColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	noRisers	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	nonHighlightStyle	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	opacity	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	open	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	paretoOptions	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series.paretoOptions
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	pointColorMapping	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	query	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	radialGradient	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series.radialGradient
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	selectionStyle	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	showMean	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	showNearestTooltip	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	showNormalDistribution	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	showOutliers	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	size	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	splineType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	stackingGroup	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	step	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	sumIndexes	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	summaryFillColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	tooltipFormat	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	tooltipMappingName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	trendlines	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	type	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	unSelectedStyle	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	volume	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	xAxisName	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	xName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	yAxisName	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	yName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IDataEditingEventArgs.series	zOrder	property	false	false	false	number
+member	@syncfusion/ej2-charts	IDataEditingEventArgs	seriesIndex	property	false	false	false	number
+plain	@syncfusion/ej2-charts	IDragCompleteEventArgs
+member	@syncfusion/ej2-charts	IDragCompleteEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IDragCompleteEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IDragCompleteEventArgs	selectedDataValues	property	false	false	false	array
+plain	@syncfusion/ej2-charts	ILegendClickEventArgs
+member	@syncfusion/ej2-charts	ILegendClickEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	ILegendClickEventArgs	chart	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart
+chain	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	charts.Chart base.Component base.Base
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	accessibility	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart.accessibility
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	allowMultiSelection	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	annotations	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	axes	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	background	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	backgroundImage	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart.border
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	chartArea	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart.chartArea
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	columns	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	crosshair	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart.crosshair
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	enableAnimation	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	enableCanvas	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	enableExport	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	enableSideBySidePlacement	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	height	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	highlightColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	highlightMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	highlightPattern	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	indicators	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	isMultiSelect	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	isTransposed	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart.legendSettings
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	locale	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	margin	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart.margin
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	noDataTemplate	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	palettes	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	primaryXAxis	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart.primaryXAxis
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	primaryYAxis	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart.primaryYAxis
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	rangeColorSettings	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	rows	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	selectedDataIndexes	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	selectionMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	selectionPattern	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	series	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	stackLabels	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart.stackLabels
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	subTitle	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	subTitleStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart.subTitleStyle
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	theme	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	title	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	titleStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart.titleStyle
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart.tooltip
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	useGroupingSeparator	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	width	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.chart.zoomSettings
+member	@syncfusion/ej2-charts	ILegendClickEventArgs	legendShape	property	false	false	false	string
+member	@syncfusion/ej2-charts	ILegendClickEventArgs	legendText	property	false	false	false	string
+member	@syncfusion/ej2-charts	ILegendClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ILegendClickEventArgs	points	property	false	false	false	array
+member	@syncfusion/ej2-charts	ILegendClickEventArgs	series	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series
+chain	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	charts.Series charts.SeriesBase base.ChildProperty
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	accessibility	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series.accessibility
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	animation	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series.animation
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	bearFillColor	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	binInterval	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series.border
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	boxPlotMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	bullFillColor	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	cardinalSplineTension	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	close	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	colorName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	columnFacet	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	columnSpacing	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	columnWidth	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	columnWidthInPixel	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	connector	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series.connector
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	cornerRadius	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series.cornerRadius
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	dashArray	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	dataSource	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	dragSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series.dragSettings
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	drawType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	emptyPointSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series.emptyPointSettings
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	enableComplexProperty	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	enableSolidCandles	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	enableTooltip	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	errorBar	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series.errorBar
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	fill	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	groupName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	high	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	intermediateSumIndexes	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	isClosed	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	labelSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series.labelSettings
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	lastValueLabel	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series.lastValueLabel
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	legendImageUrl	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	legendShape	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	linearGradient	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series.linearGradient
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	low	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	marker	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series.marker
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	maxRadius	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	minRadius	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	negativeFillColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	noRisers	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	nonHighlightStyle	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	opacity	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	open	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	paretoOptions	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series.paretoOptions
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	pointColorMapping	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	query	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	radialGradient	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series.radialGradient
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	selectionStyle	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	showMean	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	showNearestTooltip	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	showNormalDistribution	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	showOutliers	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	size	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	splineType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	stackingGroup	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	step	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	sumIndexes	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	summaryFillColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	tooltipFormat	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	tooltipMappingName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	trendlines	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	type	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	unSelectedStyle	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	volume	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	width	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	xAxisName	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	xName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	yAxisName	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	yName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILegendClickEventArgs.series	zOrder	property	false	false	false	number
+plain	@syncfusion/ej2-charts	ILegendRenderEventArgs
+member	@syncfusion/ej2-charts	ILegendRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	ILegendRenderEventArgs	fill	property	false	false	false	string
+member	@syncfusion/ej2-charts	ILegendRenderEventArgs	markerShape	property	false	true	false	null
+member	@syncfusion/ej2-charts	ILegendRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ILegendRenderEventArgs	shape	property	false	false	false	string
+member	@syncfusion/ej2-charts	ILegendRenderEventArgs	template	property	false	true	false	null
+member	@syncfusion/ej2-charts	ILegendRenderEventArgs	text	property	false	false	false	string
+plain	@syncfusion/ej2-charts	ILoadedEventArgs
+member	@syncfusion/ej2-charts	ILoadedEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	ILoadedEventArgs	chart	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart
+chain	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	charts.Chart base.Component base.Base
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	accessibility	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart.accessibility
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	allowMultiSelection	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	annotations	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	axes	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	background	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	backgroundImage	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart.border
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	chartArea	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart.chartArea
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	columns	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	crosshair	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart.crosshair
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	enableAnimation	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	enableCanvas	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	enableExport	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	enableSideBySidePlacement	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	height	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	highlightColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	highlightMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	highlightPattern	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	indicators	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	isMultiSelect	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	isTransposed	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart.legendSettings
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	locale	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	margin	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart.margin
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	noDataTemplate	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	palettes	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	primaryXAxis	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart.primaryXAxis
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	primaryYAxis	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart.primaryYAxis
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	rangeColorSettings	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	rows	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	selectedDataIndexes	property	true	false	false	array
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	selectionMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	selectionPattern	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	series	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	stackLabels	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart.stackLabels
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	subTitle	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	subTitleStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart.subTitleStyle
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	theme	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	title	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	titleStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart.titleStyle
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart.tooltip
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	useGroupingSeparator	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	width	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ILoadedEventArgs.chart.zoomSettings
+member	@syncfusion/ej2-charts	ILoadedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ILoadedEventArgs	theme	property	true	false	false	string
+plain	@syncfusion/ej2-charts	IMultiLevelLabelClickEventArgs
+member	@syncfusion/ej2-charts	IMultiLevelLabelClickEventArgs	axis	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis
+chain	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	charts.Axis base.ChildProperty
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis.border
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	columnIndex	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	crossesAt	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	desiredIntervals	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	edgeLabelPlacement	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	enableTrim	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	enableWrap	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	interval	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	isIndexed	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	isInversed	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	labelIntersectAction	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	labelPadding	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	labelPlacement	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	labelPosition	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	labelRotation	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	labelStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis.labelStyle
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	labelTemplate	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	lineBreakAlignment	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	lineStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis.lineStyle
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	majorGridLines	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis.majorGridLines
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	majorTickLines	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis.majorTickLines
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	maximum	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	maximumLabels	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	minimum	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	minorTicksPerInterval	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	multiLevelLabels	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	opposedPosition	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	placeNextToAxisLine	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	plotOffset	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	plotOffsetLeft	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	plotOffsetRight	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	scrollbarSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis.scrollbarSettings
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	span	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	stripLines	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	tickPosition	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	title	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	titlePadding	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	valueType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	zoomFactor	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IMultiLevelLabelClickEventArgs.axis	zoomPosition	property	false	false	false	number
+member	@syncfusion/ej2-charts	IMultiLevelLabelClickEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IMultiLevelLabelClickEventArgs	customAttributes	property	false	true	false	null
+member	@syncfusion/ej2-charts	IMultiLevelLabelClickEventArgs	end	property	false	false	false	number
+member	@syncfusion/ej2-charts	IMultiLevelLabelClickEventArgs	level	property	false	false	false	number
+member	@syncfusion/ej2-charts	IMultiLevelLabelClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IMultiLevelLabelClickEventArgs	start	property	false	false	false	number
+member	@syncfusion/ej2-charts	IMultiLevelLabelClickEventArgs	text	property	false	false	false	string
+plain	@syncfusion/ej2-charts	IZoomingEventArgs
+member	@syncfusion/ej2-charts	IZoomingEventArgs	axisCollection	property	false	false	false	array
+member	@syncfusion/ej2-charts	IZoomingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IZoomingEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-charts	IPointEventArgs
+member	@syncfusion/ej2-charts	IPointEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IPointEventArgs	pageX	property	false	false	false	number
+member	@syncfusion/ej2-charts	IPointEventArgs	pageY	property	false	false	false	number
+member	@syncfusion/ej2-charts	IPointEventArgs	point	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointEventArgs.point
+chain	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	charts.Points
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	close	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	color	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	colorValue	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	high	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	horizontalError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	horizontalNegativeError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	horizontalPositiveError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	index	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	interior	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	isPointInRange	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	isSelect	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	low	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	marker	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointEventArgs.point.marker
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	open	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	percentage	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	regionData	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	regions	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	series	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointEventArgs.point.series
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	size	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	symbolLocations	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	text	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	tooltip	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	verticalError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	verticalNegativeError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	verticalPositiveError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	volume	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	x	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	xValue	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	y	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.point	yValue	property	false	false	false	number
+member	@syncfusion/ej2-charts	IPointEventArgs	pointIndex	property	false	false	false	number
+member	@syncfusion/ej2-charts	IPointEventArgs	series	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointEventArgs.series
+chain	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	charts.Series charts.SeriesBase base.ChildProperty
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	accessibility	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointEventArgs.series.accessibility
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	animation	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointEventArgs.series.animation
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	bearFillColor	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	binInterval	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointEventArgs.series.border
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	boxPlotMode	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	bullFillColor	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	cardinalSplineTension	property	true	false	false	number
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	close	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	colorName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	columnFacet	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	columnSpacing	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	columnWidth	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	columnWidthInPixel	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	connector	property	true	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointEventArgs.series.connector
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	cornerRadius	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointEventArgs.series.cornerRadius
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	dashArray	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	dataSource	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	dragSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointEventArgs.series.dragSettings
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	drawType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	emptyPointSettings	property	true	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointEventArgs.series.emptyPointSettings
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	enableComplexProperty	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	enableSolidCandles	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	enableTooltip	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	errorBar	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointEventArgs.series.errorBar
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	fill	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	groupName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	high	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	intermediateSumIndexes	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	isClosed	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	labelSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointEventArgs.series.labelSettings
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	lastValueLabel	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointEventArgs.series.lastValueLabel
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	legendImageUrl	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	legendShape	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	linearGradient	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointEventArgs.series.linearGradient
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	low	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	marker	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointEventArgs.series.marker
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	maxRadius	property	true	false	false	number
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	minRadius	property	true	false	false	number
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	negativeFillColor	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	noRisers	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	nonHighlightStyle	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	opacity	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	open	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	paretoOptions	property	true	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointEventArgs.series.paretoOptions
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	pointColorMapping	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	query	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	radialGradient	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointEventArgs.series.radialGradient
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	selectionStyle	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	showMean	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	showNearestTooltip	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	showNormalDistribution	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	showOutliers	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	size	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	splineType	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	stackingGroup	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	step	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	sumIndexes	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	summaryFillColor	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	tooltipFormat	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	tooltipMappingName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	trendlines	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	type	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	unSelectedStyle	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	volume	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	width	property	true	false	false	number
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	xAxisName	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	xName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	yAxisName	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	yName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointEventArgs.series	zOrder	property	true	false	false	number
+member	@syncfusion/ej2-charts	IPointEventArgs	seriesIndex	property	false	false	false	number
+member	@syncfusion/ej2-charts	IPointEventArgs	x	property	false	false	false	number
+member	@syncfusion/ej2-charts	IPointEventArgs	y	property	false	false	false	number
+plain	@syncfusion/ej2-charts	IPointRenderEventArgs
+member	@syncfusion/ej2-charts	IPointRenderEventArgs	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.border
+plain	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.border
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.border	color	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.border	width	property	false	false	false	number
+member	@syncfusion/ej2-charts	IPointRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IPointRenderEventArgs	cornerRadius	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.cornerRadius
+chain	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.cornerRadius	charts.CornerRadius base.ChildProperty
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.cornerRadius	bottomLeft	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.cornerRadius	bottomRight	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.cornerRadius	topLeft	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.cornerRadius	topRight	property	false	false	false	number
+member	@syncfusion/ej2-charts	IPointRenderEventArgs	fill	property	false	false	false	string
+member	@syncfusion/ej2-charts	IPointRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IPointRenderEventArgs	point	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point
+chain	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	charts.Points
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	close	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	color	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	colorValue	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	high	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	horizontalError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	horizontalNegativeError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	horizontalPositiveError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	index	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	interior	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	isPointInRange	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	isSelect	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	low	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	marker	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point.marker
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	open	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	percentage	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	regionData	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	regions	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	series	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point.series
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	size	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	symbolLocations	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	text	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	tooltip	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	verticalError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	verticalNegativeError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	verticalPositiveError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	volume	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	x	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	xValue	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	y	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.point	yValue	property	false	false	false	number
+member	@syncfusion/ej2-charts	IPointRenderEventArgs	series	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series
+chain	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	charts.Series charts.SeriesBase base.ChildProperty
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	accessibility	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series.accessibility
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	animation	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series.animation
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	bearFillColor	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	binInterval	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series.border
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	boxPlotMode	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	bullFillColor	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	cardinalSplineTension	property	true	false	false	number
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	close	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	colorName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	columnFacet	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	columnSpacing	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	columnWidth	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	columnWidthInPixel	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	connector	property	true	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series.connector
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	cornerRadius	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series.cornerRadius
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	dashArray	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	dataSource	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	dragSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series.dragSettings
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	drawType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	emptyPointSettings	property	true	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series.emptyPointSettings
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	enableComplexProperty	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	enableSolidCandles	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	enableTooltip	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	errorBar	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series.errorBar
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	fill	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	groupName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	high	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	intermediateSumIndexes	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	isClosed	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	labelSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series.labelSettings
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	lastValueLabel	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series.lastValueLabel
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	legendImageUrl	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	legendShape	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	linearGradient	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series.linearGradient
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	low	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	marker	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series.marker
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	maxRadius	property	true	false	false	number
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	minRadius	property	true	false	false	number
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	negativeFillColor	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	noRisers	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	nonHighlightStyle	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	opacity	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	open	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	paretoOptions	property	true	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series.paretoOptions
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	pointColorMapping	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	query	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	radialGradient	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series.radialGradient
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	selectionStyle	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	showMean	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	showNearestTooltip	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	showNormalDistribution	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	showOutliers	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	size	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	splineType	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	stackingGroup	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	step	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	sumIndexes	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	summaryFillColor	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	tooltipFormat	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	tooltipMappingName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	trendlines	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	type	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	unSelectedStyle	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	volume	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	width	property	true	false	false	number
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	xAxisName	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	xName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	yAxisName	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	yName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IPointRenderEventArgs.series	zOrder	property	true	false	false	number
+plain	@syncfusion/ej2-charts	IResizeEventArgs
+member	@syncfusion/ej2-charts	IResizeEventArgs	chart	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart
+chain	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	charts.Chart base.Component base.Base
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	accessibility	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart.accessibility
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	allowMultiSelection	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	annotations	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	axes	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	background	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	backgroundImage	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart.border
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	chartArea	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart.chartArea
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	columns	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	crosshair	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart.crosshair
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	enableAnimation	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	enableCanvas	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	enableExport	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	enableSideBySidePlacement	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	height	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	highlightColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	highlightMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	highlightPattern	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	indicators	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	isMultiSelect	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	isTransposed	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart.legendSettings
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	locale	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	margin	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart.margin
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	noDataTemplate	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	palettes	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	primaryXAxis	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart.primaryXAxis
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	primaryYAxis	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart.primaryYAxis
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	rangeColorSettings	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	rows	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	selectedDataIndexes	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	selectionMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	selectionPattern	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	series	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	stackLabels	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart.stackLabels
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	subTitle	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	subTitleStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart.subTitleStyle
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	theme	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	title	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	titleStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart.titleStyle
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart.tooltip
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	useGroupingSeparator	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	width	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IResizeEventArgs.chart.zoomSettings
+member	@syncfusion/ej2-charts	IResizeEventArgs	currentSize	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IResizeEventArgs.currentSize
+chain	@syncfusion/ej2-charts	Chart.IResizeEventArgs.currentSize	svgbase.Size
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.currentSize	height	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.currentSize	width	property	false	false	false	number
+member	@syncfusion/ej2-charts	IResizeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IResizeEventArgs	previousSize	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IResizeEventArgs.previousSize
+chain	@syncfusion/ej2-charts	Chart.IResizeEventArgs.previousSize	svgbase.Size
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.previousSize	height	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IResizeEventArgs.previousSize	width	property	false	false	false	number
+plain	@syncfusion/ej2-charts	IScrollEventArgs
+member	@syncfusion/ej2-charts	IScrollEventArgs	axis	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis
+chain	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	charts.Axis base.ChildProperty
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis.border
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	columnIndex	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	crossesAt	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	desiredIntervals	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	edgeLabelPlacement	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	enableAutoIntervalOnZooming	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	enableScrollbarOnZooming	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	enableTrim	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	enableWrap	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	interval	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	isIndexed	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	isInversed	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	labelIntersectAction	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	labelPadding	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	labelPlacement	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	labelPosition	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	labelRotation	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	labelStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis.labelStyle
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	labelTemplate	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	lineBreakAlignment	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	lineStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis.lineStyle
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	majorGridLines	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis.majorGridLines
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	majorTickLines	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis.majorTickLines
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	maximum	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	maximumLabels	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	minimum	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	minorTicksPerInterval	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	multiLevelLabels	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	opposedPosition	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	placeNextToAxisLine	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	plotOffset	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	plotOffsetLeft	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	plotOffsetRight	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	scrollbarSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis.scrollbarSettings
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	span	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	stripLines	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	tickPosition	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	title	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	titlePadding	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	valueType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	zoomFactor	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.axis	zoomPosition	property	false	false	false	number
+member	@syncfusion/ej2-charts	IScrollEventArgs	currentRange	property	false	true	false	null
+member	@syncfusion/ej2-charts	IScrollEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IScrollEventArgs	previousRange	property	false	true	false	object
+type	@syncfusion/ej2-charts	Chart.IScrollEventArgs.previousRange
+plain	@syncfusion/ej2-charts	Chart.IScrollEventArgs.previousRange
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.previousRange	delta	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.previousRange	interval	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.previousRange	max	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.previousRange	min	property	false	false	false	number
+member	@syncfusion/ej2-charts	IScrollEventArgs	previousZoomFactor	property	false	true	false	number
+member	@syncfusion/ej2-charts	IScrollEventArgs	previousZoomPosition	property	false	true	false	number
+member	@syncfusion/ej2-charts	IScrollEventArgs	range	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IScrollEventArgs.range
+plain	@syncfusion/ej2-charts	Chart.IScrollEventArgs.range
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.range	delta	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.range	interval	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.range	max	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IScrollEventArgs.range	min	property	false	false	false	number
+member	@syncfusion/ej2-charts	IScrollEventArgs	zoomFactor	property	false	false	false	number
+member	@syncfusion/ej2-charts	IScrollEventArgs	zoomPosition	property	false	false	false	number
+plain	@syncfusion/ej2-charts	ISelectionCompleteEventArgs
+member	@syncfusion/ej2-charts	ISelectionCompleteEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	ISelectionCompleteEventArgs	chart	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart
+chain	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	charts.Chart base.Component base.Base
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	accessibility	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart.accessibility
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	allowMultiSelection	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	annotations	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	axes	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	background	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	backgroundImage	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart.border
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	chartArea	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart.chartArea
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	columns	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	crosshair	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart.crosshair
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	enableAnimation	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	enableCanvas	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	enableExport	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	enableSideBySidePlacement	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	height	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	highlightColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	highlightMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	highlightPattern	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	indicators	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	isMultiSelect	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	isTransposed	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart.legendSettings
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	locale	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	margin	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart.margin
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	noDataTemplate	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	palettes	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	primaryXAxis	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart.primaryXAxis
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	primaryYAxis	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart.primaryYAxis
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	rangeColorSettings	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	rows	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	selectedDataIndexes	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	selectionMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	selectionPattern	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	series	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	stackLabels	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart.stackLabels
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	subTitle	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	subTitleStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart.subTitleStyle
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	theme	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	title	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	titleStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart.titleStyle
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart.tooltip
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	useGroupingSeparator	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	width	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISelectionCompleteEventArgs.chart.zoomSettings
+member	@syncfusion/ej2-charts	ISelectionCompleteEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISelectionCompleteEventArgs	selectedDataValues	property	false	false	false	array
+plain	@syncfusion/ej2-charts	ISeriesRenderEventArgs
+member	@syncfusion/ej2-charts	ISeriesRenderEventArgs	data	property	false	false	false	rows
+member	@syncfusion/ej2-charts	ISeriesRenderEventArgs	fill	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISeriesRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISeriesRenderEventArgs	series	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series
+chain	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	charts.Series charts.SeriesBase base.ChildProperty
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	accessibility	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series.accessibility
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	animation	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series.animation
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series.border
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	close	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	colorName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	columnFacet	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	columnSpacing	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	columnWidth	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	columnWidthInPixel	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	cornerRadius	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series.cornerRadius
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	dashArray	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	dataSource	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	dragSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series.dragSettings
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	drawType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	enableComplexProperty	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	errorBar	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series.errorBar
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	fill	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	groupName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	high	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	labelSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series.labelSettings
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	lastValueLabel	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series.lastValueLabel
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	legendImageUrl	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	legendShape	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	linearGradient	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series.linearGradient
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	low	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	marker	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series.marker
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	opacity	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	open	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	pointColorMapping	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	query	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	radialGradient	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series.radialGradient
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	selectionStyle	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	size	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	tooltipMappingName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	trendlines	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	type	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	volume	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	xAxisName	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	xName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	yAxisName	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ISeriesRenderEventArgs.series	yName	property	false	false	false	string
+plain	@syncfusion/ej2-charts	ISharedTooltipRenderEventArgs
+member	@syncfusion/ej2-charts	ISharedTooltipRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	ISharedTooltipRenderEventArgs	data	property	false	false	false	array
+member	@syncfusion/ej2-charts	ISharedTooltipRenderEventArgs	headerText	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISharedTooltipRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISharedTooltipRenderEventArgs	point	property	false	false	false	array
+member	@syncfusion/ej2-charts	ISharedTooltipRenderEventArgs	series	property	false	false	false	array
+member	@syncfusion/ej2-charts	ISharedTooltipRenderEventArgs	template	property	false	false	false	array
+member	@syncfusion/ej2-charts	ISharedTooltipRenderEventArgs	text	property	false	false	false	array
+member	@syncfusion/ej2-charts	ISharedTooltipRenderEventArgs	textStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ISharedTooltipRenderEventArgs.textStyle
+chain	@syncfusion/ej2-charts	Chart.ISharedTooltipRenderEventArgs.textStyle	charts.Font base.ChildProperty
+member	@syncfusion/ej2-charts	Chart.ISharedTooltipRenderEventArgs.textStyle	color	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ISharedTooltipRenderEventArgs.textStyle	fontFamily	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ISharedTooltipRenderEventArgs.textStyle	fontStyle	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ISharedTooltipRenderEventArgs.textStyle	fontWeight	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ISharedTooltipRenderEventArgs.textStyle	size	property	false	true	false	null
+plain	@syncfusion/ej2-charts	ITextRenderEventArgs
+member	@syncfusion/ej2-charts	ITextRenderEventArgs	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.border
+plain	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.border
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.border	color	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.border	width	property	false	true	false	null
+member	@syncfusion/ej2-charts	ITextRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	ITextRenderEventArgs	color	property	false	false	false	string
+member	@syncfusion/ej2-charts	ITextRenderEventArgs	font	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.font
+plain	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.font
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.font	color	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.font	fontFamily	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.font	fontStyle	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.font	fontWeight	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.font	size	property	false	true	false	null
+member	@syncfusion/ej2-charts	ITextRenderEventArgs	location	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.location
+plain	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.location
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.location	x	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.location	y	property	false	false	false	number
+member	@syncfusion/ej2-charts	ITextRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ITextRenderEventArgs	point	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point
+chain	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	charts.Points
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	close	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	color	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	colorValue	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	high	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	horizontalError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	horizontalNegativeError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	horizontalPositiveError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	index	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	interior	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	isPointInRange	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	isSelect	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	low	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	marker	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point.marker
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	open	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	percentage	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	regionData	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	regions	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	series	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point.series
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	size	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	symbolLocations	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	text	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	tooltip	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	verticalError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	verticalNegativeError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	verticalPositiveError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	volume	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	x	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	xValue	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	y	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.point	yValue	property	false	false	false	number
+member	@syncfusion/ej2-charts	ITextRenderEventArgs	series	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series
+chain	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	charts.Series charts.SeriesBase base.ChildProperty
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	accessibility	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series.accessibility
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	animation	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series.animation
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	bearFillColor	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	binInterval	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series.border
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	boxPlotMode	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	bullFillColor	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	cardinalSplineTension	property	true	false	false	number
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	close	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	colorName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	columnFacet	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	columnSpacing	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	columnWidth	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	columnWidthInPixel	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	connector	property	true	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series.connector
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	cornerRadius	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series.cornerRadius
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	dashArray	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	dataSource	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	dragSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series.dragSettings
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	drawType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	emptyPointSettings	property	true	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series.emptyPointSettings
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	enableComplexProperty	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	enableSolidCandles	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	enableTooltip	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	errorBar	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series.errorBar
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	fill	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	groupName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	high	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	intermediateSumIndexes	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	isClosed	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	labelSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series.labelSettings
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	lastValueLabel	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series.lastValueLabel
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	legendImageUrl	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	legendShape	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	linearGradient	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series.linearGradient
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	low	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	marker	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series.marker
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	maxRadius	property	true	false	false	number
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	minRadius	property	true	false	false	number
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	negativeFillColor	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	noRisers	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	nonHighlightStyle	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	opacity	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	open	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	paretoOptions	property	true	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series.paretoOptions
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	pointColorMapping	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	query	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	radialGradient	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series.radialGradient
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	selectionStyle	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	showMean	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	showNearestTooltip	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	showNormalDistribution	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	showOutliers	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	size	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	splineType	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	stackingGroup	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	step	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	sumIndexes	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	summaryFillColor	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	tooltipFormat	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	tooltipMappingName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	trendlines	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	type	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	unSelectedStyle	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	volume	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	width	property	true	false	false	number
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	xAxisName	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	xName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	yAxisName	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	yName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.series	zOrder	property	true	false	false	number
+member	@syncfusion/ej2-charts	ITextRenderEventArgs	template	property	false	true	false	null
+member	@syncfusion/ej2-charts	ITextRenderEventArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-charts	ITextRenderEventArgs	textSize	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.textSize
+chain	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.textSize	svgbase.Size
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.textSize	height	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ITextRenderEventArgs.textSize	width	property	false	false	false	number
+plain	@syncfusion/ej2-charts	ITooltipRenderEventArgs
+member	@syncfusion/ej2-charts	ITooltipRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	ITooltipRenderEventArgs	data	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.data
+plain	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.data
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.data	pointIndex	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.data	pointText	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.data	pointX	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.data	pointY	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.data	seriesIndex	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.data	seriesName	property	false	false	false	string
+member	@syncfusion/ej2-charts	ITooltipRenderEventArgs	headerText	property	false	false	false	string
+member	@syncfusion/ej2-charts	ITooltipRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ITooltipRenderEventArgs	point	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point
+chain	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	charts.Points
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	close	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	color	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	colorValue	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	high	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	horizontalError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	horizontalNegativeError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	horizontalPositiveError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	index	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	interior	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	isPointInRange	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	isSelect	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	low	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	marker	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point.marker
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	open	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	percentage	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	regionData	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	regions	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	series	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point.series
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	size	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	symbolLocations	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	text	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	tooltip	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	verticalError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	verticalNegativeError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	verticalPositiveError	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	volume	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	x	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	xValue	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	y	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.point	yValue	property	false	false	false	number
+member	@syncfusion/ej2-charts	ITooltipRenderEventArgs	series	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series
+chain	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	charts.Series charts.SeriesBase base.ChildProperty
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	accessibility	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series.accessibility
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	animation	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series.animation
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	bearFillColor	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	binInterval	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series.border
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	boxPlotMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	bullFillColor	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	cardinalSplineTension	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	close	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	colorName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	columnFacet	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	columnSpacing	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	columnWidth	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	columnWidthInPixel	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	connector	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series.connector
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	cornerRadius	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series.cornerRadius
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	dashArray	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	dataSource	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	dragSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series.dragSettings
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	drawType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	emptyPointSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series.emptyPointSettings
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	enableComplexProperty	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	enableSolidCandles	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	enableTooltip	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	errorBar	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series.errorBar
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	fill	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	groupName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	high	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	intermediateSumIndexes	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	isClosed	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	labelSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series.labelSettings
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	lastValueLabel	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series.lastValueLabel
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	legendImageUrl	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	legendShape	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	linearGradient	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series.linearGradient
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	low	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	marker	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series.marker
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	maxRadius	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	minRadius	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	negativeFillColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	noRisers	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	nonHighlightStyle	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	opacity	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	open	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	paretoOptions	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series.paretoOptions
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	pointColorMapping	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	query	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	radialGradient	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series.radialGradient
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	selectionStyle	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	showMean	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	showNearestTooltip	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	showNormalDistribution	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	showOutliers	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	size	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	splineType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	stackingGroup	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	step	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	sumIndexes	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	summaryFillColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	tooltipFormat	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	tooltipMappingName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	trendlines	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	type	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	unSelectedStyle	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	volume	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	width	property	true	false	false	number
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	xAxisName	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	xName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	yAxisName	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	yName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.series	zOrder	property	false	false	false	number
+member	@syncfusion/ej2-charts	ITooltipRenderEventArgs	template	property	false	true	false	null
+member	@syncfusion/ej2-charts	ITooltipRenderEventArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-charts	ITooltipRenderEventArgs	textStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.textStyle
+chain	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.textStyle	charts.Font base.ChildProperty
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.textStyle	color	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.textStyle	fontFamily	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.textStyle	fontStyle	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.textStyle	fontWeight	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.ITooltipRenderEventArgs.textStyle	size	property	false	true	false	null
+plain	@syncfusion/ej2-charts	IZoomCompleteEventArgs
+member	@syncfusion/ej2-charts	IZoomCompleteEventArgs	axis	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis
+chain	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	charts.Axis base.ChildProperty
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis.border
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	columnIndex	property	true	false	false	number
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	crossesAt	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	desiredIntervals	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	edgeLabelPlacement	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	enableAutoIntervalOnZooming	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	enableScrollbarOnZooming	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	enableTrim	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	enableWrap	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	interval	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	isIndexed	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	isInversed	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	labelFormat	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	labelIntersectAction	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	labelPadding	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	labelPlacement	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	labelPosition	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	labelRotation	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	labelStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis.labelStyle
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	labelTemplate	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	lineBreakAlignment	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	lineStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis.lineStyle
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	majorGridLines	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis.majorGridLines
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	majorTickLines	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis.majorTickLines
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	maximum	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	maximumLabels	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	minimum	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	minorGridLines	property	true	false	false	object
+type	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis.minorGridLines
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	minorTickLines	property	true	false	false	object
+type	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis.minorTickLines
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	minorTicksPerInterval	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	multiLevelLabels	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	opposedPosition	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	placeNextToAxisLine	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	plotOffset	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	plotOffsetBottom	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	plotOffsetLeft	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	plotOffsetRight	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	plotOffsetTop	property	true	true	false	null
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	rangePadding	property	true	false	false	string
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	rowIndex	property	true	false	false	number
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	scrollbarSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis.scrollbarSettings
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	span	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	startFromZero	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	stripLines	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	tickPosition	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	title	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	titlePadding	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	valueType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	zoomFactor	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.axis	zoomPosition	property	false	false	false	number
+member	@syncfusion/ej2-charts	IZoomCompleteEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IZoomCompleteEventArgs	currentVisibleRange	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.currentVisibleRange
+plain	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.currentVisibleRange
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.currentVisibleRange	delta	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.currentVisibleRange	interval	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.currentVisibleRange	max	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.currentVisibleRange	min	property	false	false	false	number
+member	@syncfusion/ej2-charts	IZoomCompleteEventArgs	currentZoomFactor	property	false	false	false	number
+member	@syncfusion/ej2-charts	IZoomCompleteEventArgs	currentZoomPosition	property	false	false	false	number
+member	@syncfusion/ej2-charts	IZoomCompleteEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IZoomCompleteEventArgs	previousVisibleRange	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.previousVisibleRange
+plain	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.previousVisibleRange
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.previousVisibleRange	delta	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.previousVisibleRange	interval	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.previousVisibleRange	max	property	false	false	false	number
+member	@syncfusion/ej2-charts	Chart.IZoomCompleteEventArgs.previousVisibleRange	min	property	false	false	false	number
+member	@syncfusion/ej2-charts	IZoomCompleteEventArgs	previousZoomFactor	property	false	false	false	number
+member	@syncfusion/ej2-charts	IZoomCompleteEventArgs	previousZoomPosition	property	false	false	false	number
+type	@syncfusion/ej2-charts	Chart.noDataTemplate
+plain	@syncfusion/ej2-charts	Chart.noDataTemplate
+member	@syncfusion/ej2-charts	Chart.noDataTemplate	chart	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.noDataTemplate.chart
+chain	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	charts.Chart base.Component base.Base
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	accessibility	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.noDataTemplate.chart.accessibility
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	annotations	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	axes	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	background	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	backgroundImage	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.noDataTemplate.chart.border
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	chartArea	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.noDataTemplate.chart.chartArea
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	columns	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	crosshair	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.noDataTemplate.chart.crosshair
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	enableCanvas	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	enableExport	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	enableSideBySidePlacement	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	height	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	highlightColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	highlightMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	highlightPattern	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	indicators	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	isMultiSelect	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	isTransposed	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.noDataTemplate.chart.legendSettings
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	locale	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	margin	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.noDataTemplate.chart.margin
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	palettes	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	primaryXAxis	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.noDataTemplate.chart.primaryXAxis
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	primaryYAxis	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.noDataTemplate.chart.primaryYAxis
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	rangeColorSettings	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	rows	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	selectedDataIndexes	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	selectionMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	selectionPattern	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	series	property	false	false	false	array
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	stackLabels	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.noDataTemplate.chart.stackLabels
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	subTitle	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	subTitleStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.noDataTemplate.chart.subTitleStyle
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	theme	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	title	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	titleStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.noDataTemplate.chart.titleStyle
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.noDataTemplate.chart.tooltip
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	useGroupingSeparator	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	width	property	false	false	false	string
+member	@syncfusion/ej2-charts	Chart.noDataTemplate.chart	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Chart.noDataTemplate.chart.zoomSettings
+member	@syncfusion/ej2-charts	Chart.noDataTemplate	point	property	false	true	false	null
+member	@syncfusion/ej2-charts	Chart.noDataTemplate	series	property	false	true	false	null
+fluent	@syncfusion/ej2-data	Query	addParams	true
+fluent	@syncfusion/ej2-data	Query	aggregate	true
+fluent	@syncfusion/ej2-data	Query	clone	false
+fluent	@syncfusion/ej2-data	Query	distinct	true
+fluent	@syncfusion/ej2-data	Query	expand	true
+fluent	@syncfusion/ej2-data	Query	foreignKey	true
+fluent	@syncfusion/ej2-data	Query	from	true
+fluent	@syncfusion/ej2-data	Query	group	true
+fluent	@syncfusion/ej2-data	Query	page	true
+fluent	@syncfusion/ej2-data	Query	range	true
+fluent	@syncfusion/ej2-data	Query	requiresCount	true
+fluent	@syncfusion/ej2-data	Query	search	true
+fluent	@syncfusion/ej2-data	Query	select	true
+fluent	@syncfusion/ej2-data	Query	setKey	true
+fluent	@syncfusion/ej2-data	Query	skip	true
+fluent	@syncfusion/ej2-data	Query	sortBy	true
+fluent	@syncfusion/ej2-data	Query	sortByDesc	true
+fluent	@syncfusion/ej2-data	Query	sortByForeignKey	true
+fluent	@syncfusion/ej2-data	Query	take	true
+fluent	@syncfusion/ej2-data	Query	where	true

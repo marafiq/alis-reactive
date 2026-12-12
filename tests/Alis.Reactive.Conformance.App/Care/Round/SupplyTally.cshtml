@@ -1,0 +1,31 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model SupplyTally
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Tally";
+    var plan = Html.ReactivePlan<SupplyTally>();
+}
+<h1>Tally</h1>
+@using (var tally = Html.BeginRequestContainer(plan, "supply-tally"))
+{
+    <fieldset>
+        <legend>Item</legend>
+        @(Html.InputField(plan, m => m.Item, options => options.Label("Item")).NativeTextBox())
+    </fieldset>
+    <fieldset>
+        <legend>Count</legend>
+        @(Html.InputField(plan, m => m.Tally.Count, options => options.Label("Count")).NativeTextBox())
+    </fieldset>
+    @(Html.NativeButton("save-tally", "Save").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+        .Post<SupplyTally>(CareEndpoints.SupplyTallies, request => request.Json(tally.Container, body => { }))
+        .Validate<SupplyTallyRules>()
+        .OnSuccess(Content.Text, (saved, pipeline) => pipeline.Element("saved").Text.Set(saved.Body))
+        .OnError<ValidationProblem>(400, (refused, pipeline) => pipeline.ShowValidationErrors(refused.Body))))
+}
+<p>Saved: <span id="saved"></span></p>
+@Html.RenderPlan(plan)

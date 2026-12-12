@@ -1,0 +1,20 @@
+@using Alis.Reactive.ArrayLambdas
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using System.Linq.Expressions
+@model InfusionRound
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "The bolus check";
+    var plan = Html.ReactivePlan<InfusionRound>();
+    var bolus = 0.1;
+    Expression<Func<Infusion, bool>> atTheBolus = i => i.Millilitres == bolus;
+}
+<h1>The @Model.Round round's bolus check</h1>
+<p>Infusions at the bolus: <span id="count">-</span></p>
+@{
+    Html.On(plan, trigger => trigger.DomReady(pipeline => pipeline.Get(ArrayLambdaEndpoints.Infusions)
+        .OnSuccess<List<Infusion>>((infusions, pipeline) => pipeline.Element("count").Text.Set(infusions.Body.Count(atTheBolus)))));
+}
+@Html.RenderPlan(plan)

@@ -1,0 +1,26 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.QueryBuilder
+@model CareRecordFilter
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Care record filter";
+    var plan = Html.ReactivePlan<CareRecordFilter>();
+}
+<h1>Care record filter</h1>
+@(Html.FusionQueryBuilder(plan, "care-record-filter", build => build
+        .Columns(new List<QueryBuilderColumn> { new() { Field = "ward", Label = "Ward", Type = "string" }, new() { Field = "age", Label = "Age", Type = "number" } })
+        .Rule(new QueryBuilderRule
+        {
+            Condition = "and",
+            Rules = new List<QueryBuilderRule>
+            {
+                new() { Label = "Ward", Field = "ward", Type = "string", Operator = "equal", Value = Model.Ward },
+                new() { Label = "Age", Field = "age", Type = "number", Operator = "greaterthan", Value = Model.OlderThan },
+            },
+        }))
+    .Reactive(filter => filter.Change, (changed, pipeline) => pipeline.Element("last-change").Text.Set(changed.Type)))
+<p>Last change: <output id="last-change" aria-label="Last change">No change</output></p>
+@Html.RenderPlan(plan)

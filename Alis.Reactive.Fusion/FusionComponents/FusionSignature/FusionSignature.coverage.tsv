@@ -1,0 +1,117 @@
+coverage	1
+FusionSignature	addEventListener	skip	EJ2 base plumbing
+FusionSignature	allowServerDataBinding	skip	EJ2 base plumbing
+FusionSignature	appendTo	skip	EJ2 base plumbing
+FusionSignature	backgroundColor	door	Property<string>
+FusionSignature	backgroundImage	door	Property<string>
+FusionSignature	beforeSave	door	Event<SignatureBeforeSaveEventArgs>
+FusionSignature	canRedo	door	1 overload
+FusionSignature	canUndo	door	1 overload
+FusionSignature	change	door	Event<SignatureChangeEventArgs>
+FusionSignature	clear	door	1 overload
+FusionSignature	created	skip	EJ2 base plumbing
+FusionSignature	currentContext	skip	EJ2 base plumbing
+FusionSignature	dataBind	door	1 overload
+FusionSignature	destroy	door	1 overload
+FusionSignature	disabled	door	Property<bool>
+FusionSignature	draw	door	5 overloads
+FusionSignature	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionSignature	element	door	LiveObject<HTMLCanvasElement>
+FusionSignature	enablePersistence	door	Property<bool>
+FusionSignature	getBlob	door	1 overload
+FusionSignature	getRootElement	door	1 overload
+FusionSignature	getSignature	door	2 overloads
+FusionSignature	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionSignature	initialize	door	1 overload
+FusionSignature	isAngular	skip	EJ2 base plumbing
+FusionSignature	isDestroyed	door	Property<bool>
+FusionSignature	isEmpty	door	1 overload
+FusionSignature	isReact	skip	EJ2 base plumbing
+FusionSignature	isReadOnly	door	Property<bool>
+FusionSignature	isServerRendered	skip	EJ2 base plumbing
+FusionSignature	isVue	skip	EJ2 base plumbing
+FusionSignature	load	door	3 overloads
+FusionSignature	maxStrokeWidth	door	Property<double>
+FusionSignature	minStrokeWidth	door	Property<double>
+FusionSignature	portals	skip	EJ2 base plumbing
+FusionSignature	redo	door	1 overload
+FusionSignature	refresh	door	1 overload
+FusionSignature	removeEventListener	skip	EJ2 base plumbing
+FusionSignature	root	skip	EJ2 base plumbing
+FusionSignature	save	door	3 overloads
+FusionSignature	saveAsBlob	door	1 overload
+FusionSignature	saveWithBackground	door	Property<bool>
+FusionSignature	serverDataBind	skip	EJ2 base plumbing
+FusionSignature	signatureValue	door	Property<string>
+FusionSignature	strokeColor	door	Property<string>
+FusionSignature	undo	door	1 overload
+FusionSignature	velocity	door	Property<double>
+FusionSignature	attachUnloadEvent	skip	@private
+FusionSignature	createElement	skip	@private
+FusionSignature	detachUnloadEvent	skip	@private
+FusionSignature	enableRtl	skip	@private
+FusionSignature	getInjectedModules	skip	@private
+FusionSignature	getLocalData	skip	@private
+FusionSignature	handleUnload	skip	@private
+FusionSignature	isStringTemplate	skip	@private
+FusionSignature	locale	skip	@private
+FusionSignature	notify	skip	@private
+FusionSignature	off	skip	@private
+FusionSignature	on	skip	@private
+FusionSignature	onPropertyChanged	skip	@private
+FusionSignature	propertyChanged	skip	@private
+FusionSignature	setProperties	skip	@private
+FusionSignature	trigger	skip	@private
+FusionSignature	triggerStateChange	skip	@private
+SignatureBeforeSaveEventArgs	cancel	door	Property<bool>
+SignatureBeforeSaveEventArgs	fileName	door	Property<string>
+SignatureBeforeSaveEventArgs	type	door	Property<FusionSignatureSignatureFileType>
+SignatureBeforeSaveEventArgs	name	door	Property<string>
+SignatureChangeEventArgs	actionName	door	Property<string>
+SignatureChangeEventArgs	name	door	Property<string>
+HTMLCanvasElement	blur	door	1 overload
+HTMLCanvasElement	className	door	Property<string>
+HTMLCanvasElement	click	door	1 overload
+HTMLCanvasElement	clientHeight	door	ReadOnly<double>
+HTMLCanvasElement	clientWidth	door	ReadOnly<double>
+HTMLCanvasElement	focus	door	1 overload
+HTMLCanvasElement	getAttribute	door	1 overload
+HTMLCanvasElement	hasAttribute	door	1 overload
+HTMLCanvasElement	id	door	Property<string>
+HTMLCanvasElement	innerText	door	Property<string>
+HTMLCanvasElement	nodeName	door	ReadOnly<string>
+HTMLCanvasElement	nodeType	door	ReadOnly<double>
+HTMLCanvasElement	offsetHeight	door	ReadOnly<double>
+HTMLCanvasElement	offsetLeft	door	ReadOnly<double>
+HTMLCanvasElement	offsetTop	door	ReadOnly<double>
+HTMLCanvasElement	offsetWidth	door	ReadOnly<double>
+HTMLCanvasElement	scrollHeight	door	ReadOnly<double>
+HTMLCanvasElement	scrollLeft	door	Property<double>
+HTMLCanvasElement	scrollTop	door	Property<double>
+HTMLCanvasElement	scrollWidth	door	ReadOnly<double>
+HTMLCanvasElement	tagName	door	ReadOnly<string>
+HTMLCanvasElement	textContent	door	Property<string>
+HTMLCanvasElement	title	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>

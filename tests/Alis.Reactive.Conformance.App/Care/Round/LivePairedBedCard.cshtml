@@ -1,0 +1,14 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model PairedAdmission
+@{
+    var plan = Html.ReactivePlan<PairedAdmission>();
+}
+@using (var child = Html.BeginRequestContainer(plan, "paired-bed-form"))
+{
+    @(Html.InputField(plan, m => m.Bed, options => options.Label("Child bed")).NativeTextBox())
+    Html.On(plan, trigger => trigger.CustomEvent(LiveRoundButtons.ReadTheChildBed, pipeline => pipeline.Element("child-bed-read").Text.Set(child.Container.Read(m => m.Bed))));
+}
+@Html.RenderPlan(plan)

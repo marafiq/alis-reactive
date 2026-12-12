@@ -1,0 +1,25 @@
+@using Alis.Reactive.Conformance.App.Bench
+@using Alis.Reactive.Conformance.App.Components
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model AbsenceBoard
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "The bench";
+    var plan = Html.ReactivePlan<AbsenceBoard>();
+}
+<h1>The bench</h1>
+@(plan.ConformanceComponent("conformance", new ConformanceStart { Version = Model.Version, Text = Model.Text, Value = Model.Value, Count = Model.Count }))
+<p id="shown"></p>
+<p id="done"></p>
+<p id="named"></p>
+<button type="button" @Html.Raises(plan, AbsenceCells.Show)>Show</button>
+<button type="button" @Html.Raises(plan, AbsenceCells.NameTheOuter)>Name the outer</button>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(AbsenceCells.Show, pipeline =>
+    {
+        pipeline.Element("shown").Text.Set(pipeline.Component<ConformanceComponent>("conformance").Total());
+        pipeline.Element("done").Text.Set("after");
+    }).CustomEvent(AbsenceCells.NameTheOuter, pipeline => pipeline.Element("named").Text.Set(pipeline.Component<ConformanceComponent>("conformance").Outer.Name)));
+}
+@Html.RenderPlan(plan)

@@ -1,0 +1,37 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Grids
+@model VisitHandoverSchedule
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Visit swap";
+    var plan = Html.ReactivePlan<VisitHandoverSchedule>();
+    var columns = FusionGridColumns.Of<ResidentVisits>();
+}
+<link rel="stylesheet" href="~/grid-showcase.css" asp-append-version="true">
+<section class="grid-showcase">
+    <h1>Visit swap</h1>
+    <nav aria-label="Care directory"><a href="@CarePages.GridDirectory">Resident directory</a></nav>
+<p>Choose the visit to move, then the slot it moves to.</p>
+@(Html.FusionGrid(plan, "visit-swap", Model.Residents, build => build
+    .SelectionSettings(new GridSelectionSettings { Mode = SelectionMode.Cell, Type = SelectionType.Single })
+    .Columns(new List<GridColumn>
+    {
+        new() { Field = columns.Field(r => r.Name), HeaderText = "Resident" },
+        new() { Field = columns.Field(r => r.Early), HeaderText = "08:00" },
+        new() { Field = columns.Field(r => r.Midmorning), HeaderText = "10:00" },
+        new() { Field = columns.Field(r => r.Afternoon), HeaderText = "14:00" },
+        new() { Field = columns.Field(r => r.Wing), HeaderText = "Wing" },
+    }))
+    .Reactive(grid => grid.CellSelected, (chosen, pipeline) =>
+    {
+        pipeline.Element("moving-row").Text.Set(chosen.PreviousRowCellIndex.RowIndex);
+        pipeline.Element("moving-column").Text.Set(chosen.PreviousRowCellIndex.CellIndex);
+    }))
+<h2>Visit to move</h2>
+<p>Row <output id="moving-row" aria-label="Row of the visit to move">none</output>, column <output id="moving-column" aria-label="Column of the visit to move">none</output></p>
+</section>
+@Html.RenderPlan(plan)

@@ -1,0 +1,12 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model HandbackNotesBell
+@{
+    var plan = Html.ReactivePlan<HandbackNotesBell>();
+}
+<span>@Model.Name</span>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(HandbackDesks.RingTheDesk, pipeline => pipeline.Element("handback-notes-bell").Text.Set("The notes heard the ring")));
+}
+@Html.RenderPlan(plan)

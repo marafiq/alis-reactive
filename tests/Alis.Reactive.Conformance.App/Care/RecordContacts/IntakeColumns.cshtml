@@ -1,0 +1,19 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using System.Collections.Generic
+@using Syncfusion.EJ2.Charts
+@model CareDisplay
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = Model.Title;
+    var plan = Html.ReactivePlan<CareDisplay>();
+}
+<h1>@Model.Title</h1>
+@(Html.FusionChart(plan, "intake-columns", build => build.Title(Model.Title).Width("600px").Height("400px").Series(new List<ChartSeries> { new ChartSeries { Name = "Taken", Type = ChartSeriesType.Column, XName = "hour", YName = "ml", DataSource = new[] { new { hour = 8, ml = 250 }, new { hour = 12, ml = 400 }, new { hour = 16, ml = 300 } } } }))
+    .Reactive(chart => chart.ChartMouseClick, (_, pipeline) => pipeline.Element("intake-columns-note").Text.Set("Chart read"))
+    .Reactive(chart => chart.PointClick, (point, pipeline) => pipeline.Element("intake-columns-point").Text.Set(point.Point.YValue)))
+<p id="intake-columns-note">-</p>
+<p>Millilitres: <output id="intake-columns-point">No column</output></p>
+@Html.RenderPlan(plan)

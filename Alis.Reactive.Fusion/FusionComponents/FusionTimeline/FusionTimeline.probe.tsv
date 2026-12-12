@@ -1,0 +1,19 @@
+probe	1	33.1.47
+observed	beforeItemRender
+argument	beforeItemRender	0	object	false
+observed	template
+argument	template	0	object	false
+argument	template	1	object	false
+argument	template	2	string	false
+plain	@syncfusion/ej2-layouts	TimelineRenderingEventArgs
+member	@syncfusion/ej2-layouts	TimelineRenderingEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-layouts	TimelineRenderingEventArgs	index	property	false	false	false	number
+member	@syncfusion/ej2-layouts	TimelineRenderingEventArgs	name	property	false	false	false	string
+type	@syncfusion/ej2-layouts	Timeline.template
+plain	@syncfusion/ej2-layouts	Timeline.template
+member	@syncfusion/ej2-layouts	Timeline.template	item	property	false	false	false	object
+type	@syncfusion/ej2-layouts	Timeline.template.item
+chain	@syncfusion/ej2-layouts	Timeline.template.item	layouts.TimelineItem base.ChildProperty
+member	@syncfusion/ej2-layouts	Timeline.template.item	content	property	false	false	false	string
+member	@syncfusion/ej2-layouts	Timeline.template.item	oppositeContent	property	false	false	false	string
+member	@syncfusion/ej2-layouts	Timeline.template	itemIndex	property	false	false	false	number

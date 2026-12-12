@@ -1,0 +1,20 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.BarcodeGenerator
+@model RoomBarcode
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Room label";
+    var plan = Html.ReactivePlan<RoomBarcode>();
+}
+<h1>Room label</h1>
+@(Html.FusionBarcodeGenerator(plan, "room-barcode", build => build.Type(BarcodeType.Code39).Value(Model.Code).Width("300px").Height("120px")))
+<button type="button" @Html.Raises(plan, RoomBarcodeReads.Read)>Read code</button>
+<p>Code: <output id="room-code">-</output></p>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(RoomBarcodeReads.Read, pipeline => pipeline
+        .Element("room-code").Text.Set(pipeline.Component<FusionBarcodeGenerator>("room-barcode").Value)));
+}
+@Html.RenderPlan(plan)

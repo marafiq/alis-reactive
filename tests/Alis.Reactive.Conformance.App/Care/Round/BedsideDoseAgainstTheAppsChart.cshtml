@@ -1,0 +1,25 @@
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Alis.Reactive.ValuesAndSources
+@model BedsideDose
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Bedside dose";
+    var plan = Html.ReactivePlan<BedsideDose>();
+}
+<h1>Bedside dose of @Model.Resident</h1>
+@using (var dose = Html.BeginRequestContainer(plan, "bedside-dose"))
+{
+    @(Html.InputField(plan, m => m.Status, options => options.Label("Status")).NativeDropDown(build => build.Items(Model.Statuses)))
+    <button type="button" @Html.Raises(plan, BedsideDoses.CheckTheDose)>Check the dose</button>
+    Html.On(plan, trigger => trigger.CustomEvent(BedsideDoses.CheckTheDose, pipeline => pipeline.Get(Model.Chart)
+        .OnSuccess<BedsideAppsChartSearch>((found, pipeline) => pipeline
+            .When(found.Body.Read(search => search.Chart.Status).OrNull().IfNull(dose.Container.Read(m => m.Status)).Eq(BedsideDoseStatus.Given))
+            .Then(pipeline => pipeline.Element("dose").Text.Set("given"))
+            .Else(pipeline => pipeline.Element("dose").Text.Set("not given")))));
+}
+<p>Dose: <span id="dose">-</span></p>
+@Html.RenderPlan(plan)

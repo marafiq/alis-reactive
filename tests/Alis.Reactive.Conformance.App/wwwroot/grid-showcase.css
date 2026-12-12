@@ -1,0 +1,54 @@
+.grid-showcase {
+    width: min(1120px, calc(100% - 2rem));
+    margin: 3rem auto;
+    color: #1c3431;
+    font-family: system-ui, sans-serif;
+}
+
+.grid-showcase header {
+    margin-bottom: 1.75rem;
+}
+
+.grid-showcase h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.035em;
+}
+
+.grid-showcase header p {
+    margin: .4rem 0 1rem;
+    color: #425956;
+}
+
+.grid-showcase nav,
+.grid-showcase-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+}
+
+.grid-showcase nav a,
+.grid-showcase-actions button {
+    padding: .5rem .8rem;
+    border: 1px solid #a7beb9;
+    border-radius: .45rem;
+    background: #f2f8f6;
+    color: #214e45;
+    font-weight: 600;
+}
+
+.grid-showcase-actions {
+    margin: 0 0 .75rem;
+}
+
+.grid-showcase-panel {
+    overflow: auto;
+    border: 1px solid #d3e1de;
+    border-radius: .65rem;
+}
+
+.grid-showcase-panel [role="status"] {
+    margin: 0;
+    padding: .65rem .9rem;
+    background: #f2f8f6;
+}

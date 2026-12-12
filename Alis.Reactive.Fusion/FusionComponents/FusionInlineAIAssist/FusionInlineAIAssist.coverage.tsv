@@ -1,0 +1,165 @@
+coverage	1
+FusionInlineAIAssist	addEventListener	skip	EJ2 base plumbing
+FusionInlineAIAssist	addResponse	door	2 overloads
+FusionInlineAIAssist	allowServerDataBinding	skip	EJ2 base plumbing
+FusionInlineAIAssist	appendTo	skip	EJ2 base plumbing
+FusionInlineAIAssist	close	door	Event<CloseEventArgs>
+FusionInlineAIAssist	commandSettings	door	LiveObject<CommandSettingsModel>
+FusionInlineAIAssist	created	skip	EJ2 base plumbing
+FusionInlineAIAssist	cssClass	door	Property<string>
+FusionInlineAIAssist	currentContext	skip	EJ2 base plumbing
+FusionInlineAIAssist	dataBind	door	1 overload
+FusionInlineAIAssist	destroy	door	1 overload
+FusionInlineAIAssist	editorTemplate	door	WriteOnly<string>
+EditorTemplateArgs	data	door	Argument
+FusionInlineAIAssist	editorTemplate	door	Callback<EditorTemplateArgs, string>
+FusionInlineAIAssist	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionInlineAIAssist	element	door	LiveObject<HTMLElement>
+FusionInlineAIAssist	enablePersistence	door	Property<bool>
+FusionInlineAIAssist	enableRtl	door	Property<bool>
+FusionInlineAIAssist	enableStreaming	door	Property<bool>
+FusionInlineAIAssist	executePrompt	door	1 overload
+FusionInlineAIAssist	getRootElement	door	1 overload
+FusionInlineAIAssist	hideCommandPopup	door	1 overload
+FusionInlineAIAssist	hidePopup	door	1 overload
+FusionInlineAIAssist	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionInlineAIAssist	inlineToolbarSettings	door	LiveObject<InlineToolbarSettingsModel>
+FusionInlineAIAssist	isAngular	skip	EJ2 base plumbing
+FusionInlineAIAssist	isDestroyed	door	Property<bool>
+FusionInlineAIAssist	isReact	skip	EJ2 base plumbing
+FusionInlineAIAssist	isServerRendered	skip	EJ2 base plumbing
+FusionInlineAIAssist	isVue	skip	EJ2 base plumbing
+FusionInlineAIAssist	locale	door	Property<string>
+FusionInlineAIAssist	open	door	Event<OpenEventArgs>
+FusionInlineAIAssist	placeholder	door	Property<string>
+FusionInlineAIAssist	popupHeight	door	WriteOnly<double>
+FusionInlineAIAssist	popupHeight	door	WriteOnly<string>
+FusionInlineAIAssist	popupWidth	door	WriteOnly<double>
+FusionInlineAIAssist	popupWidth	door	WriteOnly<string>
+FusionInlineAIAssist	portals	skip	EJ2 base plumbing
+FusionInlineAIAssist	prompt	door	Property<string>
+FusionInlineAIAssist	promptRequest	door	Event<InlinePromptRequestEventArgs>
+FusionInlineAIAssist	prompts	door	LiveObjects<PromptResponseModel>
+FusionInlineAIAssist	refresh	door	1 overload
+FusionInlineAIAssist	relateTo	door	Property<string>
+FusionInlineAIAssist	relateTo	door	LiveObject<HTMLElement>
+FusionInlineAIAssist	removeEventListener	skip	EJ2 base plumbing
+FusionInlineAIAssist	responseMode	door	Property<FusionInlineAIAssistResponseMode>
+FusionInlineAIAssist	responseSettings	door	LiveObject<ResponseSettingsModel>
+FusionInlineAIAssist	responseTemplate	door	WriteOnly<string>
+ResponseTemplateArgs	data	door	Argument
+FusionInlineAIAssist	responseTemplate	door	Callback<ResponseTemplateArgs, string>
+FusionInlineAIAssist	root	skip	EJ2 base plumbing
+FusionInlineAIAssist	serverDataBind	skip	EJ2 base plumbing
+FusionInlineAIAssist	showCommandPopup	door	1 overload
+FusionInlineAIAssist	showPopup	door	3 overloads
+FusionInlineAIAssist	target	door	Property<string>
+FusionInlineAIAssist	target	door	LiveObject<HTMLElement>
+FusionInlineAIAssist	zIndex	door	Property<int>
+FusionInlineAIAssist	attachUnloadEvent	skip	@private
+FusionInlineAIAssist	createElement	skip	@private
+FusionInlineAIAssist	detachUnloadEvent	skip	@private
+FusionInlineAIAssist	getInjectedModules	skip	@private
+FusionInlineAIAssist	getLocalData	skip	@private
+FusionInlineAIAssist	getModuleName	skip	@private
+FusionInlineAIAssist	handleUnload	skip	@private
+FusionInlineAIAssist	isStringTemplate	skip	@private
+FusionInlineAIAssist	notify	skip	@private
+FusionInlineAIAssist	off	skip	@private
+FusionInlineAIAssist	on	skip	@private
+FusionInlineAIAssist	onPropertyChanged	skip	@private
+FusionInlineAIAssist	setProperties	skip	@private
+FusionInlineAIAssist	trigger	skip	@private
+FusionInlineAIAssist	triggerStateChange	skip	@private
+CloseEventArgs	cancel	door	Property<bool>
+CloseEventArgs	container	door	LiveObject<HTMLElement>
+CloseEventArgs	element	door	LiveObject<ElementObject>
+CloseEventArgs	event	door	LiveObject<EventObject>
+CloseEventArgs	isInteracted	door	Property<bool>
+CloseEventArgs	name	door	Property<string>
+CommandSettingsModel	commands	door	LiveObjects<CommandItemModel>
+CommandSettingsModel	itemSelect	skip	an event of a nested object: only the component's own events are listened to
+CommandSettingsModel	popupHeight	door	Property<string>
+CommandSettingsModel	popupWidth	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+InlineToolbarSettingsModel	itemClick	skip	an event of a nested object: only the component's own events are listened to
+InlineToolbarSettingsModel	items	door	LiveObjects<ToolbarItemModel>
+InlineToolbarSettingsModel	toolbarPosition	door	Property<FusionInlineAIAssistToolbarPosition>
+OpenEventArgs	cancel	door	Property<bool>
+OpenEventArgs	container	door	LiveObject<HTMLElement>
+OpenEventArgs	element	door	LiveObject<ElementObject>
+OpenEventArgs	name	door	Property<string>
+OpenEventArgs	preventFocus	door	Property<bool>
+InlinePromptRequestEventArgs	cancel	door	Property<bool>
+InlinePromptRequestEventArgs	name	door	Property<string>
+InlinePromptRequestEventArgs	prompt	door	Property<string>
+PromptResponseModel	prompt	door	Property<string>
+PromptResponseModel	response	door	Property<string>
+ResponseSettingsModel	itemSelect	skip	an event of a nested object: only the component's own events are listened to
+ResponseSettingsModel	items	door	LiveObjects<ResponseItemModel>
+ResponseTemplateArgs	response	door	Property<string>
+ResponseTemplateArgs	responseItems	skip	the probe saw array
+ElementObject	className	door	Property<string>
+ElementObject	clientHeight	door	ReadOnly<double>
+ElementObject	clientWidth	door	ReadOnly<double>
+ElementObject	getAttribute	door	1 overload
+ElementObject	hasAttribute	door	1 overload
+ElementObject	id	door	Property<string>
+ElementObject	nodeName	door	ReadOnly<string>
+ElementObject	nodeType	door	ReadOnly<double>
+ElementObject	scrollHeight	door	ReadOnly<double>
+ElementObject	scrollLeft	door	Property<double>
+ElementObject	scrollTop	door	Property<double>
+ElementObject	scrollWidth	door	ReadOnly<double>
+ElementObject	tagName	door	ReadOnly<string>
+ElementObject	textContent	door	Property<string>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+CommandItemModel	disabled	door	Property<bool>
+CommandItemModel	groupBy	door	Property<string>
+CommandItemModel	iconCss	door	Property<string>
+CommandItemModel	id	door	Property<string>
+CommandItemModel	label	door	Property<string>
+CommandItemModel	prompt	door	Property<string>
+CommandItemModel	tooltip	door	Property<string>
+ToolbarItemModel	align	door	Property<FusionInlineAIAssistItemAlign>
+ToolbarItemModel	cssClass	door	Property<string>
+ToolbarItemModel	disabled	door	Property<bool>
+ToolbarItemModel	iconCss	door	Property<string>
+ToolbarItemModel	tabIndex	door	Property<int>
+ToolbarItemModel	template	door	WriteOnly<string>
+ToolbarItemModel	template as a function	skip	a template the probe never saw called
+ToolbarItemModel	text	door	Property<string?>
+ToolbarItemModel	tooltip	door	Property<string>
+ToolbarItemModel	type	door	Property<FusionInlineAIAssistItemType>
+ToolbarItemModel	visible	door	Property<bool>
+ResponseItemModel	disabled	door	Property<bool>
+ResponseItemModel	groupBy	door	Property<string>
+ResponseItemModel	iconCss	door	Property<string>
+ResponseItemModel	id	door	Property<string>
+ResponseItemModel	label	door	Property<string>
+ResponseItemModel	tooltip	door	Property<string>

@@ -1,0 +1,118 @@
+coverage	1
+FusionMessage	addEventListener	skip	EJ2 base plumbing
+FusionMessage	allowServerDataBinding	skip	EJ2 base plumbing
+FusionMessage	appendTo	skip	EJ2 base plumbing
+FusionMessage	closed	door	Event<MessageCloseEventArgs>
+FusionMessage	content	door	WriteOnly<string>
+ContentArgs	propName	door	Argument
+ContentArgs	data	door	Argument
+FusionMessage	content	door	Callback<ContentArgs, string>
+FusionMessage	created	skip	EJ2 base plumbing
+FusionMessage	cssClass	door	Property<string>
+FusionMessage	currentContext	skip	EJ2 base plumbing
+FusionMessage	dataBind	door	1 overload
+FusionMessage	destroy	door	1 overload
+FusionMessage	destroyed	door	Event<EventObject>
+FusionMessage	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionMessage	element	door	LiveObject<HTMLElement>
+FusionMessage	enablePersistence	door	Property<bool>
+FusionMessage	enableRtl	door	Property<bool>
+FusionMessage	getPersistData	door	1 overload
+FusionMessage	getRootElement	door	1 overload
+FusionMessage	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionMessage	isAngular	skip	EJ2 base plumbing
+FusionMessage	isDestroyed	door	Property<bool>
+FusionMessage	isReact	skip	EJ2 base plumbing
+FusionMessage	isServerRendered	skip	EJ2 base plumbing
+FusionMessage	isVue	skip	EJ2 base plumbing
+FusionMessage	locale	door	Property<string>
+FusionMessage	portals	skip	EJ2 base plumbing
+FusionMessage	refresh	door	1 overload
+FusionMessage	removeEventListener	skip	EJ2 base plumbing
+FusionMessage	root	skip	EJ2 base plumbing
+FusionMessage	serverDataBind	skip	EJ2 base plumbing
+FusionMessage	severity	door	Property<FusionMessageSeverity>
+FusionMessage	showCloseIcon	door	Property<bool>
+FusionMessage	showIcon	door	Property<bool>
+FusionMessage	variant	door	Property<FusionMessageVariant>
+FusionMessage	visible	door	Property<bool>
+FusionMessage	attachUnloadEvent	skip	@private
+FusionMessage	createElement	skip	@private
+FusionMessage	detachUnloadEvent	skip	@private
+FusionMessage	getInjectedModules	skip	@private
+FusionMessage	getLocalData	skip	@private
+FusionMessage	getModuleName	skip	@private
+FusionMessage	handleUnload	skip	@private
+FusionMessage	isStringTemplate	skip	@private
+FusionMessage	notify	skip	@private
+FusionMessage	off	skip	@private
+FusionMessage	on	skip	@private
+FusionMessage	onPropertyChanged	skip	@private
+FusionMessage	preRender	skip	@private
+FusionMessage	render	skip	@private
+FusionMessage	setProperties	skip	@private
+FusionMessage	trigger	skip	@private
+FusionMessage	triggerStateChange	skip	@private
+MessageCloseEventArgs	element	door	LiveObject<ElementObject>
+MessageCloseEventArgs	event	door	LiveObject<EventObject>
+MessageCloseEventArgs	isInteracted	door	Property<bool>
+MessageCloseEventArgs	name	door	Property<string>
+EventObject	AT_TARGET	skip	not a C# identifier
+EventObject	BUBBLING_PHASE	skip	not a C# identifier
+EventObject	CAPTURING_PHASE	skip	not a C# identifier
+EventObject	NONE	door	ReadOnly<double>
+EventObject	bubbles	door	ReadOnly<bool>
+EventObject	cancelBubble	skip	@deprecated
+EventObject	cancelable	door	ReadOnly<bool>
+EventObject	composed	door	ReadOnly<bool>
+EventObject	composedPath	door	1 overload
+EventObject	currentTarget	door	LiveObject<EventTarget>
+EventObject	defaultPrevented	door	ReadOnly<bool>
+EventObject	eventPhase	door	ReadOnly<double>
+EventObject	initEvent	skip	@deprecated
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	returnValue	skip	@deprecated
+EventObject	srcElement	skip	@deprecated
+EventObject	stopImmediatePropagation	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	target	door	LiveObject<EventTarget>
+EventObject	timeStamp	door	ReadOnly<double>
+EventObject	type	door	ReadOnly<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+ElementObject	className	door	Property<string>
+ElementObject	clientHeight	door	ReadOnly<double>
+ElementObject	clientWidth	door	ReadOnly<double>
+ElementObject	getAttribute	door	1 overload
+ElementObject	hasAttribute	door	1 overload
+ElementObject	id	door	Property<string>
+ElementObject	nodeName	door	ReadOnly<string>
+ElementObject	nodeType	door	ReadOnly<double>
+ElementObject	scrollHeight	door	ReadOnly<double>
+ElementObject	scrollLeft	door	Property<double>
+ElementObject	scrollTop	door	Property<double>
+ElementObject	scrollWidth	door	ReadOnly<double>
+ElementObject	tagName	door	ReadOnly<string>
+ElementObject	textContent	door	Property<string>

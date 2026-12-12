@@ -1,0 +1,202 @@
+probe	1	33.1.47
+observed	afterExport
+argument	afterExport	0	object	false
+observed	beforeExport
+argument	beforeExport	0	object	false
+observed	beforePrint
+argument	beforePrint	0	object	false
+unraised	exportCompleted
+observed	labelRendering
+argument	labelRendering	0	object	false
+observed	legendItemHover
+argument	legendItemHover	0	object	false
+observed	legendItemRendering
+argument	legendItemRendering	0	object	false
+observed	linkClick
+argument	linkClick	0	object	false
+observed	linkEnter
+argument	linkEnter	0	object	false
+observed	linkLeave
+argument	linkLeave	0	object	false
+observed	linkRendering
+argument	linkRendering	0	object	false
+observed	load
+argument	load	0	object	false
+observed	loaded
+argument	loaded	0	object	false
+observed	nodeClick
+argument	nodeClick	0	object	false
+observed	nodeEnter
+argument	nodeEnter	0	object	false
+observed	nodeLeave
+argument	nodeLeave	0	object	false
+observed	nodeRendering
+argument	nodeRendering	0	object	false
+observed	sizeChanged
+argument	sizeChanged	0	object	false
+observed	tooltipRendering
+argument	tooltipRendering	0	object	false
+plain	@syncfusion/ej2-charts	IAfterExportEventArgs
+member	@syncfusion/ej2-charts	IAfterExportEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IAfterExportEventArgs	dataUrl	property	true	false	false	string
+member	@syncfusion/ej2-charts	IAfterExportEventArgs	height	property	true	true	false	null
+member	@syncfusion/ej2-charts	IAfterExportEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAfterExportEventArgs	width	property	true	true	false	null
+plain	@syncfusion/ej2-charts	SankeyExportEventArgs
+member	@syncfusion/ej2-charts	SankeyExportEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	SankeyExportEventArgs	height	property	false	true	false	null
+member	@syncfusion/ej2-charts	SankeyExportEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	SankeyExportEventArgs	width	property	false	true	false	null
+plain	@syncfusion/ej2-charts	SankeyPrintEventArgs
+member	@syncfusion/ej2-charts	SankeyPrintEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	SankeyPrintEventArgs	htmlContent	property	false	false	false	element
+member	@syncfusion/ej2-charts	SankeyPrintEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-charts	SankeyLabelRenderEventArgs
+member	@syncfusion/ej2-charts	SankeyLabelRenderEventArgs	labelStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeyLabelRenderEventArgs.labelStyle
+chain	@syncfusion/ej2-charts	Sankey.SankeyLabelRenderEventArgs.labelStyle	charts.SankeyLabelSettings base.ChildProperty
+member	@syncfusion/ej2-charts	Sankey.SankeyLabelRenderEventArgs.labelStyle	color	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sankey.SankeyLabelRenderEventArgs.labelStyle	fontFamily	property	false	true	false	null
+member	@syncfusion/ej2-charts	Sankey.SankeyLabelRenderEventArgs.labelStyle	fontSize	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sankey.SankeyLabelRenderEventArgs.labelStyle	fontStyle	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sankey.SankeyLabelRenderEventArgs.labelStyle	fontWeight	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sankey.SankeyLabelRenderEventArgs.labelStyle	padding	property	false	false	false	number
+member	@syncfusion/ej2-charts	Sankey.SankeyLabelRenderEventArgs.labelStyle	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	SankeyLabelRenderEventArgs	link	property	false	true	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeyLabelRenderEventArgs.link
+chain	@syncfusion/ej2-charts	Sankey.SankeyLabelRenderEventArgs.link	charts.SankeyLink base.ChildProperty
+member	@syncfusion/ej2-charts	Sankey.SankeyLabelRenderEventArgs.link	sourceId	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sankey.SankeyLabelRenderEventArgs.link	targetId	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sankey.SankeyLabelRenderEventArgs.link	value	property	false	false	false	number
+member	@syncfusion/ej2-charts	SankeyLabelRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	SankeyLabelRenderEventArgs	node	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeyLabelRenderEventArgs.node
+chain	@syncfusion/ej2-charts	Sankey.SankeyLabelRenderEventArgs.node	charts.SankeyNode base.ChildProperty
+member	@syncfusion/ej2-charts	Sankey.SankeyLabelRenderEventArgs.node	color	property	false	true	false	null
+member	@syncfusion/ej2-charts	Sankey.SankeyLabelRenderEventArgs.node	id	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sankey.SankeyLabelRenderEventArgs.node	label	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeyLabelRenderEventArgs.node.label
+member	@syncfusion/ej2-charts	Sankey.SankeyLabelRenderEventArgs.node	offset	property	false	false	false	number
+member	@syncfusion/ej2-charts	SankeyLabelRenderEventArgs	text	property	false	false	false	string
+plain	@syncfusion/ej2-charts	SankeyLegendItemHoverEventArgs
+member	@syncfusion/ej2-charts	SankeyLegendItemHoverEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	SankeyLegendItemHoverEventArgs	node	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeyLegendItemHoverEventArgs.node
+chain	@syncfusion/ej2-charts	Sankey.SankeyLegendItemHoverEventArgs.node	charts.SankeyNode base.ChildProperty
+member	@syncfusion/ej2-charts	Sankey.SankeyLegendItemHoverEventArgs.node	color	property	false	true	false	null
+member	@syncfusion/ej2-charts	Sankey.SankeyLegendItemHoverEventArgs.node	id	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sankey.SankeyLegendItemHoverEventArgs.node	label	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeyLegendItemHoverEventArgs.node.label
+member	@syncfusion/ej2-charts	Sankey.SankeyLegendItemHoverEventArgs.node	offset	property	false	false	false	number
+plain	@syncfusion/ej2-charts	SankeyLegendRenderEventArgs
+member	@syncfusion/ej2-charts	SankeyLegendRenderEventArgs	fill	property	false	false	false	string
+member	@syncfusion/ej2-charts	SankeyLegendRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	SankeyLegendRenderEventArgs	text	property	false	false	false	string
+plain	@syncfusion/ej2-charts	SankeyLinkEventArgs
+member	@syncfusion/ej2-charts	SankeyLinkEventArgs	link	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeyLinkEventArgs.link
+chain	@syncfusion/ej2-charts	Sankey.SankeyLinkEventArgs.link	charts.SankeyLink base.ChildProperty
+member	@syncfusion/ej2-charts	Sankey.SankeyLinkEventArgs.link	sourceId	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sankey.SankeyLinkEventArgs.link	targetId	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sankey.SankeyLinkEventArgs.link	value	property	false	false	false	number
+member	@syncfusion/ej2-charts	SankeyLinkEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-charts	SankeyLinkRenderEventArgs
+member	@syncfusion/ej2-charts	SankeyLinkRenderEventArgs	fill	property	false	false	false	string
+member	@syncfusion/ej2-charts	SankeyLinkRenderEventArgs	link	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeyLinkRenderEventArgs.link
+chain	@syncfusion/ej2-charts	Sankey.SankeyLinkRenderEventArgs.link	charts.SankeyLink base.ChildProperty
+member	@syncfusion/ej2-charts	Sankey.SankeyLinkRenderEventArgs.link	sourceId	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sankey.SankeyLinkRenderEventArgs.link	targetId	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sankey.SankeyLinkRenderEventArgs.link	value	property	false	false	false	number
+member	@syncfusion/ej2-charts	SankeyLinkRenderEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-charts	SankeyLoadedEventArgs
+member	@syncfusion/ej2-charts	SankeyLoadedEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	SankeyLoadedEventArgs	chart	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart
+chain	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart	charts.Sankey base.Component base.Base
+member	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart	accessibility	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart.accessibility
+member	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart	animation	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart.animation
+member	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart	background	property	false	true	false	null
+member	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart	backgroundImage	property	false	true	false	null
+member	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart.border
+member	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart	enableExport	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart	height	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart	labelSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart.labelSettings
+member	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart.legendSettings
+member	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart	linkStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart.linkStyle
+member	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart	links	property	false	false	false	array
+member	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart	locale	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart	margin	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart.margin
+member	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart	nodeStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart.nodeStyle
+member	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart	nodes	property	false	false	false	array
+member	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart	orientation	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart	subTitle	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart	theme	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart	title	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart	titleStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart.titleStyle
+member	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart.tooltip
+member	@syncfusion/ej2-charts	Sankey.SankeyLoadedEventArgs.chart	width	property	false	false	false	string
+member	@syncfusion/ej2-charts	SankeyLoadedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	SankeyLoadedEventArgs	theme	property	false	false	false	string
+plain	@syncfusion/ej2-charts	SankeyNodeEventArgs
+member	@syncfusion/ej2-charts	SankeyNodeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	SankeyNodeEventArgs	node	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeyNodeEventArgs.node
+chain	@syncfusion/ej2-charts	Sankey.SankeyNodeEventArgs.node	charts.SankeyNode base.ChildProperty
+member	@syncfusion/ej2-charts	Sankey.SankeyNodeEventArgs.node	color	property	false	true	false	null
+member	@syncfusion/ej2-charts	Sankey.SankeyNodeEventArgs.node	id	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sankey.SankeyNodeEventArgs.node	label	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeyNodeEventArgs.node.label
+member	@syncfusion/ej2-charts	Sankey.SankeyNodeEventArgs.node	offset	property	false	false	false	number
+plain	@syncfusion/ej2-charts	SankeyNodeRenderEventArgs
+member	@syncfusion/ej2-charts	SankeyNodeRenderEventArgs	fill	property	false	false	false	string
+member	@syncfusion/ej2-charts	SankeyNodeRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	SankeyNodeRenderEventArgs	node	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeyNodeRenderEventArgs.node
+chain	@syncfusion/ej2-charts	Sankey.SankeyNodeRenderEventArgs.node	charts.SankeyNode base.ChildProperty
+member	@syncfusion/ej2-charts	Sankey.SankeyNodeRenderEventArgs.node	color	property	false	true	false	null
+member	@syncfusion/ej2-charts	Sankey.SankeyNodeRenderEventArgs.node	id	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sankey.SankeyNodeRenderEventArgs.node	label	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeyNodeRenderEventArgs.node.label
+member	@syncfusion/ej2-charts	Sankey.SankeyNodeRenderEventArgs.node	offset	property	false	false	false	number
+plain	@syncfusion/ej2-charts	SankeySizeChangedEventArgs
+member	@syncfusion/ej2-charts	SankeySizeChangedEventArgs	currentSize	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeySizeChangedEventArgs.currentSize
+chain	@syncfusion/ej2-charts	Sankey.SankeySizeChangedEventArgs.currentSize	svgbase.Size
+member	@syncfusion/ej2-charts	Sankey.SankeySizeChangedEventArgs.currentSize	height	property	false	false	false	number
+member	@syncfusion/ej2-charts	Sankey.SankeySizeChangedEventArgs.currentSize	width	property	false	false	false	number
+member	@syncfusion/ej2-charts	SankeySizeChangedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	SankeySizeChangedEventArgs	previousSize	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeySizeChangedEventArgs.previousSize
+chain	@syncfusion/ej2-charts	Sankey.SankeySizeChangedEventArgs.previousSize	svgbase.Size
+member	@syncfusion/ej2-charts	Sankey.SankeySizeChangedEventArgs.previousSize	height	property	false	false	false	number
+member	@syncfusion/ej2-charts	Sankey.SankeySizeChangedEventArgs.previousSize	width	property	false	false	false	number
+plain	@syncfusion/ej2-charts	SankeyTooltipRenderEventArgs
+member	@syncfusion/ej2-charts	SankeyTooltipRenderEventArgs	link	property	false	true	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeyTooltipRenderEventArgs.link
+chain	@syncfusion/ej2-charts	Sankey.SankeyTooltipRenderEventArgs.link	charts.SankeyLink base.ChildProperty
+member	@syncfusion/ej2-charts	Sankey.SankeyTooltipRenderEventArgs.link	sourceId	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sankey.SankeyTooltipRenderEventArgs.link	targetId	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sankey.SankeyTooltipRenderEventArgs.link	value	property	false	false	false	number
+member	@syncfusion/ej2-charts	SankeyTooltipRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	SankeyTooltipRenderEventArgs	node	property	false	true	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeyTooltipRenderEventArgs.node
+chain	@syncfusion/ej2-charts	Sankey.SankeyTooltipRenderEventArgs.node	charts.SankeyNode base.ChildProperty
+member	@syncfusion/ej2-charts	Sankey.SankeyTooltipRenderEventArgs.node	color	property	false	true	false	null
+member	@syncfusion/ej2-charts	Sankey.SankeyTooltipRenderEventArgs.node	id	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sankey.SankeyTooltipRenderEventArgs.node	label	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sankey.SankeyTooltipRenderEventArgs.node.label
+member	@syncfusion/ej2-charts	Sankey.SankeyTooltipRenderEventArgs.node	offset	property	false	false	false	number
+member	@syncfusion/ej2-charts	SankeyTooltipRenderEventArgs	text	property	false	false	false	string

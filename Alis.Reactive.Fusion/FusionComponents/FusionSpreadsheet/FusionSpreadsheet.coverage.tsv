@@ -1,0 +1,992 @@
+coverage	1
+FusionSpreadsheet	Unfreeze	door	3 overloads
+FusionSpreadsheet	actionBegin	door	Event<ActionBeginEventArgs>
+FusionSpreadsheet	actionComplete	door	Event<ActionCompleteEventArgs>
+FusionSpreadsheet	activeSheetIndex	door	Property<int>
+FusionSpreadsheetMenuItemModel	htmlAttributes	skip	holds weak
+FusionSpreadsheetMenuItemModel	items	skip	holds objects %40syncfusion%2Fej2-navigations:MenuItemModel@1
+FusionSpreadsheet	addContextMenuItems	door	3 overloads
+FusionSpreadsheet	addCustomFunction	door	3 overloads
+FusionSpreadsheetValidationModel	address	skip	@hidden
+FusionSpreadsheet	addDataValidation	door	2 overloads
+FusionSpreadsheet	addDefinedName	door	1 overload
+FusionSpreadsheet	addEventListener	skip	EJ2 base plumbing
+FusionSpreadsheet	addFileMenuItems	door	3 overloads
+FusionSpreadsheet	addHyperlink	door	4 overloads
+FusionSpreadsheet	addInvalidHighlight	door	2 overloads
+FusionSpreadsheetRibbonItemModel	content	skip	holds objects %40syncfusion%2Fej2-navigations:ItemModel@1
+FusionSpreadsheet	addRibbonTabs	door	2 overloads
+FusionSpreadsheet	addToolbarItems	skip	parameter items has no usable type
+FusionSpreadsheet	afterHyperlinkClick	door	Event<AfterHyperlinkArgs>
+FusionSpreadsheet	afterHyperlinkCreate	door	Event<AfterHyperlinkArgs>
+FusionSpreadsheet	allowAutoFill	door	Property<bool>
+FusionSpreadsheet	allowCellFormatting	door	Property<bool>
+FusionSpreadsheet	allowChart	door	Property<bool>
+FusionSpreadsheet	allowConditionalFormat	door	Property<bool>
+FusionSpreadsheet	allowDataValidation	door	Property<bool>
+FusionSpreadsheet	allowDelete	door	Property<bool>
+FusionSpreadsheet	allowEditing	door	Property<bool>
+FusionSpreadsheet	allowFiltering	door	Property<bool>
+FusionSpreadsheet	allowFindAndReplace	door	Property<bool>
+FusionSpreadsheet	allowFreezePane	door	Property<bool>
+FusionSpreadsheet	allowHyperlink	door	Property<bool>
+FusionSpreadsheet	allowImage	door	Property<bool>
+FusionSpreadsheet	allowInsert	door	Property<bool>
+FusionSpreadsheet	allowMerge	door	Property<bool>
+FusionSpreadsheet	allowNumberFormatting	door	Property<bool>
+FusionSpreadsheet	allowOpen	door	Property<bool>
+FusionSpreadsheet	allowPrint	door	Property<bool>
+FusionSpreadsheet	allowResizing	door	Property<bool>
+FusionSpreadsheet	allowSave	door	Property<bool>
+FusionSpreadsheet	allowScrolling	door	Property<bool>
+FusionSpreadsheet	allowServerDataBinding	skip	EJ2 base plumbing
+FusionSpreadsheet	allowSorting	door	Property<bool>
+FusionSpreadsheet	allowUndoRedo	door	Property<bool>
+FusionSpreadsheet	allowWrap	door	Property<bool>
+FusionSpreadsheet	appendTo	skip	EJ2 base plumbing
+FusionSpreadsheetPredicateModel	actualFilterValue	skip	@hidden
+FusionSpreadsheetPredicateModel	actualOperator	skip	@hidden
+FusionSpreadsheetPredicateModel	ejpredicate	skip	@hidden
+FusionSpreadsheetPredicateModel	isForeignKey	skip	@hidden
+FusionSpreadsheetPredicateModel	type	skip	@hidden
+FusionSpreadsheetPredicateModel	value	skip	a union of values IReadOnlyList<DateTime>, values IReadOnlyList<bool>, values IReadOnlyList<double>, values IReadOnlyList<string>, value DateTime, value bool, value double, value string
+FusionSpreadsheet	applyFilter	door	3 overloads
+FusionSpreadsheet	author	door	Property<string?>
+FusionSpreadsheet	autoFill	door	4 overloads
+FusionSpreadsheet	autoFillSettings	door	LiveObject<AutoFillSettingsModel>
+FusionSpreadsheet	autoFit	door	1 overload
+FusionSpreadsheet	autofillModule	skip	@hidden
+FusionSpreadsheet	beforeCellFormat	door	Event<BeforeCellFormatArgs>
+FusionSpreadsheet	beforeCellRender	door	Event<CellRenderEventArgs>
+FusionSpreadsheet	beforeCellSave	door	Event<CellEditEventArgs>
+FusionSpreadsheet	beforeCellUpdate	door	Event<BeforeCellUpdateArgs>
+FusionSpreadsheet	beforeConditionalFormat	door	Event<ConditionalFormatEventArgs>
+FusionSpreadsheet	beforeDataBound	door	Event<BeforeDataBoundEventArgs>
+FusionSpreadsheet	beforeHyperlinkClick	door	Event<BeforeHyperlinkArgs>
+FusionSpreadsheet	beforeHyperlinkCreate	door	Event<BeforeHyperlinkArgs>
+FusionSpreadsheet	beforeOpen	door	Event<BeforeOpenEventArgs>
+FusionSpreadsheet	beforeSave	door	Event<BeforeSaveEventArgs>
+FusionSpreadsheet	beforeSelect	door	Event<BeforeSelectEventArgs>
+FusionSpreadsheet	beforeSort	door	Event<BeforeSortEventArgs>
+FusionSpreadsheet	calculateHeight	skip	@hidden
+FusionSpreadsheet	calculateNow	door	4 overloads
+FusionSpreadsheet	calculationMode	door	Property<FusionSpreadsheetCalculationMode>
+FusionSpreadsheet	cellEdit	door	Event<CellEditEventArgs>
+FusionSpreadsheet	cellEdited	door	Event<CellEditEventArgs>
+FusionSpreadsheet	cellEditing	door	Event<CellEditEventArgs>
+FusionSpreadsheetCellStyleModel	fontFamily	skip	@hidden
+FusionSpreadsheet	cellFormat	door	2 overloads
+FusionSpreadsheet	cellSave	door	Event<CellSaveEventArgs>
+FusionSpreadsheet	cellStyle	door	LiveObject<CellStyleModel>
+FusionSpreadsheet	chartColl	skip	@hidden
+FusionSpreadsheet	clear	door	1 overload
+FusionSpreadsheet	clearConditionalFormat	door	2 overloads
+FusionSpreadsheet	clearFilter	door	3 overloads
+FusionSpreadsheet	closeEdit	door	1 overload
+FusionSpreadsheet	commonCellStyle	skip	@hidden
+FusionSpreadsheet	computeExpression	skip	a return that is a union
+FusionSpreadsheetConditionalFormatModel	action	skip	@hidden
+FusionSpreadsheet	conditionalFormat	door	1 overload
+FusionSpreadsheet	contextMenuBeforeClose	door	Event<BeforeOpenCloseMenuEventArgs>
+FusionSpreadsheet	contextMenuBeforeOpen	door	Event<BeforeOpenCloseMenuEventArgs>
+FusionSpreadsheet	contextMenuItemSelect	door	Event<MenuSelectEventArgs>
+FusionSpreadsheet	copy	door	2 overloads
+FusionSpreadsheet	createSheet	skip	@hidden
+FusionSpreadsheet	created	skip	EJ2 base plumbing
+FusionSpreadsheet	createdHandler	skip	@hidden
+FusionSpreadsheet	cssClass	door	Property<string>
+FusionSpreadsheet	currentContext	skip	EJ2 base plumbing
+FusionSpreadsheet	currentPrintSheetIndex	skip	@hidden
+FusionSpreadsheet	customFormulaCollection	skip	@hidden
+FusionSpreadsheet	cut	door	2 overloads
+FusionSpreadsheet	dataBind	door	1 overload
+FusionSpreadsheet	dataBound	door	Event<DataBoundEventArgs>
+FusionSpreadsheet	dataSourceChanged	door	Event<DataSourceChangedEventArgs>
+FusionSpreadsheet	dataValidationRange	skip	@hidden
+FusionSpreadsheet	definedNames	door	LiveObjects<DefineNameModel>
+FusionSpreadsheet	delete	door	6 overloads
+FusionSpreadsheet	deleteChart	door	2 overloads
+FusionSpreadsheet	deleteImage	door	2 overloads
+FusionSpreadsheet	deselectChart	door	1 overload
+FusionSpreadsheet	deselectImage	door	1 overload
+FusionSpreadsheet	destroy	door	1 overload
+FusionSpreadsheet	dialogBeforeOpen	door	Event<DialogBeforeOpenEventArgs>
+FusionSpreadsheet	duplicateSheet	door	2 overloads
+FusionSpreadsheet	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionSpreadsheet	element	door	LiveObject<HTMLElement>
+FusionSpreadsheet	enableClipboard	door	Property<bool>
+FusionSpreadsheet	enableContextMenu	door	Property<bool>
+FusionSpreadsheet	enableContextMenuItems	door	3 overloads
+FusionSpreadsheet	enableFileMenuItems	door	3 overloads
+FusionSpreadsheet	enableKeyboardNavigation	door	Property<bool>
+FusionSpreadsheet	enableKeyboardShortcut	door	Property<bool>
+FusionSpreadsheet	enableNotes	door	Property<bool>
+FusionSpreadsheet	enablePersistence	door	Property<bool>
+FusionSpreadsheet	enableRibbonTabs	door	2 overloads
+FusionSpreadsheet	enableRtl	door	Property<bool>
+FusionSpreadsheet	enableScaling	skip	@hidden
+FusionSpreadsheet	enableToolbarItems	door	5 overloads
+FusionSpreadsheet	endEdit	door	1 overload
+FusionSpreadsheet	fileMenuBeforeClose	door	Event<BeforeOpenCloseMenuEventArgs>
+FusionSpreadsheet	fileMenuBeforeOpen	door	Event<BeforeOpenCloseMenuEventArgs>
+FusionSpreadsheet	fileMenuItemSelect	door	Event<MenuSelectEventArgs>
+FusionSpreadsheet	filter	skip	@hidden
+FusionSpreadsheet	filterCollection	skip	@hidden
+FusionSpreadsheet	find	door	1 overload
+FusionSpreadsheet	findAll	door	5 overloads
+FusionSpreadsheet	findHandler	skip	@hidden
+FusionSpreadsheet	formulaRefCell	skip	@hidden
+FusionSpreadsheet	freezePanes	door	5 overloads
+FusionSpreadsheet	frozenColCount	skip	@hidden
+FusionSpreadsheet	frozenRowCount	skip	@hidden
+FusionSpreadsheet	getActiveSheet	skip	@hidden
+FusionSpreadsheet	getAddressInfo	skip	@hidden
+FusionSpreadsheet	getCell	skip	@hidden
+FusionSpreadsheet	getCellStyleValue	skip	@hidden
+FusionSpreadsheet	getColHeaderTable	skip	@hidden
+FusionSpreadsheet	getColumnHeaderContent	skip	@hidden
+FusionSpreadsheet	getContentTable	skip	@hidden
+FusionSpreadsheet	getData	door	1 overload
+FusionSpreadsheetChartModel	left	skip	@hidden
+FusionSpreadsheetChartModel	top	skip	@hidden
+FusionSpreadsheetCommentReplyModel	createdTime	skip	a union of value DateTime, value string
+FusionSpreadsheetThreadedCommentModel	createdTime	skip	a union of value DateTime, value string
+FusionSpreadsheetCellModel	formattedText	skip	@hidden
+FusionSpreadsheetCellModel	hyperlink	skip	a union of object %40syncfusion%2Fej2-spreadsheet:HyperlinkModel@1, value string
+FusionSpreadsheetCellModel	isNoteEditable	skip	@hidden
+FusionSpreadsheetCellModel	notes	skip	a union of object %40syncfusion%2Fej2-spreadsheet:NoteModel@1, value string
+FusionSpreadsheetCellModel	rowHeight	skip	@hidden
+FusionSpreadsheet	getDisplayText	door	1 overload
+FusionSpreadsheet	getIndexes	skip	@hidden
+FusionSpreadsheet	getMainContent	skip	@hidden
+FusionSpreadsheet	getModuleName	skip	@hidden
+FusionSpreadsheet	getPersistData	skip	@hidden
+FusionSpreadsheet	getRootElement	door	1 overload
+FusionSpreadsheet	getRow	skip	@hidden
+FusionSpreadsheet	getRowData	door	3 overloads
+FusionSpreadsheet	getRowHeaderContent	skip	@hidden
+FusionSpreadsheet	getRowHeaderTable	skip	@hidden
+FusionSpreadsheet	getScrollElement	skip	@hidden
+FusionSpreadsheet	getSelectAllContent	door	1 overload
+FusionSpreadsheet	getThreshold	skip	@hidden
+FusionSpreadsheet	getValueRowCol	skip	@hidden
+FusionSpreadsheet	getViewportIndex	skip	@hidden
+FusionSpreadsheet	goTo	door	1 overload
+FusionSpreadsheet	hashValue	skip	@hidden
+FusionSpreadsheet	height	door	WriteOnly<double>
+FusionSpreadsheet	height	door	WriteOnly<string>
+FusionSpreadsheet	hiddenCount	skip	@hidden
+FusionSpreadsheet	hideColumn	door	3 overloads
+FusionSpreadsheet	hideFileMenuItems	door	3 overloads
+FusionSpreadsheet	hideRibbonTabs	door	2 overloads
+FusionSpreadsheet	hideRow	door	3 overloads
+FusionSpreadsheet	hideSpinner	door	1 overload
+FusionSpreadsheet	hideToolbarItems	door	2 overloads
+FusionSpreadsheet	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionSpreadsheet	insertChart	door	2 overloads
+FusionSpreadsheet	insertColumn	door	9 overloads
+FusionSpreadsheet	insertHyperlink	skip	@hidden
+FusionSpreadsheet	insertImage	door	2 overloads
+FusionSpreadsheet	insertRow	door	9 overloads
+FusionSpreadsheetSheetModel	hashValue	skip	@hidden
+FusionSpreadsheetSheetModel	id	skip	@hidden
+FusionSpreadsheetSheetModel	isSheetCalculated	skip	@hidden
+FusionSpreadsheetSheetModel	maxHgts	skip	@hidden
+FusionSpreadsheetSheetModel	ranges	skip	holds objects %40syncfusion%2Fej2-spreadsheet:RangeModel@1
+FusionSpreadsheetSheetModel	saltValue	skip	@hidden
+FusionSpreadsheetSheetModel	spinCount	skip	@hidden
+FusionSpreadsheet	insertSheet	door	5 overloads
+FusionSpreadsheet	insideViewport	skip	@hidden
+FusionSpreadsheet	isAngular	skip	EJ2 base plumbing
+FusionSpreadsheet	isDestroyed	door	Property<bool>
+FusionSpreadsheet	isEdit	skip	@hidden
+FusionSpreadsheet	isMobileView	skip	@hidden
+FusionSpreadsheet	isOpen	skip	@hidden
+FusionSpreadsheet	isPrintingProcessing	skip	@hidden
+FusionSpreadsheet	isProtected	door	Property<bool>
+FusionSpreadsheet	isReact	skip	EJ2 base plumbing
+FusionSpreadsheet	isServerRendered	skip	EJ2 base plumbing
+FusionSpreadsheet	isValidCell	door	2 overloads
+FusionSpreadsheet	isVue	skip	EJ2 base plumbing
+FusionSpreadsheet	listSeparator	door	Property<string>
+FusionSpreadsheet	locale	door	Property<string>
+FusionSpreadsheet	lockCells	door	3 overloads
+FusionSpreadsheet	merge	door	3 overloads
+FusionSpreadsheet	moveSheet	door	2 overloads
+FusionSpreadsheet	numberFormat	door	2 overloads
+FusionSpreadsheet	onPropertyChanged	skip	@hidden
+FusionSpreadsheetOpenOptions	file	skip	a union of other File, other FileList, value string
+FusionSpreadsheet	open	door	1 overload
+FusionSpreadsheet	openComplete	skip	the probe's gestures did not raise it
+FusionSpreadsheet	openFailure	door	Event<OpenFailureArgs>
+FusionSpreadsheet	openFromJson	skip	parameter options has no usable type
+FusionSpreadsheet	openModule	skip	@hidden
+FusionSpreadsheet	openSettings	door	LiveObject<OpenSettingsModel>
+FusionSpreadsheet	openUrl	door	Property<string>
+FusionSpreadsheet	password	door	Property<string>
+FusionSpreadsheet	paste	door	3 overloads
+FusionSpreadsheet	portals	skip	EJ2 base plumbing
+FusionSpreadsheet	print	door	2 overloads
+FusionSpreadsheet	printModule	skip	@hidden
+FusionSpreadsheet	protectSheet	door	7 overloads
+FusionSpreadsheet	queryCellInfo	door	Event<CellInfoEventArgs>
+FusionSpreadsheet	rafIds	skip	@hidden
+FusionSpreadsheet	redo	door	1 overload
+FusionSpreadsheet	refresh	door	2 overloads
+FusionSpreadsheet	refreshNode	skip	@hidden
+FusionSpreadsheet	removeContextMenuItems	door	2 overloads
+FusionSpreadsheet	removeDataValidation	door	2 overloads
+FusionSpreadsheet	removeDefinedName	door	1 overload
+FusionSpreadsheet	removeEventListener	skip	EJ2 base plumbing
+FusionSpreadsheet	removeHyperlink	door	1 overload
+FusionSpreadsheet	removeInvalidHighlight	door	2 overloads
+FusionSpreadsheet	removeSheet	skip	@hidden
+FusionSpreadsheet	renderModule	skip	@hidden
+FusionSpreadsheet	replace	door	1 overload
+FusionSpreadsheet	replaceHandler	skip	@hidden
+FusionSpreadsheet	requiredModules	skip	@hidden
+FusionSpreadsheet	resize	door	1 overload
+FusionSpreadsheet	ribbonModule	skip	untyped (any or Object), not observed by the probe
+FusionSpreadsheet	root	skip	EJ2 base plumbing
+FusionSpreadsheet	saltValue	skip	@hidden
+FusionSpreadsheet	save	door	3 overloads
+FusionSpreadsheet	saveAsJson	door	2 overloads
+FusionSpreadsheet	saveComplete	door	Event<SaveCompleteEventArgs>
+FusionSpreadsheet	saveUrl	door	Property<string>
+FusionSpreadsheet	scrollModule	skip	@hidden
+FusionSpreadsheet	scrollSettings	door	LiveObject<ScrollSettingsModel>
+FusionSpreadsheet	select	door	Event<SelectEventArgs>
+FusionSpreadsheet	selectChart	door	2 overloads
+FusionSpreadsheet	selectImage	door	2 overloads
+FusionSpreadsheet	selectRange	door	1 overload
+FusionSpreadsheet	selectionModule	skip	@hidden
+FusionSpreadsheet	selectionSettings	door	LiveObject<SelectionSettingsModel>
+FusionSpreadsheet	serverDataBind	skip	EJ2 base plumbing
+FusionSpreadsheet	serviceLocator	skip	@hidden
+FusionSpreadsheet	setBorder	door	4 overloads
+FusionSpreadsheet	setColWidth	door	7 overloads
+FusionSpreadsheet	setColumnsWidth	door	3 overloads
+FusionSpreadsheet	setPanelSize	skip	@hidden
+FusionSpreadsheet	setRangeReadOnly	door	1 overload
+FusionSpreadsheet	setRowHeight	door	11 overloads
+FusionSpreadsheet	setRowsHeight	door	4 overloads
+FusionSpreadsheet	setSheetPropertyOnMute	skip	@hidden
+FusionSpreadsheet	setUsedRange	skip	@hidden
+FusionSpreadsheet	setValueRowCol	skip	@hidden
+FusionSpreadsheet	sheetModule	skip	@hidden
+FusionSpreadsheet	sheetNameCount	skip	@hidden
+FusionSpreadsheet	sheets	door	LiveObjects<SheetModel>
+FusionSpreadsheet	showAggregate	door	Property<bool>
+FusionSpreadsheet	showCommentsPane	door	Property<bool>
+FusionSpreadsheet	showFormulaBar	door	Property<bool>
+FusionSpreadsheet	showRibbon	door	Property<bool>
+FusionSpreadsheet	showSheetTabs	door	Property<bool>
+FusionSpreadsheet	showSpinner	door	1 overload
+FusionSpreadsheet	skipHidden	skip	@hidden
+FusionSpreadsheet	skipHiddenSheets	skip	@hidden
+FusionSpreadsheetSortOptions	sortDescriptors	skip	a union of object %40syncfusion%2Fej2-spreadsheet:SortDescriptor@1, objects %40syncfusion%2Fej2-spreadsheet:SortDescriptor@1
+FusionSpreadsheetSortEventArgs	previousSort	skip	a union of object %40syncfusion%2Fej2-spreadsheet:SortCollectionModel@1, objects %40syncfusion%2Fej2-spreadsheet:SortCollectionModel@1
+FusionSpreadsheet	sort	door	3 overloads
+FusionSpreadsheet	sortCollection	skip	@hidden
+FusionSpreadsheet	sortComplete	door	Event<SortEventArgs>
+FusionSpreadsheet	spinCount	skip	@hidden
+FusionSpreadsheet	spreadsheetCommentModule	skip	@hidden
+FusionSpreadsheet	spreadsheetNoteModule	skip	@hidden
+FusionSpreadsheet	startEdit	door	1 overload
+FusionSpreadsheet	unMerge	door	2 overloads
+FusionSpreadsheet	undo	door	1 overload
+FusionSpreadsheet	unfreezePanes	door	3 overloads
+FusionSpreadsheet	unprotectSheet	door	3 overloads
+FusionSpreadsheetPreviousCellDetails	autoFillText	skip	a union of value double, value string
+FusionSpreadsheetPreviousCellDetails	copyCellValue	skip	a union of value double, value string
+FusionSpreadsheetPreviousCellDetails	hyperlink	skip	a union of object %40syncfusion%2Fej2-spreadsheet:HyperlinkModel@1, value string
+FusionSpreadsheetPreviousCellDetails	notes	skip	a union of object %40syncfusion%2Fej2-spreadsheet:NoteModel@1, value string
+FusionSpreadsheetPreviousCellDetails	style	skip	holds weak
+FusionSpreadsheetExtendedThreadedCommentModel	createdTime	skip	a union of value DateTime, value string
+FusionSpreadsheet	updateAction	door	1 overload
+FusionSpreadsheet	updateActiveBorder	skip	@hidden
+FusionSpreadsheet	updateCell	door	3 overloads
+FusionSpreadsheet	updateCellDetails	skip	@hidden
+FusionSpreadsheet	updateCellInfo	skip	@hidden
+FusionSpreadsheet	updateRange	door	2 overloads
+FusionSpreadsheet	updateRangeOnInsertDelete	skip	@hidden
+FusionSpreadsheet	updateTopLeftCell	skip	@hidden
+FusionSpreadsheet	updateUndoRedoCollection	skip	parameter args has no usable type
+FusionSpreadsheet	viewport	skip	@hidden
+FusionSpreadsheet	width	door	WriteOnly<double>
+FusionSpreadsheet	width	door	WriteOnly<string>
+FusionSpreadsheet	workbookFormulaModule	skip	@hidden
+FusionSpreadsheet	workbookNumberFormatModule	skip	@hidden
+FusionSpreadsheet	wrap	door	2 overloads
+FusionSpreadsheet	attachUnloadEvent	skip	@private
+FusionSpreadsheet	createElement	skip	@private
+FusionSpreadsheet	detachUnloadEvent	skip	@private
+FusionSpreadsheet	getInjectedModules	skip	@private
+FusionSpreadsheet	getLocalData	skip	@private
+FusionSpreadsheet	handleUnload	skip	@private
+FusionSpreadsheet	isStringTemplate	skip	@private
+FusionSpreadsheet	notify	skip	@private
+FusionSpreadsheet	off	skip	@private
+FusionSpreadsheet	on	skip	@private
+FusionSpreadsheet	setProperties	skip	@private
+FusionSpreadsheet	trigger	skip	@private
+FusionSpreadsheet	triggerStateChange	skip	@private
+ActionBeginEventArgs	action	door	Property<string>
+ActionBeginEventArgs	args	door	LiveObject<ActionBeginEventArgsArgs>
+ActionBeginEventArgs	name	door	Property<string>
+ActionCompleteEventArgs	action	door	Property<string>
+ActionCompleteEventArgs	eventArgs	door	LiveObject<ActionCompleteEventArgsEventArgs>
+ActionCompleteEventArgs	name	door	Property<string>
+AfterHyperlinkArgs	address	door	Property<string>
+AfterHyperlinkArgs	displayText	door	ReadOnly<string?>
+AfterHyperlinkArgs	hyperlink	door	WriteOnly<string>
+AfterHyperlinkArgs	hyperlink	door	WriteOnly<FusionSpreadsheetHyperlinkModel>
+AfterHyperlinkArgs	name	door	Property<string>
+AutoFillSettingsModel	fillType	door	Property<FusionSpreadsheetAutoFillType>
+AutoFillSettingsModel	showFillOptions	door	Property<bool>
+BeforeCellFormatArgs	borderType	door	Property<FusionSpreadsheetBorderType>
+BeforeCellFormatArgs	cancel	door	Property<bool>
+BeforeCellFormatArgs	format	door	Property<string>
+BeforeCellFormatArgs	range	door	Property<string>
+BeforeCellFormatArgs	requestType	door	Property<FusionSpreadsheetFormatType>
+BeforeCellFormatArgs	sheetIndex	door	Property<int>
+BeforeCellFormatArgs	style	door	LiveObject<CellStyleModel>
+BeforeCellFormatArgs	name	door	Property<string>
+CellRenderEventArgs	address	door	Property<string>
+CellRenderEventArgs	cell	door	LiveObject<CellModel>
+CellRenderEventArgs	colIndex	door	Property<int>
+CellRenderEventArgs	element	door	LiveObject<HTMLElement>
+CellRenderEventArgs	needHeightCheck	door	Property<bool>
+CellRenderEventArgs	row	door	LiveObject<HTMLElement>
+CellRenderEventArgs	rowIndex	door	Property<int>
+CellRenderEventArgs	name	door	Property<string>
+CellEditEventArgs	address	door	Property<string>
+CellEditEventArgs	cancel	door	Property<bool>
+CellEditEventArgs	displayText	door	Property<string>
+CellEditEventArgs	element	door	LiveObject<HTMLElement>
+CellEditEventArgs	oldValue	door	Property<string>
+CellEditEventArgs	showFormattedText	door	Property<bool>
+CellEditEventArgs	value	door	Property<string>
+CellEditEventArgs	name	door	Property<string>
+CellEditEventArgs	previousFormulaValue	skip	the probe saw null
+BeforeCellUpdateArgs	cancel	door	Property<bool>
+BeforeCellUpdateArgs	cell	door	LiveObject<CellModel>
+BeforeCellUpdateArgs	colIndex	door	Property<int>
+BeforeCellUpdateArgs	rowIndex	door	Property<int>
+BeforeCellUpdateArgs	sheet	door	Property<string>
+BeforeCellUpdateArgs	name	door	Property<string>
+ConditionalFormatEventArgs	address	door	Property<string>
+ConditionalFormatEventArgs	apply	door	Property<bool>
+ConditionalFormatEventArgs	cell	door	LiveObject<CellModel>
+ConditionalFormatEventArgs	conditionalFormat	door	LiveObject<ConditionalFormatModel>
+ConditionalFormatEventArgs	element	door	LiveObject<HTMLElement>
+ConditionalFormatEventArgs	name	door	Property<string>
+BeforeDataBoundEventArgs	name	door	Property<string>
+BeforeHyperlinkArgs	address	door	Property<string>
+BeforeHyperlinkArgs	cancel	door	Property<bool>
+BeforeHyperlinkArgs	displayText	door	ReadOnly<string?>
+BeforeHyperlinkArgs	hyperlink	door	WriteOnly<string>
+BeforeHyperlinkArgs	hyperlink	door	WriteOnly<FusionSpreadsheetHyperlinkModel>
+BeforeHyperlinkArgs	target	door	Property<string>
+BeforeHyperlinkArgs	name	door	Property<string>
+BeforeOpenEventArgs	cancel	door	Property<bool>
+BeforeOpenEventArgs	file	door	LiveObject<BrowserFile>
+BeforeOpenEventArgs	parseOptions	door	LiveObject<WorkbookParseOptions>
+BeforeOpenEventArgs	password	door	Property<string>
+BeforeOpenEventArgs	requestData	door	LiveObject<BeforeOpenEventArgsRequestData>
+BeforeOpenEventArgs	requestType	door	Property<string>
+BeforeOpenEventArgs	name	door	Property<string>
+BeforeSaveEventArgs	autoDetectFormat	door	Property<bool>
+BeforeSaveEventArgs	cancel	door	Property<bool>
+BeforeSaveEventArgs	customParams	skip	untyped (any or Object), not observed by the probe
+BeforeSaveEventArgs	fileName	door	Property<string>
+BeforeSaveEventArgs	isFullPost	door	Property<bool>
+BeforeSaveEventArgs	jsonConfig	door	LiveObject<SerializationOptions>
+BeforeSaveEventArgs	needBlobData	door	Property<bool>
+BeforeSaveEventArgs	pdfLayoutSettings	door	LiveObject<PdfLayoutSettings>
+BeforeSaveEventArgs	saveType	door	Property<FusionSpreadsheetSaveType>
+BeforeSaveEventArgs	url	door	Property<string>
+BeforeSelectEventArgs	cancel	door	Property<bool>
+BeforeSelectEventArgs	name	door	Property<string>
+BeforeSelectEventArgs	range	door	Property<string>
+BeforeSortEventArgs	cancel	door	Property<bool>
+BeforeSortEventArgs	previousSort	door	WriteOnly<FusionSpreadsheetSortCollectionModel>
+BeforeSortEventArgs	previousSort	door	WriteOnly<IReadOnlyList<FusionSpreadsheetSortCollectionModel>>
+BeforeSortEventArgs	range	door	Property<string>
+BeforeSortEventArgs	sortOptions	door	LiveObject<SortOptions>
+BeforeSortEventArgs	name	door	Property<string>
+CellSaveEventArgs	address	door	Property<string>
+CellSaveEventArgs	displayText	door	Property<string>
+CellSaveEventArgs	element	door	LiveObject<HTMLElement>
+CellSaveEventArgs	format	skip	@hidden
+CellSaveEventArgs	formula	door	Property<string>
+CellSaveEventArgs	isSpill	door	Property<bool>
+CellSaveEventArgs	oldValue	door	Property<string>
+CellSaveEventArgs	originalEvent	skip	a union of object %40syncfusion%2Fej2-base:KeyboardEventArgs@1, other an object type EJ2 does not name, which the vendor contract cannot hold
+CellSaveEventArgs	previousFormulaValue	skip	the probe saw null
+CellSaveEventArgs	value	door	Property<string>
+CellSaveEventArgs	name	door	Property<string>
+CellStyleModel	backgroundColor	door	Property<string>
+CellStyleModel	border	door	Property<string>
+CellStyleModel	borderBottom	door	Property<string>
+CellStyleModel	borderLeft	door	Property<string>
+CellStyleModel	borderRight	door	Property<string>
+CellStyleModel	borderTop	door	Property<string>
+CellStyleModel	color	door	Property<string>
+CellStyleModel	fontFamily	skip	@hidden
+CellStyleModel	fontSize	door	Property<string>
+CellStyleModel	fontStyle	door	Property<FusionSpreadsheetFontStyle>
+CellStyleModel	fontWeight	door	Property<FusionSpreadsheetFontWeight>
+CellStyleModel	textAlign	door	Property<FusionSpreadsheetTextAlign>
+CellStyleModel	textDecoration	door	Property<FusionSpreadsheetTextDecoration>
+CellStyleModel	textIndent	door	Property<string>
+CellStyleModel	verticalAlign	door	Property<FusionSpreadsheetVerticalAlign>
+BeforeOpenCloseMenuEventArgs	cancel	door	Property<bool>
+BeforeOpenCloseMenuEventArgs	element	door	LiveObject<HTMLElement>
+BeforeOpenCloseMenuEventArgs	event	door	LiveObject<EventObject>
+BeforeOpenCloseMenuEventArgs	isFocused	door	Property<bool>
+BeforeOpenCloseMenuEventArgs	items	door	LiveObjects<MenuItemModel>
+BeforeOpenCloseMenuEventArgs	left	door	Property<double>
+BeforeOpenCloseMenuEventArgs	name	door	Property<string>
+BeforeOpenCloseMenuEventArgs	parentItem	door	LiveObject<MenuItemModel>
+BeforeOpenCloseMenuEventArgs	showSubMenuOn	door	Property<FusionSpreadsheetMenuOpenType>
+BeforeOpenCloseMenuEventArgs	top	door	Property<double>
+BeforeOpenCloseMenuEventArgs	target	door	Property<string>
+MenuSelectEventArgs	cancel	door	Property<bool>
+MenuSelectEventArgs	element	door	LiveObject<HTMLElement>
+MenuSelectEventArgs	event	door	LiveObject<EventObject>
+MenuSelectEventArgs	item	door	LiveObject<MenuItemModel>
+MenuSelectEventArgs	name	door	Property<string>
+DataBoundEventArgs	name	door	Property<string>
+DataSourceChangedEventArgs	action	door	Property<string>
+DataSourceChangedEventArgs	data	skip	the probe saw array
+DataSourceChangedEventArgs	rangeIndex	door	Property<int>
+DataSourceChangedEventArgs	sheetIndex	door	Property<int>
+DataSourceChangedEventArgs	name	door	Property<string>
+DefineNameModel	comment	door	Property<string>
+DefineNameModel	name	door	Property<string>
+DefineNameModel	refersTo	door	Property<string>
+DefineNameModel	scope	door	Property<string>
+DialogBeforeOpenEventArgs	cancel	door	Property<bool>
+DialogBeforeOpenEventArgs	cellAddress	door	Property<string>
+DialogBeforeOpenEventArgs	content	door	Property<string>
+DialogBeforeOpenEventArgs	dialogName	door	Property<string>
+DialogBeforeOpenEventArgs	element	door	LiveObject<ElementObject>
+DialogBeforeOpenEventArgs	target	door	WriteOnly<string>
+DialogBeforeOpenEventArgs	target	door	LiveObject<HTMLElement>
+DialogBeforeOpenEventArgs	name	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+OpenFailureArgs	message	door	Property<string>
+OpenFailureArgs	stack	door	Property<string>
+OpenFailureArgs	status	door	Property<string>
+OpenFailureArgs	statusText	door	Property<string>
+OpenFailureArgs	name	skip	no public declaration on its EJ2 class
+OpenSettingsModel	chunkSize	door	Property<double>
+OpenSettingsModel	retryAfterDelay	door	Property<double>
+OpenSettingsModel	retryCount	door	Property<int>
+CellInfoEventArgs	address	door	Property<string>
+CellInfoEventArgs	cell	door	LiveObject<CellModel>
+CellInfoEventArgs	colIndex	door	Property<int>
+CellInfoEventArgs	row	door	LiveObject<HTMLElement>
+CellInfoEventArgs	rowIndex	door	Property<int>
+CellInfoEventArgs	name	door	Property<string>
+SaveCompleteEventArgs	blobData	skip	holds other Blob
+SaveCompleteEventArgs	fileName	door	Property<string>
+SaveCompleteEventArgs	message	door	Property<string>
+SaveCompleteEventArgs	pdfLayoutSettings	door	LiveObject<PdfLayoutSettings>
+SaveCompleteEventArgs	saveType	door	Property<FusionSpreadsheetSaveType>
+SaveCompleteEventArgs	status	door	Property<string>
+SaveCompleteEventArgs	url	door	Property<string>
+ScrollSettingsModel	enableVirtualization	door	Property<bool>
+ScrollSettingsModel	isFinite	door	Property<bool>
+SelectEventArgs	name	door	Property<string>
+SelectEventArgs	range	door	Property<string>
+SelectionSettingsModel	mode	door	Property<FusionSpreadsheetSelectionMode>
+SheetModel	activeCell	door	Property<string>
+SheetModel	colCount	door	Property<int>
+SheetModel	columns	door	LiveObjects<ColumnModel>
+SheetModel	conditionalFormats	door	LiveObjects<ConditionalFormatModel>
+SheetModel	frozenColumns	door	Property<double>
+SheetModel	frozenRows	door	Property<double>
+SheetModel	hashValue	skip	@hidden
+SheetModel	id	skip	@hidden
+SheetModel	index	door	Property<int>
+SheetModel	isProtected	door	Property<bool>
+SheetModel	isSheetCalculated	skip	@hidden
+SheetModel	maxHgts	skip	@hidden
+SheetModel	name	door	Property<string>
+SheetModel	paneTopLeftCell	door	Property<string>
+SheetModel	password	door	Property<string>
+SheetModel	protectSettings	door	LiveObject<ProtectSettingsModel>
+SheetModel	ranges	door	LiveObjects<RangeModel>
+SheetModel	rowCount	door	Property<int>
+SheetModel	rows	door	LiveObjects<RowModel>
+SheetModel	saltValue	skip	@hidden
+SheetModel	selectedRange	door	Property<string>
+SheetModel	showGridLines	door	Property<bool>
+SheetModel	showHeaders	door	Property<bool>
+SheetModel	spinCount	skip	@hidden
+SheetModel	standardHeight	door	Property<double?>
+SheetModel	state	door	Property<FusionSpreadsheetSheetState>
+SheetModel	topLeftCell	door	Property<string>
+SheetModel	usedRange	door	LiveObject<UsedRangeModel>
+SortEventArgs	previousSort	door	WriteOnly<FusionSpreadsheetSortCollectionModel>
+SortEventArgs	previousSort	door	WriteOnly<IReadOnlyList<FusionSpreadsheetSortCollectionModel>>
+SortEventArgs	range	door	Property<string>
+SortEventArgs	sortOptions	door	LiveObject<SortOptions>
+SortEventArgs	name	door	Property<string>
+CollaborativeEditArgs	action	door	Property<string>
+CollaborativeEditArgs	cancel	door	Property<bool>
+CollaborativeEditArgs	eventArgs	door	LiveObject<UndoRedoEventArgs>
+CollaborativeEditArgs	isClearAction	door	Property<bool>
+RangeModel	address	door	Property<string>
+RangeModel	dataSource	door	Property<IReadOnlyList<TRow>?>
+RangeModel	fieldsOrder	door	Property<IReadOnlyList<string>?>
+RangeModel	query	door	LiveObject<Query>
+RangeModel	showFieldAsHeader	door	Property<bool>
+RangeModel	startCell	door	Property<string>
+RangeModel	template	door	WriteOnly<string>
+RangeModel	template as a function	skip	a template the probe never saw called
+ActionBeginEventArgsArgs	action	door	Property<string>
+ActionBeginEventArgsArgs	cancel	door	Property<bool>
+ActionBeginEventArgsArgs	copiedRange	door	Property<string>
+ActionBeginEventArgsArgs	eventArgs	door	LiveObject<ActionBeginEventArgsArgsEventArgs>
+ActionBeginEventArgsArgs	name	door	Property<string>
+ActionCompleteEventArgsEventArgs	address	door	Property<string>
+ActionCompleteEventArgsEventArgs	cancel	door	Property<bool>
+ActionCompleteEventArgsEventArgs	displayText	door	Property<string?>
+ActionCompleteEventArgsEventArgs	element	door	LiveObject<HTMLElement>
+ActionCompleteEventArgsEventArgs	hyperlink	door	LiveObject<ActionCompleteEventArgsEventArgsHyperlink>
+ActionCompleteEventArgsEventArgs	name	door	Property<string>
+ActionCompleteEventArgsEventArgs	oldValue	door	Property<string>
+ActionCompleteEventArgsEventArgs	originalEvent	door	LiveObject<KeyboardEvent>
+ActionCompleteEventArgsEventArgs	previousFormulaValue	skip	the probe saw null
+ActionCompleteEventArgsEventArgs	previousSort	skip	the probe saw array
+ActionCompleteEventArgsEventArgs	range	door	Property<string>
+ActionCompleteEventArgsEventArgs	requestType	door	Property<string>
+ActionCompleteEventArgsEventArgs	sortOptions	door	LiveObject<ActionCompleteEventArgsEventArgsSortOptions>
+ActionCompleteEventArgsEventArgs	style	door	LiveObject<ActionCompleteEventArgsEventArgsStyle>
+ActionCompleteEventArgsEventArgs	value	door	Property<string>
+CellModel	chart	door	LiveObjects<ChartModel>
+CellModel	colSpan	door	Property<double>
+CellModel	comment	door	LiveObject<ThreadedCommentModel>
+CellModel	format	door	Property<string>
+CellModel	formattedText	skip	@hidden
+CellModel	formula	door	Property<string>
+CellModel	hyperlink	door	WriteOnly<string>
+CellModel	hyperlink	door	WriteOnly<FusionSpreadsheetHyperlinkModel>
+CellModel	image	door	LiveObjects<ImageModel>
+CellModel	index	door	Property<int>
+CellModel	isLocked	door	Property<bool>
+CellModel	isNoteEditable	skip	@hidden
+CellModel	isReadOnly	door	Property<bool>
+CellModel	notes	door	Property<string>
+CellModel	notes	door	WriteOnly<FusionSpreadsheetNoteModel>
+CellModel	rowHeight	skip	@hidden
+CellModel	rowSpan	door	Property<double>
+CellModel	style	door	LiveObject<CellStyleModel>
+CellModel	validation	door	LiveObject<ValidationModel>
+CellModel	value	door	Property<string>
+CellModel	wrap	door	Property<bool>
+ConditionalFormatModel	action	skip	@hidden
+ConditionalFormatModel	cFColor	door	Property<FusionSpreadsheetCFColor>
+ConditionalFormatModel	format	door	LiveObject<FormatModel>
+ConditionalFormatModel	range	door	Property<string>
+ConditionalFormatModel	type	door	Property<FusionSpreadsheetType>
+ConditionalFormatModel	value	door	Property<string>
+WorkbookParseOptions	ignoreChart	door	Property<bool>
+WorkbookParseOptions	ignoreConditionalFormat	door	Property<bool>
+WorkbookParseOptions	ignoreFormat	door	Property<bool>
+WorkbookParseOptions	ignoreFormula	door	Property<bool>
+WorkbookParseOptions	ignoreImage	door	Property<bool>
+WorkbookParseOptions	ignoreMergedCell	door	Property<bool>
+WorkbookParseOptions	ignoreStyle	door	Property<bool>
+WorkbookParseOptions	ignoreValidation	door	Property<bool>
+BeforeOpenEventArgsRequestData	body	door	LiveObject<BeforeOpenEventArgsRequestDataBody>
+BeforeOpenEventArgsRequestData	method	door	Property<string>
+SerializationOptions	ignoreChart	door	Property<bool>
+SerializationOptions	ignoreConditionalFormat	door	Property<bool>
+SerializationOptions	ignoreFormat	door	Property<bool>
+SerializationOptions	ignoreFormula	door	Property<bool>
+SerializationOptions	ignoreFreezePane	door	Property<bool>
+SerializationOptions	ignoreImage	door	Property<bool>
+SerializationOptions	ignoreNote	door	Property<bool>
+SerializationOptions	ignoreStyle	door	Property<bool>
+SerializationOptions	ignoreValidation	door	Property<bool>
+SerializationOptions	ignoreWrap	door	Property<bool>
+SerializationOptions	onlyValues	door	Property<bool>
+PdfLayoutSettings	fitSheetOnOnePage	door	Property<bool>
+PdfLayoutSettings	orientation	door	Property<FusionSpreadsheetPdfPageOrientation>
+SortOptions	caseSensitive	door	Property<bool>
+SortOptions	containsHeader	door	Property<bool>
+SortOptions	sortDescriptors	door	LiveObject<SortDescriptor>
+SortOptions	sortDescriptors	skip	the probe saw object
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+MenuItemModel	htmlAttributes	skip	untyped (any or Object), not observed by the probe
+MenuItemModel	iconCss	door	Property<string?>
+MenuItemModel	id	door	Property<string>
+MenuItemModel	items	door	LiveObjects<MenuItemModel>
+MenuItemModel	separator	door	Property<bool>
+MenuItemModel	text	door	Property<string>
+MenuItemModel	url	door	Property<string>
+ElementObject	className	door	Property<string>
+ElementObject	clientHeight	door	ReadOnly<double>
+ElementObject	clientWidth	door	ReadOnly<double>
+ElementObject	getAttribute	door	1 overload
+ElementObject	hasAttribute	door	1 overload
+ElementObject	id	door	Property<string>
+ElementObject	nodeName	door	ReadOnly<string>
+ElementObject	nodeType	door	ReadOnly<double>
+ElementObject	scrollHeight	door	ReadOnly<double>
+ElementObject	scrollLeft	door	Property<double>
+ElementObject	scrollTop	door	Property<double>
+ElementObject	scrollWidth	door	ReadOnly<double>
+ElementObject	tagName	door	ReadOnly<string>
+ElementObject	textContent	door	Property<string>
+ColumnModel	customWidth	door	Property<bool>
+ColumnModel	format	door	LiveObject<FormatModel>
+ColumnModel	hidden	door	Property<bool>
+ColumnModel	index	door	Property<int>
+ColumnModel	isLocked	door	Property<bool>
+ColumnModel	isReadOnly	door	Property<bool>
+ColumnModel	validation	door	LiveObject<ValidationModel>
+ColumnModel	width	door	Property<double>
+ProtectSettingsModel	formatCells	door	Property<bool>
+ProtectSettingsModel	formatColumns	door	Property<bool>
+ProtectSettingsModel	formatRows	door	Property<bool>
+ProtectSettingsModel	insertLink	door	Property<bool>
+ProtectSettingsModel	selectCells	door	Property<bool>
+ProtectSettingsModel	selectUnLockedCells	door	Property<bool>
+RowModel	cells	door	LiveObjects<CellModel>
+RowModel	customHeight	door	Property<bool>
+RowModel	format	door	LiveObject<FormatModel>
+RowModel	height	door	Property<double>
+RowModel	hidden	door	Property<bool>
+RowModel	index	door	Property<int>
+RowModel	isReadOnly	door	Property<bool>
+UsedRangeModel	colIndex	door	Property<int>
+UsedRangeModel	rowIndex	door	Property<int>
+UndoRedoEventArgs	BeforeActionData	door	LiveObject<BeforeActionData>
+UndoRedoEventArgs	action	door	Property<string>
+UndoRedoEventArgs	activeSheetIndex	door	Property<int>
+UndoRedoEventArgs	address	door	Property<string>
+UndoRedoEventArgs	beforeActionData	door	LiveObject<BeforeActionData>
+UndoRedoEventArgs	cFColor	door	Property<FusionSpreadsheetCFColor>
+UndoRedoEventArgs	cancel	door	Property<bool>
+UndoRedoEventArgs	cellDetails	door	LiveObjects<PreviousCellDetails>
+UndoRedoEventArgs	cfActionArgs	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+UndoRedoEventArgs	cfClearActionArgs	skip	untyped (any or Object), not observed by the probe
+UndoRedoEventArgs	comment	door	LiveObject<ThreadedCommentModel>
+UndoRedoEventArgs	comments	door	LiveObjects<ExtendedThreadedCommentModel>
+UndoRedoEventArgs	conditionalFormats	door	LiveObjects<ConditionalFormatModel>
+UndoRedoEventArgs	copiedInfo	skip	untyped (any or Object), not observed by the probe
+UndoRedoEventArgs	copiedRange	door	Property<string>
+UndoRedoEventArgs	copiedShapeInfo	skip	untyped (any or Object), not observed by the probe
+UndoRedoEventArgs	currentColIdx	door	Property<double>
+UndoRedoEventArgs	currentHeight	door	Property<double>
+UndoRedoEventArgs	currentLeft	door	Property<double>
+UndoRedoEventArgs	currentRowIdx	door	Property<double>
+UndoRedoEventArgs	currentTop	door	Property<double>
+UndoRedoEventArgs	currentWidth	door	Property<double>
+UndoRedoEventArgs	dataRange	door	Property<string>
+UndoRedoEventArgs	definedNames	door	LiveObjects<DefineNameModel>
+UndoRedoEventArgs	deletedCellsModel	door	LiveObjects<RowModel>
+UndoRedoEventArgs	deletedModel	skip	a union of objects %40syncfusion%2Fej2-spreadsheet:CellModel@1, objects %40syncfusion%2Fej2-spreadsheet:ColumnModel@1, objects %40syncfusion%2Fej2-spreadsheet:RowModel@1, objects %40syncfusion%2Fej2-spreadsheet:SheetModel@1
+UndoRedoEventArgs	direction	door	Property<FusionSpreadsheetAutoFillDirection>
+UndoRedoEventArgs	displayText	door	Property<string>
+UndoRedoEventArgs	element	door	LiveObject<HTMLElement>
+UndoRedoEventArgs	endIndex	door	Property<int>
+UndoRedoEventArgs	fillRange	door	Property<string>
+UndoRedoEventArgs	fillType	door	Property<FusionSpreadsheetAutoFillType>
+UndoRedoEventArgs	forceUpdate	door	Property<bool>
+UndoRedoEventArgs	format	skip	@hidden
+UndoRedoEventArgs	formula	door	Property<string>
+UndoRedoEventArgs	freezePane	door	Property<bool>
+UndoRedoEventArgs	height	door	Property<string>
+UndoRedoEventArgs	hide	door	Property<bool>
+UndoRedoEventArgs	id	door	Property<string>
+UndoRedoEventArgs	imageData	door	Property<string>
+UndoRedoEventArgs	imageHeight	door	Property<double>
+UndoRedoEventArgs	imageLeft	door	Property<double>
+UndoRedoEventArgs	imageTop	door	Property<double>
+UndoRedoEventArgs	imageWidth	door	Property<double>
+UndoRedoEventArgs	index	door	Property<int>
+UndoRedoEventArgs	insertType	door	Property<string>
+UndoRedoEventArgs	isAction	door	Property<bool>
+UndoRedoEventArgs	isCol	door	Property<bool>
+UndoRedoEventArgs	isColSelected	door	Property<bool>
+UndoRedoEventArgs	isDelete	door	Property<bool>
+UndoRedoEventArgs	isInsert	door	Property<bool>
+UndoRedoEventArgs	isMethod	door	Property<bool>
+UndoRedoEventArgs	isSpill	door	Property<bool>
+UndoRedoEventArgs	isUndoRedo	door	Property<bool>
+UndoRedoEventArgs	merge	door	Property<bool>
+UndoRedoEventArgs	mergeCollection	door	LiveObjects<MergeArgs>
+UndoRedoEventArgs	model	skip	a union of objects %40syncfusion%2Fej2-spreadsheet:CellModel@1, objects %40syncfusion%2Fej2-spreadsheet:ColumnModel@1, objects %40syncfusion%2Fej2-spreadsheet:RowModel@1
+UndoRedoEventArgs	modelType	door	Property<FusionSpreadsheetModelType>
+UndoRedoEventArgs	name	door	Property<string>
+UndoRedoEventArgs	notes	door	Property<string>
+UndoRedoEventArgs	notes	door	WriteOnly<FusionSpreadsheetNoteModel>
+UndoRedoEventArgs	notesCol	door	LiveObjects<ExtendedNoteModel>
+UndoRedoEventArgs	oldHeight	door	Property<string>
+UndoRedoEventArgs	oldValue	door	Property<string>
+UndoRedoEventArgs	oldWidth	door	Property<string>
+UndoRedoEventArgs	originalEvent	skip	a union of object %40syncfusion%2Fej2-base:KeyboardEventArgs@1, other an object type EJ2 does not name, which the vendor contract cannot hold
+UndoRedoEventArgs	pasteSheetIndex	door	Property<int>
+UndoRedoEventArgs	pastedPictureElement	door	LiveObject<HTMLElement>
+UndoRedoEventArgs	pastedRange	door	Property<string>
+UndoRedoEventArgs	preservePos	door	Property<bool>
+UndoRedoEventArgs	prevColIdx	door	Property<double>
+UndoRedoEventArgs	prevHeight	door	Property<double>
+UndoRedoEventArgs	prevLeft	door	Property<double>
+UndoRedoEventArgs	prevRowIdx	door	Property<double>
+UndoRedoEventArgs	prevTop	door	Property<double>
+UndoRedoEventArgs	prevWidth	door	Property<double>
+UndoRedoEventArgs	previousFormulaValue	door	WriteOnly<double>
+UndoRedoEventArgs	previousFormulaValue	door	WriteOnly<string>
+UndoRedoEventArgs	previousSort	door	LiveObject<SortCollectionModel>
+UndoRedoEventArgs	range	door	Property<string>
+UndoRedoEventArgs	refreshSheet	door	Property<bool>
+UndoRedoEventArgs	repeatOnPaste	door	Property<bool>
+UndoRedoEventArgs	requestType	door	Property<string>
+UndoRedoEventArgs	selectedRange	door	Property<string>
+UndoRedoEventArgs	sheet	door	LiveObject<SheetModel>
+UndoRedoEventArgs	sheetCount	door	Property<int>
+UndoRedoEventArgs	sheetIdx	door	Property<double>
+UndoRedoEventArgs	sheetIndex	door	Property<int>
+UndoRedoEventArgs	sortOptions	door	LiveObject<SortOptions>
+UndoRedoEventArgs	sortedCellDetails	skip	untyped (any or Object), not observed by the probe
+UndoRedoEventArgs	startIndex	door	Property<int>
+UndoRedoEventArgs	style	door	LiveObject<CellStyleModel>
+UndoRedoEventArgs	type	door	Property<string>
+UndoRedoEventArgs	validation	door	LiveObject<CellValidationEventArgs>
+UndoRedoEventArgs	value	door	Property<string>
+UndoRedoEventArgs	width	door	Property<string>
+UndoRedoEventArgs	wrap	door	Property<bool>
+Query	addParams	door	1 overload
+Query	aggregate	door	1 overload
+Query	clone	door	1 overload
+Query	dataManager	skip	@hidden
+Query	distinct	skip	@hidden
+Query	distincts	skip	@hidden
+Query	execute	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+Query	executeLocal	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+Query	expand	door	1 overload
+Query	expands	skip	@hidden
+Query	fKey	skip	@hidden
+Query	foreignKey	door	1 overload
+Query	from	door	1 overload
+Query	fromTable	skip	@hidden
+Query	group	door	1 overload
+Query	groupedColumns	skip	@hidden
+Query	hierarchy	skip	parameter selectorFn has no usable type
+Query	isChild	skip	@hidden
+Query	isCountRequired	skip	@hidden
+Query	key	skip	@hidden
+Query	lazyLoad	skip	@hidden
+Query	lookups	skip	@hidden
+Query	moduleName	skip	@hidden
+Query	page	door	1 overload
+Query	params	skip	@hidden
+Query	queries	skip	@hidden
+Query	range	door	1 overload
+Query	requiresCount	door	1 overload
+Query	search	door	15 overloads
+Query	select	door	1 overload
+Query	setKey	door	1 overload
+Query	skip	door	1 overload
+Query	sortBy	door	3 overloads
+Query	sortByDesc	door	1 overload
+Query	sortByForeignKey	door	5 overloads
+Query	sortedColumns	skip	@hidden
+Query	subQuery	skip	@hidden
+Query	subQuerySelector	skip	@hidden
+Query	take	door	1 overload
+Query	using	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+Query	where	door	36 overloads
+KeyboardEvent	altKey	door	ReadOnly<bool>
+KeyboardEvent	code	door	ReadOnly<string>
+KeyboardEvent	ctrlKey	door	ReadOnly<bool>
+KeyboardEvent	isTrusted	door	ReadOnly<bool>
+KeyboardEvent	key	door	ReadOnly<string>
+KeyboardEvent	metaKey	door	ReadOnly<bool>
+KeyboardEvent	preventDefault	door	1 overload
+KeyboardEvent	shiftKey	door	ReadOnly<bool>
+KeyboardEvent	stopPropagation	door	1 overload
+KeyboardEvent	type	door	ReadOnly<string>
+ChartModel	dataLabelSettings	door	LiveObject<DataLabelSettingsModel>
+ChartModel	height	door	Property<double>
+ChartModel	id	door	Property<string>
+ChartModel	isSeriesInRows	door	Property<bool>
+ChartModel	left	skip	@hidden
+ChartModel	legendSettings	door	LiveObject<LegendSettingsModel>
+ChartModel	markerSettings	door	LiveObject<MarkerSettingsModel>
+ChartModel	primaryXAxis	door	LiveObject<AxisModel>
+ChartModel	primaryYAxis	door	LiveObject<AxisModel>
+ChartModel	range	door	Property<string>
+ChartModel	theme	door	Property<FusionSpreadsheetChartTheme>
+ChartModel	title	door	Property<string>
+ChartModel	top	skip	@hidden
+ChartModel	type	door	Property<FusionSpreadsheetChartType>
+ChartModel	width	door	Property<double>
+ThreadedCommentModel	author	door	Property<string>
+ThreadedCommentModel	createdTime	door	WriteOnly<DateTime>
+ThreadedCommentModel	createdTime	door	WriteOnly<string>
+ThreadedCommentModel	isResolved	door	Property<bool>
+ThreadedCommentModel	replies	door	LiveObjects<CommentReplyModel>
+ThreadedCommentModel	text	door	Property<string>
+ImageModel	height	door	Property<double>
+ImageModel	id	door	Property<string>
+ImageModel	left	door	Property<double>
+ImageModel	src	door	Property<string>
+ImageModel	top	door	Property<double>
+ImageModel	width	door	Property<double>
+ValidationModel	address	skip	@hidden
+ValidationModel	ignoreBlank	door	Property<bool>
+ValidationModel	inCellDropDown	door	Property<bool>
+ValidationModel	isHighlighted	door	Property<bool>
+ValidationModel	operator	door	Property<FusionSpreadsheetValidationOperator>
+ValidationModel	type	door	Property<FusionSpreadsheetValidationType>
+ValidationModel	value1	door	Property<string>
+ValidationModel	value2	door	Property<string>
+FormatModel	format	door	Property<string>
+FormatModel	isLocked	door	Property<bool>
+FormatModel	style	door	LiveObject<CellStyleModel>
+SortDescriptor	field	door	Property<string>
+SortDescriptor	order	door	Property<FusionSpreadsheetSortOrder>
+SortDescriptor	sortComparer	skip	a Function EJ2 gives no signature
+BeforeActionData	cellDetails	door	LiveObjects<PreviousCellDetails>
+BeforeActionData	cutCellDetails	door	LiveObjects<PreviousCellDetails>
+PreviousCellDetails	autoFillText	door	WriteOnly<double>
+PreviousCellDetails	autoFillText	door	WriteOnly<string>
+PreviousCellDetails	chart	door	LiveObjects<ChartModel>
+PreviousCellDetails	colIndex	door	Property<int>
+PreviousCellDetails	colSpan	door	Property<double>
+PreviousCellDetails	comment	door	LiveObject<ThreadedCommentModel>
+PreviousCellDetails	copyCellValue	door	WriteOnly<double>
+PreviousCellDetails	copyCellValue	door	WriteOnly<string>
+PreviousCellDetails	format	door	Property<string>
+PreviousCellDetails	formattedText	door	Property<string>
+PreviousCellDetails	formula	door	Property<string>
+PreviousCellDetails	hyperlink	door	Property<string>
+PreviousCellDetails	hyperlink	door	WriteOnly<FusionSpreadsheetHyperlinkModel>
+PreviousCellDetails	image	door	LiveObjects<ImageModel>
+PreviousCellDetails	isLocked	door	Property<bool>
+PreviousCellDetails	isReadOnly	door	Property<bool>
+PreviousCellDetails	notes	door	Property<string>
+PreviousCellDetails	notes	door	WriteOnly<FusionSpreadsheetNoteModel>
+PreviousCellDetails	rowHeight	door	Property<double>
+PreviousCellDetails	rowIndex	door	Property<int>
+PreviousCellDetails	rowSpan	door	Property<double>
+PreviousCellDetails	style	skip	untyped (any or Object), not observed by the probe
+PreviousCellDetails	validation	door	LiveObject<CellValidationEventArgs>
+PreviousCellDetails	value	door	Property<string>
+PreviousCellDetails	wrap	door	Property<bool>
+ExtendedThreadedCommentModel	address	door	Property<IReadOnlyList<double>>
+ExtendedThreadedCommentModel	author	door	Property<string>
+ExtendedThreadedCommentModel	createdTime	door	WriteOnly<DateTime>
+ExtendedThreadedCommentModel	createdTime	door	WriteOnly<string>
+ExtendedThreadedCommentModel	id	door	Property<string>
+ExtendedThreadedCommentModel	isResolved	door	Property<bool>
+ExtendedThreadedCommentModel	replies	door	LiveObjects<CommentReplyModel>
+ExtendedThreadedCommentModel	text	door	Property<string>
+MergeArgs	activeCell	door	Property<IReadOnlyList<double>>
+MergeArgs	deleteCount	door	Property<int>
+MergeArgs	insertCount	door	Property<int>
+MergeArgs	insertModel	door	Property<FusionSpreadsheetModelType>
+MergeArgs	isAction	door	Property<bool>
+MergeArgs	isActiveCell	door	Property<bool>
+MergeArgs	merge	door	Property<bool>
+MergeArgs	mergeCollection	skip	holds other number[]
+MergeArgs	model	door	LiveObjects<RowModel>
+MergeArgs	preventRefresh	door	Property<bool>
+MergeArgs	range	door	Property<string>
+MergeArgs	range	door	Property<IReadOnlyList<double>>
+MergeArgs	refreshRibbon	door	Property<bool>
+MergeArgs	selectedRange	door	Property<IReadOnlyList<double>>
+MergeArgs	sheetIndex	door	Property<int>
+MergeArgs	skipChecking	door	Property<bool>
+MergeArgs	type	door	Property<FusionSpreadsheetMergeType>
+ExtendedNoteModel	address	door	Property<IReadOnlyList<double>>
+ExtendedNoteModel	colIdx	door	Property<double>
+ExtendedNoteModel	id	door	Property<string>
+ExtendedNoteModel	isVisible	door	Property<bool>
+ExtendedNoteModel	rowIdx	door	Property<double>
+ExtendedNoteModel	text	door	Property<string>
+SortCollectionModel	columnIndex	door	Property<int>
+SortCollectionModel	order	door	Property<string>
+SortCollectionModel	sheetIndex	door	Property<int>
+SortCollectionModel	sortRange	door	Property<string>
+CellValidationEventArgs	cancel	door	Property<bool>
+CellValidationEventArgs	ignoreBlank	door	Property<bool>
+CellValidationEventArgs	inCellDropDown	door	Property<bool>
+CellValidationEventArgs	operator	door	Property<FusionSpreadsheetValidationOperator>
+CellValidationEventArgs	range	door	Property<string>
+CellValidationEventArgs	type	door	Property<FusionSpreadsheetValidationType>
+CellValidationEventArgs	value1	door	Property<string>
+CellValidationEventArgs	value2	door	Property<string>
+Predicate	[index]	skip	not a C# identifier
+Predicate	and	door	28 overloads
+Predicate	andnot	door	28 overloads
+Predicate	comparer	skip	@hidden
+Predicate	condition	skip	@hidden
+Predicate	field	skip	@hidden
+Predicate	ignoreAccent	skip	@hidden
+Predicate	ignoreCase	skip	@hidden
+Predicate	isComplex	skip	@hidden
+Predicate	matchCase	skip	@hidden
+Predicate	operator	skip	@hidden
+Predicate	or	door	28 overloads
+Predicate	ornot	door	28 overloads
+Predicate	predicates	skip	@hidden
+Predicate	toJson	door	1 overload
+Predicate	validate	door	1 overload
+Predicate	value	skip	@hidden
+DataLabelSettingsModel	position	door	Property<FusionSpreadsheetLabelPosition>
+DataLabelSettingsModel	visible	door	Property<bool>
+LegendSettingsModel	position	door	Property<FusionSpreadsheetLegendPosition>
+LegendSettingsModel	visible	door	Property<bool>
+MarkerSettingsModel	border	door	LiveObject<BorderModel>
+MarkerSettingsModel	fill	door	Property<string?>
+MarkerSettingsModel	isFilled	door	Property<bool>
+MarkerSettingsModel	shape	door	Property<FusionSpreadsheetChartShape>
+MarkerSettingsModel	size	door	Property<double>
+MarkerSettingsModel	visible	door	Property<bool>
+AxisModel	majorGridLines	door	LiveObject<MajorGridLinesModel>
+AxisModel	minorGridLines	door	LiveObject<MinorGridLinesModel>
+AxisModel	title	door	Property<string>
+AxisModel	visible	door	Property<bool>
+CommentReplyModel	author	door	Property<string>
+CommentReplyModel	createdTime	door	WriteOnly<DateTime>
+CommentReplyModel	createdTime	door	WriteOnly<string>
+CommentReplyModel	text	door	Property<string>
+BorderModel	color	door	Property<string>
+BorderModel	width	door	Property<double>
+MajorGridLinesModel	width	door	Property<double>
+MinorGridLinesModel	width	door	Property<double>
+UndoRedoEventArgs	BeforeActionData	skip	differs from a member EJ2 names in camelCase only by its capital, and a door reaches the camelCase of its C# name

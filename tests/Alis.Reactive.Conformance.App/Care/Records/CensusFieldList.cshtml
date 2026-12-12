@@ -1,0 +1,23 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.PivotView
+@model CensusFieldList
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Census fields";
+    var plan = Html.ReactivePlan<CensusFieldList>();
+}
+<h1>Census fields</h1>
+@(Html.FusionPivotFieldList(plan, "census-fields", build => build
+        .RenderMode(Mode.Fixed)
+        .DataSourceSettings(new PivotFieldListDataSourceSettings
+        {
+            DataSource = Model.Rows,
+            Rows = new List<PivotFieldListRow> { new() { Name = "Ward", Caption = "Ward" } },
+            Values = new List<ValueFieldListDataSource> { new() { Name = "Residents", Caption = "Residents" } },
+        }))
+    .Reactive(fields => fields.FieldDrop, (dropped, pipeline) => pipeline.Element("placed-in").Text.Set(dropped.DropAxis)))
+<p>Placed in: <output id="placed-in" aria-label="Placed in">Nowhere</output></p>
+@Html.RenderPlan(plan)

@@ -1,0 +1,21 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.InteractiveChat
+@model NoteRewording
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Note rewording";
+    var plan = Html.ReactivePlan<NoteRewording>();
+}
+<h1>Note rewording</h1>
+<p id="care-note">@Model.Note</p>
+@(Html.FusionInlineAIAssist(plan, "note-assist", build => build.RelateTo("#care-note").Placeholder("Ask to reword the note"))
+    .Reactive(assist => assist.PromptRequest, (asked, pipeline) => pipeline.Element("last-prompt").Text.Set(asked.Prompt)))
+<button type="button" @Html.Raises(plan, NoteRewordings.Reword)>Reword the note</button>
+<p>Last prompt: <output id="last-prompt" aria-label="Last prompt">Nothing asked</output></p>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(NoteRewordings.Reword, pipeline => pipeline.Component<FusionInlineAIAssist>("note-assist").ShowPopup()));
+}
+@Html.RenderPlan(plan)

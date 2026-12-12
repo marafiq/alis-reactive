@@ -1,0 +1,20 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.BarcodeGenerator
+@model RoomQrCode
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Room QR code";
+    var plan = Html.ReactivePlan<RoomQrCode>();
+}
+<h1>Room QR code</h1>
+@(Html.FusionQRCodeGenerator(plan, "room-qr-code", build => build.Value(Model.Code).Width("160px").Height("160px")))
+<button type="button" @Html.Raises(plan, RoomQrCodeReads.Read)>Read code</button>
+<p>Code: <output id="room-qr">-</output></p>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(RoomQrCodeReads.Read, pipeline => pipeline
+        .Element("room-qr").Text.Set(pipeline.Component<FusionQRCodeGenerator>("room-qr-code").Value)));
+}
+@Html.RenderPlan(plan)

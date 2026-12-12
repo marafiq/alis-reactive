@@ -1,0 +1,337 @@
+coverage	1
+FusionBulletChart	addEventListener	skip	EJ2 base plumbing
+FusionBulletChart	allowServerDataBinding	skip	EJ2 base plumbing
+FusionBulletChart	animation	door	LiveObject<AnimationModel>
+FusionBulletChart	appendTo	skip	EJ2 base plumbing
+FusionBulletChart	beforePrint	door	Event<IPrintEventArgs>
+FusionBulletChart	border	door	LiveObject<BorderModel>
+FusionBulletChart	bulletChartLegendModule	door	LiveObject<BulletChartLegend>
+FusionBulletChart	bulletChartMouseClick	door	Event<IBulletMouseEventArgs>
+FusionBulletChart	bulletTooltipModule	door	LiveObject<BulletTooltip>
+FusionBulletChart	categoryField	door	Property<string?>
+FusionBulletChart	categoryLabelStyle	door	LiveObject<BulletLabelStyleModel>
+FusionBulletChart	createSvg	skip	parameter chart has no usable type
+FusionBulletChart	currentContext	skip	EJ2 base plumbing
+FusionBulletChart	dataBind	door	1 overload
+FusionBulletChart	dataLabel	door	LiveObject<BulletDataLabelModel>
+FusionBulletChart	dataSource	door	Property<IReadOnlyList<TRow>?>
+FusionBulletChart	destroy	door	1 overload
+FusionBulletChart	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionBulletChart	element	door	LiveObject<HTMLElement>
+FusionBulletChart	enableGroupSeparator	door	Property<bool>
+FusionBulletChart	enablePersistence	door	Property<bool>
+FusionBulletChart	enableRtl	door	Property<bool>
+FusionBulletChart	export	door	2 overloads
+FusionBulletChart	getModuleName	door	1 overload
+FusionBulletChart	getRootElement	door	1 overload
+FusionBulletChart	height	door	Property<string?>
+FusionBulletChart	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionBulletChart	interval	door	Property<double?>
+FusionBulletChart	isAngular	skip	EJ2 base plumbing
+FusionBulletChart	isDestroyed	door	Property<bool>
+FusionBulletChart	isReact	skip	EJ2 base plumbing
+FusionBulletChart	isServerRendered	skip	EJ2 base plumbing
+FusionBulletChart	isVue	skip	EJ2 base plumbing
+FusionBulletChart	labelFormat	door	Property<string>
+FusionBulletChart	labelPosition	door	Property<FusionBulletChartLabelsPlacement>
+FusionBulletChart	labelStyle	door	LiveObject<BulletLabelStyleModel>
+FusionBulletChart	legendRender	door	Event<IBulletLegendRenderEventArgs>
+FusionBulletChart	legendSettings	door	LiveObject<BulletChartLegendSettingsModel>
+FusionBulletChart	load	door	Event<IBulletLoadedEventArgs>
+FusionBulletChart	loaded	door	Event<IBulletLoadedEventArgs>
+FusionBulletChart	locale	door	Property<string?>
+FusionBulletChart	majorTickLines	door	LiveObject<MajorTickLinesSettingsModel>
+FusionBulletChart	margin	door	LiveObject<MarginModel>
+FusionBulletChart	maxTitleSize	door	LiveObject<Size>
+FusionBulletChart	maximum	door	Property<double?>
+FusionBulletChart	minimum	door	Property<double?>
+FusionBulletChart	minorTickLines	door	LiveObject<MinorTickLinesSettingsModel>
+FusionBulletChart	minorTicksPerInterval	door	Property<double>
+FusionBulletChart	opposedPosition	door	Property<bool>
+FusionBulletChart	orientation	door	Property<FusionBulletChartOrientationType>
+FusionBulletChart	portals	skip	EJ2 base plumbing
+FusionBulletChart	print	door	4 overloads
+FusionBulletChart	query	door	LiveObject<QueryObject>
+FusionBulletChart	ranges	door	LiveObjects<RangeModel>
+FusionBulletChart	refresh	door	1 overload
+FusionBulletChart	removeEventListener	skip	EJ2 base plumbing
+FusionBulletChart	removeSvg	door	1 overload
+FusionBulletChart	root	skip	EJ2 base plumbing
+FusionBulletChart	serverDataBind	skip	EJ2 base plumbing
+FusionBulletChart	subtitle	door	Property<string>
+FusionBulletChart	subtitleStyle	door	LiveObject<BulletLabelStyleModel>
+FusionBulletChart	tabIndex	door	Property<int>
+FusionBulletChart	targetColor	door	Property<string>
+FusionBulletChart	targetField	door	Property<string>
+FusionBulletChart	targetTypes	door	Property<IReadOnlyList<FusionBulletChartTargetTypes>>
+FusionBulletChart	targetWidth	door	Property<double>
+FusionBulletChart	theme	door	Property<FusionBulletChartChartTheme>
+FusionBulletChart	tickPosition	door	Property<FusionBulletChartLabelsPlacement>
+FusionBulletChart	title	door	Property<string>
+FusionBulletChart	titlePosition	door	Property<FusionBulletChartTextPosition>
+FusionBulletChart	titleStyle	door	LiveObject<BulletLabelStyleModel>
+FusionBulletChart	tooltip	door	LiveObject<BulletTooltipSettingsModel>
+FusionBulletChart	tooltipRender	door	Event<IBulletchartTooltipEventArgs>
+FusionBulletChart	type	door	Property<FusionBulletChartFeatureType>
+FusionBulletChart	valueBorder	door	LiveObject<BorderModel>
+FusionBulletChart	valueField	door	Property<string>
+FusionBulletChart	valueFill	door	Property<string?>
+FusionBulletChart	valueHeight	door	Property<double>
+FusionBulletChart	visibleRanges	skip	@hidden
+FusionBulletChart	width	door	Property<string?>
+FusionBulletChart	animateSeries	skip	@private
+FusionBulletChart	attachUnloadEvent	skip	@private
+FusionBulletChart	availableSize	skip	@private
+FusionBulletChart	bottomSize	skip	@private
+FusionBulletChart	bulletAxis	skip	@private
+FusionBulletChart	bulletChartOnMouseClick	skip	@private
+FusionBulletChart	bulletChartRect	skip	@private
+FusionBulletChart	bulletMouseLeave	skip	@private
+FusionBulletChart	chartKeyDown	skip	@private
+FusionBulletChart	chartKeyUp	skip	@private
+FusionBulletChart	containerHeight	skip	@private
+FusionBulletChart	containerWidth	skip	@private
+FusionBulletChart	createElement	skip	@private
+FusionBulletChart	dataModule	skip	@private
+FusionBulletChart	delayRedraw	skip	@private
+FusionBulletChart	detachUnloadEvent	skip	@private
+FusionBulletChart	format	skip	@private
+FusionBulletChart	getActualIndex	skip	@private
+FusionBulletChart	getBulletBounds	skip	@private
+FusionBulletChart	getInjectedModules	skip	@private
+FusionBulletChart	getLocalData	skip	@private
+FusionBulletChart	getMaxLabelWidth	skip	@private
+FusionBulletChart	handleUnload	skip	@private
+FusionBulletChart	initialClipRect	skip	@private
+FusionBulletChart	intervalDivs	skip	@private
+FusionBulletChart	intl	skip	@private
+FusionBulletChart	isStringTemplate	skip	@private
+FusionBulletChart	isTouch	skip	@private
+FusionBulletChart	leftSize	skip	@private
+FusionBulletChart	maxLabelSize	skip	@private
+FusionBulletChart	mouseX	skip	@private
+FusionBulletChart	mouseY	skip	@private
+FusionBulletChart	notify	skip	@private
+FusionBulletChart	off	skip	@private
+FusionBulletChart	on	skip	@private
+FusionBulletChart	onPropertyChanged	skip	@private
+FusionBulletChart	rangeCollection	skip	@private
+FusionBulletChart	redraw	skip	@private
+FusionBulletChart	renderer	skip	@private
+FusionBulletChart	requiredModules	skip	@private
+FusionBulletChart	resizeBound	skip	@private
+FusionBulletChart	rightSize	skip	@private
+FusionBulletChart	scale	skip	@private
+FusionBulletChart	setProperties	skip	@private
+FusionBulletChart	setTabIndex	skip	@private
+FusionBulletChart	svgObject	skip	@private
+FusionBulletChart	themeStyle	skip	@private
+FusionBulletChart	topSize	skip	@private
+FusionBulletChart	trigger	skip	@private
+FusionBulletChart	triggerStateChange	skip	@private
+AnimationModel	delay	door	Property<double>
+AnimationModel	duration	door	Property<double>
+AnimationModel	enable	door	Property<bool>
+IPrintEventArgs	cancel	door	Property<bool>
+IPrintEventArgs	htmlContent	door	LiveObject<ElementObject>
+IPrintEventArgs	name	door	Property<string>
+BorderModel	color	door	Property<string>
+BorderModel	dashArray	door	Property<string>
+BorderModel	width	door	Property<double>
+BulletChartLegend	chartRowCount	door	Property<int>
+BulletChartLegend	click	door	1 overload
+BulletChartLegend	maxWidth	door	Property<double>
+BulletChartLegend	totalPages	door	Property<double>
+BulletChartLegend	calTotalPage	skip	@private
+BulletChartLegend	calculateLegendBounds	skip	@private
+BulletChartLegend	clearTooltip	skip	@private
+BulletChartLegend	destroy	skip	@private
+BulletChartLegend	generateId	skip	@private
+BulletChartLegend	getLegendBounds	skip	@private
+BulletChartLegend	getLegendOptions	skip	@private
+BulletChartLegend	getRenderPoint	skip	@private
+BulletChartLegend	legendBounds	skip	@private
+BulletChartLegend	legendCollections	skip	@private
+BulletChartLegend	move	skip	@private
+BulletChartLegend	position	skip	@private
+BulletChartLegend	renderLegend	skip	@private
+IBulletMouseEventArgs	cancel	door	Property<bool>
+IBulletMouseEventArgs	name	door	Property<string>
+IBulletMouseEventArgs	target	door	Property<string>
+IBulletMouseEventArgs	x	door	Property<double>
+IBulletMouseEventArgs	y	door	Property<double>
+BulletTooltip	_displayTooltip	skip	not a C# identifier
+BulletTooltip	_elementTooltip	skip	not a C# identifier
+BulletTooltip	toolTipInterval	door	Property<double>
+BulletTooltip	updateTemplateFn	door	1 overload
+BulletTooltip	bulletAxis	skip	@private
+BulletTooltip	destroy	skip	@private
+BulletLabelStyleModel	color	door	Property<string>
+BulletLabelStyleModel	enableTrim	door	Property<bool>
+BulletLabelStyleModel	fontFamily	door	Property<string>
+BulletLabelStyleModel	fontStyle	door	Property<string>
+BulletLabelStyleModel	fontWeight	door	Property<string>
+BulletLabelStyleModel	maximumTitleWidth	door	Property<double?>
+BulletLabelStyleModel	opacity	door	Property<double>
+BulletLabelStyleModel	size	door	Property<string>
+BulletLabelStyleModel	textAlignment	door	Property<FusionBulletChartAlignment>
+BulletLabelStyleModel	textOverflow	door	Property<FusionBulletChartTextOverflow>
+BulletLabelStyleModel	useRangeColor	door	Property<bool>
+BulletDataLabelModel	enable	door	Property<bool>
+BulletDataLabelModel	labelStyle	door	LiveObject<BulletLabelStyleModel>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+IBulletLegendRenderEventArgs	cancel	door	Property<bool>
+IBulletLegendRenderEventArgs	fill	door	Property<string>
+IBulletLegendRenderEventArgs	name	door	Property<string>
+IBulletLegendRenderEventArgs	shape	door	Property<FusionBulletChartLegendShape>
+IBulletLegendRenderEventArgs	text	door	Property<string>
+BulletChartLegendSettingsModel	alignment	door	Property<FusionBulletChartAlignment>
+BulletChartLegendSettingsModel	background	door	Property<string>
+BulletChartLegendSettingsModel	border	door	LiveObject<BorderModel>
+BulletChartLegendSettingsModel	location	door	LiveObject<LocationModel>
+BulletChartLegendSettingsModel	margin	door	LiveObject<MarginModel>
+BulletChartLegendSettingsModel	opacity	door	Property<double>
+BulletChartLegendSettingsModel	padding	door	Property<double>
+BulletChartLegendSettingsModel	position	door	Property<FusionBulletChartLegendPosition>
+BulletChartLegendSettingsModel	shapeHeight	door	Property<double>
+BulletChartLegendSettingsModel	shapePadding	door	Property<double>
+BulletChartLegendSettingsModel	shapeWidth	door	Property<double>
+BulletChartLegendSettingsModel	tabIndex	door	Property<int>
+BulletChartLegendSettingsModel	textStyle	door	LiveObject<BulletLabelStyleModel>
+BulletChartLegendSettingsModel	visible	door	Property<bool>
+IBulletLoadedEventArgs	bulletChart	skip	the component itself
+IBulletLoadedEventArgs	name	door	Property<string>
+IBulletLoadedEventArgs	theme	door	Property<FusionBulletChartChartTheme>
+MajorTickLinesSettingsModel	color	door	Property<string?>
+MajorTickLinesSettingsModel	height	door	Property<double>
+MajorTickLinesSettingsModel	useRangeColor	door	Property<bool>
+MajorTickLinesSettingsModel	width	door	Property<double>
+MarginModel	bottom	door	Property<double>
+MarginModel	left	door	Property<double>
+MarginModel	right	door	Property<double>
+MarginModel	top	door	Property<double>
+Size	height	door	Property<double>
+Size	width	door	Property<double>
+MinorTickLinesSettingsModel	color	door	Property<string?>
+MinorTickLinesSettingsModel	height	door	Property<double>
+MinorTickLinesSettingsModel	useRangeColor	door	Property<bool>
+MinorTickLinesSettingsModel	width	door	Property<double>
+ElementObject	className	door	Property<string>
+ElementObject	clientHeight	door	ReadOnly<double>
+ElementObject	clientWidth	door	ReadOnly<double>
+ElementObject	getAttribute	door	1 overload
+ElementObject	hasAttribute	door	1 overload
+ElementObject	id	door	Property<string>
+ElementObject	nodeName	door	ReadOnly<string>
+ElementObject	nodeType	door	ReadOnly<double>
+ElementObject	scrollHeight	door	ReadOnly<double>
+ElementObject	scrollLeft	door	Property<double>
+ElementObject	scrollTop	door	Property<double>
+ElementObject	scrollWidth	door	ReadOnly<double>
+ElementObject	tagName	door	ReadOnly<string>
+ElementObject	textContent	door	Property<string>
+QueryObject	addParams	door	1 overload
+QueryObject	aggregate	door	1 overload
+QueryObject	clone	door	1 overload
+QueryObject	dataManager	skip	@hidden
+QueryObject	distinct	skip	@hidden
+QueryObject	distincts	skip	@hidden
+QueryObject	execute	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+QueryObject	executeLocal	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+QueryObject	expand	door	1 overload
+QueryObject	expands	skip	@hidden
+QueryObject	fKey	skip	@hidden
+QueryObject	foreignKey	door	1 overload
+QueryObject	from	door	1 overload
+QueryObject	fromTable	skip	@hidden
+QueryObject	group	door	1 overload
+QueryObject	groupedColumns	skip	@hidden
+QueryObject	hierarchy	skip	parameter selectorFn has no usable type
+QueryObject	isChild	skip	@hidden
+QueryObject	isCountRequired	skip	@hidden
+QueryObject	key	skip	@hidden
+QueryObject	lazyLoad	skip	@hidden
+QueryObject	lookups	skip	@hidden
+QueryObject	moduleName	skip	@hidden
+QueryObject	page	door	1 overload
+QueryObject	params	skip	@hidden
+QueryObject	queries	skip	@hidden
+QueryObject	range	door	1 overload
+QueryObject	requiresCount	door	1 overload
+QueryObject	search	door	15 overloads
+QueryObject	select	door	1 overload
+QueryObject	setKey	door	1 overload
+QueryObject	skip	door	1 overload
+QueryObject	sortBy	door	3 overloads
+QueryObject	sortByDesc	door	1 overload
+QueryObject	sortByForeignKey	door	5 overloads
+QueryObject	sortedColumns	skip	@hidden
+QueryObject	subQuery	skip	@hidden
+QueryObject	subQuerySelector	skip	@hidden
+QueryObject	take	door	1 overload
+QueryObject	using	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+QueryObject	where	door	36 overloads
+RangeModel	color	door	Property<string?>
+RangeModel	end	door	Property<double?>
+RangeModel	index	door	Property<int?>
+RangeModel	legendImageUrl	door	Property<string>
+RangeModel	name	door	Property<string?>
+RangeModel	opacity	door	Property<double>
+RangeModel	shape	door	Property<FusionBulletChartLegendShape>
+BulletTooltipSettingsModel	border	door	LiveObject<BorderModel>
+BulletTooltipSettingsModel	enable	door	Property<bool>
+BulletTooltipSettingsModel	fill	door	Property<string?>
+BulletTooltipSettingsModel	template	door	WriteOnly<string>
+BulletTooltipSettingsModel	template as a function	skip	a template the probe never saw called
+BulletTooltipSettingsModel	textStyle	door	LiveObject<BulletLabelStyleModel>
+IBulletchartTooltipEventArgs	name	door	Property<string>
+IBulletchartTooltipEventArgs	target	skip	the probe saw array
+IBulletchartTooltipEventArgs	template	door	Property<string>
+IBulletchartTooltipEventArgs	text	door	Property<string>
+IBulletchartTooltipEventArgs	value	door	Property<string>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+LocationModel	x	door	Property<double>
+LocationModel	y	door	Property<double>
+Predicate	[index]	skip	not a C# identifier
+Predicate	and	door	28 overloads
+Predicate	andnot	door	28 overloads
+Predicate	comparer	skip	@hidden
+Predicate	condition	skip	@hidden
+Predicate	field	skip	@hidden
+Predicate	ignoreAccent	skip	@hidden
+Predicate	ignoreCase	skip	@hidden
+Predicate	isComplex	skip	@hidden
+Predicate	matchCase	skip	@hidden
+Predicate	operator	skip	@hidden
+Predicate	or	door	28 overloads
+Predicate	ornot	door	28 overloads
+Predicate	predicates	skip	@hidden
+Predicate	toJson	door	1 overload
+Predicate	validate	door	1 overload
+Predicate	value	skip	@hidden
+IPrintEventArgs	htmlContent	door	ReadOnly<ElementObject>

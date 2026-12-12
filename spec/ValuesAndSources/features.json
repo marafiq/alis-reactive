@@ -1,0 +1,943 @@
+{
+  "module": "ValuesAndSources",
+  "features": [
+    {
+      "id": "M2.F1",
+      "summary": "A source: the one source type every value position takes, and each kind of source a declared member is: a component's or a plugin's property, a method's result, a payload's or a body's field.",
+      "status": "both",
+      "types": [
+        "Alis.Reactive:TypedSource<TProp>",
+        "Alis.Reactive:TypedComponentSource<TProp>",
+        "Alis.Reactive:TypedPluginSource<TProp>",
+        "Alis.Reactive:TypedPluginPropertySource<TProp>",
+        "Alis.Reactive:PayloadTypedSource<TPayload, TProp>"
+      ],
+      "claims": [],
+      "sentences": [
+        {
+          "line": "main",
+          "text": ".Set(x => x.Name, p.Component<NativeTextBox>(m => m.Name).Value())",
+          "cite": "Alis.Reactive.SandboxApp/Areas/Sandbox/Views/CoreBehaviors/DispatchSource/Index.cshtml:20"
+        },
+        {
+          "line": "redesign",
+          "text": ".Set(x => x.Name, p.Component<NativeTextBox>(m => m.Name).Value)",
+          "cite": "Alis.Reactive.SandboxApp/Areas/Sandbox/Views/CoreBehaviors/DispatchSource/Index.cshtml:19"
+        },
+        {
+          "line": "proposed",
+          "text": "pipeline.Element(\"resident-name\").Text.Set(pipeline.Input(m => m.Name).Component<NativeTextBox>().Value);",
+          "doors": [
+            "N14.4",
+            "M5.N5",
+            "M5.N1",
+            "M2.N1"
+          ]
+        }
+      ],
+      "nodes": [
+        "get",
+        "lit",
+        "obj",
+        "element",
+        "plugin",
+        "as",
+        "data",
+        "record",
+        "list",
+        "ref",
+        "call",
+        "op",
+        "enum"
+      ],
+      "writes": [
+        {
+          "line": "redesign",
+          "cite": "Alis.Reactive/Components/TypedSource.cs:9-12"
+        },
+        {
+          "line": "redesign",
+          "cite": "Alis.Reactive/Components/JsMembers.cs:17-73"
+        },
+        {
+          "line": "main",
+          "cite": "Alis.Reactive/PlanAuthoring/Conditions/TypedSource.cs:9-17"
+        },
+        {
+          "line": "main",
+          "cite": "Alis.Reactive/PlanAuthoring/Conditions/TypedComponentSource.cs:6-42"
+        },
+        {
+          "line": "main",
+          "cite": "Alis.Reactive/PlanAuthoring/Conditions/TypedPluginSource.cs:11-47"
+        },
+        {
+          "line": "main",
+          "cite": "Alis.Reactive/PlanAuthoring/Conditions/PayloadTypedSource.cs:11-34"
+        }
+      ],
+      "executes": [
+        {
+          "line": "redesign",
+          "cite": "Alis.Reactive.Assets/runtime/grammar/evaluate.ts:25-39"
+        },
+        {
+          "line": "main",
+          "cite": "Alis.Reactive.Assets/runtime/values/evaluate.ts:24-64"
+        }
+      ],
+      "core": [
+        "Q2",
+        "Q3",
+        "Q7"
+      ],
+      "meanings": [],
+      "oracle": "The spec itself, where the framework is the authority: D7.1 and D7.2's closed positions and sources, D3.13's conversion and gate 1's P8 forms; and ECMAScript's Number type, which holds no whole number past 9007199254740991 exactly.",
+      "checker": [
+        "core:Q2",
+        "core:Q7",
+        "Absence.tla:MissingValueWritesNull",
+        "Schema.tla:ConversionsConvert",
+        "Schema.tla:JoinedPartsAreTexts"
+      ],
+      "defects": [
+        {
+          "id": "X2.1",
+          "rung": "type"
+        },
+        {
+          "id": "X3.1",
+          "rung": "type"
+        },
+        {
+          "id": "X7.1",
+          "rung": "type"
+        },
+        {
+          "id": "X7.3",
+          "rung": "type"
+        },
+        {
+          "id": "X7.5",
+          "rung": "behavior"
+        },
+        {
+          "id": "X7.10",
+          "rung": "refusal"
+        },
+        {
+          "id": "X7.13",
+          "rung": "refusal"
+        },
+        {
+          "id": "X7.14",
+          "rung": "behavior"
+        },
+        {
+          "id": "X7.6",
+          "rung": "behavior"
+        },
+        {
+          "id": "X7.7",
+          "rung": "behavior"
+        },
+        {
+          "id": "X7.11",
+          "rung": "refusal"
+        },
+        {
+          "id": "X7.12",
+          "rung": "behavior"
+        },
+        {
+          "id": "X7.15",
+          "rung": "analyzer"
+        },
+        {
+          "id": "X7.16",
+          "rung": "type"
+        },
+        {
+          "id": "X7.17",
+          "rung": "behavior"
+        },
+        {
+          "id": "X7.18",
+          "rung": "behavior"
+        },
+        {
+          "id": "X7.19",
+          "rung": "analyzer"
+        },
+        {
+          "id": "X7.20",
+          "rung": "behavior"
+        },
+        {
+          "id": "X7.21",
+          "rung": "behavior"
+        },
+        {
+          "id": "X7.22",
+          "rung": "behavior"
+        },
+        {
+          "id": "M2.X5",
+          "rung": "behavior",
+          "defect": "A literal a choice falls back to or chooses, beside a live source of a date, is written as the text the JSON writes, so the live object a step hands the choice gets text where its declaration holds a Date: the care panel's Day set to its NullableDay or 2026-11-12 gets 2026-11-12T00:00:00. A literal in the live form is written as the live form holds its type (D3.13, D7.7)."
+        },
+        {
+          "id": "M2.X6",
+          "rung": "behavior",
+          "defect": "A choice that joins a value the app's JSON writes, an enum it writes by name, with one a live object or a field holds keeps the app's form, so the field's number is then compared as if written by name: a chart with no status falling back to the bedside's Given never equals Given. Two sources a choice joins are taken in the live form (D7.7, D8.10)."
+        },
+        {
+          "id": "M2.X7",
+          "rung": "refusal",
+          "defect": "A choice that joins a value the app's JSON converter writes with one read from the page is refused with the sentence of a live object's member, which names no choice; it is refused where the view renders with X7.11's sentence, the app's converter its cause: \"A choice joins '{read}', which the app's JSON converter writes unlike JavaScript's value, with another value read from the page; choose between it and a value the view writes, or choose on the server.\" (D7.7)."
+        },
+        {
+          "id": "M2.X8",
+          "rung": "refusal",
+          "defect": "A literal a choice falls back to or chooses beside a live number is written into the plan though JavaScript reads it as another value, so a fallback of 9007199254740993 for a live long reads 9007199254740992; it is refused where the view renders, as D7.7 refuses such a literal written into a live number: \"A value the view writes beside one read from the page holds a JavaScript number, and {value} is {NaN or an infinity, which no JSON number holds | a decimal of more than 15 significant digits | a whole number past 9007199254740991}, which JavaScript reads as another value; write a finite number of at most 15 significant digits.\" (D7.7)."
+        },
+        {
+          "id": "M2.X44004",
+          "rung": "refusal",
+          "defect": "A value the view writes beside a source is checked for a number JavaScript reads as another value only where it is a number or a list (Alis.Reactive/ValuesAndSources/Literals.cs:58-69 at 3a6c8f52e), and an Int128 or UInt128 not at all (:125-131), so Choose between two invoices whose Cents, an Int128, is 9007199254740993 writes it into the plan, and JSON.parse reads 9007199254740992. The rewrite checks every member of an object, every entry of a dictionary and every item of a list the view writes beside a source, an Int128 or UInt128 as a long, and refuses where the view renders with the message for a value beside a source (X7.13). The message: \"A value the view writes beside one read from the page holds a JavaScript number, and 9007199254740993 is a whole number past 9007199254740991, which JavaScript reads as another value; write a finite number of at most 15 significant digits.\""
+        },
+        {
+          "id": "M2.X44002",
+          "rung": "behavior",
+          "defect": "A number's text under the view's culture is shown, read and sent with ASCII signs alone, since the plan's Culture carries no sign (Alis.Reactive/Schema/Culture.cs, Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:112-122, :191-223 and :294-305, Alis.Reactive.Assets/runtime/RequestsAndResponses/wire.ts:77 at 3a6c8f52e), so under sv-SE, whose negative sign is U+2212, -7 shows -7 where .NET writes \u22127, an input's \u22127 reads nothing where both binders read -7, and form data sends -7. The rewrite's Culture carries negative, positive and hyphen, whether the host's parse takes a hyphen-minus as the negative sign too, and the runtime shows, reads and sends a number's sign and its exponent's as the culture's (D3.11, D3.7)."
+        },
+        {
+          "id": "M2.X50004",
+          "rung": "behavior",
+          "defect": "A promise is recognised by the text Object.prototype.toString gives it (Alis.Reactive.Assets/runtime/ValuesAndSources/read.ts:26 at 3a6c8f52e), so a genuine promise of a subclass whose Symbol.toStringTag is Task passes as a value where the declaration reads one: the pipeline goes on with the promise as its value, and its rejection is never observed. The rewrite recognises a promise by the state the platform keeps in it, of any class and from any window, stops the pipeline as D4.3 states and observes its rejection."
+        },
+        {
+          "id": "M2.X62001",
+          "rung": "refusal",
+          "defect": "A value the view writes beside a source is checked for a number JavaScript reads as another value by its declared type alone (Alis.Reactive/ValuesAndSources/Literals.cs:58-84 and :139-145 at 0716ae707), and a member declared object states no number type, so Choose between two dictionaries of string to object whose cents entry is the boxed long 9007199254740993 writes it into the plan, and JSON.parse reads 9007199254740992. The rewrite judges a number under a member declared object, JsonElement or JsonNode, at any depth, by the digits of its JSON text as a decimal's, and refuses where the view renders with the message for a value beside a source (D7.7). The message: \"A value the view writes beside one read from the page holds a JavaScript number, and 9007199254740993 is a whole number past 9007199254740991, which JavaScript reads as another value; write a finite number of at most 15 significant digits.\""
+        },
+        {
+          "id": "M2.X62002",
+          "rung": "refusal",
+          "defect": "An enum's rows are keyed by the raw text of each value's JSON (Alis.Reactive/ValuesAndSources/EnumRows.cs:63-68 at 0716ae707), so a member's own converter that writes Early as \"early\" and Dawn as \"\\u0065arly\", which JSON.parse reads as the same text, keeps a row for each that the browser cannot tell apart, and a reply's Dawn is read as Early. The rewrite keys a text by the text it decodes to and a number by its value, each with its JSON kind, and refuses where the view renders with the message for two values in one form (X9.20). The message: \"'r => r.Part' holds Early and Dawn in one form, \\\"early\\\", under the app's options, so the browser cannot tell which one it holds; give one of them a JsonStringEnumMemberName of its own.\""
+        },
+        {
+          "id": "M2.X65001",
+          "rung": "behavior",
+          "defect": "A promise is told by the then the object holds (Alis.Reactive.Assets/runtime/ValuesAndSources/read.ts:29-35 at 0cbebac6c), so a genuine promise whose own then is undefined passes as a value where the declaration reads one, and the pipeline goes on with it, and a read past an object whose then getter throws, as Outer.Name past an Outer holding one, runs that getter and stops before Name. The rewrite tells a promise and observes its rejection by the platform's own then, of any class and from any window, and reads no object's then (D4.3)."
+        },
+        {
+          "id": "M2.X65003",
+          "rung": "behavior",
+          "defect": "A File is told by this window's instanceof File, and a Blob by this window's instanceof Blob (Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:83, Alis.Reactive.Assets/runtime/RequestsAndResponses/request.ts:195, :305, :409 and :420, Alis.Reactive.Assets/runtime/Validation/forms.ts:308 at 0cbebac6c), so a genuine File a same-origin frame made, handed to a component a form binds, converts to nothing, and a request refuses it as no file in a part, a file input or the whole body. The rewrite tells a File and a Blob by the state the platform keeps in it, from any window of the page."
+        }
+      ],
+      "promises": [
+        {
+          "for": "X7.5",
+          "page": "The resident record's note text, set from the OptionalText of the care panel's Raised, and the care panel, a ConformanceComponent whose Raise buttons raise Raised with or without its optional text.",
+          "gesture": "Click the care panel's Raise without optional text.",
+          "outcome": "The note text shows its empty state.",
+          "opposite": "Raised with the optional text Fall at 3am, the note text shows Fall at 3am.",
+          "defect": "The missing member stops the pipeline, so the note text keeps its earlier text, or reaches it as the text undefined."
+        },
+        {
+          "for": "X7.10",
+          "page": "A refusal page whose step sets a ConformanceComponent's Amount from a response field its own JSON converter writes as text.",
+          "gesture": "Open the page.",
+          "outcome": "The page is refused where the view renders with X7.10's message, naming the field and its own JSON converter.",
+          "opposite": "The same field with no converter of its own renders, and the component shows the amount the response holds.",
+          "defect": "The converter's text reaches the live member, so the component holds the text in place of its number."
+        },
+        {
+          "for": "X7.10",
+          "page": "A bed register page whose step, when the document is ready, GETs the register and sets a ConformanceComponent's Records from its Beds, each a Record whose Day is a DateTime, in an app whose JSON options add a DateTime converter.",
+          "gesture": "Open the page.",
+          "outcome": "The page is refused where the view renders with X7.10's message for a member at depth, naming the read register.Beds and the member Record.Day.",
+          "opposite": "Under the app's options without that converter the same page renders, and the component lists Bed 1 and Bed 2.",
+          "defect": "The converter's text is shaped as a date, which no date form reads, so each record reaches the component without its day and with no error."
+        },
+        {
+          "for": "X7.13",
+          "page": "A refusal page whose step sets a ConformanceComponent's Amount, a decimal, from the literal 9007199254740993.",
+          "gesture": "Open the page.",
+          "outcome": "The page is refused where the view renders with X7.13's message, naming the component's member and the value.",
+          "opposite": "The literal 9007199254740991 renders, and the component shows the amount 9007199254740991.",
+          "defect": "JavaScript reads the literal as 9007199254740992, so the page renders and the component shows another amount."
+        },
+        {
+          "for": "X7.14",
+          "page": "An app whose JSON options write numbers as text; a Find the supply button that GETs the supply, whose body's VialCount is 5, and the dose scanner, the round's ConformanceComponent, whose Amount holds 1 and whose Add(amount) adds what it is passed to its Amount, which it shows.",
+          "gesture": "Click Find the supply, then click Add.",
+          "outcome": "The scanner shows the amount 6.",
+          "opposite": "A found supply whose vial count is 0 leaves the scanner's amount at 1.",
+          "defect": "The text 5 reaches the method, so the scanner shows 15."
+        },
+        {
+          "for": "X7.6",
+          "page": "The resident record, whose note text shows the care panel's Raised payload's NullableText IfNull the care panel's Text, Morning round, and the care panel's two buttons that raise Raised with the nullable text Line occluded or with a null nullable text.",
+          "gesture": "Click the care panel's button that raises Raised with a null nullable text.",
+          "outcome": "The note text shows Morning round.",
+          "opposite": "Raised with Line occluded, the note text shows Line occluded and not the panel's text.",
+          "defect": "The null reaches the note text, so it shows nothing or the text null, or the panel's text is taken over a held nullable text."
+        },
+        {
+          "for": "X7.6",
+          "page": "The resident record whose Log value button passes the care panel's Value IfNull the text No value to the panel's Log(text), which writes text and the text into its log, on a care panel whose Value holds null and one whose Value is Air in line.",
+          "gesture": "Click Log value on the care panel whose Value holds null.",
+          "outcome": "The panel's log reads text No value.",
+          "opposite": "On the care panel whose Value is Air in line, the log reads text Air in line.",
+          "defect": "The method receives undefined, so the log reads text undefined or keeps its earlier line."
+        },
+        {
+          "for": "X7.6",
+          "page": "A resident page whose Check button runs When(weight IfNull 70 > 65) to show Heavy, else Light, over a resident whose weight holds null and one whose weight is 60.",
+          "gesture": "Click Check on the resident whose weight holds null.",
+          "outcome": "The badge shows Heavy.",
+          "opposite": "On the resident whose weight is 60, the badge shows Light: the held weight is compared, not the fallback.",
+          "defect": "The null weight is compared as null, so the badge shows Light, or the fallback replaces the held 60 and shows Heavy."
+        },
+        {
+          "for": "X7.6",
+          "page": "The resident record whose Set target button sets the target, shown before its unit ml, from Choose on the order's restriction flag, 1000 when it holds and the care panel's Total() when it reads nothing; the care panel, the record's ConformanceComponent, answers Total() with its count, 850, and shows its calls, the count of its method calls.",
+          "gesture": "Click Set target on an order whose flag holds, then on an order whose flag reads nothing.",
+          "outcome": "The target shows 1000, then 850, and the panel's calls show 1.",
+          "opposite": "Set on the flagged order alone, the calls stay 0.",
+          "defect": "Both arms are read each time, so the calls show 2, or the flag that reads nothing takes the first arm and shows 1000 ml."
+        },
+        {
+          "for": "X7.7",
+          "page": "The resident record whose Record button sets the care panel's NullableCount, shown in its nullable count line, from the intake field, a number input, widened with OrNull(), and that field can be cleared.",
+          "gesture": "Type 500 in the intake field and click Record.",
+          "outcome": "The care panel's nullable count line reads 500.",
+          "opposite": "With the field cleared, Record sets the panel's nullable count line to 0, the intake's start, since a blank input reads what the member binds as (D3.6).",
+          "defect": "The widened value is dropped or written as text, so the panel keeps its earlier nullable count or shows the text 500."
+        },
+        {
+          "for": "X7.7",
+          "page": "A fluid balance page whose Check button runs When(intake.OrNull() > target) to show Over target, else Within target, with a target of 1000 ml that can be cleared.",
+          "gesture": "Type 1200 and click Check, then type 500 and click Check.",
+          "outcome": "The badge shows Over target, then Within target.",
+          "opposite": "On a fresh record, with an intake of 500 and the target cleared, Check shows Within target, since the cleared target reads its start, null, and no order holds against it; with the target then set to 400, Check shows Over target.",
+          "defect": "JavaScript's 500 > null holds, so the cleared target shows Over target."
+        },
+        {
+          "for": "X7.7",
+          "page": "The resident record whose Take text button passes the care panel's Text widened to string? to the panel's TakeText(text), which shows the text it receives as its taken text, (null) for null, on a care panel whose text is Morning round and one whose text holds null.",
+          "gesture": "Click Take text on the care panel whose text is Morning round.",
+          "outcome": "The panel's taken text reads Morning round.",
+          "opposite": "On the care panel whose text holds null, the taken text reads (null).",
+          "defect": "The widened source writes nothing, so the taken text keeps its earlier text."
+        },
+        {
+          "for": "X7.11",
+          "page": "A medication page whose dose badge shows a found chart's status, which the member's own JSON converter writes, IfNull the status a select on the page holds.",
+          "gesture": "Open the page.",
+          "outcome": "The page is refused where the view renders with X7.11's message, naming the chart's status and its own converter.",
+          "opposite": "The same IfNull with the fallback DoseStatus.Given renders, and for a resident with no chart a When on it equal to Given shows the literal Given.",
+          "defect": "The two forms join, so the badge holds the converter's text on one arm and the select's text on the other, and a comparison with Given fails on one of them."
+        },
+        {
+          "for": "X7.11",
+          "page": "A medication page whose dose badge shows Choose on a test between a found chart's status, which the member's own JSON converter writes, and the status a select on the page holds.",
+          "gesture": "Open the page.",
+          "outcome": "The page is refused where the view renders with X7.11's message, naming the chart's status and its own converter.",
+          "opposite": "The same Choose with the literal arm DoseStatus.Given renders, and when the test holds a When on it equal to Given shows the literal Given.",
+          "defect": "The two forms join, so the badge holds the converter's text on one arm and the select's text on the other, and a comparison with Given fails on one of them."
+        },
+        {
+          "for": "X7.12",
+          "page": "A medication page whose Check button runs When(chart status IfNull DoseStatus.Given equals DoseStatus.Given) to show Given, else Not given, where the status member is written by its own converter as text, where the chart is the body a Find the chart button GETs, over a resident with no chart found and one whose chart says Missed.",
+          "gesture": "Click Find the chart for the resident with no chart found, then click Check.",
+          "outcome": "The badge shows Given.",
+          "opposite": "On the resident whose chart says Missed, the badge shows Not given.",
+          "defect": "The fallback is written as the enum's number while the found status is the converter's text, so the comparison fails and the badge shows Not given."
+        },
+        {
+          "for": "X7.12",
+          "page": "A medication page whose Check button runs When(Choose(test, DoseStatus.Given, chart status) equals DoseStatus.Given) to show Given, else Not given, beside a found chart, the body a Find the chart button GETs, whose status its own converter writes as Missed.",
+          "gesture": "Click Find the chart, tick the test box and click Check.",
+          "outcome": "The badge shows Given.",
+          "opposite": "With the box cleared, the badge shows Not given, the found chart's Missed.",
+          "defect": "The literal arm is written as the enum's number while the found status is the converter's text, so the comparison fails and the badge shows Not given."
+        },
+        {
+          "for": "X7.17",
+          "page": "The round's duty board, whose Find the nurse button GETs the nurse on duty, whose body's Name holds null, and sets the duty line to the text joined from Nurse [, the nurse's name and ] on duty.",
+          "gesture": "Click Find the nurse.",
+          "outcome": "The duty line reads Nurse [] on duty.",
+          "opposite": "A nurse on duty named Bea: the duty line reads Nurse [Bea] on duty.",
+          "defect": "A part that holds null is written as JavaScript's + writes it, so the line reads Nurse [null] on duty, or the joined text reads nothing and the line shows nothing."
+        },
+        {
+          "for": "X7.18",
+          "page": "The round's dose board, whose Find the dose button GETs the trace dose, whose body's Grams is 0.00005, a double, and sets the dose line to the text joined from Dose, a space, the grams and a space with g.",
+          "gesture": "Click Find the dose.",
+          "outcome": "The dose line reads Dose 5E-05 g.",
+          "opposite": "A dose of 0.5 grams: the dose line reads Dose 0.5 g.",
+          "defect": "The join converts the number by JavaScript's own rules, so the line reads Dose 0.00005 g (Schema.tla:JoinedPartsAreTexts)."
+        },
+        {
+          "for": "X7.20",
+          "page": "A panel week page with a care panel, a ConformanceComponent, whose Load button GETs a week's plan, whose Care holds Mon | Sat | Sun of CareDays, an enum [Flags] marks and its JSON writes by name, sets the panel's Days from it and shows the plan's resident, and whose Send care button GETs the care endpoint with r => r.Care set from the panel's Days and shows the endpoint's answer, the days it bound.",
+          "gesture": "Click Load, and once the plan's resident shows, click Send care.",
+          "outcome": "The URL holds Care=Mon%2C+Weekend and Care sent reads Mon, Weekend.",
+          "opposite": "At the address whose plan holds Mon alone, the URL holds Care=Mon and Care sent reads Mon.",
+          "defect": "The body's text enters the panel's Days, a member held as a number, so the request's split cannot read it and no request leaves (D9.13)."
+        },
+        {
+          "for": "X7.20",
+          "page": "A bed turnover page with a turnover panel, a ConformanceComponent, whose Load the beds button GETs a ward's beds, Records whose Stage is an enum the app's JSON writes by name and whose Wing its own JSON converter writes by its C# name, sets the panel's Records from them, and shows the count of the panel's records whose Stage equals Ready, of those whose Stage equals Waiting, and of those whose Wing equals South. The north ward's beds are Bed 1, ready, Bed 2, waiting, and Bed 3, closed.",
+          "gesture": "Click Load the beds.",
+          "outcome": "Ready beds reads 1.",
+          "opposite": "At the south ward's address, whose beds are waiting, ready and ready, Ready beds reads 2.",
+          "defect": "The walk maps no enum inside a record, so each record in the panel holds its stage as the body's text, no record's stage equals Ready, and Ready beds reads 0."
+        },
+        {
+          "for": "X7.20",
+          "page": "A bed turnover page with a turnover panel, a ConformanceComponent, whose Load the beds button GETs a ward's beds, Records whose Stage is an enum the app's JSON writes by name and whose Wing its own JSON converter writes by its C# name, sets the panel's Records from them, and shows the count of the panel's records whose Stage equals Ready, of those whose Stage equals Waiting, and of those whose Wing equals South. The north ward's beds are in the South, North and South wings, and the app's JSON names every other enum in camel case.",
+          "gesture": "Click Load the beds.",
+          "outcome": "South wing beds reads 2 and Ready beds reads 1.",
+          "opposite": "At the south ward's address, whose beds are all in the North wing, South wing beds reads 0 and Ready beds reads 2.",
+          "defect": "The wing's rows are written from its type's writing under the app's options, south, so the South the member holds matches no row, each record reaches the panel without its wing, and South wing beds reads 0."
+        },
+        {
+          "for": "X7.20",
+          "page": "A bed turnover page with a turnover panel, a ConformanceComponent, whose Load the beds button GETs a ward's beds, Records whose Stage is an enum the app's JSON writes by name and whose Wing its own JSON converter writes by its C# name, sets the panel's Records from them, and shows the count of the panel's records whose Stage equals Ready, of those whose Stage equals Waiting, and of those whose Wing equals South. At the east ward's address Bed 1 holds 99 as its stage, a number no value of the enum names, and Bed 2 is ready.",
+          "gesture": "Click Load the beds.",
+          "outcome": "Waiting beds reads 1: Bed 1's stage reads nothing, so its record reaches the panel without a stage and reads the stage a record starts at, Waiting (D3.3, D4.2).",
+          "opposite": "At the west ward's address, whose Bed 1 is closed, Waiting beds reads 0.",
+          "defect": "A held form no row lists is passed on, so the panel's record holds 99 and Waiting beds reads 0."
+        },
+        {
+          "for": "X7.20",
+          "page": "A night panel page with a day panel, a ConformanceComponent started with the days Mon | Sat | Sun, and a night panel, a second one; a Copy the day panel's days button sets the night panel's Days from the day panel's and shows that it did, and a Send night care button GETs the care endpoint with r => r.Care set from the night panel's Days and shows the endpoint's answer.",
+          "gesture": "Click Copy the day panel's days, and once the page shows the days copied, click Send night care.",
+          "outcome": "The URL holds Care=Mon%2C+Weekend and Care sent reads Mon, Weekend.",
+          "opposite": "At the address whose day panel starts with Mon alone, the URL holds Care=Mon and Care sent reads Mon.",
+          "defect": "The rows of the app's form are written for a source a live object holds, so the number the day panel holds matches no row, the night panel's days read nothing, and the request sends neither Mon nor Weekend."
+        },
+        {
+          "for": "X7.20",
+          "page": "A planned care page with a care panel, a ConformanceComponent, whose Load button GETs a plan whose Care holds Sat of CareDays, an enum [Flags] marks and its JSON writes by name, sets the text of the Day planned line from it and the panel's Days from the same read, and whose Send care button GETs the care endpoint with r => r.Care set from the panel's Days and shows the endpoint's answer.",
+          "gesture": "Click Load.",
+          "outcome": "Day planned reads sat, the name the app's JSON writes.",
+          "opposite": "The same read set into the panel's Days arrives as the live form holds it: Send care then sends Care=Sat and Care sent reads Sat.",
+          "defect": "The element's text is written through the mapping a live member takes, so Day planned reads 32."
+        },
+        {
+          "for": "X7.21",
+          "page": "A shift handover on the resident record, rendered with the day carer Ada in a NativeTextBox. Send handover GETs the night roster, whose reply names Ben on call, and in that route POSTs a JSON body whose Carers, an IReadOnlyList<string?>, is pipeline.List<string?>([the day carer's Value, the reply's OnCall]); the endpoint records the handover and answers the carers it bound, in order, which the page writes into handover.",
+          "gesture": "Click Send handover.",
+          "outcome": "handover reads Handover recorded: Ada, Ben.",
+          "opposite": "Send day handover, whose list holds the one source, reads Handover recorded: Ada.",
+          "defect": "The door writes its first item alone, so handover reads Handover recorded: Ada; for the opposite, a list of one is written as its item, so the endpoint binds no list and records no handover."
+        },
+        {
+          "for": "X7.22",
+          "page": "The shift handover of X7.21, rendered with the day carer Ada, in a world whose night roster names nobody on call, so the roster answers null and the reply's OnCall reads nothing. Send handover POSTs Carers, an IReadOnlyList<string?>, as pipeline.List<string?>([the day carer's Value, the reply's OnCall]); the endpoint binds the list as System.Text.Json binds it, records the handover and answers each carer it bound in order, a null one written as no carer on call, which the page writes into handover.",
+          "gesture": "Click Send handover.",
+          "outcome": "handover reads Handover recorded: Ada, no carer on call.",
+          "opposite": "With Ben seeded on the night roster, Send handover reads Handover recorded: Ada, Ben.",
+          "defect": "The door drops an item that reads nothing, so handover reads Handover recorded: Ada, and a door that stops on it sends nothing, so handover reads No handover sent.; for the opposite, a door that holds the reply's item as null reads Handover recorded: Ada, no carer on call."
+        },
+        {
+          "for": "M2.X5",
+          "page": "The visit planner on the resident record, whose care panel, a ConformanceComponent, holds no NullableDay until its own Day field is set, and logs each Day it is set to by the day and time the Date holds; Fall back to the visit day sets the panel's Day to its NullableDay IfNull 2026-11-12.",
+          "gesture": "Click Fall back to the visit day.",
+          "outcome": "The panel's log reads Date 2026-11-12 00:00.",
+          "opposite": "With 2026-11-20 typed in the panel's Day field first, the log reads Date 2026-11-20 00:00.",
+          "defect": "The panel is handed the text 2026-11-12T00:00:00, so it logs no Date and its log stays empty."
+        },
+        {
+          "for": "M2.X6",
+          "page": "The bedside dose check on the round screen, the rendering twin of the page whose chart status its own converter writes, on the host whose app's JSON writes enums by name: a container's Status, a BedsideDoseStatus, rendered as a NativeDropDown of Due, Given and Missed, and a Check the dose button that GETs the resident's chart, whose Status the app's options write with no converter of its own; When the chart's Status, or the container's Status where the reply holds no chart, Eq Given, dose reads given, Else not given. One view at two addresses: a resident with no chart and one whose chart says missed.",
+          "gesture": "Open the check of the resident with no chart, pick Given in Status and click Check the dose.",
+          "outcome": "dose reads given.",
+          "opposite": "On the check of the resident whose chart says missed, with Given picked, dose reads not given.",
+          "defect": "The choice keeps the app's form, so Given is written by name and the field's number never equals it, and dose reads not given."
+        },
+        {
+          "for": "M2.X7",
+          "page": "The visit day check on the refusals screen, on the host whose app's JSON writes a DateTime by a converter of its own, day first: the visit panel, a ConformanceComponent, and Show the visit day, which GETs the visit and sets the panel's Day to the visit's Rescheduled, a DateTime? the converter writes, IfNull the panel's Day. Its twin, the visit ward page, holds the same panel and visit, and Show the visit ward writes the visit's Ward, a string the converter does not write, IfNull the panel's Text into ward.",
+          "gesture": "Open the visit day check.",
+          "outcome": "The page is refused where the view renders with M2.X7's message, naming visit.Rescheduled.",
+          "opposite": "On the same host the visit ward page renders, and Show the visit ward writes North into ward.",
+          "defect": "The choice is refused with the sentence of a live object's member, which names no choice, so the heading reads A live object takes 'visit.Rescheduled' as JavaScript holds its type."
+        },
+        {
+          "for": "M2.X8",
+          "page": "The account page on the refusals screen, whose on-load writes into account the page's URL's Account, a long?, IfNull the view's fallback account number, and When that Account Eq the view's closed account number, status reads closed, Else open; one view at three addresses, its fallback and closed numbers 9007199254740993 and 9007199254740991, 9007199254740991 and 9007199254740993, and both 9007199254740991.",
+          "gesture": "Open the account page whose fallback is 9007199254740993, its URL holding no account.",
+          "outcome": "The page is refused where the view renders with M2.X8's message, naming 9007199254740993.",
+          "opposite": "The account page whose numbers are both 9007199254740991 renders, and account reads 9007199254740991.",
+          "defect": "JavaScript reads the fallback as 9007199254740992, so the page renders and account reads 9007199254740992."
+        },
+        {
+          "for": "M2.X44004",
+          "page": "An invoice page on the refusals screen whose Send the invoice button posts the invoice the page's URL's Corrected, which starts true, Chooses between the view's corrected invoice and its issued one, each an Invoice whose Cents is a long, and shows the cents the endpoint received; one view at two addresses, the corrected invoice's cents 9007199254740993 and 9007199254740991.",
+          "gesture": "Open the invoice page whose corrected cents are 9007199254740993.",
+          "outcome": "The page is refused where the view renders with InvalidOperationException naming 9007199254740993 a whole number past 9007199254740991.",
+          "opposite": "The invoice page whose corrected cents are 9007199254740991 renders, and Send the invoice shows the cents 9007199254740991.",
+          "defect": "JavaScript reads the corrected cents as 9007199254740992, so the page renders and the endpoint receives another invoice."
+        },
+        {
+          "for": "M2.X44002",
+          "page": "The ward page typed by WardPage, whose int Beds member starts as 2, and whose on-load sets the beds text from the page's URL's Beds, rendered under the culture its address names.",
+          "gesture": "Open the page at ?beds=-7&culture=sv-SE.",
+          "outcome": "The beds text reads \u22127, with sv-SE's negative sign U+2212, as .NET writes -7 under sv-SE (D3.11).",
+          "opposite": "Opened at ?beds=-7&culture=en-US, the beds text reads -7.",
+          "defect": "The plan carries no sign, so the beds text reads -7 with a hyphen-minus under sv-SE."
+        },
+        {
+          "for": "M2.X50004",
+          "page": "The bench page renders the ConformanceComponent at the id conformance in the version the harness seeds, with a count of 3; Show writes the component's Total() into shown and then after into done. In the tasked version Total returns a promise of the component's own Task class, a subclass of Promise whose Symbol.toStringTag is Task.",
+          "gesture": "Seed the tasked version and click Show.",
+          "outcome": "The console's one error is The method 'total' returned a promise where its declaration reads a value; a method that returns one is declared with MethodAsync., and neither shown nor done is written.",
+          "opposite": "In the current version, whose Total returns the count, Show writes 3 into shown and after into done.",
+          "defect": "The Task passes as a value: shown reads [object Task], done reads after, and the console holds no error."
+        },
+        {
+          "for": "M2.X62001",
+          "page": "An invoice lines page on the refusals screen whose Send the invoice button posts the lines the page's URL's Corrected, which starts true, Chooses between the view's corrected lines and its issued ones, each a dictionary of string to object whose cents entry is a boxed long, and shows the cents the endpoint received; one view at two addresses, the corrected cents 9007199254740993 and 9007199254740991.",
+          "gesture": "Open the invoice lines page whose corrected cents are 9007199254740993.",
+          "outcome": "The page is refused where the view renders with InvalidOperationException naming 9007199254740993 a whole number past 9007199254740991.",
+          "opposite": "The invoice lines page whose corrected cents are 9007199254740991 renders, and Send the invoice shows the cents 9007199254740991.",
+          "defect": "JavaScript reads the corrected cents as 9007199254740992, so the page renders and the endpoint receives another number."
+        },
+        {
+          "for": "M2.X62002",
+          "page": "A beds page on the refusals screen whose Find beds button reads the part of the shift a reply holds and asks the beds endpoint for that part's beds by its name, the reply's Part a ShiftPart its own JSON converter writes, Early as \"early\", Dawn as \"\\u0065arly\" and Late as \"late\"; beside it the same page over ShiftPartWrittenApart, whose reply's converter writes Dawn as \"\\u0064awn\", and whose reply holds Dawn.",
+          "gesture": "Open the beds page over ShiftPart.",
+          "outcome": "The page is refused where the view renders with InvalidOperationException naming Early and Dawn in one form, \"early\".",
+          "opposite": "The page over ShiftPartWrittenApart renders, and Find beds sends Part=Dawn and shows Beds of Dawn.",
+          "defect": "Early and Dawn keep a row each, so the page renders and a reply's Dawn is read as whichever row the browser meets first."
+        },
+        {
+          "for": "M2.X65001",
+          "page": "The bench page renders the ConformanceComponent at the id conformance in the version the harness seeds, with a count of 3; Show writes the component's Total() into shown and then after into done. In the unthenable version Total returns a genuine promise of the count whose own then is undefined.",
+          "gesture": "Seed the unthenable version and click Show.",
+          "outcome": "The console's one error is The method 'total' returned a promise where its declaration reads a value; a method that returns one is declared with MethodAsync., and neither shown nor done is written.",
+          "opposite": "In the current version, whose Total returns the count, Show writes 3 into shown and after into done.",
+          "defect": "The promise passes as a value: done reads after, and the console holds no error."
+        },
+        {
+          "for": "M2.X65001",
+          "page": "The same bench page; Name the outer writes the component's Outer.Name into named. In the unthenable version the component's outer object holds a then getter that throws The outer is no promise.",
+          "gesture": "Seed the unthenable version and click Name the outer.",
+          "outcome": "named reads Outer, and the console holds no error.",
+          "opposite": "In the current version, whose outer holds no then, Name the outer writes Outer into named as well.",
+          "defect": "The read runs the outer's then getter: named stays empty, and the console's one error is The outer is no promise."
+        },
+        {
+          "for": "M2.X65003",
+          "page": "An admission scans page whose form binds Scan, an IFormFile, to a scan tray, the app's component whose value is the first file of the FileList its scans property holds, and holds a scanner, a same-origin frame whose Scan button makes scan.pdf, a File of 1024 bytes, in the frame's own window and hands it to the tray; Save posts the form's inputs and writes what the endpoint bound into saved.",
+          "gesture": "Click Scan in the scanner, then click Save.",
+          "outcome": "saved reads scan.pdf 1024.",
+          "opposite": "With nothing scanned, Save writes No scan into saved.",
+          "defect": "The frame's File converts to nothing, so the tray reads as blank and the endpoint binds no scan."
+        }
+      ],
+      "verdicts": [
+        {
+          "door": "TypedSource<TProp>.TypedSource() -> void",
+          "verdict": "refused",
+          "reason": "Its constructor is on the public surface although no subclass outside the assembly compiles, since the read a subclass overrides is internal; the sources are D7.2's closed set, each made by its own door.",
+          "carriers": [
+            "M2.N1"
+          ]
+        },
+        {
+          "door": "TypedComponentSource<TProp>",
+          "verdict": "renamed",
+          "to": [
+            "M2.N1"
+          ]
+        },
+        {
+          "door": "TypedPluginSource<TProp>",
+          "verdict": "renamed",
+          "to": [
+            "M2.N1"
+          ]
+        },
+        {
+          "door": "TypedPluginPropertySource<TProp>",
+          "verdict": "renamed",
+          "to": [
+            "M2.N1"
+          ]
+        },
+        {
+          "door": "PayloadTypedSource<TPayload, TProp>",
+          "verdict": "renamed",
+          "to": [
+            "M2.N1",
+            "N5.6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2.F2",
+      "summary": "The page's own URL as a source: a member of the page's class read from the path's placeholder or the query, as the action that rendered the page bound it.",
+      "status": "both",
+      "types": [
+        "Alis.Reactive:TypedUrlSource<TProp>",
+        "Alis.Reactive:UrlQuery<TQuery>"
+      ],
+      "claims": [
+        "Alis.Reactive:PipelineBuilder<TModel>.FromUrl(string! paramName) -> TypedUrlSource<string!>!",
+        "Alis.Reactive:PipelineBuilder<TModel>.FromUrl<T>(string! paramName) -> TypedUrlSource<T>!",
+        "Alis.Reactive:PipelineBuilder<TModel>.Url<TQuery>() -> UrlQuery<TQuery!>!"
+      ],
+      "sentences": [
+        {
+          "line": "main",
+          "text": "p.When(p.FromUrl(\"tab\")).Eq(\"medications\")",
+          "cite": "Alis.Reactive.SandboxApp/Areas/Sandbox/Views/HttpPipeline/Http/Index.cshtml:31"
+        },
+        {
+          "line": "redesign",
+          "text": "var link = p.Url<MoveInLink>();",
+          "cite": "Alis.Reactive.SandboxApp/Areas/Sandbox/Views/Components/Brought/IntakeSheet/Index.cshtml:63"
+        },
+        {
+          "line": "redesign",
+          "text": ".Set(x => x.Wing, link.Get(q => q.Wing))",
+          "cite": "Alis.Reactive.SandboxApp/Areas/Sandbox/Views/Components/Brought/IntakeSheet/Index.cshtml:85"
+        },
+        {
+          "line": "proposed",
+          "text": "pipeline.Element(\"open-tab\").Text.Set(pipeline.PageUrl<ChartPage>().Read(q => q.Tab));",
+          "doors": [
+            "N10.7",
+            "M5.N5",
+            "M5.N1"
+          ]
+        }
+      ],
+      "nodes": [
+        "get",
+        "obj",
+        "plugin",
+        "as"
+      ],
+      "writes": [
+        {
+          "line": "redesign",
+          "cite": "Alis.Reactive/PlanAuthoring/Pipelines/PipelineBuilder.cs:234"
+        },
+        {
+          "line": "redesign",
+          "cite": "Alis.Reactive/PlanAuthoring/Pipelines/UrlQuery.cs:17-31"
+        },
+        {
+          "line": "redesign",
+          "cite": "Alis.Reactive/PlanModel/Values/ValueExpression.cs:283-299"
+        },
+        {
+          "line": "main",
+          "cite": "Alis.Reactive/PlanAuthoring/Pipelines/PipelineBuilder.cs:147-159"
+        },
+        {
+          "line": "main",
+          "cite": "Alis.Reactive/PlanAuthoring/Conditions/TypedUrlSource.cs:11-24"
+        }
+      ],
+      "executes": [
+        {
+          "line": "redesign",
+          "cite": "Alis.Reactive.Assets/runtime/plugins/document.ts:22-49"
+        },
+        {
+          "line": "main",
+          "cite": "Alis.Reactive.Assets/runtime/values/evaluate.ts:178-183"
+        }
+      ],
+      "core": [
+        "Q7",
+        "Q10"
+      ],
+      "meanings": [],
+      "oracle": "The two hosts' model binders, which bind a query key ignoring case (probe:core-query-key-case, probe:mvc5-query-key-case), as N10.7 states the page's URL reads; and the WHATWG URL Standard's URLSearchParams, whose get matches a key by case (probe:js-query-get-case).",
+      "checker": [
+        "core:Q7",
+        "core:Q10"
+      ],
+      "defects": [
+        {
+          "id": "M2.X1",
+          "rung": "behavior",
+          "defect": "A page opened at ?TAB=medications reads nothing for its Tab member, where both hosts bind the key ignoring case (N10.7)."
+        },
+        {
+          "id": "M2.X2",
+          "rung": "behavior",
+          "defect": "A query member whose key is absent or whose text does not convert to its type reads something other than its start: ?beds=abc for an int Beds initialized to 2 reads nothing or NaN, where the action bound 2 (N10.7)."
+        },
+        {
+          "id": "M2.X3",
+          "rung": "behavior",
+          "defect": "A placeholder member is read from the query in place of the path, so a page whose template is /Wards/{Ward}, opened at /Wards/East?ward=West, reads West or nothing for Ward (N10.7)."
+        },
+        {
+          "id": "M2.X4",
+          "rung": "type",
+          "defect": "A read of a member the page's class does not declare, or of the URL by a string that names a key, does not compile: Read takes a member lambda over the page's class, N10.7."
+        },
+        {
+          "id": "M2.X9",
+          "rung": "behavior",
+          "defect": "A wall time the view's zone repeats, read as a DateTimeOffset from the page's URL under the browser's clock, takes the offset the browser's Date gives its first occurrence, the daylight offset, where D3.12 gives it the zone's standard offset; the clock's offsets resolve a repeated or skipped wall time as a named zone's do (D3.12)."
+        },
+        {
+          "id": "M2.X44001",
+          "rung": "behavior",
+          "defect": "A page URL member of an integer type reads its query text under NumberStyles.Float (Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:36, :134-140 at 3a6c8f52e), so ?beds=7.0 reads 7, where both hosts bind an int's query text through Int32Converter with NumberStyles.Integer, which takes no decimal point and no exponent (probe:mvc5-int-integer-style, probe:core-form-int-culture), and the action bound its start, 2; ?beds=0.0 reads the start only because zero's significant digits are empty. The rewrite reads an integer's invariant text with NumberStyles.Integer and a fraction's with NumberStyles.Float (D3.11)."
+        },
+        {
+          "id": "M2.X44005",
+          "rung": "behavior",
+          "defect": "A page URL template's literal segment is compared with the path's segment ignoring case one UTF-16 code unit at a time (Alis.Reactive.Assets/runtime/ValuesAndSources/page-url.ts:44-53 at 3a6c8f52e), so a literal segment of a letter past the Basic Multilingual Plane, Deseret's capital U+10400, does not meet its small letter U+10428, which ASP.NET Core routes to the page by OrdinalIgnoreCase, and the read stops. The rewrite compares as .NET's OrdinalIgnoreCase compares, one code point at a time, a letter outside ASCII never meeting an ASCII one."
+        },
+        {
+          "id": "M2.X44006",
+          "rung": "behavior",
+          "defect": "A page URL member of DateTimeOffset is keyed over its as instant, a JavaScript Date of milliseconds, where a DateTime member is keyed over its text (Alis.Reactive/RequestsAndResponses/PageUrlReads.cs:29 at 3a6c8f52e), so ?arrives=2026-12-07T12:00:00.0000001Z Eq noon holds, where .NET's DateTimeOffset a tick past noon is not noon. The rewrite keys a DateTimeOffset as it keys a DateTime, its text with the member's start as the key's second argument (spec/Core/conversions.md, Keys)."
+        },
+        {
+          "id": "M2.X51004",
+          "rung": "refusal",
+          "defect": "A page URL read of a char, a Guid, a DateOnly or a TimeSpan, or the nullable form of one, takes the text shape its JSON writes, so a text the type does not parse is shown where the action binds the member's start: ?Initial=AB reads AB where MVC keeps 'Z' (Alis.Reactive/RequestsAndResponses/PageUrlReads.cs:26 at 13d541953). The browser parses none of them as .NET does (gap 16), so the read is refused where the view renders, as an enum's is: \"'{member}' reads {name}, a {type} the page's URL holds as text, which the browser does not parse as .NET parses a {type}: read a member that holds text, or read it on the server.\" (N10.7). ALIS045 refuses at build each such read whose member's type the build sees, an enum's among them (M2.X60001), and the render keeps the refusal for a read the build does not see."
+        },
+        {
+          "id": "M2.X59001",
+          "rung": "behavior",
+          "defect": "A boolean's text is compared with true and false after JavaScript's full uppercase and with white space alone trimmed (Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:331-337 at 36939175c), so ?open=fal%C5%BFe, whose long s U+017F uppercases to S, reads false, and ?open=false%00 reads nothing, where bool.Parse on both hosts trims white space and NUL (U+0000) from both ends and folds the case of ASCII letters alone: the first binds the member's start and the second false. The rewrite reads a boolean's text as bool.Parse reads it (spec/Core/conversions.md, boolean)."
+        },
+        {
+          "id": "M2.X59002",
+          "rung": "behavior",
+          "defect": "A fraction's text converts to the double nearest it whatever the member's .NET type (Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:193,244-247 at 36939175c), so a Half typed 2049 sends 2049 and ?temperature=36.51 reads 36.51, where net10 binds the Half nearest the text, 2048 and 36.5, and a float typed 16777217 reads 16777217 where both hosts bind 16777216. The rewrite carries the member's precision on its number shape and reads a float's and a Half's text at that precision, ties to even, held as the double of the shortest text .NET writes for the value (D3.11)."
+        },
+        {
+          "id": "M2.X59003",
+          "rung": "behavior",
+          "defect": "A number's text that ends in NUL (U+0000) reads nothing (Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:218-226 at 36939175c), so ?beds=3%00 shows the member's start, 2, where .NET's number parsing on both hosts reads the NULs past the number and its trailing white space as the text's end, and the action bound 3. The rewrite reads those NULs as the end of the text, and a NUL anywhere else still refuses it (D3.11)."
+        },
+        {
+          "id": "M2.X60001",
+          "rung": "analyzer",
+          "defect": "A page URL read of a char, a Guid, a DateOnly, a TimeSpan or an enum, or the nullable form of one, compiles, since PageUrl<TPage>.Read takes a member of any type (Alis.Reactive/RequestsAndResponses/PageUrl.cs:38 at 36939175c), and only the render refuses it (M2.X51004), though the member's declared type, which the compiler holds, decides it. ALIS045 refuses it at build, at the member lambda, with the render's message, new:M2.N2. A read whose type the build does not see, through the app's own generic helper or a member lambda a variable holds, and every read in an MVC 5 view, which the build does not read, are still refused where the view renders (D18.6)."
+        },
+        {
+          "id": "M2.X62005",
+          "rung": "behavior",
+          "defect": "A page URL's template letter outside ASCII is compared with the address's after toUpperCase, and a letter whose capital is two characters is kept as it is (Alis.Reactive.Assets/runtime/ValuesAndSources/page-url.ts:54-55 at 0716ae707), so PageUrl<WardOnFile> of /care/residents/wings/U+1FB3/{Ward} reads nothing at wings/U+1FBC/East, which ASP.NET Core's routing matches, since OrdinalIgnoreCase raises U+1FB3 to U+1FBC by its simple uppercase mapping. The rewrite raises each such letter by its simple uppercase mapping, as .NET's ToUpperInvariant does (M2.X44005)."
+        },
+        {
+          "id": "M2.X62007",
+          "rung": "behavior",
+          "defect": "An integer's text from a page's URL or an input is parsed as int.Parse reads it with NumberStyles.Integer (Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:199-239 at 0716ae707), and both hosts bind an integer through Int32Converter and its siblings, which trim the text of what char.IsWhiteSpace accepts before int.Parse reads it, so ?beds=3%00%20 and 3 between no-break spaces bind 3 on the server while the browser reads nothing. The rewrite trims an integer's text of the white space char.IsWhiteSpace accepts before it parses it (D3.11)."
+        },
+        {
+          "id": "M2.X67001",
+          "rung": "behavior",
+          "defect": "A page URL member of an integer type reads a text that begins with #, 0x, 0X, &h or &H as nothing (Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:199-239 at 0af654def), so ?beds=%2310 shows the member's start, 2, where both hosts bind an integer's text through its type converter, which reads those prefixes as hexadecimal through Convert.ToInt32(text, 16) and its siblings, wrapping at the type's width (spec/probes/referencesource/BaseNumberConverter.cs.txt:86-96, spec/probes/referencesource/Int32Converter.cs.txt:37-38), so the action bound 16, and #FFFFFFFF binds -1 for an int and 4294967295 for a long. C# writes the member's converter, and with it the integer's width and sign, as its number shape's binder, and the browser reads those prefixes as that converter reads them (D3.11)."
+        },
+        {
+          "id": "M2.X67002",
+          "rung": "behavior",
+          "defect": "A page URL member of a fraction type reads its text under NumberStyles.Float alone on every host (Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:157-188 at 0af654def), so on net10 ?kilograms=1,000 shows the member's start, where net10's binder of a double, a float and a decimal parses with NumberStyles.Float and AllowThousands and its Half converter takes the group separator too, and the action bound 1000. The browser reads a URL's fraction with the group separator where the host's binder takes it, the culture's NumberText fact C# writes for the host (D3.11)."
+        },
+        {
+          "id": "M2.X67003",
+          "rung": "behavior",
+          "defect": "A page URL member of a fraction type reads its text untrimmed (Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:199-200 at 0af654def), so on net10 ?temperature=%C2%A036.5%C2%A0 shows the Half's start, where net10's Half converter trims what char.IsWhiteSpace accepts before it parses, as BaseNumberConverter does, and the action bound 36.5, while net10's binder of a double and a decimal trims nothing and binds the start. The browser trims a fraction's text where its binder is a converter (D3.11)."
+        },
+        {
+          "id": "M2.X67004",
+          "rung": "behavior",
+          "defect": "A page URL member of a double, float or decimal on net48 reads a text that begins with 0X, &h or &H as nothing and a text between no-break spaces as nothing (Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:199-239 at 0af654def), where MVC 5 binds it through DoubleConverter, SingleConverter or DecimalConverter, which trim the text and, by the precedence of AllowHex && text.StartsWith(\"0x\") || text.StartsWith(\"0X\") || ..., hand the rest past 0X, &h or &H to Convert.ToDouble, Convert.ToSingle or Convert.ToDecimal under the request's culture (spec/probes/referencesource/BaseNumberConverter.cs.txt:86-96, spec/probes/referencesource/DecimalConverter.cs.txt:90-91), so ?kilograms=0X1,001.5 binds 1001.5 and ?charge=%26h1,000.5- binds -1000.5 under en-US. The browser reads them as those converters read them (D3.11)."
+        }
+      ],
+      "promises": [
+        {
+          "for": "M2.X1",
+          "page": "A chart page typed by ChartPage, whose Tab member starts as vitals, and whose on-load sets the open tab's text from the page's URL's Tab.",
+          "gesture": "Open the page at ?TAB=medications.",
+          "outcome": "The open tab reads medications.",
+          "opposite": "Opened with no tab key, the open tab reads vitals.",
+          "defect": "The key is matched by case, so the open tab reads vitals or nothing."
+        },
+        {
+          "for": "M2.X2",
+          "page": "A ward page typed by WardPage, whose int Beds member starts as 2, and whose on-load sets the beds text from the page's URL's Beds.",
+          "gesture": "Open the page at ?beds=abc, then at ?beds=7.",
+          "outcome": "The beds text reads 2 after the first, and 7 after the second.",
+          "opposite": "Opened with no beds key, the beds text reads 2.",
+          "defect": "The unconvertible text reads nothing or NaN, so the beds text is empty or shows NaN after the first."
+        },
+        {
+          "for": "M2.X2",
+          "page": "The ward page typed by WardPage, whose int Beds member starts as 2, and whose on-load sets the beds text from the page's URL's Beds.",
+          "gesture": "Open the page at ?beds=2147483648, one past the largest int.",
+          "outcome": "The beds text reads 2, the start the action bound, since neither host binds an int past 2147483647 (D3.11).",
+          "opposite": "Opened at ?beds=2147483647, the largest int, the beds text reads 2147483647.",
+          "defect": "The text's number is read without its type's range, so the beds text reads 2147483648, a number the action never bound."
+        },
+        {
+          "for": "M2.X3",
+          "page": "A ward page whose URL template is /Wards/{Ward}, and whose on-load sets the ward text from the page's URL, read with that template, at its Ward.",
+          "gesture": "Open /Wards/East?ward=West.",
+          "outcome": "The ward text reads East.",
+          "opposite": "Read without the template, the ward text reads West, from the query.",
+          "defect": "The placeholder is read from the query, so the ward text reads West, or from nowhere, so it is empty."
+        },
+        {
+          "for": "M2.X9",
+          "page": "The visit arrival page, whose DomReady writes the page URL's Arrives, a DateTimeOffset, into arrives, in an app that names no zone, opened in a browser on New York's clock at ?arrives=2026-11-01T01:30, a wall time New York repeats as daylight saving ends.",
+          "gesture": "Open the visit arrival page at that URL.",
+          "outcome": "arrives reads 2026-11-01T01:30:00-05:00, the zone's standard offset.",
+          "opposite": "At ?arrives=2026-11-01T00:30, a wall time New York holds once, arrives reads 2026-11-01T00:30:00-04:00.",
+          "defect": "The browser's Date resolves the repeated wall time to its first occurrence, so arrives reads 2026-11-01T01:30:00-04:00."
+        },
+        {
+          "for": "M2.X44001",
+          "page": "The ward page typed by WardPage, whose int Beds member starts as 2, and whose on-load sets the beds text from the page's URL's Beds.",
+          "gesture": "Open the page at ?beds=7.0, then at ?beds=0.0.",
+          "outcome": "The beds text reads 2 after each, the start the action bound, since both hosts bind an int's query text with NumberStyles.Integer, which takes no decimal point (D3.11).",
+          "opposite": "Opened at ?beds=-7, the beds text reads -7.",
+          "defect": "The integer's text is read under NumberStyles.Float, so the beds text reads 7 after the first, a number the action never bound."
+        },
+        {
+          "for": "M2.X44005",
+          "page": "A ward page of a wing named by Deseret's capital letter U+10400, whose URL template is /care/residents/wings/U+10400/{Ward}, and whose on-load sets the ward text from the page's URL, read with that template, at its Ward.",
+          "gesture": "Open the wing's path in its small letter U+10428, at the East ward.",
+          "outcome": "The ward text reads East, as ASP.NET Core matched the literal segment ignoring case.",
+          "opposite": "Opened in the capital letter, the ward text reads East.",
+          "defect": "The literal segment is compared one UTF-16 code unit at a time, so the small letter does not match, the read stops, and the ward text stays empty."
+        },
+        {
+          "for": "M2.X44006",
+          "page": "The visit arrival page, whose DomReady sets arrival-check to at the expected moment When the page URL's Arrives, a DateTimeOffset, Eq the view's expected arrival, noon UTC on 2026-12-07, Else to at another moment.",
+          "gesture": "Open the visit arrival page at ?arrives=2026-12-07T12:00:00.0000001Z.",
+          "outcome": "arrival-check reads at another moment.",
+          "opposite": "At ?arrives=2026-12-07T12:00:00Z, arrival-check reads at the expected moment.",
+          "defect": "The instant is keyed at its milliseconds, so the tick is dropped and arrival-check reads at the expected moment."
+        },
+        {
+          "for": "M2.X51004",
+          "page": "The visit address page on the refusals screen, one view at five addresses, whose on-load sets the read text from the page's URL's member its address names, read through the app's own generic helper VisitAddressReads.Of, whose member's type the build does not see: a char Initial, a Guid? Visit, a DateOnly Day, a TimeSpan Stays or a string Ward.",
+          "gesture": "Open the page at each address that reads a char, a Guid?, a DateOnly or a TimeSpan, then at the one that reads the Ward under ?ward=East.",
+          "outcome": "Each of the four is refused where the view renders with M2.X51004's message, naming the member and its type.",
+          "opposite": "The address that reads the string Ward renders, and the read text reads East.",
+          "defect": "The page renders and the read shows the text of the URL, so the heading never names the member."
+        },
+        {
+          "for": "M2.X59001",
+          "page": "The ward visiting page typed by WardVisitingPage, whose bool Open member starts as true, and whose on-load sets the visiting text from the page's URL's Open, choosing Visiting is open or Visiting is closed.",
+          "gesture": "Open the page at ?open=fal%C5%BFe, false spelled with the long s U+017F, then at ?open=false%00.",
+          "outcome": "The visiting text reads Visiting is open after the first, the start the action kept, as bool.Parse refuses the long s, and Visiting is closed after the second, as bool.Parse trims the NUL.",
+          "opposite": "Opened at ?open=FALSE, the visiting text reads Visiting is closed.",
+          "defect": "The text is uppercased in full and trimmed of white space alone, so the first reads Visiting is closed and the second Visiting is open."
+        },
+        {
+          "for": "M2.X59002",
+          "page": "The skin reading page on the round, typed by SkinReading, whose Half Temperature member starts as 0, and whose on-load sets the temperature text from the page's URL's Temperature.",
+          "gesture": "Open the page at ?temperature=36.51, then at ?temperature=2049.",
+          "outcome": "The temperature text reads 36.5, then 2048, the Half nearest each text, as net10 binds it.",
+          "opposite": "Opened at ?temperature=36.6, whose Half is 36.59375, the temperature text reads 36.6, the text .NET writes for that Half.",
+          "defect": "The text converts to the double nearest it, so the temperature text reads 36.51, then 2049, values the action never bound."
+        },
+        {
+          "for": "M2.X59003",
+          "page": "The ward page typed by WardPage, whose int Beds member starts as 2, and whose on-load sets the beds text from the page's URL's Beds.",
+          "gesture": "Open the page at ?beds=3%00, then at ?beds=3%20%00%00.",
+          "outcome": "The beds text reads 3 after each, as both hosts' number parsing reads the NULs past the number and its trailing white space as the text's end.",
+          "opposite": "Opened at ?beds=3%00x, whose NUL a letter follows, the beds text reads 2, the start.",
+          "defect": "A text that ends in NUL reads nothing, so the beds text reads 2 after each."
+        },
+        {
+          "for": "M2.X62005",
+          "page": "A ward page of a wing named by the Greek small letter alpha with ypogegrammeni U+1FB3, whose URL template is /care/residents/wings/U+1FB3/{Ward}, and whose on-load sets the ward text from the page's URL, read with that template, at its Ward.",
+          "gesture": "Open the wing's path in its capital U+1FBC, at the East ward.",
+          "outcome": "The ward text reads East, as ASP.NET Core matched the literal segment ignoring case.",
+          "opposite": "Opened in the small letter, the ward text reads East.",
+          "defect": "The template's small letter is kept as it is where it is raised, so the capital does not match, the read stops, and the ward text stays empty."
+        },
+        {
+          "for": "M2.X62007",
+          "page": "The ward page typed by WardPage, whose int Beds member starts as 2, and whose on-load sets the beds text from the page's URL's Beds.",
+          "gesture": "Open the page at ?beds=3%00%20, then at ?beds=%C2%A03%C2%A0.",
+          "outcome": "The beds text reads 3 after each, as both hosts' integer converter trims the text before it parses it.",
+          "opposite": "Opened at ?beds=%E2%80%8B3, whose zero-width space is no white space, the beds text reads 2, the start.",
+          "defect": "A text a NUL and a space end, or no-break spaces surround, reads nothing, so the beds text reads 2 after each."
+        },
+        {
+          "for": "M2.X67001",
+          "page": "The ward page typed by WardPage, whose int Beds member starts as 2 and whose long Line member starts as 5550100, and whose on-load sets the beds and line texts from the page's URL's Beds and Line.",
+          "gesture": "Open the page at ?beds=%2310, ?beds=0x10, ?beds=0X10, ?beds=%26h10 and ?beds=%26H10, then at ?beds=%23FFFFFFFF&line=%23FFFFFFFF.",
+          "outcome": "The beds text reads 16 after each of the first five, and -1 after the last, where the line text reads 4294967295, as each host's converter reads the prefix as hexadecimal at the member's width.",
+          "opposite": "Opened at ?beds=%23-10, which the converter refuses, the beds text reads 2, the start.",
+          "defect": "A prefixed text reads nothing, so the beds text reads 2 after each and the line text 5550100."
+        },
+        {
+          "for": "M2.X67002",
+          "page": "The supply order page on the round, typed by SupplyOrder, whose double Kilograms starts as 2.5 and whose decimal Charge starts as 10, and whose on-load sets the kilograms and charge texts from the page's URL; and the skin reading page, whose Half Temperature starts as 0.",
+          "gesture": "Open the supply order at ?kilograms=1,000&charge=1,000.5, then the skin reading at ?temperature=1,000.",
+          "outcome": "The kilograms text reads 1000 and the charge text 1000.5, and the temperature text 1000, as net10's binders read a fraction past its group separators.",
+          "opposite": "Opened at ?kilograms=,5&charge=,5, a group separator before any digit, the kilograms text reads 2.5 and the charge text 10, the starts.",
+          "defect": "A fraction's group separator refuses the text, so the kilograms text reads 2.5, the charge text 10 and the temperature text 0."
+        },
+        {
+          "for": "M2.X67003",
+          "page": "The skin reading page on the round, typed by SkinReading, whose Half Temperature starts as 0; and the supply order page, whose double Kilograms starts as 2.5 and decimal Charge as 10.",
+          "gesture": "Open the skin reading at ?temperature=%C2%A036.5%C2%A0, 36.5 between no-break spaces.",
+          "outcome": "The temperature text reads 36.5, as net10's Half converter trims the text before it parses it.",
+          "opposite": "The supply order opened at ?kilograms=%C2%A01.5%C2%A0&charge=%C2%A01.25%C2%A0 reads 2.5 and 10, the starts, as net10's binder of a double and a decimal trims nothing.",
+          "defect": "The Half's text is read untrimmed, so the temperature text reads 0, or the double's is trimmed, so the kilograms text reads 1.5."
+        },
+        {
+          "for": "M2.X67004",
+          "page": "The supply order page on the round on the MVC 5 twin, typed by SupplyOrder, whose double Kilograms starts as 2.5 and whose decimal Charge starts as 10, under en-US.",
+          "gesture": "Open the page at ?kilograms=%C2%A01.5%C2%A0&charge=%C2%A01.25%C2%A0, then at ?kilograms=0X1,001.5&charge=%26h1,000.5-.",
+          "outcome": "The kilograms and charge texts read 1.5 and 1.25 after the first, and 1001.5 and -1000.5 after the second, as MVC 5's converters trim the text and read the rest past 0X or &h under the culture.",
+          "opposite": "Opened at ?kilograms=0x1.5&charge=0x1.5, whose small x no converter of a fraction takes, the texts read 2.5 and 10, the starts.",
+          "defect": "The texts are read untrimmed and past no prefix, so they read 2.5 and 10 after each."
+        }
+      ],
+      "verdicts": [
+        {
+          "door": "TypedUrlSource<TProp>",
+          "verdict": "renamed",
+          "to": [
+            "N10.7"
+          ]
+        },
+        {
+          "door": "PipelineBuilder<TModel>.FromUrl(string! paramName) -> TypedUrlSource<string!>!",
+          "verdict": "refused",
+          "reason": "A string names the query key, which ALIS009 refuses, and the browser's URLSearchParams.get matches it by case where both hosts bind it ignoring case; the page's URL is typed by the page's class and read by a member lambda.",
+          "carriers": [
+            "N10.7"
+          ]
+        },
+        {
+          "door": "PipelineBuilder<TModel>.FromUrl<T>(string! paramName) -> TypedUrlSource<T>!",
+          "verdict": "refused",
+          "reason": "A string names the query key, which ALIS009 refuses, and the browser's URLSearchParams.get matches it by case where both hosts bind it ignoring case; the page's URL is typed by the page's class and read by a member lambda.",
+          "carriers": [
+            "N10.7"
+          ]
+        }
+      ]
+    }
+  ]
+}

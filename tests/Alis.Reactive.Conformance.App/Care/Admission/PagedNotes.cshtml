@@ -1,0 +1,23 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model PagedNote
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Paged notes";
+    var plan = Html.ReactivePlan<PagedNote>();
+}
+<h1>Paged notes</h1>
+@(Html.NativeButton("save-on-page-0", "Save the note on page 0").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+    .Post<PagedNote>(CareEndpoints.PagedNotesSaved + "?page=0", request => request.Json(body => body.Set(note => note.Text, "Bed by the window")))
+    .Validate<PagedNoteRules>()
+    .OnSuccess(Content.Text, (noted, pipeline) => pipeline.Element("noted").Text.Set(noted.Body))))
+@(Html.NativeButton("save-on-page-2", "Save the note on page 2").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+    .Post<PagedNote>(CareEndpoints.PagedNotesSaved + "?page=2", request => request.Json(body => body.Set(note => note.Text, "Bed by the window")))
+    .Validate<PagedNoteRules>()
+    .OnSuccess(Content.Text, (noted, pipeline) => pipeline.Element("noted").Text.Set(noted.Body))))
+<p>Noted: <span id="noted"></span></p>
+@Html.RenderPlan(plan)

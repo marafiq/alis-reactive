@@ -1,0 +1,427 @@
+coverage	1
+FusionMultiColumnComboBox	actionBegin	door	Event<ActionBeginEventArgs>
+FusionMultiColumnComboBox	actionComplete	door	Event<ActionCompleteEventArgs>
+FusionMultiColumnComboBox	actionFailure	skip	the probe's gestures did not raise it
+FusionMultiColumnComboBox	actionFailureTemplate	door	WriteOnly<string>
+FusionMultiColumnComboBox	actionFailureTemplate as a function	skip	a template the probe never saw called
+FusionMultiColumnComboBox	addEventListener	skip	EJ2 base plumbing
+FusionMultiColumnComboBox	addItems	door	4 overloads
+FusionMultiColumnComboBox	allowFiltering	door	Property<bool>
+FusionMultiColumnComboBox	allowServerDataBinding	skip	EJ2 base plumbing
+FusionMultiColumnComboBox	allowSorting	door	Property<bool>
+FusionMultiColumnComboBox	appendTo	skip	EJ2 base plumbing
+FusionMultiColumnComboBox	change	door	Event<ChangeEventArgs>
+FusionMultiColumnComboBox	close	door	Event<PopupEventArgs>
+FusionMultiColumnComboBox	columns	door	LiveObjects<ColumnModel>
+FusionMultiColumnComboBox	created	skip	EJ2 base plumbing
+FusionMultiColumnComboBox	cssClass	door	Property<string>
+FusionMultiColumnComboBox	currentContext	skip	EJ2 base plumbing
+FusionMultiColumnComboBox	dataBind	door	1 overload
+FusionMultiColumnComboBoxDataResult	aggregates	skip	holds weak
+FusionMultiColumnComboBox	dataSource	door	Property<IReadOnlyList<TRow>>
+FusionMultiColumnComboBox	dataSource	door	WriteOnly<FusionMultiColumnComboBoxDataResult<TRow>>
+FusionMultiColumnComboBox	destroy	door	1 overload
+FusionMultiColumnComboBox	disabled	door	Property<bool>
+FusionMultiColumnComboBox	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionMultiColumnComboBox	element	door	LiveObject<HTMLElement>
+FusionMultiColumnComboBox	enablePersistence	door	Property<bool>
+FusionMultiColumnComboBox	enableRtl	door	Property<bool>
+FusionMultiColumnComboBox	enableVirtualization	door	Property<bool>
+FusionMultiColumnComboBox	fields	door	LiveObject<FieldSettingsModel>
+FusionMultiColumnComboBox	filterType	door	Property<FusionMultiColumnComboBoxFilterType>
+FusionMultiColumnComboBox	filtering	door	Event<FilteringEventArgs>
+FusionMultiColumnComboBox	floatLabelType	door	Property<FusionMultiColumnComboBoxFloatLabelType>
+FusionMultiColumnComboBox	focusIn	door	2 overloads
+FusionMultiColumnComboBox	focusOut	door	3 overloads
+FusionMultiColumnComboBox	footerTemplate	door	WriteOnly<string>
+FooterTemplateArgs	propName	door	Argument
+FooterTemplateArgs	data	door	Argument
+FusionMultiColumnComboBox	footerTemplate	door	Callback<FooterTemplateArgs, string>
+FusionMultiColumnComboBox	getDataByValue	door	1 overload
+FusionMultiColumnComboBox	getItems	door	1 overload
+FusionMultiColumnComboBox	getRootElement	door	1 overload
+FusionMultiColumnComboBox	gridSettings	door	LiveObject<GridSettingsModel>
+FusionMultiColumnComboBox	groupTemplate	door	WriteOnly<string>
+GroupTemplateArgs	data	door	Argument
+FusionMultiColumnComboBox	groupTemplate	door	Callback<GroupTemplateArgs, string>
+FusionMultiColumnComboBox	hidePopup	door	3 overloads
+FusionMultiColumnComboBox	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
+FusionMultiColumnComboBox	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionMultiColumnComboBox	index	door	Property<int?>
+FusionMultiColumnComboBox	isAngular	skip	EJ2 base plumbing
+FusionMultiColumnComboBox	isDestroyed	door	Property<bool>
+FusionMultiColumnComboBox	isReact	skip	EJ2 base plumbing
+FusionMultiColumnComboBox	isServerRendered	skip	EJ2 base plumbing
+FusionMultiColumnComboBox	isVue	skip	EJ2 base plumbing
+FusionMultiColumnComboBox	itemTemplate	door	WriteOnly<string>
+ItemTemplateArgs	propName	door	Argument
+ItemTemplateArgs	data	door	Argument
+FusionMultiColumnComboBox	itemTemplate	door	Callback<ItemTemplateArgs, string>
+FusionMultiColumnComboBox	locale	door	Property<string>
+FusionMultiColumnComboBox	noRecordsTemplate	door	WriteOnly<string>
+NoRecordsTemplateArgs	propName	door	Argument
+NoRecordsTemplateArgs	data	door	Argument
+FusionMultiColumnComboBox	noRecordsTemplate	door	Callback<NoRecordsTemplateArgs, string>
+FusionMultiColumnComboBox	open	door	Event<PopupEventArgs>
+FusionMultiColumnComboBox	placeholder	door	Property<string?>
+FusionMultiColumnComboBox	popupHeight	door	WriteOnly<double>
+FusionMultiColumnComboBox	popupHeight	door	WriteOnly<string>
+FusionMultiColumnComboBox	popupWidth	door	WriteOnly<double>
+FusionMultiColumnComboBox	popupWidth	door	WriteOnly<string>
+FusionMultiColumnComboBox	portals	skip	EJ2 base plumbing
+FusionMultiColumnComboBox	query	door	LiveObject<QueryObject>
+FusionMultiColumnComboBox	readonly	door	Property<bool>
+FusionMultiColumnComboBox	refresh	door	1 overload
+FusionMultiColumnComboBox	removeEventListener	skip	EJ2 base plumbing
+FusionMultiColumnComboBox	root	skip	EJ2 base plumbing
+FusionMultiColumnComboBox	select	door	Event<SelectEventArgs>
+FusionMultiColumnComboBox	serverDataBind	skip	EJ2 base plumbing
+FusionMultiColumnComboBox	showClearButton	door	Property<bool>
+FusionMultiColumnComboBox	showPopup	door	5 overloads
+FusionMultiColumnComboBox	sortOrder	door	Property<FusionMultiColumnComboBoxSortOrder>
+FusionMultiColumnComboBox	sortType	door	Property<FusionMultiColumnComboBoxSortType>
+FusionMultiColumnComboBox	text	door	Property<string?>
+FusionMultiColumnComboBox	value	door	Property<TValue?>
+FusionMultiColumnComboBox	width	door	WriteOnly<double>
+FusionMultiColumnComboBox	width	door	WriteOnly<string>
+FusionMultiColumnComboBox	attachUnloadEvent	skip	@private
+FusionMultiColumnComboBox	createElement	skip	@private
+FusionMultiColumnComboBox	detachUnloadEvent	skip	@private
+FusionMultiColumnComboBox	getInjectedModules	skip	@private
+FusionMultiColumnComboBox	getLocalData	skip	@private
+FusionMultiColumnComboBox	getModuleName	skip	@private
+FusionMultiColumnComboBox	handleUnload	skip	@private
+FusionMultiColumnComboBox	isStringTemplate	skip	@private
+FusionMultiColumnComboBox	notify	skip	@private
+FusionMultiColumnComboBox	off	skip	@private
+FusionMultiColumnComboBox	on	skip	@private
+FusionMultiColumnComboBox	onPropertyChanged	skip	@private
+FusionMultiColumnComboBox	setProperties	skip	@private
+FusionMultiColumnComboBox	trigger	skip	@private
+FusionMultiColumnComboBox	triggerStateChange	skip	@private
+ActionBeginEventArgs	cancel	door	Property<bool>
+ActionBeginEventArgs	name	door	Property<string>
+ActionBeginEventArgs	query	skip	the probe saw null
+ActionCompleteEventArgs	name	door	Property<string>
+ActionCompleteEventArgs	result	skip	the probe saw array
+ChangeEventArgs	cancel	door	Property<bool>
+ChangeEventArgs	event	door	LiveObject<EventObject>
+ChangeEventArgs	isInteracted	door	Property<bool>
+ChangeEventArgs	item	door	Property<TRow>
+ChangeEventArgs	itemData	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+ChangeEventArgs	itemElement	door	LiveObject<HTMLElement>
+ChangeEventArgs	previousItemData	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+ChangeEventArgs	previousItemElement	door	LiveObject<HTMLElement>
+ChangeEventArgs	value	door	Property<TValue>
+ChangeEventArgs	name	door	Property<string>
+PopupEventArgs	animation	door	LiveObject<AnimationModel>
+PopupEventArgs	cancel	door	Property<bool>
+PopupEventArgs	event	door	LiveObject<EventObject>
+PopupEventArgs	popup	door	LiveObject<Popup>
+PopupEventArgs	name	door	Property<string>
+ColumnModel	customAttributes	skip	untyped (any or Object), not observed by the probe
+ColumnModel	displayAsCheckBox	door	Property<bool>
+ColumnModel	field	door	Property<string>
+ColumnModel	format	skip	a union of object %40syncfusion%2Fej2-base:DateFormatOptions@1, object %40syncfusion%2Fej2-base:NumberFormatOptions@1, value string
+ColumnModel	header	door	Property<string>
+ColumnModel	headerTemplate	door	WriteOnly<string>
+ColumnModel	headerTemplate as a function	skip	a template the probe never saw called
+ColumnModel	template	door	WriteOnly<string>
+ColumnModel	template as a function	skip	a template the probe never saw called
+ColumnModel	textAlign	door	Property<FusionMultiColumnComboBoxTextAlign>
+ColumnModel	width	door	WriteOnly<double>
+ColumnModel	width	door	WriteOnly<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+FieldSettingsModel	groupBy	door	Property<string?>
+FieldSettingsModel	text	door	Property<string?>
+FieldSettingsModel	value	door	Property<string?>
+FilteringEventArgs	cancel	door	Property<bool>
+FilteringEventArgs	event	door	LiveObject<InputEvent>
+FilteringEventArgs	preventDefaultAction	door	Property<bool>
+FilteringEventArgs	text	door	Property<string>
+FilteringEventArgs	updateData	door	6 overloads
+FilteringEventArgs	name	door	Property<string>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+KeyboardEventArgs	AT_TARGET	skip	not a C# identifier
+KeyboardEventArgs	BUBBLING_PHASE	skip	not a C# identifier
+KeyboardEventArgs	CAPTURING_PHASE	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_LEFT	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_NUMPAD	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_RIGHT	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_STANDARD	skip	not a C# identifier
+KeyboardEventArgs	NONE	door	ReadOnly<double>
+KeyboardEventArgs	action	door	Property<string>
+KeyboardEventArgs	altKey	door	ReadOnly<bool>
+KeyboardEventArgs	bubbles	door	ReadOnly<bool>
+KeyboardEventArgs	cancelBubble	skip	@deprecated
+KeyboardEventArgs	cancelable	door	ReadOnly<bool>
+KeyboardEventArgs	charCode	skip	@deprecated
+KeyboardEventArgs	code	door	ReadOnly<string>
+KeyboardEventArgs	composed	door	ReadOnly<bool>
+KeyboardEventArgs	composedPath	door	1 overload
+KeyboardEventArgs	ctrlKey	door	ReadOnly<bool>
+KeyboardEventArgs	currentTarget	door	LiveObject<EventTarget>
+KeyboardEventArgs	defaultPrevented	door	ReadOnly<bool>
+KeyboardEventArgs	detail	door	ReadOnly<double>
+KeyboardEventArgs	eventPhase	door	ReadOnly<double>
+KeyboardEventArgs	getModifierState	door	1 overload
+KeyboardEventArgs	initEvent	skip	@deprecated
+KeyboardEventArgs	initKeyboardEvent	skip	@deprecated
+KeyboardEventArgs	initUIEvent	skip	@deprecated
+KeyboardEventArgs	isComposing	door	ReadOnly<bool>
+KeyboardEventArgs	isTrusted	door	ReadOnly<bool>
+KeyboardEventArgs	key	door	ReadOnly<string>
+KeyboardEventArgs	keyCode	skip	@deprecated
+KeyboardEventArgs	location	door	ReadOnly<double>
+KeyboardEventArgs	metaKey	door	ReadOnly<bool>
+KeyboardEventArgs	preventDefault	door	1 overload
+KeyboardEventArgs	repeat	door	ReadOnly<bool>
+KeyboardEventArgs	returnValue	skip	@deprecated
+KeyboardEventArgs	shiftKey	door	ReadOnly<bool>
+KeyboardEventArgs	srcElement	skip	@deprecated
+KeyboardEventArgs	stopImmediatePropagation	door	1 overload
+KeyboardEventArgs	stopPropagation	door	1 overload
+KeyboardEventArgs	target	door	LiveObject<EventTarget>
+KeyboardEventArgs	timeStamp	door	ReadOnly<double>
+KeyboardEventArgs	type	door	ReadOnly<string>
+KeyboardEventArgs	view	skip	holds other Window
+KeyboardEventArgs	which	skip	@deprecated
+MouseEvent	altKey	door	ReadOnly<bool>
+MouseEvent	button	door	ReadOnly<double>
+MouseEvent	clientX	door	ReadOnly<double>
+MouseEvent	clientY	door	ReadOnly<double>
+MouseEvent	ctrlKey	door	ReadOnly<bool>
+MouseEvent	isTrusted	door	ReadOnly<bool>
+MouseEvent	metaKey	door	ReadOnly<bool>
+MouseEvent	pageX	door	ReadOnly<double>
+MouseEvent	pageY	door	ReadOnly<double>
+MouseEvent	preventDefault	door	1 overload
+MouseEvent	shiftKey	door	ReadOnly<bool>
+MouseEvent	stopPropagation	door	1 overload
+MouseEvent	type	door	ReadOnly<string>
+FooterTemplateArgs	count	door	Property<int>
+ElementObject	className	door	Property<string>
+ElementObject	clientHeight	door	ReadOnly<double>
+ElementObject	clientWidth	door	ReadOnly<double>
+ElementObject	getAttribute	door	1 overload
+ElementObject	hasAttribute	door	1 overload
+ElementObject	id	door	Property<string>
+ElementObject	nodeName	door	ReadOnly<string>
+ElementObject	nodeType	door	ReadOnly<double>
+ElementObject	scrollHeight	door	ReadOnly<double>
+ElementObject	scrollLeft	door	Property<double>
+ElementObject	scrollTop	door	Property<double>
+ElementObject	scrollWidth	door	ReadOnly<double>
+ElementObject	tagName	door	ReadOnly<string>
+ElementObject	textContent	door	Property<string>
+GridSettingsModel	allowResizing	door	Property<bool>
+GridSettingsModel	allowTextWrap	door	Property<bool>
+GridSettingsModel	enableAltRow	door	Property<bool>
+GridSettingsModel	gridLines	door	Property<FusionMultiColumnComboBoxGridLine>
+GridSettingsModel	resizeStart	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	resizeStop	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	resizing	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	rowHeight	door	Property<double?>
+GridSettingsModel	textWrapMode	door	Property<FusionMultiColumnComboBoxWrapMode>
+GroupTemplateArgs	aggregates	door	LiveObject<GroupTemplateArgsAggregates>
+GroupTemplateArgs	count	door	Property<int>
+GroupTemplateArgs	field	door	Property<string>
+GroupTemplateArgs	headerText	door	Property<string>
+GroupTemplateArgs	items	door	Property<IReadOnlyList<TRow>>
+GroupTemplateArgs	key	door	Property<string>
+ItemTemplateArgs	aggregates	door	LiveObject<ItemTemplateArgsAggregates>
+ItemTemplateArgs	count	door	Property<int>
+ItemTemplateArgs	field	door	Property<string>
+ItemTemplateArgs	index	door	Property<int>
+ItemTemplateArgs	items	door	Property<IReadOnlyList<TRow>>
+ItemTemplateArgs	key	door	Property<string>
+QueryObject	addParams	door	1 overload
+QueryObject	aggregate	door	1 overload
+QueryObject	clone	door	1 overload
+QueryObject	dataManager	skip	@hidden
+QueryObject	distinct	skip	@hidden
+QueryObject	distincts	skip	@hidden
+QueryObject	execute	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+QueryObject	executeLocal	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+QueryObject	expand	door	1 overload
+QueryObject	expands	skip	@hidden
+QueryObject	fKey	skip	@hidden
+QueryObject	foreignKey	door	1 overload
+QueryObject	from	door	1 overload
+QueryObject	fromTable	skip	@hidden
+QueryObject	group	door	1 overload
+QueryObject	groupedColumns	skip	@hidden
+QueryObject	hierarchy	skip	parameter selectorFn has no usable type
+QueryObject	isChild	skip	@hidden
+QueryObject	isCountRequired	skip	@hidden
+QueryObject	key	skip	@hidden
+QueryObject	lazyLoad	skip	@hidden
+QueryObject	lookups	skip	@hidden
+QueryObject	moduleName	skip	@hidden
+QueryObject	page	door	1 overload
+QueryObject	params	skip	@hidden
+QueryObject	queries	skip	@hidden
+QueryObject	range	door	1 overload
+QueryObject	requiresCount	door	1 overload
+QueryObject	search	door	15 overloads
+QueryObject	select	door	1 overload
+QueryObject	setKey	door	1 overload
+QueryObject	skip	door	1 overload
+QueryObject	sortBy	door	3 overloads
+QueryObject	sortByDesc	door	1 overload
+QueryObject	sortByForeignKey	door	5 overloads
+QueryObject	sortedColumns	skip	@hidden
+QueryObject	subQuery	skip	@hidden
+QueryObject	subQuerySelector	skip	@hidden
+QueryObject	take	door	1 overload
+QueryObject	using	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+QueryObject	where	door	36 overloads
+SelectEventArgs	cancel	door	Property<bool>
+SelectEventArgs	event	door	LiveObject<EventObject>
+SelectEventArgs	isInteracted	door	Property<bool>
+SelectEventArgs	item	door	Property<TRow>
+SelectEventArgs	itemData	door	Property<TRow>
+SelectEventArgs	itemElement	door	LiveObject<HTMLElement>
+SelectEventArgs	name	door	Property<string>
+AnimationModel	begin	skip	an event of a nested object: only the component's own events are listened to
+AnimationModel	delay	door	Property<double>
+AnimationModel	duration	door	Property<double>
+AnimationModel	end	skip	an event of a nested object: only the component's own events are listened to
+AnimationModel	fail	skip	an event of a nested object: only the component's own events are listened to
+AnimationModel	name	door	Property<FusionMultiColumnComboBoxEffect>
+AnimationModel	progress	skip	an event of a nested object: only the component's own events are listened to
+AnimationModel	timingFunction	door	Property<string>
+Popup	actionOnScroll	door	Property<FusionMultiColumnComboBoxActionOnScrollType>
+Popup	addEventListener	skip	parameter handler has no usable type
+Popup	allowServerDataBinding	door	Property<bool>
+Popup	appendTo	door	3 overloads
+Popup	close	skip	an event of a nested object: only the component's own events are listened to
+Popup	collision	door	LiveObject<CollisionAxis>
+Popup	content	door	Property<string?>
+Popup	content	door	LiveObject<HTMLElement>
+Popup	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+Popup	dataBind	door	1 overload
+Popup	destroy	door	1 overload
+Popup	ej2StatePersistenceVersion	door	Property<string>
+Popup	element	door	LiveObject<HTMLElement>
+Popup	enablePersistence	door	Property<bool>
+Popup	enableRtl	door	Property<bool>
+Popup	getRootElement	door	1 overload
+Popup	getScrollableParent	door	1 overload
+Popup	height	door	WriteOnly<double>
+Popup	height	door	WriteOnly<string>
+Popup	hide	door	2 overloads
+Popup	hideAnimation	door	LiveObject<AnimationModel>
+Popup	ignoreCollectionWatch	door	Property<bool>
+Popup	isAngular	door	Property<bool>
+Popup	isDestroyed	door	Property<bool>
+Popup	isReact	door	Property<bool>
+Popup	isServerRendered	door	Property<bool>
+Popup	isVue	door	Property<bool>
+Popup	locale	door	Property<string>
+Popup	offsetX	door	Property<double>
+Popup	offsetY	door	Property<double>
+Popup	open	skip	an event of a nested object: only the component's own events are listened to
+Popup	portals	skip	untyped (any or Object), not observed by the probe
+Popup	position	door	LiveObject<PositionDataModel>
+Popup	refresh	door	1 overload
+Popup	refreshPosition	door	3 overloads
+Popup	relateTo	door	WriteOnly<string>
+Popup	relateTo	door	LiveObject<HTMLElement>
+Popup	removeEventListener	skip	parameter handler has no usable type
+Popup	resolveCollision	door	1 overload
+Popup	root	skip	untyped (any or Object), not observed by the probe
+Popup	serverDataBind	door	1 overload
+Popup	show	door	3 overloads
+Popup	showAnimation	door	LiveObject<AnimationModel>
+Popup	targetExitViewport	skip	an event of a nested object: only the component's own events are listened to
+Popup	targetType	door	Property<FusionMultiColumnComboBoxTargetType>
+Popup	unwireScrollEvents	door	1 overload
+Popup	viewPortElement	door	LiveObject<HTMLElement>
+Popup	width	door	WriteOnly<double>
+Popup	width	door	WriteOnly<string>
+Popup	wireScrollEvents	door	1 overload
+Popup	zIndex	door	Property<int>
+Popup	attachUnloadEvent	skip	@private
+Popup	createElement	skip	@private
+Popup	detachUnloadEvent	skip	@private
+Popup	getInjectedModules	skip	@private
+Popup	getLocalData	skip	@private
+Popup	getModuleName	skip	@private
+Popup	handleUnload	skip	@private
+Popup	isStringTemplate	skip	@private
+Popup	notify	skip	@private
+Popup	off	skip	@private
+Popup	on	skip	@private
+Popup	onPropertyChanged	skip	@private
+Popup	render	skip	@private
+Popup	setProperties	skip	@private
+Popup	trigger	skip	@private
+Popup	triggerStateChange	skip	@private
+InputEvent	isTrusted	door	ReadOnly<bool>
+InputEvent	preventDefault	door	1 overload
+InputEvent	stopPropagation	door	1 overload
+InputEvent	type	door	ReadOnly<string>
+Predicate	[index]	skip	not a C# identifier
+Predicate	and	door	28 overloads
+Predicate	andnot	door	28 overloads
+Predicate	comparer	skip	@hidden
+Predicate	condition	skip	@hidden
+Predicate	field	skip	@hidden
+Predicate	ignoreAccent	skip	@hidden
+Predicate	ignoreCase	skip	@hidden
+Predicate	isComplex	skip	@hidden
+Predicate	matchCase	skip	@hidden
+Predicate	operator	skip	@hidden
+Predicate	or	door	28 overloads
+Predicate	ornot	door	28 overloads
+Predicate	predicates	skip	@hidden
+Predicate	toJson	door	1 overload
+Predicate	validate	door	1 overload
+Predicate	value	skip	@hidden
+CollisionAxis	X	door	Property<FusionMultiColumnComboBoxCollisionType>
+CollisionAxis	Y	door	Property<FusionMultiColumnComboBoxCollisionType>
+PositionDataModel	X	door	WriteOnly<double>
+PositionDataModel	X	door	WriteOnly<string>
+PositionDataModel	Y	door	WriteOnly<double>
+PositionDataModel	Y	door	WriteOnly<string>
+FusionMultiColumnComboBox	element	door	ReadOnly<HTMLElement>
+FusionMultiColumnComboBox	query	door	ReadOnly<QueryObject?>
+ChangeEventArgs	event	door	ReadOnly<EventObject>
+ChangeEventArgs	itemElement	door	ReadOnly<HTMLElement>
+ChangeEventArgs	previousItemElement	door	ReadOnly<HTMLElement?>
+PopupEventArgs	animation	door	ReadOnly<AnimationModel?>
+PopupEventArgs	event	door	ReadOnly<EventObject?>
+SelectEventArgs	event	door	ReadOnly<EventObject>
+SelectEventArgs	itemElement	door	ReadOnly<HTMLElement>
+Popup	content	door	ReadOnly<HTMLElement?>
+Popup	element	door	ReadOnly<HTMLElement>
+Popup	hideAnimation	door	ReadOnly<AnimationModel>
+Popup	relateTo	door	ReadOnly<HTMLElement>
+Popup	showAnimation	door	ReadOnly<AnimationModel>
+Popup	viewPortElement	door	ReadOnly<HTMLElement?>

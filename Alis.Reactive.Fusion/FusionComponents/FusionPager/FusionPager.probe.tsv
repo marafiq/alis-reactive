@@ -1,0 +1,34 @@
+probe	1	33.1.47
+observed	click
+argument	click	0	object	false
+observed	dropDownChanged
+argument	dropDownChanged	0	object	false
+observed	template
+argument	template	0	object	false
+type	@syncfusion/ej2-grids	Pager.click
+plain	@syncfusion/ej2-grids	Pager.click
+member	@syncfusion/ej2-grids	Pager.click	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Pager.click	currentPage	property	false	false	false	number
+member	@syncfusion/ej2-grids	Pager.click	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Pager.click	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	Pager.click	newProp	property	false	false	false	object
+type	@syncfusion/ej2-grids	Pager.click.newProp
+plain	@syncfusion/ej2-grids	Pager.click.newProp
+member	@syncfusion/ej2-grids	Pager.click.newProp	currentPage	property	true	false	false	number
+member	@syncfusion/ej2-grids	Pager.click.newProp	pageSize	property	true	false	false	number
+member	@syncfusion/ej2-grids	Pager.click	oldProp	property	false	false	false	object
+type	@syncfusion/ej2-grids	Pager.click.oldProp
+plain	@syncfusion/ej2-grids	Pager.click.oldProp
+member	@syncfusion/ej2-grids	Pager.click.oldProp	currentPage	property	true	false	false	number
+member	@syncfusion/ej2-grids	Pager.click.oldProp	pageSize	property	true	false	false	number
+type	@syncfusion/ej2-grids	Pager.dropDownChanged
+plain	@syncfusion/ej2-grids	Pager.dropDownChanged
+member	@syncfusion/ej2-grids	Pager.dropDownChanged	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	Pager.dropDownChanged	pageSize	property	false	false	false	number
+type	@syncfusion/ej2-grids	Pager.template
+plain	@syncfusion/ej2-grids	Pager.template
+member	@syncfusion/ej2-grids	Pager.template	currentPage	property	false	false	false	number
+member	@syncfusion/ej2-grids	Pager.template	pageCount	property	false	false	false	number
+member	@syncfusion/ej2-grids	Pager.template	pageSize	property	false	false	false	number
+member	@syncfusion/ej2-grids	Pager.template	totalPages	property	false	true	false	null
+member	@syncfusion/ej2-grids	Pager.template	totalRecordsCount	property	false	false	false	number

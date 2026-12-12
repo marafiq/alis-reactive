@@ -1,0 +1,137 @@
+coverage	1
+FusionCalendar	addDate	door	2 overloads
+FusionCalendar	addEventListener	skip	EJ2 base plumbing
+FusionCalendar	allowServerDataBinding	skip	EJ2 base plumbing
+FusionCalendar	appendTo	skip	EJ2 base plumbing
+FusionCalendar	calendarMode	door	Property<FusionCalendarCalendarType>
+FusionCalendar	change	door	Event<ChangedEventArgs>
+FusionCalendar	createContent	door	1 overload
+FusionCalendar	created	skip	EJ2 base plumbing
+FusionCalendar	cssClass	door	Property<string?>
+FusionCalendar	currentContext	skip	EJ2 base plumbing
+FusionCalendar	currentView	door	1 overload
+FusionCalendar	dataBind	door	1 overload
+FusionCalendar	dayHeaderFormat	door	Property<FusionCalendarDayHeaderFormats>
+FusionCalendar	depth	door	Property<FusionCalendarCalendarView>
+FusionCalendar	destroy	door	1 overload
+FusionCalendar	destroyed	door	Event<DestroyedEventArgs>
+FusionCalendar	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionCalendar	element	door	LiveObject<HTMLElement>
+FusionCalendar	enablePersistence	door	Property<bool>
+FusionCalendar	enableRtl	door	Property<bool>
+FusionCalendar	enabled	door	Property<bool>
+FusionCalendar	firstDayOfWeek	door	Property<double>
+FusionCalendar	getPersistData	door	1 overload
+FusionCalendar	getRootElement	door	1 overload
+FusionCalendar	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionCalendar	isAngular	skip	EJ2 base plumbing
+FusionCalendar	isDestroyed	door	Property<bool>
+FusionCalendar	isMultiSelection	door	Property<bool>
+FusionCalendar	isReact	skip	EJ2 base plumbing
+FusionCalendar	isServerRendered	skip	EJ2 base plumbing
+FusionCalendar	isVue	skip	EJ2 base plumbing
+FusionCalendar	islamicModule	door	LiveObject<Islamic>
+FusionCalendar	keyConfigs	door	Property<IReadOnlyDictionary<string, string>?>
+FusionCalendar	locale	door	Property<string>
+FusionCalendar	max	door	Property<TValue>
+FusionCalendar	min	door	Property<TValue>
+FusionCalendar	navigateTo	door	2 overloads
+FusionCalendar	navigated	door	Event<NavigatedEventArgs>
+FusionCalendar	portals	skip	EJ2 base plumbing
+FusionCalendar	refresh	door	1 overload
+FusionCalendar	removeDate	door	2 overloads
+FusionCalendar	removeEventListener	skip	EJ2 base plumbing
+FusionCalendar	renderDayCell	door	Event<RenderDayCellEventArgs>
+FusionCalendar	requiredModules	door	1 overload
+FusionCalendar	root	skip	EJ2 base plumbing
+FusionCalendar	serverDataBind	skip	EJ2 base plumbing
+FusionCalendar	serverTimezoneOffset	door	Property<double?>
+FusionCalendar	showTodayButton	door	Property<bool>
+FusionCalendar	start	door	Property<FusionCalendarCalendarView>
+FusionCalendar	value	door	Property<TValue?>
+FusionCalendar	values	door	Property<IReadOnlyList<DateTime>?>
+FusionCalendar	weekNumber	door	Property<bool>
+FusionCalendar	weekRule	door	Property<FusionCalendarWeekRule>
+FusionCalendar	attachUnloadEvent	skip	@private
+FusionCalendar	createElement	skip	@private
+FusionCalendar	detachUnloadEvent	skip	@private
+FusionCalendar	getInjectedModules	skip	@private
+FusionCalendar	getLocalData	skip	@private
+FusionCalendar	handleUnload	skip	@private
+FusionCalendar	isStringTemplate	skip	@private
+FusionCalendar	notify	skip	@private
+FusionCalendar	off	skip	@private
+FusionCalendar	on	skip	@private
+FusionCalendar	onPropertyChanged	skip	@private
+FusionCalendar	setProperties	skip	@private
+FusionCalendar	setTodayDate	skip	@private
+FusionCalendar	trigger	skip	@private
+FusionCalendar	triggerStateChange	skip	@private
+ChangedEventArgs	element	door	LiveObject<HTMLElement>
+ChangedEventArgs	event	door	LiveObject<EventObject>
+ChangedEventArgs	isInteracted	door	Property<bool>
+ChangedEventArgs	name	door	Property<string>
+ChangedEventArgs	value	door	Property<DateTime>
+ChangedEventArgs	values	door	ReadOnly<IReadOnlyList<DateTime>?>
+DestroyedEventArgs	cancel	door	Property<bool>
+DestroyedEventArgs	name	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+Islamic	destroy	door	1 overload
+Islamic	getIslamicDate	door	1 overload
+Islamic	getModuleName	door	1 overload
+Islamic	hijriCompareDecade	door	1 overload
+Islamic	hijriCompareYear	door	1 overload
+Islamic	islamicCompare	door	1 overload
+Islamic	islamicCompareMonth	door	1 overload
+Islamic	islamicDayCell	door	1 overload
+Islamic	islamicIconHandler	door	1 overload
+Islamic	islamicNext	door	1 overload
+Islamic	islamicPrevious	door	1 overload
+Islamic	islamicRenderDays	door	4 overloads
+Islamic	islamicRenderDecade	door	3 overloads
+Islamic	islamicRenderTemplate	skip	parameter elements has no usable type
+Islamic	islamicRenderYears	door	3 overloads
+Islamic	islamicTitleUpdate	door	1 overload
+Islamic	toGregorian	door	1 overload
+NavigatedEventArgs	date	door	Property<DateTime>
+NavigatedEventArgs	event	door	LiveObject<EventObject>
+NavigatedEventArgs	name	door	Property<string>
+NavigatedEventArgs	view	door	Property<string>
+RenderDayCellEventArgs	currentView	door	Property<string>
+RenderDayCellEventArgs	date	door	Property<DateTime>
+RenderDayCellEventArgs	element	door	LiveObject<HTMLElement>
+RenderDayCellEventArgs	isDisabled	door	Property<bool>
+RenderDayCellEventArgs	isOutOfRange	door	Property<bool>
+RenderDayCellEventArgs	name	door	Property<string>
+ModuleDeclaration	args	skip	untyped (any or Object), not observed by the probe
+ModuleDeclaration	isProperty	door	Property<bool>
+ModuleDeclaration	member	door	Property<string>
+ModuleDeclaration	name	door	Property<string>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+ChangedEventArgs	event	door	ReadOnly<EventObject?>
+NavigatedEventArgs	event	door	ReadOnly<EventObject?>

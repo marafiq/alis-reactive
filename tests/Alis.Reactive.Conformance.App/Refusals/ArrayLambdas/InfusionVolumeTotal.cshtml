@@ -1,0 +1,19 @@
+@using Alis.Reactive.ArrayLambdas
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using System.Linq.Expressions
+@model InfusionRound
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "The volume total";
+    var plan = Html.ReactivePlan<InfusionRound>();
+    Expression<Func<Infusion, double>> volume = i => i.Millilitres;
+}
+<h1>The @Model.Round round's volume total</h1>
+<p>Volume given: <span id="total">-</span> ml</p>
+@{
+    Html.On(plan, trigger => trigger.DomReady(pipeline => pipeline.Get(ArrayLambdaEndpoints.Infusions)
+        .OnSuccess<List<Infusion>>((infusions, pipeline) => pipeline.Element("total").Text.Set(infusions.Body.Sum(volume)))));
+}
+@Html.RenderPlan(plan)

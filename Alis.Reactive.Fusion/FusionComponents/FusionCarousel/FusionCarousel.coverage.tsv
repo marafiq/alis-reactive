@@ -1,0 +1,170 @@
+coverage	1
+FusionCarousel	addEventListener	skip	EJ2 base plumbing
+FusionCarousel	allowKeyboardInteraction	door	Property<bool>
+FusionCarousel	allowServerDataBinding	skip	EJ2 base plumbing
+FusionCarousel	animationEffect	door	Property<FusionCarouselCarouselAnimationEffect>
+FusionCarousel	appendTo	skip	EJ2 base plumbing
+FusionCarousel	autoPlay	door	Property<bool>
+FusionCarousel	buttonsVisibility	door	Property<FusionCarouselCarouselButtonVisibility>
+FusionCarousel	cssClass	door	Property<string?>
+FusionCarousel	currentContext	skip	EJ2 base plumbing
+FusionCarousel	dataBind	door	1 overload
+FusionCarousel	dataSource	door	Property<IReadOnlyList<TRow>>
+FusionCarousel	destroy	door	1 overload
+FusionCarousel	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionCarousel	element	door	LiveObject<HTMLElement>
+FusionCarousel	enablePersistence	door	Property<bool>
+FusionCarousel	enableRtl	door	Property<bool>
+FusionCarousel	enableTouchSwipe	door	Property<bool>
+FusionCarousel	getRootElement	door	1 overload
+FusionCarousel	height	door	WriteOnly<double>
+FusionCarousel	height	door	WriteOnly<string>
+FusionCarousel	htmlAttributes	skip	untyped (any or Object), not observed by the probe
+FusionCarousel	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionCarousel	indicatorsTemplate	door	WriteOnly<string>
+IndicatorsTemplateArgs	propName	door	Argument
+IndicatorsTemplateArgs	data	door	Argument
+FusionCarousel	indicatorsTemplate	door	Callback<IndicatorsTemplateArgs, string>
+FusionCarousel	indicatorsType	door	Property<FusionCarouselCarouselIndicatorsType>
+FusionCarousel	interval	door	Property<double>
+FusionCarousel	isAngular	skip	EJ2 base plumbing
+FusionCarousel	isDestroyed	door	Property<bool>
+FusionCarousel	isReact	skip	EJ2 base plumbing
+FusionCarousel	isServerRendered	skip	EJ2 base plumbing
+FusionCarousel	isVue	skip	EJ2 base plumbing
+FusionCarousel	itemTemplate	door	WriteOnly<string>
+ItemTemplateArgs	data	door	Argument
+ItemTemplateArgs	propName	door	Argument
+FusionCarousel	itemTemplate	door	Callback<ItemTemplateArgs, string>
+FusionCarousel	items	door	LiveObjects<CarouselItemModel>
+FusionCarousel	locale	door	Property<string>
+FusionCarousel	loop	door	Property<bool>
+FusionCarousel	next	door	1 overload
+FusionCarousel	nextButtonTemplate	door	WriteOnly<string>
+NextButtonTemplateArgs	propName	door	Argument
+NextButtonTemplateArgs	data	door	Argument
+FusionCarousel	nextButtonTemplate	door	Callback<NextButtonTemplateArgs, string>
+FusionCarousel	onPropertyChanged	door	1 overload
+FusionCarousel	partialVisible	door	Property<bool>
+FusionCarousel	pause	door	1 overload
+FusionCarousel	pauseOnHover	door	Property<bool>
+FusionCarousel	play	door	1 overload
+FusionCarousel	playButtonTemplate	door	WriteOnly<string>
+PlayButtonTemplateArgs	propName	door	Argument
+PlayButtonTemplateArgs	data	door	Argument
+FusionCarousel	playButtonTemplate	door	Callback<PlayButtonTemplateArgs, string>
+FusionCarousel	portals	skip	EJ2 base plumbing
+FusionCarousel	prev	door	1 overload
+FusionCarousel	previousButtonTemplate	door	WriteOnly<string>
+PreviousButtonTemplateArgs	propName	door	Argument
+PreviousButtonTemplateArgs	data	door	Argument
+FusionCarousel	previousButtonTemplate	door	Callback<PreviousButtonTemplateArgs, string>
+FusionCarousel	refresh	door	1 overload
+FusionCarousel	removeEventListener	skip	EJ2 base plumbing
+FusionCarousel	root	skip	EJ2 base plumbing
+FusionCarousel	selectedIndex	door	Property<int>
+FusionCarousel	serverDataBind	skip	EJ2 base plumbing
+FusionCarousel	showIndicators	door	Property<bool>
+FusionCarousel	showPlayButton	door	Property<bool>
+FusionCarousel	slideChanged	door	Event<SlideChangedEventArgs>
+FusionCarousel	slideChanging	door	Event<SlideChangingEventArgs>
+FusionCarousel	swipeMode	door	Property<FusionCarouselCarouselSwipeMode>
+FusionCarousel	width	door	WriteOnly<double>
+FusionCarousel	width	door	WriteOnly<string>
+FusionCarousel	attachUnloadEvent	skip	@private
+FusionCarousel	createElement	skip	@private
+FusionCarousel	detachUnloadEvent	skip	@private
+FusionCarousel	getInjectedModules	skip	@private
+FusionCarousel	getLocalData	skip	@private
+FusionCarousel	handleUnload	skip	@private
+FusionCarousel	isStringTemplate	skip	@private
+FusionCarousel	notify	skip	@private
+FusionCarousel	off	skip	@private
+FusionCarousel	on	skip	@private
+FusionCarousel	setProperties	skip	@private
+FusionCarousel	trigger	skip	@private
+FusionCarousel	triggerStateChange	skip	@private
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+IndicatorsTemplateArgs	index	door	Property<int>
+IndicatorsTemplateArgs	selectedIndex	door	Property<int>
+CarouselItemModel	cssClass	door	Property<string?>
+CarouselItemModel	htmlAttributes	skip	untyped (any or Object), not observed by the probe
+CarouselItemModel	interval	door	Property<double?>
+CarouselItemModel	template	door	WriteOnly<string>
+CarouselItemModel	template as a function	skip	a template the probe never saw called
+NextButtonTemplateArgs	type	door	Property<string>
+CarouselModel	allowKeyboardInteraction	door	Property<bool>
+CarouselModel	animationEffect	door	Property<FusionCarouselCarouselAnimationEffect>
+CarouselModel	autoPlay	door	Property<bool>
+CarouselModel	buttonsVisibility	door	Property<FusionCarouselCarouselButtonVisibility>
+CarouselModel	cssClass	door	Property<string?>
+CarouselModel	dataSource	door	Property<IReadOnlyList<TRow>>
+CarouselModel	enablePersistence	door	Property<bool>
+CarouselModel	enableRtl	door	Property<bool>
+CarouselModel	enableTouchSwipe	door	Property<bool>
+CarouselModel	height	door	WriteOnly<double>
+CarouselModel	height	door	WriteOnly<string>
+CarouselModel	htmlAttributes	skip	untyped (any or Object), not observed by the probe
+CarouselModel	indicatorsTemplate	door	WriteOnly<string>
+CarouselModel	indicatorsTemplate	door	Callback<IndicatorsTemplateArgs, string>
+CarouselModel	indicatorsType	door	Property<FusionCarouselCarouselIndicatorsType>
+CarouselModel	interval	door	Property<double>
+CarouselModel	itemTemplate	door	WriteOnly<string>
+CarouselModel	itemTemplate	door	Callback<ItemTemplateArgs, string>
+CarouselModel	items	door	LiveObjects<CarouselItemModel>
+CarouselModel	locale	door	Property<string>
+CarouselModel	loop	door	Property<bool>
+CarouselModel	nextButtonTemplate	door	WriteOnly<string>
+CarouselModel	nextButtonTemplate	door	Callback<NextButtonTemplateArgs, string>
+CarouselModel	partialVisible	door	Property<bool>
+CarouselModel	pauseOnHover	door	Property<bool>
+CarouselModel	playButtonTemplate	door	WriteOnly<string>
+CarouselModel	playButtonTemplate	door	Callback<PlayButtonTemplateArgs, string>
+CarouselModel	previousButtonTemplate	door	WriteOnly<string>
+CarouselModel	previousButtonTemplate	door	Callback<PreviousButtonTemplateArgs, string>
+CarouselModel	selectedIndex	door	Property<int>
+CarouselModel	showIndicators	door	Property<bool>
+CarouselModel	showPlayButton	door	Property<bool>
+CarouselModel	slideChanged	skip	an event of a nested object: only the component's own events are listened to
+CarouselModel	slideChanging	skip	an event of a nested object: only the component's own events are listened to
+CarouselModel	swipeMode	door	Property<FusionCarouselCarouselSwipeMode>
+CarouselModel	width	door	WriteOnly<double>
+CarouselModel	width	door	WriteOnly<string>
+PreviousButtonTemplateArgs	type	door	Property<string>
+SlideChangedEventArgs	currentIndex	door	Property<int>
+SlideChangedEventArgs	currentSlide	door	LiveObject<HTMLElement>
+SlideChangedEventArgs	isSwiped	door	Property<bool>
+SlideChangedEventArgs	name	door	Property<string>
+SlideChangedEventArgs	previousIndex	door	Property<int>
+SlideChangedEventArgs	previousSlide	door	LiveObject<HTMLElement>
+SlideChangedEventArgs	slideDirection	door	Property<FusionCarouselCarouselSlideDirection>
+SlideChangingEventArgs	cancel	door	Property<bool>
+SlideChangingEventArgs	currentIndex	door	Property<int>
+SlideChangingEventArgs	currentSlide	door	LiveObject<HTMLElement>
+SlideChangingEventArgs	isSwiped	door	Property<bool>
+SlideChangingEventArgs	name	door	Property<string>
+SlideChangingEventArgs	nextIndex	door	Property<int>
+SlideChangingEventArgs	nextSlide	door	LiveObject<HTMLElement>
+SlideChangingEventArgs	slideDirection	door	Property<FusionCarouselCarouselSlideDirection>

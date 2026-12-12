@@ -1,0 +1,116 @@
+coverage	1
+FusionQRCodeGenerator	addEventListener	skip	EJ2 base plumbing
+FusionQRCodeGenerator	allowServerDataBinding	skip	EJ2 base plumbing
+FusionQRCodeGenerator	appendTo	skip	EJ2 base plumbing
+FusionQRCodeGenerator	backgroundColor	door	Property<string>
+FusionQRCodeGenerator	currentContext	skip	EJ2 base plumbing
+FusionQRCodeGenerator	dataBind	door	1 overload
+FusionQRCodeGenerator	destroy	door	1 overload
+FusionQRCodeGenerator	displayText	door	LiveObject<DisplayTextModel>
+FusionQRCodeGenerator	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionQRCodeGenerator	element	door	LiveObject<HTMLElement>
+FusionQRCodeGenerator	enablePersistence	door	Property<bool>
+FusionQRCodeGenerator	enableRtl	door	Property<bool>
+FusionQRCodeGenerator	errorCorrectionLevel	door	Property<FusionQRCodeGeneratorErrorCorrectionLevel>
+FusionQRCodeGenerator	exportAsBase64Image	door	1 overload
+FusionQRCodeGenerator	exportImage	door	1 overload
+FusionQRCodeGenerator	foreColor	door	Property<string>
+FusionQRCodeGenerator	getModuleName	door	1 overload
+FusionQRCodeGenerator	getPersistData	door	1 overload
+FusionQRCodeGenerator	getRootElement	door	1 overload
+FusionQRCodeGenerator	height	door	WriteOnly<double>
+FusionQRCodeGenerator	height	door	WriteOnly<string>
+FusionQRCodeGenerator	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionQRCodeGenerator	invalid	door	Event<InvalidEventArgs>
+FusionQRCodeGenerator	isAngular	skip	EJ2 base plumbing
+FusionQRCodeGenerator	isDestroyed	door	Property<bool>
+FusionQRCodeGenerator	isReact	skip	EJ2 base plumbing
+FusionQRCodeGenerator	isServerRendered	skip	EJ2 base plumbing
+FusionQRCodeGenerator	isVue	skip	EJ2 base plumbing
+FusionQRCodeGenerator	locale	door	Property<string>
+FusionQRCodeGenerator	logo	door	LiveObject<QRCodeLogoModel>
+FusionQRCodeGenerator	margin	door	LiveObject<MarginModel>
+FusionQRCodeGenerator	mode	door	Property<FusionQRCodeGeneratorRenderingMode>
+FusionQRCodeGenerator	onPropertyChanged	door	1 overload
+FusionQRCodeGenerator	portals	skip	EJ2 base plumbing
+FusionQRCodeGenerator	refresh	door	1 overload
+FusionQRCodeGenerator	removeEventListener	skip	EJ2 base plumbing
+FusionQRCodeGenerator	render	door	1 overload
+FusionQRCodeGenerator	root	skip	EJ2 base plumbing
+FusionQRCodeGenerator	serverDataBind	skip	EJ2 base plumbing
+FusionQRCodeGenerator	value	door	Property<string>
+FusionQRCodeGenerator	version	skip	a union of value FusionQRCodeGeneratorQRCodeVersion, other QRCodeVersion.Version01, other QRCodeVersion.Version10, other QRCodeVersion.Version11, other QRCodeVersion.Version12, other QRCodeVersion.Version13, other QRCodeVersion.Version14, other QRCodeVersion.Version15, other QRCodeVersion.Version16, other QRCodeVersion.Version17, other QRCodeVersion.Version18, other QRCodeVersion.Version19, other QRCodeVersion.Version02, other QRCodeVersion.Version20, other QRCodeVersion.Version21, other QRCodeVersion.Version22, other QRCodeVersion.Version23, other QRCodeVersion.Version24, other QRCodeVersion.Version25, other QRCodeVersion.Version26, other QRCodeVersion.Version27, other QRCodeVersion.Version28, other QRCodeVersion.Version29, other QRCodeVersion.Version03, other QRCodeVersion.Version30, other QRCodeVersion.Version31, other QRCodeVersion.Version32, other QRCodeVersion.Version33, other QRCodeVersion.Version34, other QRCodeVersion.Version35, other QRCodeVersion.Version36, other QRCodeVersion.Version37, other QRCodeVersion.Version38, other QRCodeVersion.Version39, other QRCodeVersion.Version04, other QRCodeVersion.Version40, other QRCodeVersion.Version05, other QRCodeVersion.Version06, other QRCodeVersion.Version07, other QRCodeVersion.Version08, other QRCodeVersion.Version09
+FusionQRCodeGenerator	width	door	WriteOnly<double>
+FusionQRCodeGenerator	width	door	WriteOnly<string>
+FusionQRCodeGenerator	xDimension	door	Property<double>
+FusionQRCodeGenerator	attachUnloadEvent	skip	@private
+FusionQRCodeGenerator	createElement	skip	@private
+FusionQRCodeGenerator	detachUnloadEvent	skip	@private
+FusionQRCodeGenerator	getInjectedModules	skip	@private
+FusionQRCodeGenerator	getLocalData	skip	@private
+FusionQRCodeGenerator	handleUnload	skip	@private
+FusionQRCodeGenerator	isStringTemplate	skip	@private
+FusionQRCodeGenerator	localeObj	skip	@private
+FusionQRCodeGenerator	notify	skip	@private
+FusionQRCodeGenerator	off	skip	@private
+FusionQRCodeGenerator	on	skip	@private
+FusionQRCodeGenerator	setProperties	skip	@private
+FusionQRCodeGenerator	trigger	skip	@private
+FusionQRCodeGenerator	triggerStateChange	skip	@private
+DisplayTextModel	alignment	door	Property<FusionQRCodeGeneratorAlignment>
+DisplayTextModel	font	door	Property<string>
+DisplayTextModel	margin	door	LiveObject<MarginModel>
+DisplayTextModel	position	door	Property<FusionQRCodeGeneratorTextPosition>
+DisplayTextModel	size	door	Property<double>
+DisplayTextModel	text	door	Property<string>
+DisplayTextModel	visibility	door	Property<bool>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+InvalidEventArgs	message	door	Property<string>
+InvalidEventArgs	name	door	Property<string>
+QRCodeLogoModel	height	door	Property<double>
+QRCodeLogoModel	imageSource	door	Property<string>
+QRCodeLogoModel	width	door	Property<double>
+MarginModel	bottom	door	Property<double>
+MarginModel	left	door	Property<double>
+MarginModel	right	door	Property<double>
+MarginModel	top	door	Property<double>
+QRCodeGeneratorModel	backgroundColor	door	Property<string>
+QRCodeGeneratorModel	displayText	door	LiveObject<DisplayTextModel>
+QRCodeGeneratorModel	enablePersistence	door	Property<bool>
+QRCodeGeneratorModel	enableRtl	door	Property<bool>
+QRCodeGeneratorModel	errorCorrectionLevel	door	Property<FusionQRCodeGeneratorErrorCorrectionLevel>
+QRCodeGeneratorModel	foreColor	door	Property<string>
+QRCodeGeneratorModel	height	door	WriteOnly<double>
+QRCodeGeneratorModel	height	door	WriteOnly<string>
+QRCodeGeneratorModel	invalid	skip	an event of a nested object: only the component's own events are listened to
+QRCodeGeneratorModel	locale	door	Property<string>
+QRCodeGeneratorModel	logo	door	LiveObject<QRCodeLogoModel>
+QRCodeGeneratorModel	margin	door	LiveObject<MarginModel>
+QRCodeGeneratorModel	mode	door	Property<FusionQRCodeGeneratorRenderingMode>
+QRCodeGeneratorModel	value	door	Property<string>
+QRCodeGeneratorModel	version	skip	a union of value FusionQRCodeGeneratorQRCodeVersion, other QRCodeVersion.Version01, other QRCodeVersion.Version10, other QRCodeVersion.Version11, other QRCodeVersion.Version12, other QRCodeVersion.Version13, other QRCodeVersion.Version14, other QRCodeVersion.Version15, other QRCodeVersion.Version16, other QRCodeVersion.Version17, other QRCodeVersion.Version18, other QRCodeVersion.Version19, other QRCodeVersion.Version02, other QRCodeVersion.Version20, other QRCodeVersion.Version21, other QRCodeVersion.Version22, other QRCodeVersion.Version23, other QRCodeVersion.Version24, other QRCodeVersion.Version25, other QRCodeVersion.Version26, other QRCodeVersion.Version27, other QRCodeVersion.Version28, other QRCodeVersion.Version29, other QRCodeVersion.Version03, other QRCodeVersion.Version30, other QRCodeVersion.Version31, other QRCodeVersion.Version32, other QRCodeVersion.Version33, other QRCodeVersion.Version34, other QRCodeVersion.Version35, other QRCodeVersion.Version36, other QRCodeVersion.Version37, other QRCodeVersion.Version38, other QRCodeVersion.Version39, other QRCodeVersion.Version04, other QRCodeVersion.Version40, other QRCodeVersion.Version05, other QRCodeVersion.Version06, other QRCodeVersion.Version07, other QRCodeVersion.Version08, other QRCodeVersion.Version09
+QRCodeGeneratorModel	width	door	WriteOnly<double>
+QRCodeGeneratorModel	width	door	WriteOnly<string>
+QRCodeGeneratorModel	xDimension	door	Property<double>

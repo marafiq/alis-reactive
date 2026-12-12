@@ -1,0 +1,488 @@
+probe	1	33.1.47
+observed	animationComplete
+argument	animationComplete	0	object	false
+observed	annotationRender
+argument	annotationRender	0	object	false
+observed	axisLabelRender
+argument	axisLabelRender	0	object	false
+observed	beforePrint
+argument	beforePrint	0	object	false
+observed	dragEnd
+argument	dragEnd	0	object	false
+observed	dragMove
+argument	dragMove	0	object	false
+observed	dragStart
+argument	dragStart	0	object	false
+observed	gaugeMouseDown
+argument	gaugeMouseDown	0	object	false
+observed	gaugeMouseLeave
+argument	gaugeMouseLeave	0	object	false
+observed	gaugeMouseMove
+argument	gaugeMouseMove	0	object	false
+observed	gaugeMouseUp
+argument	gaugeMouseUp	0	object	false
+observed	legendRender
+argument	legendRender	0	object	false
+observed	load
+argument	load	0	object	false
+observed	loaded
+argument	loaded	0	object	false
+observed	radiusCalculate
+argument	radiusCalculate	0	object	false
+observed	resized
+argument	resized	0	object	false
+observed	tooltipRender
+argument	tooltipRender	0	object	false
+plain	@syncfusion/ej2-circulargauge	IAnimationCompleteEventArgs
+member	@syncfusion/ej2-circulargauge	IAnimationCompleteEventArgs	axis	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.axis
+chain	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.axis	circulargauge.Axis base.ChildProperty
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.axis	annotations	property	false	false	false	array
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.axis	background	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.axis	direction	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.axis	endAngle	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.axis	hideIntersectingLabel	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.axis	labelStyle	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.axis.labelStyle
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.axis	lineStyle	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.axis.lineStyle
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.axis	majorTicks	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.axis.majorTicks
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.axis	maximum	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.axis	minimum	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.axis	minorTicks	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.axis.minorTicks
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.axis	pointers	property	false	false	false	array
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.axis	radius	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.axis	rangeGap	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.axis	ranges	property	false	false	false	array
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.axis	roundingPlaces	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.axis	showLastLabel	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.axis	startAngle	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	IAnimationCompleteEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	IAnimationCompleteEventArgs	pointer	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.pointer
+chain	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.pointer	circulargauge.Pointer base.ChildProperty
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.pointer	animation	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.pointer.animation
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.pointer	border	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.pointer.border
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.pointer	cap	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.pointer.cap
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.pointer	color	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.pointer	description	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.pointer	enableDrag	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.pointer	linearGradient	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.pointer	needleEndWidth	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.pointer	needleStartWidth	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.pointer	needleTail	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.pointer.needleTail
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.pointer	offset	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.pointer	pointerWidth	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.pointer	position	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.pointer	radialGradient	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.pointer	radius	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.pointer	roundedCornerRadius	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.pointer	type	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnimationCompleteEventArgs.pointer	value	property	false	false	false	number
+plain	@syncfusion/ej2-circulargauge	IAnnotationRenderEventArgs
+member	@syncfusion/ej2-circulargauge	IAnnotationRenderEventArgs	annotation	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.annotation
+chain	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.annotation	circulargauge.Annotation base.ChildProperty
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.annotation	angle	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.annotation	autoAngle	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.annotation	content	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.annotation	description	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.annotation	radius	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.annotation	textStyle	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.annotation.textStyle
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.annotation	zIndex	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	IAnnotationRenderEventArgs	axis	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.axis
+chain	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.axis	circulargauge.Axis base.ChildProperty
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.axis	annotations	property	false	false	false	array
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.axis	background	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.axis	direction	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.axis	endAngle	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.axis	hideIntersectingLabel	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.axis	labelStyle	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.axis.labelStyle
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.axis	lineStyle	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.axis.lineStyle
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.axis	majorTicks	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.axis.majorTicks
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.axis	maximum	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.axis	minimum	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.axis	minorTicks	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.axis.minorTicks
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.axis	pointers	property	false	false	false	array
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.axis	radius	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.axis	rangeGap	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.axis	ranges	property	false	false	false	array
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.axis	roundingPlaces	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.axis	showLastLabel	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.axis	startAngle	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	IAnnotationRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	IAnnotationRenderEventArgs	content	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	IAnnotationRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	IAnnotationRenderEventArgs	textStyle	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.textStyle
+chain	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.textStyle	circulargauge.Font base.ChildProperty
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.textStyle	color	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAnnotationRenderEventArgs.textStyle	size	property	false	false	false	string
+plain	@syncfusion/ej2-circulargauge	IAxisLabelRenderEventArgs
+member	@syncfusion/ej2-circulargauge	IAxisLabelRenderEventArgs	axis	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IAxisLabelRenderEventArgs.axis
+chain	@syncfusion/ej2-circulargauge	CircularGauge.IAxisLabelRenderEventArgs.axis	circulargauge.Axis base.ChildProperty
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAxisLabelRenderEventArgs.axis	annotations	property	false	false	false	array
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAxisLabelRenderEventArgs.axis	background	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAxisLabelRenderEventArgs.axis	direction	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAxisLabelRenderEventArgs.axis	endAngle	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAxisLabelRenderEventArgs.axis	hideIntersectingLabel	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAxisLabelRenderEventArgs.axis	labelStyle	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IAxisLabelRenderEventArgs.axis.labelStyle
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAxisLabelRenderEventArgs.axis	lineStyle	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IAxisLabelRenderEventArgs.axis.lineStyle
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAxisLabelRenderEventArgs.axis	majorTicks	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IAxisLabelRenderEventArgs.axis.majorTicks
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAxisLabelRenderEventArgs.axis	maximum	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAxisLabelRenderEventArgs.axis	minimum	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAxisLabelRenderEventArgs.axis	minorTicks	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IAxisLabelRenderEventArgs.axis.minorTicks
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAxisLabelRenderEventArgs.axis	pointers	property	false	false	false	array
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAxisLabelRenderEventArgs.axis	radius	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAxisLabelRenderEventArgs.axis	rangeGap	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAxisLabelRenderEventArgs.axis	ranges	property	false	false	false	array
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAxisLabelRenderEventArgs.axis	roundingPlaces	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAxisLabelRenderEventArgs.axis	showLastLabel	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IAxisLabelRenderEventArgs.axis	startAngle	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	IAxisLabelRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	IAxisLabelRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	IAxisLabelRenderEventArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	IAxisLabelRenderEventArgs	value	property	false	false	false	number
+plain	@syncfusion/ej2-circulargauge	IPrintEventArgs
+member	@syncfusion/ej2-circulargauge	IPrintEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	IPrintEventArgs	htmlContent	property	false	false	false	element
+member	@syncfusion/ej2-circulargauge	IPrintEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-circulargauge	IPointerDragEventArgs
+member	@syncfusion/ej2-circulargauge	IPointerDragEventArgs	axis	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.axis
+chain	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.axis	circulargauge.Axis base.ChildProperty
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.axis	annotations	property	false	false	false	array
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.axis	background	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.axis	direction	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.axis	endAngle	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.axis	hideIntersectingLabel	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.axis	labelStyle	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.axis.labelStyle
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.axis	lineStyle	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.axis.lineStyle
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.axis	majorTicks	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.axis.majorTicks
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.axis	maximum	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.axis	minimum	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.axis	minorTicks	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.axis.minorTicks
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.axis	pointers	property	false	false	false	array
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.axis	radius	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.axis	rangeGap	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.axis	ranges	property	false	false	false	array
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.axis	roundingPlaces	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.axis	showLastLabel	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.axis	startAngle	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	IPointerDragEventArgs	axisIndex	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	IPointerDragEventArgs	currentValue	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	IPointerDragEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	IPointerDragEventArgs	pointer	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.pointer
+chain	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.pointer	circulargauge.Pointer base.ChildProperty
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.pointer	animation	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.pointer.animation
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.pointer	border	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.pointer.border
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.pointer	cap	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.pointer.cap
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.pointer	color	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.pointer	description	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.pointer	enableDrag	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.pointer	linearGradient	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.pointer	needleEndWidth	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.pointer	needleStartWidth	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.pointer	needleTail	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.pointer.needleTail
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.pointer	offset	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.pointer	pointerWidth	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.pointer	position	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.pointer	radialGradient	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.pointer	radius	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.pointer	roundedCornerRadius	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.pointer	type	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.IPointerDragEventArgs.pointer	value	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	IPointerDragEventArgs	pointerIndex	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	IPointerDragEventArgs	previousValue	property	true	false	false	number
+member	@syncfusion/ej2-circulargauge	IPointerDragEventArgs	type	property	false	false	false	string
+plain	@syncfusion/ej2-circulargauge	IMouseEventArgs
+member	@syncfusion/ej2-circulargauge	IMouseEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	IMouseEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	IMouseEventArgs	target	property	false	false	false	element
+member	@syncfusion/ej2-circulargauge	IMouseEventArgs	x	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	IMouseEventArgs	y	property	false	false	false	number
+plain	@syncfusion/ej2-circulargauge	ILegendRenderEventArgs
+member	@syncfusion/ej2-circulargauge	ILegendRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	ILegendRenderEventArgs	fill	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	ILegendRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	ILegendRenderEventArgs	shape	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	ILegendRenderEventArgs	text	property	false	false	false	string
+plain	@syncfusion/ej2-circulargauge	ILoadedEventArgs
+member	@syncfusion/ej2-circulargauge	ILoadedEventArgs	gauge	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge
+chain	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge	circulargauge.CircularGauge base.Component base.Base
+member	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge	allowMargin	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge	allowRangePreRender	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge	animationDuration	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge	axes	property	false	false	false	array
+member	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge	background	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge	border	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge.border
+member	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge	centerX	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge	centerY	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge	enablePointerDrag	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge	enableRangeDrag	property	true	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge	height	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge.legendSettings
+member	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge	locale	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge	margin	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge.margin
+member	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge	moveToCenter	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge	theme	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge	title	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge.tooltip
+member	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge	useGroupingSeparator	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ILoadedEventArgs.gauge	width	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	ILoadedEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-circulargauge	IRadiusCalculateEventArgs
+member	@syncfusion/ej2-circulargauge	IRadiusCalculateEventArgs	axis	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.axis
+chain	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.axis	circulargauge.Axis base.ChildProperty
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.axis	annotations	property	false	false	false	array
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.axis	background	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.axis	direction	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.axis	endAngle	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.axis	hideIntersectingLabel	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.axis	labelStyle	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.axis.labelStyle
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.axis	lineStyle	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.axis.lineStyle
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.axis	majorTicks	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.axis.majorTicks
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.axis	maximum	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.axis	minimum	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.axis	minorTicks	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.axis.minorTicks
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.axis	pointers	property	false	false	false	array
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.axis	radius	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.axis	rangeGap	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.axis	ranges	property	false	false	false	array
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.axis	roundingPlaces	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.axis	showLastLabel	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.axis	startAngle	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	IRadiusCalculateEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	IRadiusCalculateEventArgs	currentRadius	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	IRadiusCalculateEventArgs	gauge	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge
+chain	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge	circulargauge.CircularGauge base.Component base.Base
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge	allowMargin	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge	allowRangePreRender	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge	animationDuration	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge	axes	property	false	false	false	array
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge	background	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge	border	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge.border
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge	centerX	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge	centerY	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge	enablePointerDrag	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge	enableRangeDrag	property	true	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge	height	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge.legendSettings
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge	locale	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge	margin	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge.margin
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge	moveToCenter	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge	theme	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge	title	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge.tooltip
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge	useGroupingSeparator	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.gauge	width	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	IRadiusCalculateEventArgs	midPoint	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.midPoint
+chain	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.midPoint	circulargauge.GaugeLocation
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.midPoint	x	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IRadiusCalculateEventArgs.midPoint	y	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	IRadiusCalculateEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-circulargauge	IResizeEventArgs
+member	@syncfusion/ej2-circulargauge	IResizeEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	IResizeEventArgs	currentSize	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.currentSize
+chain	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.currentSize	circulargauge.Size
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.currentSize	height	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.currentSize	width	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	IResizeEventArgs	gauge	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge
+chain	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge	circulargauge.CircularGauge base.Component base.Base
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge	allowMargin	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge	allowRangePreRender	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge	animationDuration	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge	axes	property	false	false	false	array
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge	background	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge	border	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge.border
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge	centerX	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge	centerY	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge	enablePointerDrag	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge	enableRangeDrag	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge	height	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge.legendSettings
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge	locale	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge	margin	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge.margin
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge	moveToCenter	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge	theme	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge	title	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge.tooltip
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge	useGroupingSeparator	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.gauge	width	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	IResizeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	IResizeEventArgs	previousSize	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.previousSize
+chain	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.previousSize	circulargauge.Size
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.previousSize	height	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.IResizeEventArgs.previousSize	width	property	false	false	false	number
+plain	@syncfusion/ej2-circulargauge	ITooltipRenderEventArgs
+member	@syncfusion/ej2-circulargauge	ITooltipRenderEventArgs	appendInBodyTag	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	ITooltipRenderEventArgs	axis	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.axis
+chain	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.axis	circulargauge.Axis base.ChildProperty
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.axis	annotations	property	false	false	false	array
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.axis	background	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.axis	direction	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.axis	endAngle	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.axis	hideIntersectingLabel	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.axis	labelStyle	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.axis.labelStyle
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.axis	lineStyle	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.axis.lineStyle
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.axis	majorTicks	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.axis.majorTicks
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.axis	maximum	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.axis	minimum	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.axis	minorTicks	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.axis.minorTicks
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.axis	pointers	property	false	false	false	array
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.axis	radius	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.axis	rangeGap	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.axis	ranges	property	false	false	false	array
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.axis	roundingPlaces	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.axis	showLastLabel	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.axis	startAngle	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	ITooltipRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	ITooltipRenderEventArgs	content	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	ITooltipRenderEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-circulargauge	ITooltipRenderEventArgs	gauge	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge
+chain	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge	circulargauge.CircularGauge base.Component base.Base
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge	allowMargin	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge	allowRangePreRender	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge	animationDuration	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge	axes	property	false	false	false	array
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge	background	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge	border	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge.border
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge	centerX	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge	centerY	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge	enablePointerDrag	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge	enableRangeDrag	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge	height	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge.legendSettings
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge	locale	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge	margin	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge.margin
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge	moveToCenter	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge	theme	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge	title	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge.tooltip
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge	useGroupingSeparator	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.gauge	width	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	ITooltipRenderEventArgs	location	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.location
+chain	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.location	circulargauge.GaugeLocation
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.location	x	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.location	y	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	ITooltipRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	ITooltipRenderEventArgs	pointer	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.pointer
+chain	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.pointer	circulargauge.Pointer base.ChildProperty
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.pointer	animation	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.pointer.animation
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.pointer	border	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.pointer.border
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.pointer	cap	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.pointer.cap
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.pointer	color	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.pointer	description	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.pointer	enableDrag	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.pointer	linearGradient	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.pointer	needleEndWidth	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.pointer	needleStartWidth	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.pointer	needleTail	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.pointer.needleTail
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.pointer	offset	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.pointer	pointerWidth	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.pointer	position	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.pointer	radialGradient	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.pointer	radius	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.pointer	roundedCornerRadius	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.pointer	type	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.pointer	value	property	false	false	false	number
+member	@syncfusion/ej2-circulargauge	ITooltipRenderEventArgs	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.tooltip
+chain	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.tooltip	circulargauge.TooltipSettings base.ChildProperty
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.tooltip	border	property	true	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.tooltip.border
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.tooltip	enable	property	false	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.tooltip	enableAnimation	property	true	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.tooltip	fill	property	true	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.tooltip	format	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.tooltip	showAtMousePosition	property	true	false	false	boolean
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.tooltip	template	property	false	true	false	null
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.tooltip	textStyle	property	true	false	false	object
+type	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.tooltip.textStyle
+member	@syncfusion/ej2-circulargauge	CircularGauge.ITooltipRenderEventArgs.tooltip	type	property	false	false	false	string
+member	@syncfusion/ej2-circulargauge	ITooltipRenderEventArgs	type	property	false	false	false	string

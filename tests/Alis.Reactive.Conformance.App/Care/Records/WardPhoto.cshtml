@@ -1,0 +1,18 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.ImageEditor
+@model WardPhoto
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Ward photo";
+    var plan = Html.ReactivePlan<WardPhoto>();
+}
+<h1>Ward photo</h1>
+@(Html.FusionImageEditor(plan, "ward-photo", build => build
+        .Width("800px")
+        .Height("500px"))
+    .Reactive(editor => editor.FileOpened, (opened, pipeline) => pipeline.Element("opened-photo").Text.Set(opened.FileName)))
+<p>Opened photo: <output id="opened-photo" aria-label="Opened photo">None</output></p>
+@Html.RenderPlan(plan)

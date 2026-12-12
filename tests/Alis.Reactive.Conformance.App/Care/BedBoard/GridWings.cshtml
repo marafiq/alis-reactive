@@ -1,0 +1,52 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Declarations
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Grids
+@model GridWings
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Residents by wing";
+    var plan = Html.ReactivePlan<GridWings>();
+    var columns = FusionGridColumns.Of<GridShowcaseResident>();
+    var wing = Field.Of((GridShowcaseResident row) => row.Wing);
+    const string gridId = "grid-wings";
+}
+<link rel="stylesheet" href="~/grid-showcase.css" asp-append-version="true">
+<section class="grid-showcase">
+    <header>
+        <h1>Residents by wing</h1>
+        <p>Scan wing totals, then open the groups you need for shift review.</p>
+        <nav aria-label="Care directory">
+            <a href="@CarePages.GridDirectory">Resident directory</a>
+            <a href="@CarePages.RemoteResidentDirectory">All residents</a>
+            <a href="@CarePages.StatusCorrectionDialog">Resident status corrections</a>
+            <a href="@CarePages.ChargeCorrections">Service charge corrections</a>
+        </nav>
+    </header>
+
+    <div class="grid-showcase-actions" role="group" aria-label="Grouping actions">
+        @(Html.NativeButton("group-wings", "Group by wing").Reactive(plan, button => button.Click, (clicked, pipeline) =>
+            pipeline.Component<FusionGrid>(gridId).GroupColumn(wing)))
+        @(Html.NativeButton("collapse-wings", "Collapse all wings").Reactive(plan, button => button.Click, (clicked, pipeline) =>
+            pipeline.Component<FusionGrid>(gridId).GroupCollapseAll()))
+        @(Html.NativeButton("expand-wings", "Expand all wings").Reactive(plan, button => button.Click, (clicked, pipeline) =>
+            pipeline.Component<FusionGrid>(gridId).GroupExpandAll()))
+    </div>
+    <div class="grid-showcase-panel">
+        @(Html.FusionGrid(plan, gridId, Model.Residents, build => build
+            .AllowGrouping(true)
+            .AllowSorting(true)
+            .Columns(new List<GridColumn>
+            {
+                new() { Field = columns.Field(row => row.Name), HeaderText = "Resident" },
+                new() { Field = columns.Field(row => row.Wing), HeaderText = "Wing" },
+                new() { Field = columns.Field(row => row.Room), HeaderText = "Room" },
+                new() { Field = columns.Field(row => row.Hours), HeaderText = "Weekly care hours" },
+            })))
+    </div>
+</section>
+@Html.RenderPlan(plan)

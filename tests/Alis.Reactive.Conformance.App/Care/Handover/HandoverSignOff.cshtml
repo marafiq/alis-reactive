@@ -1,0 +1,17 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Inputs
+@model HandoverSignOff
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Handover sign-off";
+    var plan = Html.ReactivePlan<HandoverSignOff>();
+}
+<h1>Handover sign-off</h1>
+<p>@Model.Shift shift: sign to accept the handover.</p>
+@(Html.FusionSignature(plan, "handover-signature", build => build.StrokeColor("#1f2937").MaxStrokeWidth(3))
+    .Reactive(pad => pad.Change, (_, pipeline) => pipeline.Element("sign-off").Text.Set("Signed")))
+<p>Handover: <output id="sign-off">Not signed</output></p>
+@Html.RenderPlan(plan)

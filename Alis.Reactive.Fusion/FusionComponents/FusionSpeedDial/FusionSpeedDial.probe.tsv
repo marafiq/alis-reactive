@@ -1,0 +1,48 @@
+probe	1	33.1.47
+observed	beforeClose
+argument	beforeClose	0	object	false
+observed	beforeItemRender
+argument	beforeItemRender	0	object	false
+observed	beforeOpen
+argument	beforeOpen	0	object	false
+observed	clicked
+argument	clicked	0	object	false
+observed	onClose
+argument	onClose	0	object	false
+observed	onOpen
+argument	onOpen	0	object	false
+observed	itemTemplate
+argument	itemTemplate	0	object	false
+argument	itemTemplate	1	object	false
+argument	itemTemplate	2	string	false
+observed	popupTemplate
+argument	popupTemplate	0	object	false
+argument	popupTemplate	1	object	false
+argument	popupTemplate	2	string	false
+plain	@syncfusion/ej2-buttons	SpeedDialBeforeOpenCloseEventArgs
+member	@syncfusion/ej2-buttons	SpeedDialBeforeOpenCloseEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-buttons	SpeedDialBeforeOpenCloseEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-buttons	SpeedDialBeforeOpenCloseEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-buttons	SpeedDialBeforeOpenCloseEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-buttons	SpeedDialItemEventArgs
+member	@syncfusion/ej2-buttons	SpeedDialItemEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-buttons	SpeedDialItemEventArgs	event	property	true	false	false	event:PointerEvent
+member	@syncfusion/ej2-buttons	SpeedDialItemEventArgs	item	property	false	false	false	object
+type	@syncfusion/ej2-buttons	SpeedDial.SpeedDialItemEventArgs.item
+chain	@syncfusion/ej2-buttons	SpeedDial.SpeedDialItemEventArgs.item	buttons.SpeedDialItem base.ChildProperty
+member	@syncfusion/ej2-buttons	SpeedDial.SpeedDialItemEventArgs.item	disabled	property	false	false	false	boolean
+member	@syncfusion/ej2-buttons	SpeedDial.SpeedDialItemEventArgs.item	iconCss	property	false	false	false	string
+member	@syncfusion/ej2-buttons	SpeedDial.SpeedDialItemEventArgs.item	id	property	false	false	false	string
+member	@syncfusion/ej2-buttons	SpeedDial.SpeedDialItemEventArgs.item	text	property	false	false	false	string
+member	@syncfusion/ej2-buttons	SpeedDial.SpeedDialItemEventArgs.item	title	property	false	false	false	string
+member	@syncfusion/ej2-buttons	SpeedDialItemEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-buttons	SpeedDialOpenCloseEventArgs
+member	@syncfusion/ej2-buttons	SpeedDialOpenCloseEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-buttons	SpeedDialOpenCloseEventArgs	name	property	false	false	false	string
+type	@syncfusion/ej2-buttons	SpeedDial.itemTemplate
+chain	@syncfusion/ej2-buttons	SpeedDial.itemTemplate	buttons.SpeedDialItem base.ChildProperty
+member	@syncfusion/ej2-buttons	SpeedDial.itemTemplate	iconCss	property	false	false	false	string
+member	@syncfusion/ej2-buttons	SpeedDial.itemTemplate	id	property	false	false	false	string
+member	@syncfusion/ej2-buttons	SpeedDial.itemTemplate	text	property	false	false	false	string
+type	@syncfusion/ej2-buttons	SpeedDial.popupTemplate
+plain	@syncfusion/ej2-buttons	SpeedDial.popupTemplate

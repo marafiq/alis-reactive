@@ -1,0 +1,33 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Navigations
+@model BedMenus
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Bed menus";
+    var plan = Html.ReactivePlan<BedMenus>();
+    var wingActions = new List<MenuItem> { new() { Text = "Lock wing" } };
+}
+<h1>Bed menus</h1>
+<section id="wing-area" aria-label="Wing">
+    <p>@Model.Wing</p>
+</section>
+<p>Wing menu: <output id="wing-status"></output></p>
+@(Html.FusionContextMenu(plan, "wing-menu", build => build.Target("#wing-area").Items(wingActions).AnimationSettings(new ContextMenuAnimationSettings { Effect = MenuEffect.None }))
+    .Reactive(menu => menu.BeforeOpen, (_, pipeline) => pipeline.Element("wing-status").Text.Set("Opened")))
+<button type="button" @Html.Raises(plan, BedMenuCards.OpenBed4)>Bed 4</button>
+<button type="button" @Html.Raises(plan, BedMenuCards.OpenBed5)>Bed 5</button>
+<section id="bed-card" aria-label="Bed card">
+    @if (Model.Card is { } card)
+    {
+        @await Html.PartialAsync("/Care/BedBoard/BedMenuCard.cshtml", card)
+    }
+</section>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(BedMenuCards.OpenBed4, pipeline => pipeline.Get(BedMenuEndpoints.Bed4).Into("bed-card")));
+    Html.On(plan, trigger => trigger.CustomEvent(BedMenuCards.OpenBed5, pipeline => pipeline.Get(BedMenuEndpoints.Bed5).Into("bed-card")));
+}
+@Html.RenderPlan(plan)

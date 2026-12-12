@@ -1,0 +1,129 @@
+coverage	1
+FusionSidebar	addEventListener	skip	EJ2 base plumbing
+FusionSidebar	allowServerDataBinding	skip	EJ2 base plumbing
+FusionSidebar	animate	door	Property<bool>
+FusionSidebar	appendTo	skip	EJ2 base plumbing
+FusionSidebar	change	door	Event<ChangeEventArgs>
+FusionSidebar	close	door	Event<EventArgs>
+FusionSidebar	closeOnDocumentClick	door	Property<bool>
+FusionSidebar	created	skip	EJ2 base plumbing
+FusionSidebar	currentContext	skip	EJ2 base plumbing
+FusionSidebar	dataBind	door	1 overload
+FusionSidebar	defaultBackdropDiv	door	LiveObject<HTMLElement>
+FusionSidebar	destroy	door	1 overload
+FusionSidebar	destroyed	door	Event<DestroyedEventArgs>
+FusionSidebar	dockSize	door	WriteOnly<double>
+FusionSidebar	dockSize	door	WriteOnly<string>
+FusionSidebar	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionSidebar	element	door	LiveObject<HTMLElement>
+FusionSidebar	enableDock	door	Property<bool>
+FusionSidebar	enableGestures	door	Property<bool>
+FusionSidebar	enablePersistence	door	Property<bool>
+FusionSidebar	enableRtl	door	Property<bool>
+FusionSidebar	getRootElement	door	1 overload
+FusionSidebar	hide	door	2 overloads
+FusionSidebar	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionSidebar	isAngular	skip	EJ2 base plumbing
+FusionSidebar	isDestroyed	door	Property<bool>
+FusionSidebar	isOpen	door	Property<bool>
+FusionSidebar	isReact	skip	EJ2 base plumbing
+FusionSidebar	isServerRendered	skip	EJ2 base plumbing
+FusionSidebar	isVue	skip	EJ2 base plumbing
+FusionSidebar	mediaQuery	skip	a union of other MediaQueryList, value string
+FusionSidebar	open	door	Event<EventArgs>
+FusionSidebar	portals	skip	EJ2 base plumbing
+FusionSidebar	position	door	Property<FusionSidebarSidebarPosition>
+FusionSidebar	refresh	door	1 overload
+FusionSidebar	removeEventListener	skip	EJ2 base plumbing
+FusionSidebar	root	skip	EJ2 base plumbing
+FusionSidebar	serverDataBind	skip	EJ2 base plumbing
+FusionSidebar	show	door	2 overloads
+FusionSidebar	showBackdrop	door	Property<bool>
+FusionSidebar	target	door	Property<string?>
+FusionSidebar	target	door	LiveObject<HTMLElement>
+FusionSidebar	toggle	door	1 overload
+FusionSidebar	type	door	Property<FusionSidebarSidebarType>
+FusionSidebar	width	door	WriteOnly<double>
+FusionSidebar	width	door	WriteOnly<string>
+FusionSidebar	zIndex	door	WriteOnly<int>
+FusionSidebar	zIndex	door	WriteOnly<string>
+FusionSidebar	attachUnloadEvent	skip	@private
+FusionSidebar	createElement	skip	@private
+FusionSidebar	detachUnloadEvent	skip	@private
+FusionSidebar	getInjectedModules	skip	@private
+FusionSidebar	getLocalData	skip	@private
+FusionSidebar	handleUnload	skip	@private
+FusionSidebar	height	skip	@private
+FusionSidebar	isStringTemplate	skip	@private
+FusionSidebar	locale	skip	@private
+FusionSidebar	notify	skip	@private
+FusionSidebar	off	skip	@private
+FusionSidebar	on	skip	@private
+FusionSidebar	onPropertyChanged	skip	@private
+FusionSidebar	setProperties	skip	@private
+FusionSidebar	trigger	skip	@private
+FusionSidebar	triggerStateChange	skip	@private
+ChangeEventArgs	element	door	LiveObject<HTMLElement>
+ChangeEventArgs	name	door	Property<string>
+EventArgs	cancel	door	Property<bool>
+EventArgs	element	door	LiveObject<HTMLElement>
+EventArgs	event	door	LiveObject<EventObject>
+EventArgs	isInteracted	door	Property<bool>
+EventArgs	model	door	LiveObject<SidebarModel>
+EventArgs	name	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+DestroyedEventArgs	cancel	door	Property<bool>
+DestroyedEventArgs	name	door	Property<string>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+SidebarModel	animate	door	Property<bool>
+SidebarModel	change	skip	an event of a nested object: only the component's own events are listened to
+SidebarModel	close	skip	an event of a nested object: only the component's own events are listened to
+SidebarModel	closeOnDocumentClick	door	Property<bool>
+SidebarModel	created	skip	an event of a nested object: only the component's own events are listened to
+SidebarModel	destroyed	skip	an event of a nested object: only the component's own events are listened to
+SidebarModel	dockSize	door	WriteOnly<double>
+SidebarModel	dockSize	door	WriteOnly<string>
+SidebarModel	enableDock	door	Property<bool>
+SidebarModel	enableGestures	door	Property<bool>
+SidebarModel	enablePersistence	door	Property<bool>
+SidebarModel	enableRtl	door	Property<bool>
+SidebarModel	isOpen	door	Property<bool>
+SidebarModel	mediaQuery	skip	a union of other MediaQueryList, value string
+SidebarModel	open	skip	an event of a nested object: only the component's own events are listened to
+SidebarModel	position	door	Property<FusionSidebarSidebarPosition>
+SidebarModel	showBackdrop	door	Property<bool>
+SidebarModel	target	door	Property<string?>
+SidebarModel	target	door	LiveObject<HTMLElement>
+SidebarModel	type	door	Property<FusionSidebarSidebarType>
+SidebarModel	width	door	WriteOnly<double>
+SidebarModel	width	door	WriteOnly<string>
+SidebarModel	zIndex	door	WriteOnly<int>
+SidebarModel	zIndex	door	WriteOnly<string>
+SidebarModel	height	skip	@private
+SidebarModel	locale	skip	@private
+EventArgs	event	door	ReadOnly<EventObject?>

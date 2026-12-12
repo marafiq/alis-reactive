@@ -1,0 +1,23 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.TriggersAndPipelines
+@model IntakeScans
+@{
+    Layout = "/Care/Admission/_ScriptedLayout.cshtml";
+    ViewData["Title"] = "Admission scans";
+    var plan = Html.ReactivePlan<IntakeScans>();
+}
+<h1>Admission scans</h1>
+@using (var intake = Html.BeginRequestContainer(plan, "intake-scans"))
+{
+    @(Html.InputField(plan, m => m.Scan, options => options.Label("Scan")).ScanTray())
+    <section id="scanner-place" aria-label="Scanner"></section>
+    <button type="button" @Html.Raises(plan, IntakeScanButtons.Save)>Save</button>
+    Html.On(plan, trigger => trigger.CustomEvent(IntakeScanButtons.Save, pipeline => pipeline
+        .Post<IntakeScans>(CarePages.IntakeScans, request => request.Inputs(intake.Container))
+        .OnSuccess(Content.Text, (saved, pipeline) => pipeline.Element("saved").Text.Set(saved.Body))));
+}
+<p>Saved: <output id="saved" aria-label="Saved">-</output></p>
+@Html.RenderPlan(plan)

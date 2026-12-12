@@ -1,0 +1,23 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.Fusion.FusionTemplates
+@using Alis.Reactive.RenderingAndDelivery
+@using Syncfusion.EJ2.Grids
+@model FallReviews
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Falls review";
+    var plan = Html.ReactivePlan<FallReviews>();
+    var columns = FusionGridColumns.Of<FallRecord>();
+    var review = FusionTemplate.Create<FallRecord>()
+        .When(m => m.DaysSinceFall < 30, then: t => t.Badge("Recent fall"), @else: e => e.Span("No recent fall"))
+        .Render(plan);
+}
+<h1>Falls review</h1>
+@(Html.FusionGrid(plan, "fall-reviews", Model.Residents, build => build
+    .Columns(new List<GridColumn>
+    {
+        new() { Field = columns.Field(r => r.Name), HeaderText = "Name" },
+        new() { HeaderText = "Review", Template = review },
+    })))
+@Html.RenderPlan(plan)

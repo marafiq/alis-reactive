@@ -1,0 +1,31 @@
+@using Alis.Reactive.ArrayLambdas
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model WristbandRun
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Wristbands";
+    var plan = Html.ReactivePlan<WristbandRun>();
+}
+<h1>@Model.Ward ward wristbands</h1>
+<dl>
+    <dt>Bands of three characters</dt>
+    <dd id="three-character-count">-</dd>
+    <dt>Bands three wide</dt>
+    <dd id="three-wide-count">-</dd>
+    <dt>Narrowest band</dt>
+    <dd id="narrowest-band">-</dd>
+</dl>
+<p id="bands-status">Waiting</p>
+@{
+    Html.On(plan, trigger => trigger.DomReady(pipeline => pipeline.Get(WristbandRunEndpoints.Bands)
+        .OnSuccess<List<PrintedBand>>((bands, pipeline) =>
+        {
+            pipeline.Element("three-character-count").Text.Set(bands.Body.Count(w => (w.ShowsName ? w.Name.Length : w.Characters) == 3));
+            pipeline.Element("three-wide-count").Text.Set(bands.Body.Count(w => (w.SetWidth ?? w.Name.Length) == 3));
+            pipeline.Element("narrowest-band").Text.Set(bands.Body.OrderBy(w => w.ShowsName ? w.Name.Length : w.Characters).Find(w => true, w => w.Name));
+            pipeline.Element("bands-status").Text.Set("Counted");
+        })));
+}
+@Html.RenderPlan(plan)

@@ -1,0 +1,31 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model SupplyInvoice
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Invoice";
+    var plan = Html.ReactivePlan<SupplyInvoice>();
+}
+<h1>Invoice</h1>
+@using (var invoice = Html.BeginRequestContainer(plan, "supply-invoice"))
+{
+    <fieldset>
+        <legend>Supplier</legend>
+        @(Html.InputField(plan, m => m.Supplier, options => options.Label("Supplier")).NativeTextBox())
+    </fieldset>
+    <fieldset>
+        <legend>Invoice</legend>
+        @(Html.InputField(plan, m => m.Invoice, options => options.Label("Invoice")).NativeTextBox())
+    </fieldset>
+    @(Html.NativeButton("save-invoice", "Save").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+        .Post<SupplyInvoice>(CareEndpoints.SupplyInvoices, request => request.Inputs(invoice.Container))
+        .Validate<SupplyInvoiceRules>()
+        .OnSuccess(Content.Text, (saved, pipeline) => pipeline.Element("saved").Text.Set(saved.Body))
+        .OnError<ValidationProblem>(400, (refused, pipeline) => pipeline.ShowValidationErrors(refused.Body))))
+}
+<p>Saved: <span id="saved"></span></p>
+@Html.RenderPlan(plan)

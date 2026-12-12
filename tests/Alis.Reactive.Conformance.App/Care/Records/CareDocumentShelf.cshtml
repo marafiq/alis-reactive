@@ -1,0 +1,18 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.FileManager
+@model CareDocumentShelf
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Care documents";
+    var plan = Html.ReactivePlan<CareDocumentShelf>();
+}
+<h1>Care documents</h1>
+@(Html.FusionFileManager(plan, "care-documents", build => build
+        .FileSystemData(Model.Files)
+        .Height("420px"))
+    .Reactive(files => files.Search, (searched, pipeline) => pipeline.Element("searched-for").Text.Set(searched.SearchText)))
+<p>Searched for: <output id="searched-for" aria-label="Searched for">Nothing</output></p>
+@Html.RenderPlan(plan)

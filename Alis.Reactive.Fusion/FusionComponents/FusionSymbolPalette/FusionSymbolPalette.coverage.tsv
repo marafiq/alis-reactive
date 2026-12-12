@@ -1,0 +1,791 @@
+coverage	1
+FusionSymbolPalette	accessKey	door	Property<string>
+FusionSymbolPalette	addEventListener	skip	EJ2 base plumbing
+FusionSymbolPaletteTextStyleModel	gradient	skip	a union of object %40syncfusion%2Fej2-diagrams:DiagramGradientModel@1, object %40syncfusion%2Fej2-diagrams:GradientModel@1, object %40syncfusion%2Fej2-diagrams:LinearGradientModel@1, object %40syncfusion%2Fej2-diagrams:RadialGradientModel@1
+FusionSymbolPaletteDiagramTooltipModel	content	skip	a union of element lib.dom:HTMLElement@1, value string
+FusionSymbolPaletteDiagramTooltipModel	height	skip	a union of value double, value string
+FusionSymbolPaletteDiagramTooltipModel	width	skip	a union of value double, value string
+FusionSymbolPaletteShapeStyleModel	gradient	skip	a union of object %40syncfusion%2Fej2-diagrams:DiagramGradientModel@1, object %40syncfusion%2Fej2-diagrams:GradientModel@1, object %40syncfusion%2Fej2-diagrams:LinearGradientModel@1, object %40syncfusion%2Fej2-diagrams:RadialGradientModel@1
+FusionSymbolPalettePathPortModel	addInfo	skip	holds weak
+FusionSymbolPaletteStrokeStyleModel	gradient	skip	a union of object %40syncfusion%2Fej2-diagrams:DiagramGradientModel@1, object %40syncfusion%2Fej2-diagrams:GradientModel@1, object %40syncfusion%2Fej2-diagrams:LinearGradientModel@1, object %40syncfusion%2Fej2-diagrams:RadialGradientModel@1
+FusionSymbolPaletteSymbolPaletteInfoModel	template	skip	holds object %40syncfusion%2Fej2-diagrams:DiagramElement@1
+FusionSymbolPaletteConnectorModel	addInfo	skip	holds weak
+FusionSymbolPaletteConnectorModel	annotations	skip	holds objects %40syncfusion%2Fej2-diagrams:PathAnnotationModel@1
+FusionSymbolPaletteConnectorModel	segments	skip	a union of objects %40syncfusion%2Fej2-diagrams:BezierSegmentModel@1, objects %40syncfusion%2Fej2-diagrams:DiagramConnectorSegmentModel@1, objects %40syncfusion%2Fej2-diagrams:OrthogonalSegmentModel@1, objects %40syncfusion%2Fej2-diagrams:StraightSegmentModel@1
+FusionSymbolPaletteConnectorModel	shape	skip	a union of object %40syncfusion%2Fej2-diagrams:BpmnFlowModel@1, object %40syncfusion%2Fej2-diagrams:ConnectorShapeModel@1, object %40syncfusion%2Fej2-diagrams:DiagramConnectorShapeModel@1, object %40syncfusion%2Fej2-diagrams:RelationShipModel@1
+FusionSymbolPaletteConnectorModel	wrapper	skip	holds object %40syncfusion%2Fej2-diagrams:GroupableView@1
+FusionSymbolPalettePointPortModel	addInfo	skip	holds weak
+FusionSymbolPaletteNodeModel	addInfo	skip	holds weak
+FusionSymbolPaletteNodeModel	annotations	skip	holds objects %40syncfusion%2Fej2-diagrams:ShapeAnnotationModel@1
+FusionSymbolPaletteNodeModel	columns	skip	holds objects %40syncfusion%2Fej2-diagrams:ColumnDefinition@1
+FusionSymbolPaletteNodeModel	layoutInfo	skip	holds object %40syncfusion%2Fej2-diagrams:LayoutInfo@1
+FusionSymbolPaletteNodeModel	rows	skip	holds objects %40syncfusion%2Fej2-diagrams:RowDefinition@1
+FusionSymbolPaletteNodeModel	shape	skip	a union of object %40syncfusion%2Fej2-diagrams:BasicShapeModel@1, object %40syncfusion%2Fej2-diagrams:BpmnShapeModel@1, object %40syncfusion%2Fej2-diagrams:SwimLaneModel@1, object %40syncfusion%2Fej2-diagrams:TextModel@1, object %40syncfusion%2Fej2-diagrams:UmlActivityShapeModel@1, object %40syncfusion%2Fej2-diagrams:UmlClassifierShapeModel@1, object %40syncfusion%2Fej2-diagrams:ContainerModel@1, object %40syncfusion%2Fej2-diagrams:DiagramShapeModel@1, object %40syncfusion%2Fej2-diagrams:FlowShapeModel@1, object %40syncfusion%2Fej2-diagrams:HtmlModel@1, object %40syncfusion%2Fej2-diagrams:ImageModel@1, object %40syncfusion%2Fej2-diagrams:NativeModel@1, object %40syncfusion%2Fej2-diagrams:PathModel@1, object %40syncfusion%2Fej2-diagrams:ShapeModel@1
+FusionSymbolPaletteNodeModel	style	skip	a union of object %40syncfusion%2Fej2-diagrams:ShapeStyleModel@1, object %40syncfusion%2Fej2-diagrams:TextStyleModel@1
+FusionSymbolPaletteNodeModel	wrapper	skip	holds object %40syncfusion%2Fej2-diagrams:GroupableView@1
+FusionSymbolPalette	addPaletteItem	door	4 overloads
+FusionSymbolPalettePaletteModel	symbols	skip	a union of objects %40syncfusion%2Fej2-diagrams:ConnectorModel@1, objects %40syncfusion%2Fej2-diagrams:NodeModel@1
+FusionSymbolPalette	addPalettes	door	1 overload
+FusionSymbolPalette	allowDrag	door	Property<bool>
+FusionSymbolPalette	allowServerDataBinding	skip	EJ2 base plumbing
+FusionSymbolPalette	appendTo	skip	EJ2 base plumbing
+FusionSymbolPalette	connectorDefaults	door	LiveObject<ConnectorModel>
+FusionSymbolPalette	currentContext	skip	EJ2 base plumbing
+FusionSymbolPalette	dataBind	door	1 overload
+FusionSymbolPalette	destroy	door	1 overload
+FusionSymbolPalette	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionSymbolPalette	element	door	LiveObject<HTMLElement>
+FusionSymbolPalette	enableAnimation	door	Property<bool>
+FusionSymbolPalette	enablePersistence	door	Property<bool>
+FusionSymbolPalette	enableRtl	door	Property<bool>
+FusionSymbolPalette	enableSearch	door	Property<bool>
+FusionSymbolPalette	expandMode	door	Property<FusionSymbolPaletteExpandMode>
+FusionSymbolPalette	filterSymbols	door	WriteOnly<string>
+FusionSymbolPalette	filterSymbols as a function	skip	a template the probe never saw called
+FusionSymbolPalette	getConnectorDefaults	door	WriteOnly<string>
+FusionSymbolPalette	getConnectorDefaults as a function	skip	a template the probe never saw called
+FusionSymbolPalette	getNodeDefaults	door	WriteOnly<string>
+FusionSymbolPalette	getNodeDefaults as a function	skip	a template the probe never saw called
+FusionSymbolPalette	getPersistData	door	1 overload
+FusionSymbolPalette	getRootElement	door	1 overload
+FusionSymbolPalette	getSymbolInfo	door	WriteOnly<string>
+FusionSymbolPalette	getSymbolInfo as a function	skip	a template the probe never saw called
+FusionSymbolPalette	getSymbolTemplate	door	WriteOnly<string>
+FusionSymbolPalette	getSymbolTemplate as a function	skip	a template the probe never saw called
+FusionSymbolPalette	height	door	WriteOnly<double>
+FusionSymbolPalette	height	door	WriteOnly<string>
+FusionSymbolPalette	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionSymbolPalette	ignoreSymbolsOnSearch	door	Property<IReadOnlyList<string>>
+FusionSymbolPalette	isAngular	skip	EJ2 base plumbing
+FusionSymbolPalette	isDestroyed	door	Property<bool>
+FusionSymbolPalette	isReact	skip	EJ2 base plumbing
+FusionSymbolPalette	isServerRendered	skip	EJ2 base plumbing
+FusionSymbolPalette	isVue	skip	EJ2 base plumbing
+FusionSymbolPalette	locale	door	Property<string>
+FusionSymbolPalette	nodeDefaults	door	LiveObject<NodeModel>
+FusionSymbolPalette	nodeTemplate	door	WriteOnly<string>
+NodeTemplateArgs	propName	door	Argument
+NodeTemplateArgs	data	door	Argument
+FusionSymbolPalette	nodeTemplate	door	Callback<NodeTemplateArgs, string>
+FusionSymbolPalette	onPropertyChanged	door	1 overload
+FusionSymbolPalette	paletteExpanding	door	Event<IPaletteExpandArgs>
+FusionSymbolPalette	paletteSelectionChange	door	Event<IPaletteSelectionChangeArgs>
+FusionSymbolPalette	palettes	door	LiveObjects<PaletteModel>
+FusionSymbolPalette	portals	skip	EJ2 base plumbing
+FusionSymbolPalette	refresh	door	1 overload
+FusionSymbolPalette	removeEventListener	skip	EJ2 base plumbing
+FusionSymbolPalette	removePaletteItem	door	1 overload
+FusionSymbolPalette	removePalettes	door	1 overload
+FusionSymbolPalette	root	skip	EJ2 base plumbing
+FusionSymbolPalette	serverDataBind	skip	EJ2 base plumbing
+FusionSymbolPalette	symbolDragSize	door	LiveObject<SymbolDragSizeModel>
+FusionSymbolPalette	symbolHeight	door	Property<double>
+FusionSymbolPalette	symbolInfo	door	LiveObject<SymbolInfoObject>
+FusionSymbolPalette	symbolMargin	door	LiveObject<MarginModel>
+FusionSymbolPalette	symbolPreview	door	LiveObject<SymbolPreviewModel>
+FusionSymbolPalette	symbolTooltipObject	door	LiveObject<Tooltip>
+FusionSymbolPalette	symbolWidth	door	Property<double>
+FusionSymbolPalette	width	door	WriteOnly<double>
+FusionSymbolPalette	width	door	WriteOnly<string>
+FusionSymbolPalette	attachUnloadEvent	skip	@private
+FusionSymbolPalette	bpmnModule	skip	@private
+FusionSymbolPalette	childTable	skip	@private
+FusionSymbolPalette	createElement	skip	@private
+FusionSymbolPalette	detachUnloadEvent	skip	@private
+FusionSymbolPalette	getInjectedModules	skip	@private
+FusionSymbolPalette	getLocalData	skip	@private
+FusionSymbolPalette	getModuleName	skip	@private
+FusionSymbolPalette	handleUnload	skip	@private
+FusionSymbolPalette	isStringTemplate	skip	@private
+FusionSymbolPalette	mouseLeave	skip	@private
+FusionSymbolPalette	notify	skip	@private
+FusionSymbolPalette	off	skip	@private
+FusionSymbolPalette	on	skip	@private
+FusionSymbolPalette	removePalette	skip	@private
+FusionSymbolPalette	render	skip	@private
+FusionSymbolPalette	requiredModules	skip	@private
+FusionSymbolPalette	selectedSymbols	skip	@private
+FusionSymbolPalette	setProperties	skip	@private
+FusionSymbolPalette	symbolTable	skip	@private
+FusionSymbolPalette	trigger	skip	@private
+FusionSymbolPalette	triggerStateChange	skip	@private
+ConnectorModel	addInfo	skip	untyped (any or Object), not observed by the probe
+ConnectorModel	allowNodeOverlap	door	Property<bool>
+ConnectorModel	annotations	door	LiveObjects<PathAnnotationModel>
+ConnectorModel	bezierSettings	door	LiveObject<BezierSettingsModel>
+ConnectorModel	bridgeSpace	door	Property<double>
+ConnectorModel	connectionPadding	door	Property<double>
+ConnectorModel	connectorSpacing	door	Property<double>
+ConnectorModel	constraints	door	Property<FusionSymbolPaletteConnectorConstraints>
+ConnectorModel	cornerRadius	door	Property<double>
+ConnectorModel	dragSize	door	LiveObject<SymbolSizeModel>
+ConnectorModel	excludeFromLayout	door	Property<bool>
+ConnectorModel	fixedUserHandles	door	LiveObjects<ConnectorFixedUserHandleModel>
+ConnectorModel	flip	door	Property<FusionSymbolPaletteFlipDirection>
+ConnectorModel	flipMode	door	Property<FusionSymbolPaletteFlipMode>
+ConnectorModel	hitPadding	door	Property<double>
+ConnectorModel	id	door	Property<string>
+ConnectorModel	margin	door	LiveObject<MarginModel>
+ConnectorModel	maxSegmentThumb	door	Property<double?>
+ConnectorModel	ports	door	LiveObjects<PathPortModel>
+ConnectorModel	previewSize	door	LiveObject<SymbolSizeModel>
+ConnectorModel	segmentThumbShape	door	Property<FusionSymbolPaletteSegmentThumbShapes>
+ConnectorModel	segmentThumbSize	door	Property<double>
+ConnectorModel	segments	skip	a union of objects %40syncfusion%2Fej2-diagrams:BezierSegmentModel@1, objects %40syncfusion%2Fej2-diagrams:DiagramConnectorSegmentModel@1, objects %40syncfusion%2Fej2-diagrams:OrthogonalSegmentModel@1, objects %40syncfusion%2Fej2-diagrams:StraightSegmentModel@1
+ConnectorModel	shape	skip	a union of object %40syncfusion%2Fej2-diagrams:BpmnFlowModel@1, object %40syncfusion%2Fej2-diagrams:ConnectorShapeModel@1, object %40syncfusion%2Fej2-diagrams:DiagramConnectorShapeModel@1, object %40syncfusion%2Fej2-diagrams:RelationShipModel@1
+ConnectorModel	sourceDecorator	door	LiveObject<DecoratorModel>
+ConnectorModel	sourceID	door	Property<string?>
+ConnectorModel	sourcePadding	door	Property<double>
+ConnectorModel	sourcePoint	door	LiveObject<PointModel>
+ConnectorModel	sourcePortID	door	Property<string>
+ConnectorModel	style	door	LiveObject<StrokeStyleModel>
+ConnectorModel	symbolInfo	door	LiveObject<SymbolPaletteInfoModel>
+ConnectorModel	targetDecorator	door	LiveObject<DecoratorModel>
+ConnectorModel	targetID	door	Property<string?>
+ConnectorModel	targetPadding	door	Property<double>
+ConnectorModel	targetPoint	door	LiveObject<PointModel>
+ConnectorModel	targetPortID	door	Property<string>
+ConnectorModel	tooltip	door	LiveObject<DiagramTooltipModel>
+ConnectorModel	type	door	Property<FusionSymbolPaletteSegments>
+ConnectorModel	visible	door	Property<bool>
+ConnectorModel	wrapper	door	LiveObject<GroupableView>
+ConnectorModel	zIndex	door	Property<int>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+NodeModel	addInfo	skip	untyped (any or Object), not observed by the probe
+NodeModel	annotations	door	LiveObjects<ShapeAnnotationModel>
+NodeModel	backgroundColor	door	Property<string>
+NodeModel	borderColor	door	Property<string>
+NodeModel	borderWidth	door	Property<double>
+NodeModel	branch	door	Property<FusionSymbolPaletteBranchTypes>
+NodeModel	children	door	Property<IReadOnlyList<string>>
+NodeModel	collapseIcon	door	LiveObject<IconShapeModel>
+NodeModel	columnIndex	door	Property<int>
+NodeModel	columnSpan	door	Property<double>
+NodeModel	columns	door	LiveObjects<ColumnDefinition>
+NodeModel	constraints	door	Property<FusionSymbolPaletteNodeConstraints>
+NodeModel	container	door	LiveObject<ChildContainerModel>
+NodeModel	data	door	Property<TRow>
+NodeModel	dragSize	door	LiveObject<SymbolSizeModel>
+NodeModel	excludeFromLayout	door	Property<bool>
+NodeModel	expandIcon	door	LiveObject<IconShapeModel>
+NodeModel	fixedUserHandles	door	LiveObjects<NodeFixedUserHandleModel>
+NodeModel	flip	door	Property<FusionSymbolPaletteFlipDirection>
+NodeModel	flipMode	door	Property<FusionSymbolPaletteFlipMode>
+NodeModel	height	door	Property<double>
+NodeModel	horizontalAlignment	door	Property<FusionSymbolPaletteHorizontalAlignment>
+NodeModel	id	door	Property<string>
+NodeModel	isExpanded	door	Property<bool>
+NodeModel	layoutInfo	door	LiveObject<LayoutInfo>
+NodeModel	margin	door	LiveObject<MarginModel>
+NodeModel	maxHeight	door	Property<double>
+NodeModel	maxWidth	door	Property<double>
+NodeModel	minHeight	door	Property<double>
+NodeModel	minWidth	door	Property<double>
+NodeModel	offsetX	door	Property<double>
+NodeModel	offsetY	door	Property<double>
+NodeModel	padding	door	LiveObject<MarginModel>
+NodeModel	pivot	door	LiveObject<PointModel>
+NodeModel	ports	door	LiveObjects<PointPortModel>
+NodeModel	previewSize	door	LiveObject<SymbolSizeModel>
+NodeModel	rotateAngle	door	Property<double>
+NodeModel	rowIndex	door	Property<int>
+NodeModel	rowSpan	door	Property<double>
+NodeModel	rows	door	LiveObjects<RowDefinition>
+NodeModel	shadow	door	LiveObject<ShadowModel>
+NodeModel	shape	skip	a union of object %40syncfusion%2Fej2-diagrams:BasicShapeModel@1, object %40syncfusion%2Fej2-diagrams:BpmnShapeModel@1, object %40syncfusion%2Fej2-diagrams:SwimLaneModel@1, object %40syncfusion%2Fej2-diagrams:TextModel@1, object %40syncfusion%2Fej2-diagrams:UmlActivityShapeModel@1, object %40syncfusion%2Fej2-diagrams:UmlClassifierShapeModel@1, object %40syncfusion%2Fej2-diagrams:ContainerModel@1, object %40syncfusion%2Fej2-diagrams:DiagramShapeModel@1, object %40syncfusion%2Fej2-diagrams:FlowShapeModel@1, object %40syncfusion%2Fej2-diagrams:HtmlModel@1, object %40syncfusion%2Fej2-diagrams:ImageModel@1, object %40syncfusion%2Fej2-diagrams:NativeModel@1, object %40syncfusion%2Fej2-diagrams:PathModel@1, object %40syncfusion%2Fej2-diagrams:ShapeModel@1
+NodeModel	style	skip	a union of object %40syncfusion%2Fej2-diagrams:ShapeStyleModel@1, object %40syncfusion%2Fej2-diagrams:TextStyleModel@1
+NodeModel	symbolInfo	door	LiveObject<SymbolPaletteInfoModel>
+NodeModel	tooltip	door	LiveObject<DiagramTooltipModel>
+NodeModel	verticalAlignment	door	Property<FusionSymbolPaletteVerticalAlignment>
+NodeModel	visible	door	Property<bool>
+NodeModel	width	door	Property<double>
+NodeModel	wrapper	door	LiveObject<GroupableView>
+NodeModel	zIndex	door	Property<int>
+NodeTemplateArgs	backgroundColor	door	Property<string>
+NodeTemplateArgs	borderColor	door	Property<string>
+NodeTemplateArgs	borderWidth	door	Property<double>
+NodeTemplateArgs	children	skip	the probe saw null
+NodeTemplateArgs	container	skip	the probe saw null
+NodeTemplateArgs	flip	door	Property<double>
+NodeTemplateArgs	flipMode	door	Property<string>
+NodeTemplateArgs	height	door	Property<double>
+NodeTemplateArgs	horizontalAlignment	door	Property<string>
+NodeTemplateArgs	id	door	Property<string>
+NodeTemplateArgs	margin	door	LiveObject<NodeTemplateArgsMargin>
+NodeTemplateArgs	maxHeight	skip	the probe saw null
+NodeTemplateArgs	maxWidth	skip	the probe saw null
+NodeTemplateArgs	minHeight	skip	the probe saw null
+NodeTemplateArgs	minWidth	skip	the probe saw null
+NodeTemplateArgs	offsetX	door	Property<double>
+NodeTemplateArgs	offsetY	door	Property<double>
+NodeTemplateArgs	pivot	door	LiveObject<NodeTemplateArgsPivot>
+NodeTemplateArgs	ports	skip	the probe saw array
+NodeTemplateArgs	rotateAngle	door	Property<double>
+NodeTemplateArgs	shape	door	LiveObject<NodeTemplateArgsShape>
+NodeTemplateArgs	version	skip	the probe saw null
+NodeTemplateArgs	verticalAlignment	door	Property<string>
+NodeTemplateArgs	visible	door	Property<bool>
+NodeTemplateArgs	width	door	Property<double>
+NodeTemplateArgs	wrapper	door	LiveObject<NodeTemplateArgsWrapper>
+SymbolPaletteModel	accessKey	door	Property<string>
+SymbolPaletteModel	allowDrag	door	Property<bool>
+SymbolPaletteModel	connectorDefaults	door	LiveObject<ConnectorModel>
+SymbolPaletteModel	enableAnimation	door	Property<bool>
+SymbolPaletteModel	enablePersistence	door	Property<bool>
+SymbolPaletteModel	enableRtl	door	Property<bool>
+SymbolPaletteModel	enableSearch	door	Property<bool>
+SymbolPaletteModel	expandMode	door	Property<FusionSymbolPaletteExpandMode>
+SymbolPaletteModel	filterSymbols	door	WriteOnly<string>
+SymbolPaletteModel	filterSymbols as a function	skip	a template the probe never saw called
+SymbolPaletteModel	getConnectorDefaults	door	WriteOnly<string>
+SymbolPaletteModel	getConnectorDefaults as a function	skip	a template the probe never saw called
+SymbolPaletteModel	getNodeDefaults	door	WriteOnly<string>
+SymbolPaletteModel	getNodeDefaults as a function	skip	a template the probe never saw called
+SymbolPaletteModel	getSymbolInfo	door	WriteOnly<string>
+SymbolPaletteModel	getSymbolInfo as a function	skip	a template the probe never saw called
+SymbolPaletteModel	getSymbolTemplate	door	WriteOnly<string>
+SymbolPaletteModel	getSymbolTemplate as a function	skip	a template the probe never saw called
+SymbolPaletteModel	height	door	WriteOnly<double>
+SymbolPaletteModel	height	door	WriteOnly<string>
+SymbolPaletteModel	ignoreSymbolsOnSearch	door	Property<IReadOnlyList<string>>
+SymbolPaletteModel	locale	door	Property<string>
+SymbolPaletteModel	nodeDefaults	door	LiveObject<NodeModel>
+SymbolPaletteModel	nodeTemplate	door	WriteOnly<string>
+SymbolPaletteModel	nodeTemplate	door	Callback<NodeTemplateArgs, string>
+SymbolPaletteModel	paletteExpanding	skip	an event of a nested object: only the component's own events are listened to
+SymbolPaletteModel	paletteSelectionChange	skip	an event of a nested object: only the component's own events are listened to
+SymbolPaletteModel	palettes	door	LiveObjects<PaletteModel>
+SymbolPaletteModel	symbolDragSize	door	LiveObject<SymbolDragSizeModel>
+SymbolPaletteModel	symbolHeight	door	Property<double>
+SymbolPaletteModel	symbolInfo	door	LiveObject<SymbolInfoObject>
+SymbolPaletteModel	symbolMargin	door	LiveObject<MarginModel>
+SymbolPaletteModel	symbolPreview	door	LiveObject<SymbolPreviewModel>
+SymbolPaletteModel	symbolWidth	door	Property<double>
+SymbolPaletteModel	width	door	WriteOnly<double>
+SymbolPaletteModel	width	door	WriteOnly<string>
+IPaletteExpandArgs	cancel	door	Property<bool>
+IPaletteExpandArgs	content	door	LiveObject<HTMLElement>
+IPaletteExpandArgs	element	door	LiveObject<HTMLElement>
+IPaletteExpandArgs	index	door	Property<int>
+IPaletteExpandArgs	isExpanded	door	Property<bool>
+IPaletteExpandArgs	palette	door	LiveObject<PaletteModel>
+IPaletteExpandArgs	name	door	Property<string>
+IPaletteSelectionChangeArgs	newValue	door	Property<string>
+IPaletteSelectionChangeArgs	oldValue	door	ReadOnly<string?>
+IPaletteSelectionChangeArgs	name	door	Property<string>
+PaletteModel	expanded	door	Property<bool>
+PaletteModel	height	door	Property<double>
+PaletteModel	iconCss	door	Property<string>
+PaletteModel	id	door	Property<string>
+PaletteModel	symbols	skip	a union of objects %40syncfusion%2Fej2-diagrams:ConnectorModel@1, objects %40syncfusion%2Fej2-diagrams:NodeModel@1
+PaletteModel	title	door	Property<string>
+SymbolDragSizeModel	height	door	Property<double>
+SymbolDragSizeModel	width	door	Property<double>
+SymbolInfoObject	description	door	LiveObject<SymbolDescription>
+SymbolInfoObject	fit	door	Property<bool>
+SymbolInfoObject	height	door	Property<double>
+SymbolInfoObject	showTooltip	door	Property<bool>
+SymbolInfoObject	template	door	LiveObject<DiagramElement>
+SymbolInfoObject	tooltip	door	Property<string>
+SymbolInfoObject	width	door	Property<double>
+MarginModel	bottom	door	Property<double>
+MarginModel	left	door	Property<double>
+MarginModel	right	door	Property<double>
+MarginModel	top	door	Property<double>
+SymbolPreviewModel	height	door	Property<double>
+SymbolPreviewModel	offset	door	LiveObject<PointModel>
+SymbolPreviewModel	width	door	Property<double>
+Tooltip	addEventListener	skip	parameter handler has no usable type
+Tooltip	afterClose	skip	an event of a nested object: only the component's own events are listened to
+Tooltip	afterOpen	skip	an event of a nested object: only the component's own events are listened to
+Tooltip	allowServerDataBinding	door	Property<bool>
+Tooltip	animation	door	LiveObject<AnimationModel>
+Tooltip	appendTo	door	3 overloads
+Tooltip	beforeClose	skip	an event of a nested object: only the component's own events are listened to
+Tooltip	beforeCollision	skip	an event of a nested object: only the component's own events are listened to
+Tooltip	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
+Tooltip	beforeRender	skip	an event of a nested object: only the component's own events are listened to
+Tooltip	close	door	2 overloads
+Tooltip	closeDelay	door	Property<double>
+Tooltip	container	door	Property<string>
+Tooltip	container	door	LiveObject<HTMLElement>
+Tooltip	content	door	WriteOnly<string>
+Tooltip	content as a function	skip	a template the probe never saw called
+Tooltip	created	skip	an event of a nested object: only the component's own events are listened to
+Tooltip	cssClass	door	Property<string?>
+Tooltip	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+Tooltip	dataBind	door	1 overload
+Tooltip	destroy	door	1 overload
+Tooltip	destroyed	skip	an event of a nested object: only the component's own events are listened to
+Tooltip	ej2StatePersistenceVersion	door	Property<string>
+Tooltip	element	door	LiveObject<HTMLElement>
+Tooltip	enableHtmlParse	door	Property<bool>
+Tooltip	enableHtmlSanitizer	door	Property<bool>
+Tooltip	enablePersistence	door	Property<bool>
+Tooltip	enableRtl	door	Property<bool>
+Tooltip	getRootElement	door	1 overload
+Tooltip	height	door	WriteOnly<double>
+Tooltip	height	door	WriteOnly<string>
+Tooltip	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
+Tooltip	ignoreCollectionWatch	door	Property<bool>
+Tooltip	isAngular	door	Property<bool>
+Tooltip	isDestroyed	door	Property<bool>
+Tooltip	isReact	door	Property<bool>
+Tooltip	isServerRendered	door	Property<bool>
+Tooltip	isSticky	door	Property<bool>
+Tooltip	isVue	door	Property<bool>
+Tooltip	locale	door	Property<string>
+Tooltip	mouseTrail	door	Property<bool>
+Tooltip	offsetX	door	Property<double>
+Tooltip	offsetY	door	Property<double>
+Tooltip	open	door	3 overloads
+Tooltip	openDelay	door	Property<double>
+Tooltip	opensOn	door	Property<string>
+Tooltip	portals	skip	untyped (any or Object), not observed by the probe
+Tooltip	position	door	Property<FusionSymbolPalettePosition>
+Tooltip	refresh	door	2 overloads
+Tooltip	removeEventListener	skip	parameter handler has no usable type
+Tooltip	root	skip	untyped (any or Object), not observed by the probe
+Tooltip	serverDataBind	door	1 overload
+Tooltip	showTipPointer	door	Property<bool>
+Tooltip	target	door	Property<string>
+Tooltip	tipPointerPosition	door	Property<FusionSymbolPaletteTipPointerPosition>
+Tooltip	width	door	WriteOnly<double>
+Tooltip	width	door	WriteOnly<string>
+Tooltip	windowCollision	door	Property<bool>
+Tooltip	attachUnloadEvent	skip	@private
+Tooltip	createElement	skip	@private
+Tooltip	detachUnloadEvent	skip	@private
+Tooltip	getInjectedModules	skip	@private
+Tooltip	getLocalData	skip	@private
+Tooltip	getModuleName	skip	@private
+Tooltip	handleUnload	skip	@private
+Tooltip	isStringTemplate	skip	@private
+Tooltip	notify	skip	@private
+Tooltip	off	skip	@private
+Tooltip	on	skip	@private
+Tooltip	onPropertyChanged	skip	@private
+Tooltip	render	skip	@private
+Tooltip	setProperties	skip	@private
+Tooltip	trigger	skip	@private
+Tooltip	triggerStateChange	skip	@private
+PathAnnotationModel	addInfo	skip	untyped (any or Object), not observed by the probe
+PathAnnotationModel	alignment	door	Property<FusionSymbolPaletteAnnotationAlignment>
+PathAnnotationModel	annotationType	door	Property<FusionSymbolPaletteAnnotationType>
+PathAnnotationModel	constraints	door	Property<FusionSymbolPaletteAnnotationConstraints>
+PathAnnotationModel	content	door	Property<string>
+PathAnnotationModel	displacement	door	LiveObject<PointModel>
+PathAnnotationModel	dragLimit	door	LiveObject<MarginModel>
+PathAnnotationModel	height	door	Property<double>
+PathAnnotationModel	horizontalAlignment	door	Property<FusionSymbolPaletteHorizontalAlignment>
+PathAnnotationModel	hyperlink	door	LiveObject<HyperlinkModel>
+PathAnnotationModel	id	door	Property<string>
+PathAnnotationModel	margin	door	LiveObject<MarginModel>
+PathAnnotationModel	offset	door	Property<double>
+PathAnnotationModel	rotateAngle	door	Property<double>
+PathAnnotationModel	rotationReference	door	Property<FusionSymbolPaletteRotationReference>
+PathAnnotationModel	segmentAngle	door	Property<bool>
+PathAnnotationModel	style	door	LiveObject<TextStyleModel>
+PathAnnotationModel	template	door	WriteOnly<string>
+PathAnnotationModel	template as a function	skip	a template the probe never saw called
+PathAnnotationModel	tooltip	door	LiveObject<DiagramTooltipModel>
+PathAnnotationModel	type	door	Property<FusionSymbolPaletteAnnotationTypes>
+PathAnnotationModel	verticalAlignment	door	Property<FusionSymbolPaletteVerticalAlignment>
+PathAnnotationModel	visibility	door	Property<bool>
+PathAnnotationModel	width	door	Property<double>
+BezierSettingsModel	allowSegmentsReset	door	Property<bool>
+BezierSettingsModel	controlPointsVisibility	door	Property<FusionSymbolPaletteControlPointsVisibility>
+BezierSettingsModel	segmentEditOrientation	door	Property<FusionSymbolPaletteBezierSegmentEditOrientation>
+BezierSettingsModel	smoothness	door	Property<FusionSymbolPaletteBezierSmoothness>
+SymbolSizeModel	height	door	Property<double>
+SymbolSizeModel	width	door	Property<double>
+ConnectorFixedUserHandleModel	alignment	door	Property<FusionSymbolPaletteAnnotationAlignment>
+ConnectorFixedUserHandleModel	cornerRadius	door	Property<double>
+ConnectorFixedUserHandleModel	displacement	door	LiveObject<PointModel>
+ConnectorFixedUserHandleModel	fill	door	Property<string>
+ConnectorFixedUserHandleModel	handleStrokeColor	door	Property<string>
+ConnectorFixedUserHandleModel	handleStrokeWidth	door	Property<double>
+ConnectorFixedUserHandleModel	height	door	Property<double>
+ConnectorFixedUserHandleModel	iconStrokeColor	door	Property<string>
+ConnectorFixedUserHandleModel	iconStrokeWidth	door	Property<double>
+ConnectorFixedUserHandleModel	id	door	Property<string>
+ConnectorFixedUserHandleModel	offset	door	Property<double>
+ConnectorFixedUserHandleModel	padding	door	LiveObject<MarginModel>
+ConnectorFixedUserHandleModel	pathData	door	Property<string>
+ConnectorFixedUserHandleModel	tooltip	door	LiveObject<DiagramTooltipModel>
+ConnectorFixedUserHandleModel	visibility	door	Property<bool>
+ConnectorFixedUserHandleModel	width	door	Property<double>
+PathPortModel	addInfo	skip	untyped (any or Object), not observed by the probe
+PathPortModel	alignment	door	Property<FusionSymbolPaletteAnnotationAlignment>
+PathPortModel	connectionDirection	door	Property<FusionSymbolPalettePortConnectionDirection>
+PathPortModel	constraints	door	Property<FusionSymbolPalettePortConstraints>
+PathPortModel	displacement	door	LiveObject<PointModel>
+PathPortModel	height	door	Property<double>
+PathPortModel	horizontalAlignment	door	Property<FusionSymbolPaletteHorizontalAlignment>
+PathPortModel	id	door	Property<string>
+PathPortModel	inEdges	door	Property<IReadOnlyList<string>>
+PathPortModel	margin	door	LiveObject<MarginModel>
+PathPortModel	offset	door	Property<double>
+PathPortModel	outEdges	door	Property<IReadOnlyList<string>>
+PathPortModel	pathData	door	Property<string>
+PathPortModel	shape	door	Property<FusionSymbolPalettePortShapes>
+PathPortModel	style	door	LiveObject<ShapeStyleModel>
+PathPortModel	tooltip	door	LiveObject<DiagramTooltipModel>
+PathPortModel	verticalAlignment	door	Property<FusionSymbolPaletteVerticalAlignment>
+PathPortModel	visibility	door	Property<FusionSymbolPalettePortVisibility>
+PathPortModel	width	door	Property<double>
+DecoratorModel	height	door	Property<double>
+DecoratorModel	pathData	door	Property<string>
+DecoratorModel	pivot	door	LiveObject<PointModel>
+DecoratorModel	shape	door	Property<FusionSymbolPaletteDecoratorShapes>
+DecoratorModel	style	door	LiveObject<ShapeStyleModel>
+DecoratorModel	width	door	Property<double>
+PointModel	x	door	Property<double>
+PointModel	y	door	Property<double>
+StrokeStyleModel	fill	door	Property<string>
+StrokeStyleModel	gradient	skip	a union of object %40syncfusion%2Fej2-diagrams:DiagramGradientModel@1, object %40syncfusion%2Fej2-diagrams:GradientModel@1, object %40syncfusion%2Fej2-diagrams:LinearGradientModel@1, object %40syncfusion%2Fej2-diagrams:RadialGradientModel@1
+StrokeStyleModel	opacity	door	Property<double>
+StrokeStyleModel	strokeColor	door	Property<string>
+StrokeStyleModel	strokeDashArray	door	Property<string>
+StrokeStyleModel	strokeWidth	door	Property<double>
+SymbolPaletteInfoModel	description	door	LiveObject<SymbolDescription>
+SymbolPaletteInfoModel	fit	door	Property<bool>
+SymbolPaletteInfoModel	height	door	Property<double>
+SymbolPaletteInfoModel	template	door	LiveObject<DiagramElement>
+SymbolPaletteInfoModel	tooltip	door	Property<string>
+SymbolPaletteInfoModel	width	door	Property<double>
+DiagramTooltipModel	animation	door	LiveObject<AnimationModel>
+DiagramTooltipModel	content	door	Property<string>
+DiagramTooltipModel	content	door	LiveObject<HTMLElement>
+DiagramTooltipModel	height	door	WriteOnly<double>
+DiagramTooltipModel	height	door	WriteOnly<string>
+DiagramTooltipModel	isSticky	door	Property<bool>
+DiagramTooltipModel	openOn	door	Property<FusionSymbolPaletteTooltipMode>
+DiagramTooltipModel	position	door	Property<FusionSymbolPalettePosition>
+DiagramTooltipModel	relativeMode	door	Property<FusionSymbolPaletteTooltipRelativeMode>
+DiagramTooltipModel	showTipPointer	door	Property<bool>
+DiagramTooltipModel	width	door	WriteOnly<double>
+DiagramTooltipModel	width	door	WriteOnly<string>
+GroupableView	actualSize	door	LiveObject<Size>
+GroupableView	arrange	door	1 overload
+GroupableView	bounds	door	LiveObject<Rect>
+GroupableView	children	door	LiveObjects<DiagramElement>
+GroupableView	connectionDirection	door	Property<FusionSymbolPalettePortConnectionDirection>
+GroupableView	cornerRadius	door	Property<double>
+GroupableView	corners	door	LiveObject<Corners>
+GroupableView	description	door	Property<string>
+GroupableView	desiredSize	door	LiveObject<Size>
+GroupableView	flip	door	Property<FusionSymbolPaletteFlipDirection>
+GroupableView	flipMode	door	Property<FusionSymbolPaletteFlipMode>
+GroupableView	hasChildren	door	1 overload
+GroupableView	height	door	Property<double>
+GroupableView	horizontalAlignment	door	Property<FusionSymbolPaletteHorizontalAlignment>
+GroupableView	id	door	Property<string>
+GroupableView	isRectElement	door	Property<bool>
+GroupableView	isSvgRender	door	Property<bool>
+GroupableView	margin	door	LiveObject<MarginModel>
+GroupableView	maxHeight	door	Property<double>
+GroupableView	maxWidth	door	Property<double>
+GroupableView	measure	door	2 overloads
+GroupableView	minHeight	door	Property<double>
+GroupableView	minWidth	door	Property<double>
+GroupableView	offsetX	door	Property<double>
+GroupableView	offsetY	door	Property<double>
+GroupableView	padding	door	LiveObject<Thickness>
+GroupableView	parentId	door	Property<string>
+GroupableView	parentTransform	door	Property<double>
+GroupableView	pivot	door	LiveObject<PointModel>
+GroupableView	relativeMode	door	Property<FusionSymbolPaletteRelativeMode>
+GroupableView	rotateAngle	door	Property<double>
+GroupableView	shadow	door	LiveObject<ShadowModel>
+GroupableView	shapeType	door	Property<string>
+GroupableView	staticSize	door	Property<bool>
+GroupableView	style	door	LiveObject<ShapeStyleModel>
+GroupableView	transform	door	Property<FusionSymbolPaletteTransform>
+GroupableView	verticalAlignment	door	Property<FusionSymbolPaletteVerticalAlignment>
+GroupableView	visible	door	Property<bool>
+GroupableView	width	door	Property<double>
+GroupableView	canApplyStyle	skip	@private
+GroupableView	elementActions	skip	@private
+GroupableView	exportScaleOffset	skip	@private
+GroupableView	exportScaleValue	skip	@private
+GroupableView	flipOffset	skip	@private
+GroupableView	float	skip	@private
+GroupableView	getAbsolutePosition	skip	@private
+GroupableView	inversedAlignment	skip	@private
+GroupableView	isCalculateDesiredSize	skip	@private
+GroupableView	isExport	skip	@private
+GroupableView	measureChildren	skip	@private
+GroupableView	outerBounds	skip	@private
+GroupableView	prevRotateAngle	skip	@private
+GroupableView	preventContainer	skip	@private
+GroupableView	setOffsetWithRespectToBounds	skip	@private
+GroupableView	updateBounds	skip	@private
+ShapeAnnotationModel	addInfo	skip	untyped (any or Object), not observed by the probe
+ShapeAnnotationModel	annotationType	door	Property<FusionSymbolPaletteAnnotationType>
+ShapeAnnotationModel	constraints	door	Property<FusionSymbolPaletteAnnotationConstraints>
+ShapeAnnotationModel	content	door	Property<string>
+ShapeAnnotationModel	dragLimit	door	LiveObject<MarginModel>
+ShapeAnnotationModel	height	door	Property<double>
+ShapeAnnotationModel	horizontalAlignment	door	Property<FusionSymbolPaletteHorizontalAlignment>
+ShapeAnnotationModel	hyperlink	door	LiveObject<HyperlinkModel>
+ShapeAnnotationModel	id	door	Property<string>
+ShapeAnnotationModel	margin	door	LiveObject<MarginModel>
+ShapeAnnotationModel	offset	door	LiveObject<PointModel>
+ShapeAnnotationModel	rotateAngle	door	Property<double>
+ShapeAnnotationModel	rotationReference	door	Property<FusionSymbolPaletteRotationReference>
+ShapeAnnotationModel	style	door	LiveObject<TextStyleModel>
+ShapeAnnotationModel	template	door	WriteOnly<string>
+ShapeAnnotationModel	template as a function	skip	a template the probe never saw called
+ShapeAnnotationModel	tooltip	door	LiveObject<DiagramTooltipModel>
+ShapeAnnotationModel	type	door	Property<FusionSymbolPaletteAnnotationTypes>
+ShapeAnnotationModel	verticalAlignment	door	Property<FusionSymbolPaletteVerticalAlignment>
+ShapeAnnotationModel	visibility	door	Property<bool>
+ShapeAnnotationModel	width	door	Property<double>
+IconShapeModel	borderColor	door	Property<string>
+IconShapeModel	borderWidth	door	Property<double>
+IconShapeModel	content	door	Property<string>
+IconShapeModel	cornerRadius	door	Property<double>
+IconShapeModel	fill	door	Property<string>
+IconShapeModel	height	door	Property<double>
+IconShapeModel	horizontalAlignment	door	Property<FusionSymbolPaletteHorizontalAlignment>
+IconShapeModel	iconColor	door	Property<string>
+IconShapeModel	margin	door	LiveObject<MarginModel>
+IconShapeModel	offset	door	LiveObject<PointModel>
+IconShapeModel	padding	door	LiveObject<MarginModel>
+IconShapeModel	pathData	door	Property<string>
+IconShapeModel	shape	door	Property<FusionSymbolPaletteIconShapes>
+IconShapeModel	verticalAlignment	door	Property<FusionSymbolPaletteVerticalAlignment>
+IconShapeModel	width	door	Property<double>
+ColumnDefinition	width	door	Property<double>
+ChildContainerModel	orientation	door	Property<FusionSymbolPaletteOrientation>
+ChildContainerModel	type	door	Property<FusionSymbolPaletteContainerTypes>
+NodeFixedUserHandleModel	cornerRadius	door	Property<double>
+NodeFixedUserHandleModel	fill	door	Property<string>
+NodeFixedUserHandleModel	handleStrokeColor	door	Property<string>
+NodeFixedUserHandleModel	handleStrokeWidth	door	Property<double>
+NodeFixedUserHandleModel	height	door	Property<double>
+NodeFixedUserHandleModel	iconStrokeColor	door	Property<string>
+NodeFixedUserHandleModel	iconStrokeWidth	door	Property<double>
+NodeFixedUserHandleModel	id	door	Property<string>
+NodeFixedUserHandleModel	margin	door	LiveObject<MarginModel>
+NodeFixedUserHandleModel	offset	door	LiveObject<PointModel>
+NodeFixedUserHandleModel	padding	door	LiveObject<MarginModel>
+NodeFixedUserHandleModel	pathData	door	Property<string>
+NodeFixedUserHandleModel	tooltip	door	LiveObject<DiagramTooltipModel>
+NodeFixedUserHandleModel	visibility	door	Property<bool>
+NodeFixedUserHandleModel	width	door	Property<double>
+LayoutInfo	assistants	door	Property<FusionSymbolPaletteOrientation>
+LayoutInfo	children	door	Property<IReadOnlyList<string>>
+LayoutInfo	enableRouting	door	Property<bool>
+LayoutInfo	hasSubTree	door	Property<bool>
+LayoutInfo	level	door	Property<double>
+LayoutInfo	offset	door	Property<double>
+LayoutInfo	orientation	door	Property<FusionSymbolPaletteOrientation>
+LayoutInfo	rows	door	Property<double>
+LayoutInfo	type	door	Property<FusionSymbolPaletteSubTreeAlignments>
+PointPortModel	addInfo	skip	untyped (any or Object), not observed by the probe
+PointPortModel	connectionDirection	door	Property<FusionSymbolPalettePortConnectionDirection>
+PointPortModel	constraints	door	Property<FusionSymbolPalettePortConstraints>
+PointPortModel	height	door	Property<double>
+PointPortModel	horizontalAlignment	door	Property<FusionSymbolPaletteHorizontalAlignment>
+PointPortModel	id	door	Property<string>
+PointPortModel	inEdges	door	Property<IReadOnlyList<string>>
+PointPortModel	margin	door	LiveObject<MarginModel>
+PointPortModel	offset	door	LiveObject<PointModel>
+PointPortModel	outEdges	door	Property<IReadOnlyList<string>>
+PointPortModel	pathData	door	Property<string>
+PointPortModel	shape	door	Property<FusionSymbolPalettePortShapes>
+PointPortModel	style	door	LiveObject<ShapeStyleModel>
+PointPortModel	tooltip	door	LiveObject<DiagramTooltipModel>
+PointPortModel	verticalAlignment	door	Property<FusionSymbolPaletteVerticalAlignment>
+PointPortModel	visibility	door	Property<FusionSymbolPalettePortVisibility>
+PointPortModel	width	door	Property<double>
+RowDefinition	height	door	Property<double>
+ShadowModel	angle	door	Property<double>
+ShadowModel	color	door	Property<string>
+ShadowModel	distance	door	Property<double>
+ShadowModel	opacity	door	Property<double>
+NodeTemplateArgsMargin	version	skip	the probe saw null
+NodeTemplateArgsPivot	version	skip	the probe saw null
+NodeTemplateArgsPivot	x	door	Property<double>
+NodeTemplateArgsPivot	y	door	Property<double>
+NodeTemplateArgsShape	content	door	Property<string>
+NodeTemplateArgsShape	hasHeader	skip	the probe saw null
+NodeTemplateArgsShape	type	door	Property<string>
+NodeTemplateArgsShape	version	skip	the probe saw null
+NodeTemplateArgsWrapper	actualSize	door	LiveObject<NodeTemplateArgsWrapperActualSize>
+NodeTemplateArgsWrapper	offsetX	door	Property<double>
+NodeTemplateArgsWrapper	offsetY	door	Property<double>
+SymbolDescription	bold	door	Property<bool>
+SymbolDescription	color	door	Property<string>
+SymbolDescription	fill	door	Property<string>
+SymbolDescription	fontFamily	door	Property<string>
+SymbolDescription	fontSize	door	Property<double>
+SymbolDescription	italic	door	Property<bool>
+SymbolDescription	margin	door	LiveObject<MarginModel>
+SymbolDescription	overflow	door	Property<FusionSymbolPaletteTextOverflow>
+SymbolDescription	text	door	Property<string>
+SymbolDescription	textDecoration	door	Property<FusionSymbolPaletteTextDecoration>
+SymbolDescription	wrap	door	Property<FusionSymbolPaletteTextWrap>
+DiagramElement	actualSize	door	LiveObject<Size>
+DiagramElement	bounds	door	LiveObject<Rect>
+DiagramElement	connectionDirection	door	Property<FusionSymbolPalettePortConnectionDirection>
+DiagramElement	cornerRadius	door	Property<double>
+DiagramElement	corners	door	LiveObject<Corners>
+DiagramElement	description	door	Property<string>
+DiagramElement	desiredSize	door	LiveObject<Size>
+DiagramElement	flip	door	Property<FusionSymbolPaletteFlipDirection>
+DiagramElement	flipMode	door	Property<FusionSymbolPaletteFlipMode>
+DiagramElement	height	door	Property<double>
+DiagramElement	horizontalAlignment	door	Property<FusionSymbolPaletteHorizontalAlignment>
+DiagramElement	id	door	Property<string>
+DiagramElement	isRectElement	door	Property<bool>
+DiagramElement	isSvgRender	door	Property<bool>
+DiagramElement	margin	door	LiveObject<MarginModel>
+DiagramElement	maxHeight	door	Property<double>
+DiagramElement	maxWidth	door	Property<double>
+DiagramElement	minHeight	door	Property<double>
+DiagramElement	minWidth	door	Property<double>
+DiagramElement	offsetX	door	Property<double>
+DiagramElement	offsetY	door	Property<double>
+DiagramElement	parentId	door	Property<string>
+DiagramElement	parentTransform	door	Property<double>
+DiagramElement	pivot	door	LiveObject<PointModel>
+DiagramElement	relativeMode	door	Property<FusionSymbolPaletteRelativeMode>
+DiagramElement	rotateAngle	door	Property<double>
+DiagramElement	shadow	door	LiveObject<ShadowModel>
+DiagramElement	shapeType	door	Property<string>
+DiagramElement	staticSize	door	Property<bool>
+DiagramElement	style	door	LiveObject<ShapeStyleModel>
+DiagramElement	transform	door	Property<FusionSymbolPaletteTransform>
+DiagramElement	verticalAlignment	door	Property<FusionSymbolPaletteVerticalAlignment>
+DiagramElement	visible	door	Property<bool>
+DiagramElement	width	door	Property<double>
+DiagramElement	arrange	skip	@private
+DiagramElement	canApplyStyle	skip	@private
+DiagramElement	elementActions	skip	@private
+DiagramElement	exportScaleOffset	skip	@private
+DiagramElement	exportScaleValue	skip	@private
+DiagramElement	flipOffset	skip	@private
+DiagramElement	float	skip	@private
+DiagramElement	getAbsolutePosition	skip	@private
+DiagramElement	inversedAlignment	skip	@private
+DiagramElement	isCalculateDesiredSize	skip	@private
+DiagramElement	isExport	skip	@private
+DiagramElement	measure	skip	@private
+DiagramElement	outerBounds	skip	@private
+DiagramElement	preventContainer	skip	@private
+DiagramElement	setOffsetWithRespectToBounds	skip	@private
+DiagramElement	updateBounds	skip	@private
+AnimationModel	close	door	LiveObject<TooltipAnimationSettings>
+AnimationModel	open	door	LiveObject<TooltipAnimationSettings>
+HyperlinkModel	color	door	Property<string>
+HyperlinkModel	content	door	Property<string>
+HyperlinkModel	hyperlinkOpenState	door	Property<FusionSymbolPaletteLinkTarget>
+HyperlinkModel	link	door	Property<string>
+HyperlinkModel	textDecoration	door	Property<FusionSymbolPaletteTextDecoration>
+TextStyleModel	bold	door	Property<bool>
+TextStyleModel	color	door	Property<string>
+TextStyleModel	fill	door	Property<string>
+TextStyleModel	fontFamily	door	Property<string>
+TextStyleModel	fontSize	door	Property<double>
+TextStyleModel	gradient	skip	a union of object %40syncfusion%2Fej2-diagrams:DiagramGradientModel@1, object %40syncfusion%2Fej2-diagrams:GradientModel@1, object %40syncfusion%2Fej2-diagrams:LinearGradientModel@1, object %40syncfusion%2Fej2-diagrams:RadialGradientModel@1
+TextStyleModel	italic	door	Property<bool>
+TextStyleModel	opacity	door	Property<double>
+TextStyleModel	strokeColor	door	Property<string>
+TextStyleModel	strokeDashArray	door	Property<string>
+TextStyleModel	strokeWidth	door	Property<double>
+TextStyleModel	textAlign	door	Property<FusionSymbolPaletteTextAlign>
+TextStyleModel	textDecoration	door	Property<FusionSymbolPaletteTextDecoration>
+TextStyleModel	textOverflow	door	Property<FusionSymbolPaletteTextOverflow>
+TextStyleModel	textWrapping	door	Property<FusionSymbolPaletteTextWrap>
+TextStyleModel	whiteSpace	door	Property<FusionSymbolPaletteWhiteSpace>
+ShapeStyleModel	fill	door	Property<string>
+ShapeStyleModel	gradient	skip	a union of object %40syncfusion%2Fej2-diagrams:DiagramGradientModel@1, object %40syncfusion%2Fej2-diagrams:GradientModel@1, object %40syncfusion%2Fej2-diagrams:LinearGradientModel@1, object %40syncfusion%2Fej2-diagrams:RadialGradientModel@1
+ShapeStyleModel	opacity	door	Property<double>
+ShapeStyleModel	strokeColor	door	Property<string>
+ShapeStyleModel	strokeDashArray	door	Property<string>
+ShapeStyleModel	strokeWidth	door	Property<double>
+Size	height	door	Property<double>
+Size	width	door	Property<double>
+Size	clone	skip	@private
+Size	isEmpty	skip	@private
+Rect	height	door	Property<double>
+Rect	width	door	Property<double>
+Rect	x	door	Property<double>
+Rect	y	door	Property<double>
+Rect	Inflate	skip	@private
+Rect	bottom	skip	@private
+Rect	bottomCenter	skip	@private
+Rect	bottomLeft	skip	@private
+Rect	bottomRight	skip	@private
+Rect	center	skip	@private
+Rect	containsPoint	skip	@private
+Rect	containsRect	skip	@private
+Rect	equals	skip	@private
+Rect	intersects	skip	@private
+Rect	left	skip	@private
+Rect	middleLeft	skip	@private
+Rect	middleRight	skip	@private
+Rect	right	skip	@private
+Rect	top	skip	@private
+Rect	topCenter	skip	@private
+Rect	topLeft	skip	@private
+Rect	topRight	skip	@private
+Rect	unitePoint	skip	@private
+Rect	uniteRect	skip	@private
+Corners	bottom	door	Property<double>
+Corners	bottomCenter	door	LiveObject<PointModel>
+Corners	bottomLeft	door	LiveObject<PointModel>
+Corners	bottomRight	door	LiveObject<PointModel>
+Corners	center	door	LiveObject<PointModel>
+Corners	height	door	Property<double>
+Corners	left	door	Property<double>
+Corners	middleLeft	door	LiveObject<PointModel>
+Corners	middleRight	door	LiveObject<PointModel>
+Corners	right	door	Property<double>
+Corners	top	door	Property<double>
+Corners	topCenter	door	LiveObject<PointModel>
+Corners	topLeft	door	LiveObject<PointModel>
+Corners	topRight	door	LiveObject<PointModel>
+Corners	width	door	Property<double>
+Thickness	bottom	door	Property<double>
+Thickness	left	door	Property<double>
+Thickness	right	door	Property<double>
+Thickness	top	door	Property<double>
+TooltipAnimationSettings	delay	door	Property<double>
+TooltipAnimationSettings	duration	door	Property<double>
+TooltipAnimationSettings	effect	door	Property<FusionSymbolPaletteEffect>
+FusionSymbolPalette	element	door	ReadOnly<HTMLElement>
+IPaletteExpandArgs	content	door	ReadOnly<HTMLElement>
+IPaletteExpandArgs	element	door	ReadOnly<HTMLElement>
+Tooltip	container	door	ReadOnly<HTMLElement>
+Tooltip	element	door	ReadOnly<HTMLElement>
+DiagramTooltipModel	content	door	ReadOnly<HTMLElement?>
+GroupableView	actualSize	door	ReadOnly<Size>
+GroupableView	desiredSize	door	ReadOnly<Size>
+DiagramElement	actualSize	door	ReadOnly<Size>
+DiagramElement	desiredSize	door	ReadOnly<Size>

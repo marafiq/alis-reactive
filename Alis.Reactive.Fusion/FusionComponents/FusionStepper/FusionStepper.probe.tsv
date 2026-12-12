@@ -1,0 +1,68 @@
+probe	1	33.1.47
+observed	beforeStepRender
+argument	beforeStepRender	0	object	false
+observed	stepChanged
+argument	stepChanged	0	object	false
+observed	stepChanging
+argument	stepChanging	0	object	false
+observed	stepClick
+argument	stepClick	0	object	false
+observed	template
+argument	template	0	object	false
+argument	template	1	object	false
+argument	template	2	string	false
+observed	tooltipTemplate
+argument	tooltipTemplate	0	object	false
+argument	tooltipTemplate	1	object	false
+argument	tooltipTemplate	2	string	false
+plain	@syncfusion/ej2-navigations	StepperRenderingEventArgs
+member	@syncfusion/ej2-navigations	StepperRenderingEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-navigations	StepperRenderingEventArgs	index	property	false	false	false	number
+member	@syncfusion/ej2-navigations	StepperRenderingEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-navigations	StepperChangedEventArgs
+member	@syncfusion/ej2-navigations	StepperChangedEventArgs	activeStep	property	false	false	false	number
+member	@syncfusion/ej2-navigations	StepperChangedEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-navigations	StepperChangedEventArgs	event	property	false	true	false	event:PointerEvent
+member	@syncfusion/ej2-navigations	StepperChangedEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	StepperChangedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	StepperChangedEventArgs	previousStep	property	false	false	false	number
+plain	@syncfusion/ej2-navigations	StepperChangingEventArgs
+member	@syncfusion/ej2-navigations	StepperChangingEventArgs	activeStep	property	false	false	false	number
+member	@syncfusion/ej2-navigations	StepperChangingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	StepperChangingEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-navigations	StepperChangingEventArgs	event	property	false	true	false	event:PointerEvent
+member	@syncfusion/ej2-navigations	StepperChangingEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	StepperChangingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	StepperChangingEventArgs	previousStep	property	false	false	false	number
+plain	@syncfusion/ej2-navigations	StepperClickEventArgs
+member	@syncfusion/ej2-navigations	StepperClickEventArgs	activeStep	property	false	false	false	number
+member	@syncfusion/ej2-navigations	StepperClickEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-navigations	StepperClickEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-navigations	StepperClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	StepperClickEventArgs	previousStep	property	false	false	false	number
+type	@syncfusion/ej2-navigations	Stepper.template
+plain	@syncfusion/ej2-navigations	Stepper.template
+member	@syncfusion/ej2-navigations	Stepper.template	currentStep	property	false	false	false	number
+member	@syncfusion/ej2-navigations	Stepper.template	step	property	false	false	false	object
+type	@syncfusion/ej2-navigations	Stepper.template.step
+chain	@syncfusion/ej2-navigations	Stepper.template.step	navigations.Step base.ChildProperty
+member	@syncfusion/ej2-navigations	Stepper.template.step	cssClass	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Stepper.template.step	disabled	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	Stepper.template.step	iconCss	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Stepper.template.step	isValid	property	false	true	false	null
+member	@syncfusion/ej2-navigations	Stepper.template.step	label	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Stepper.template.step	optional	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	Stepper.template.step	text	property	false	false	false	string
+type	@syncfusion/ej2-navigations	Stepper.tooltipTemplate
+plain	@syncfusion/ej2-navigations	Stepper.tooltipTemplate
+member	@syncfusion/ej2-navigations	Stepper.tooltipTemplate	value	property	false	false	false	object
+type	@syncfusion/ej2-navigations	Stepper.tooltipTemplate.value
+chain	@syncfusion/ej2-navigations	Stepper.tooltipTemplate.value	navigations.Step base.ChildProperty
+member	@syncfusion/ej2-navigations	Stepper.tooltipTemplate.value	cssClass	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Stepper.tooltipTemplate.value	disabled	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	Stepper.tooltipTemplate.value	iconCss	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Stepper.tooltipTemplate.value	isValid	property	false	true	false	null
+member	@syncfusion/ej2-navigations	Stepper.tooltipTemplate.value	label	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Stepper.tooltipTemplate.value	optional	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	Stepper.tooltipTemplate.value	status	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Stepper.tooltipTemplate.value	text	property	false	false	false	string

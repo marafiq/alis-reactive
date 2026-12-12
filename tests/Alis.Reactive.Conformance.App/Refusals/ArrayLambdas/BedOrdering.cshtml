@@ -1,0 +1,18 @@
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.RenderingAndDelivery
+@model BedOrdering
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Bed ordering";
+    var plan = Html.ReactivePlan<BedOrdering>();
+    if (Model.AgainstANumber)
+    {
+        plan.RequireMembersTheBrowserOrders<OrderedBed>(bed => bed.Beds > 2);
+    }
+    else
+    {
+        plan.RequireMembersTheBrowserOrders<OrderedBed>(bed => bed.Beds > bed.Taken);
+    }
+}
+<h1>Beds of the @Model.Ward</h1>
+@Html.RenderPlan(plan)
