@@ -14,6 +14,7 @@ export interface Described {
 
 interface Notice {
   readonly tagName: string;
+  readonly className: string;
   readonly style: { readonly zIndex: string };
   readonly attributes: { readonly length: number };
   readonly firstElementChild: unknown;
@@ -135,5 +136,5 @@ export function exportedNames(namespace: Readonly<Record<string, unknown>>): Rea
 
 export function licenseNotice(element: Notice): boolean {
   const first = element.firstElementChild as { readonly style?: { readonly zIndex: string } } | null;
-  return element.tagName === "DIV" && (element.style.zIndex === "999999999" || (element.attributes.length === 0 && first?.style?.zIndex === "99999"));
+  return element.tagName === "DIV" && (element.className === "sf-license-validation-banner" || element.style.zIndex === "999999999" || (element.attributes.length === 0 && first?.style?.zIndex === "99999"));
 }

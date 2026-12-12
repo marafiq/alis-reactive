@@ -1453,14 +1453,15 @@ invariant("Two members of one class never share a C# name: the generator stops a
 });
 
 invariant("The probe removes EJ2's license notice alone, never an element EJ2 renders, a fixed one among them.", () => {
-  const div = (zIndex: string, attributes: number, child: unknown): { readonly tagName: string; readonly style: { readonly zIndex: string; readonly position: string }; readonly attributes: { readonly length: number }; readonly firstElementChild: unknown } => ({
+  const div = (zIndex: string, attributes: number, child: unknown, className = ""): { readonly tagName: string; readonly className: string; readonly style: { readonly zIndex: string; readonly position: string }; readonly attributes: { readonly length: number }; readonly firstElementChild: unknown } => ({
     tagName: "DIV",
+    className,
     style: { zIndex, position: "fixed" },
     attributes: { length: attributes },
     firstElementChild: child,
   });
-  assert.deepEqual([licenseNotice(div("999999999", 1, null)), licenseNotice(div("", 0, { style: { zIndex: "99999" } }))], [true, true]);
-  assert.deepEqual([licenseNotice(div("1000000000", 2, null)), licenseNotice(div("", 1, null)), licenseNotice({ ...div("999999999", 1, null), tagName: "SPAN" })], [false, false, false]);
+  assert.deepEqual([licenseNotice(div("999999999", 1, null)), licenseNotice(div("", 0, { style: { zIndex: "99999" } })), licenseNotice(div("", 1, null, "sf-license-validation-banner"))], [true, true, true]);
+  assert.deepEqual([licenseNotice(div("1000000000", 2, null)), licenseNotice(div("", 1, null)), licenseNotice({ ...div("999999999", 1, null), tagName: "SPAN" }), licenseNotice({ ...div("", 1, null, "sf-license-validation-banner"), tagName: "SPAN" }), licenseNotice(div("", 1, null, "e-dialog"))], [false, false, false, false, false]);
 });
 
 invariant("A DOM element is a mirror of its DOM type holding only the closed list.", () => {
@@ -2120,6 +2121,13 @@ invariant("The probe page removes EJ2's license notice each time EJ2 adds it, fo
       const notice = document.createElement("div");
       notice.setAttribute("style", "position: fixed; inset: 0; z-index: 999999999; background: #EEF2FF;");
       document.body.appendChild(notice);
+    });
+    await page.locator("#subject").click();
+    await page.evaluate(() => {
+      const banner = document.createElement("div");
+      banner.className = "sf-license-validation-banner";
+      banner.setAttribute("style", "position: fixed; inset: 0; z-index: 1000; background: #EEF2FF;");
+      document.body.appendChild(banner);
     });
     await page.locator("#subject").click();
     assert.equal(await page.locator("body > div").count(), 0);
