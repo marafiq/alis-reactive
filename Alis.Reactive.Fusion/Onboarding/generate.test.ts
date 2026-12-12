@@ -357,6 +357,19 @@ invariant("A member that reads null takes a nullable type, and one that refuses 
     t.holds(t.member("api:Gauge", "shown", "property", { readsNull: true }), "read", "other", "", "string");
   });
   assert.deepEqual(lines(result), ["public Property<string?> Label => Property<string?>(optional: true);", "public ReadOnly<string?> Shown => ReadOnly<string?>();"]);
+  const seen = gauge(
+    (t) => {
+      t.type("api:SignArgs", "SignArgs");
+      t.holds(t.member("api:SignArgs", "kind", "property", { readsNull: true, writesNull: true }), "read", "other", "", "any");
+      const id = t.member("api:Gauge", "sign", "property", { callable: true });
+      t.holds(id, "read", "function", "api:Fn");
+      const signature = t.signature(id);
+      t.holds(signature, "returns", "other", "", "void");
+      t.holds(t.parameter(signature, "args", 0), "value", "object", "api:SignArgs", "");
+    },
+    "probe\t1\t33.1.47\nobserved\tsign\nmember\tapi\tSignArgs\tkind\tproperty\tfalse\tfalse\tfalse\tstring",
+  );
+  assert.deepEqual(lines(seen).filter((line) => line.includes(" Kind ")), ["public Property<string?> Kind => Property<string?>();"]);
 });
 
 invariant("A payload member EJ2 types as a union keeps a door per branch when the probe saw more than one kind.", () => {

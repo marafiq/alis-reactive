@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync, readdirSync } from "node:fs";
+import { copyFileSync, cpSync, mkdirSync, readdirSync } from "node:fs";
 import { posix, sep } from "node:path";
 import { build } from "esbuild";
 
@@ -89,4 +89,5 @@ await build({
 
 mkdirSync(app + "/wwwroot/css", { recursive: true });
 copyFileSync(syncfusion + "/dist/ej2.min.js", app + "/wwwroot/js/ej2.min.js");
+cpSync("node_modules/@syncfusion/ej2-pdfviewer/dist/ej2-pdfviewer-lib", app + "/wwwroot/js/ej2-pdfviewer-lib", { recursive: true });
 copyFileSync(syncfusion + "/bootstrap5.3.css", app + "/wwwroot/css/bootstrap5.3.css");

@@ -887,6 +887,18 @@ Each name is gate 2's; each door is the capability it carries.
 - `M21.N75006` new: `FusionDocumentEditor`, the DocumentEditor of `@syncfusion/ej2-documenteditor`, declared by the onboarding tool by its JavaScript
   names, each EJ2 33.1.47's public member (`@syncfusion/ej2-documenteditor/src/document-editor/document-editor.d.ts:314`); and the render helper
   `Html.FusionDocumentEditor(plan, elementId, build => ..)`.
+- `M21.N75007` new: `FusionPdfViewer`, the PdfViewer of `@syncfusion/ej2-pdfviewer`, declared by the onboarding tool by its JavaScript
+  names, each EJ2 33.1.47's public member (`@syncfusion/ej2-pdfviewer/src/pdfviewer/pdfviewer.d.ts:5009`); and the render helper
+  `Html.FusionPdfViewer(plan, elementId, build => ..)`.
+- `M21.N75008` new: `FusionStockChart`, the StockChart of `@syncfusion/ej2-charts`, declared by the onboarding tool by its JavaScript
+  names, each EJ2 33.1.47's public member (`@syncfusion/ej2-charts/src/stock-chart/stock-chart.d.ts:40`); and the render helper
+  `Html.FusionStockChart(plan, elementId, build => ..)`.
+- `M21.N75009` new: `FusionSankey`, the Sankey of `@syncfusion/ej2-charts`, declared by the onboarding tool by its JavaScript
+  names, each EJ2 33.1.47's public member (`@syncfusion/ej2-charts/src/sankey/sankey.d.ts:35`); and the render helper
+  `Html.FusionSankey(plan, elementId, build => ..)`.
+- `M21.N75010` new: `FusionAccumulationChart`, the AccumulationChart of `@syncfusion/ej2-charts`, declared by the onboarding tool by its
+  JavaScript names, each EJ2 33.1.47's public member (`@syncfusion/ej2-charts/src/accumulation-chart/accumulation.d.ts:49`); and the
+  render helper `Html.FusionAccumulationChart(plan, elementId, build => ..)`.
 
 The meaning `M21.D1` and the defects `M21.X1` to `M21.X4` are in `spec/FusionComponents/features.json`, on the
 features they give.

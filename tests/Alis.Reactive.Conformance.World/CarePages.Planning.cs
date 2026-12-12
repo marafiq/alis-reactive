@@ -13,4 +13,6 @@ public static partial class CarePages
     public const string CarePlanDocument = Planning + "care-plan-document";
 
     public const string VisitNote = Planning + "visit-note";
+
+    public const string SignedCarePlan = Planning + "signed-care-plan";
 }

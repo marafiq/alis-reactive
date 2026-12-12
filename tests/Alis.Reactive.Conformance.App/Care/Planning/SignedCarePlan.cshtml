@@ -1,0 +1,17 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model SignedCarePlan
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Signed care plan";
+    var plan = Html.ReactivePlan<SignedCarePlan>();
+}
+<h1>Signed care plan</h1>
+@(Html.FusionPdfViewer(plan, "signed-care-plan", build => build
+        .Height("640px")
+        .DocumentPath(Model.Document))
+    .Reactive(viewer => viewer.PageChange, (changed, pipeline) => pipeline.Element("shown-page").Text.Set(changed.CurrentPageNumber)))
+<p>Page shown: <output id="shown-page" aria-label="Page shown">1</output></p>
+@Html.RenderPlan(plan)

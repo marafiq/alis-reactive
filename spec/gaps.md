@@ -197,39 +197,6 @@ leaves this file with the unit that closes it, or with the owner's decision that
     SpeechRecognition in for the conformance page's browser (the owner's decision), and a browser test that presses
     the button and reads what a listen shows.
 
-35. **StockChart has no slice.** Its slice script was probed at 3cb195b40 and refused: legendClick, onZooming,
-    pointClick, tooltipRender and noDataTemplate were not raised by its gestures, and it named no reason for them.
-    StockChart raises tooltipRender and onZooming only from handlers it sets on the Chart it builds inside it
-    (`@syncfusion/ej2-charts/src/stock-chart/renderer/cartesian-chart.js:62-63`, `:87`); why the probe's hover and zoom
-    raised neither is not found. The slice script is not kept. It closes with a slice script whose gestures raise each
-    of the five, or that names EJ2's line for each a page never hears, and the slice onboarded.
-36. **Sankey has no slice.** In Chromium at 3cb195b40, on a page that builds a Sankey of three nodes and two links as
-    the probe builds a component, document.elementFromPoint at a node's centre and at a link's centre returns the
-    chart's border rect, `<id>_border`, so no pointer gesture raises nodeClick, nodeEnter, nodeLeave, linkClick,
-    linkEnter, linkLeave or tooltipRendering; and exportCompleted is declared
-    (`@syncfusion/ej2-charts/src/sankey/sankey.d.ts:209`) and raised by no line of sankey.js. The cause is not found,
-    and no slice script was written. It closes with the cause found and a slice script whose gestures reach the nodes
-    and links.
-37. **AccumulationChart has no slice.** Its slice script was refused on both of its runs at 3cb195b40: the first
-    because noDataTemplate was not raised and named no reason, the second because a page whose one series holds no
-    points and a noDataTemplate threw in EJ2's renderNoDataTemplate as it compiled the template. The slice script is
-    not kept. It closes with a slice script whose own page raises noDataTemplate with a template EJ2 compiles, and
-    the slice onboarded.
-
-38. **PdfViewer has no slice.** The pinned package ships the files PdfViewer's worker imports from its `resourceUrl`
-    (`@syncfusion/ej2-pdfviewer/src/pdfviewer/pdfium/pdfium-runner.js:169`) at
-    `@syncfusion/ej2-pdfviewer/dist/ej2-pdfviewer-lib/pdfium.js` and `pdfium.wasm`, and the probe page serves a pinned
-    package's folder at the url a slice's `resources` state (`Alis.Reactive.Fusion/Onboarding/page.ts`, `resourceFile`).
-    With `@syncfusion/ej2-pdfviewer` imported into `vendor-contract.d.ts`, tsc reports TS2416 at
-    `@syncfusion/ej2-pdf/src/pdf/core/security/digital-signature/signature/pdf-cipher-signer.d.ts:76`, in a package eight
-    of ej2-pdfviewer's own declaration files import, as `tsc -b Alis.Reactive.Fusion` and
-    `tsc -p Alis.Reactive.Fusion/vendor-contract.tsconfig.json` show. The extractor reports only its tsconfig's own
-    diagnostics (`Alis.Reactive.Analyzers/Vendors/vendor-contract.mjs:30-31`); the gate that fails is check.sh's tsc -b,
-    whose Fusion program takes `vendor-contract.d.ts` through its `**/*.ts` include
-    (`Alis.Reactive.Fusion/tsconfig.json`) with skipLibCheck off, so it checks every vendor declaration the contract
-    imports, ones no Fusion runtime file imports among them. It closes with the contract's input out of the runtime's
-    program, PdfViewer's slice, a page whose app serves the same folder, and its browser test.
-
 ## The browser tests
 
 8. **The measured waits predate the move-in pages.**

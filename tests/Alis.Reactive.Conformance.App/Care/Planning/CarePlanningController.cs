@@ -27,6 +27,9 @@ public sealed class CarePlanningController : Controller
     [HttpGet(CarePages.VisitNote)]
     public IActionResult Note() => View("/Care/Planning/VisitNote.cshtml", new VisitNote("Ada Byrne"));
 
+    [HttpGet(CarePages.SignedCarePlan)]
+    public IActionResult SignedPlan() => View("/Care/Planning/SignedCarePlan.cshtml", new SignedCarePlan(Request.Scheme + "://" + Request.Host + Url.Content("~/care/care-plan.pdf")));
+
     private static Row Line(string first, string second) => new() { Cells = [new Cell { Value = first }, new Cell { Value = second }] };
 
     private static DiagramNode Step(string id, string name, double offsetX) => new()
@@ -57,6 +60,8 @@ public sealed record WardSheet(List<Sheet> Sheets);
 public sealed record WrittenCarePlan(string Resident);
 
 public sealed record VisitNote(string Resident);
+
+public sealed record SignedCarePlan(string Document);
 
 public static class CarePathwayReads
 {

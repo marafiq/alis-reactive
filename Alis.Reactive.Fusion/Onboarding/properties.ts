@@ -191,7 +191,7 @@ export function declare(context: Context, member: TableMember, owner: ClassEntry
     !rowOrRows &&
     pair === null &&
     (["row", "rows", "value"].includes(seen.observed) || scalarSeenLive || (found.length !== 1 && !confirmsUnion) || found.every((branch) => branch.kind === "weak" || branch.kind === "row" || branch.kind === "rows"));
-  if (seenDecides) return declareSeen(context, { ...seen, optional: member.optional, refusesNull: !member.writesNull }, owner);
+  if (seenDecides) return declareSeen(context, { ...seen, readsNull: seen.readsNull || heldNull, optional: member.optional, refusesNull: !member.writesNull }, owner);
   const takesNull = owner === root && probe.takesNull.has(config.root.module + "|" + config.root.name + "|" + member.name);
   const nullable = heldNull || takesNull || seen?.readsNull === true;
   const liveNullable = (branch: Branch): boolean => nullable || (seen?.optional === true && ["object", "objects", "element", "elements"].includes(branch.kind));

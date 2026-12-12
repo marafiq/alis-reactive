@@ -1141,6 +1141,21 @@
           "id": "wingMap",
           "kind": "fusion",
           "role": "the home's wings drawn as shapes, FusionMaps"
+        },
+        {
+          "id": "bloodSugar",
+          "kind": "fusion",
+          "role": "a resident's morning blood sugar over a week, FusionStockChart"
+        },
+        {
+          "id": "admissionsFlow",
+          "kind": "fusion",
+          "role": "the admissions each ward took in, FusionSankey"
+        },
+        {
+          "id": "mealsEaten",
+          "kind": "fusion",
+          "role": "the share of each meal a resident ate, FusionAccumulationChart"
         }
       ]
     },
@@ -1384,7 +1399,7 @@
       "area": "care",
       "under": "record",
       "title": "Care planning",
-      "user": "renames a step of a resident's care pathway, reads which diagram its map shows, picks a room shape from the palette, renames a resident on the ward sheet, and writes in a care plan document and a visit note",
+      "user": "renames a step of a resident's care pathway, reads which diagram its map shows, picks a room shape from the palette, renames a resident on the ward sheet, writes in a care plan document and a visit note, and turns a page of the signed care plan",
       "parts": [
         {
           "id": "carePathway",
@@ -1415,6 +1430,11 @@
           "id": "visitNote",
           "kind": "fusion",
           "role": "the visit note, FusionDocumentEditor"
+        },
+        {
+          "id": "signedCarePlan",
+          "kind": "fusion",
+          "role": "the signed care plan, FusionPdfViewer"
         }
       ]
     },
@@ -24439,6 +24459,66 @@
       ],
       "parts": [
         "visitNote"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F75007",
+      "for": "M21.X75007",
+      "index": 0,
+      "screen": "care-planning",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "signedCarePlan"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F75008",
+      "for": "M21.X75008",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "bloodSugar"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F75009",
+      "for": "M21.X75009",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "admissionsFlow"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F75010",
+      "for": "M21.X75010",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "mealsEaten"
       ],
       "harness": [
         "seed"

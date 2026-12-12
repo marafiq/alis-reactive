@@ -1,0 +1,960 @@
+probe	1	33.1.47
+observed	afterExport
+argument	afterExport	0	object	false
+observed	animationComplete
+argument	animationComplete	0	object	false
+observed	annotationRender
+argument	annotationRender	0	object	false
+observed	beforeExport
+argument	beforeExport	0	object	false
+observed	beforePrint
+argument	beforePrint	0	object	false
+observed	beforeResize
+argument	beforeResize	0	object	false
+observed	chartDoubleClick
+argument	chartDoubleClick	0	object	false
+observed	chartMouseClick
+argument	chartMouseClick	0	object	false
+observed	chartMouseDown
+argument	chartMouseDown	0	object	false
+observed	chartMouseLeave
+argument	chartMouseLeave	0	object	false
+observed	chartMouseMove
+argument	chartMouseMove	0	object	false
+observed	chartMouseUp
+argument	chartMouseUp	0	object	false
+observed	legendClick
+argument	legendClick	0	object	false
+observed	legendRender
+argument	legendRender	0	object	false
+observed	load
+argument	load	0	object	false
+observed	loaded
+argument	loaded	0	object	false
+observed	pointClick
+argument	pointClick	0	object	false
+observed	pointMove
+argument	pointMove	0	object	false
+observed	pointRender
+argument	pointRender	0	object	false
+observed	resized
+argument	resized	0	object	false
+observed	selectionComplete
+argument	selectionComplete	0	object	false
+observed	seriesRender
+argument	seriesRender	0	object	false
+observed	textRender
+argument	textRender	0	object	false
+observed	tooltipRender
+argument	tooltipRender	0	object	false
+unraised	noDataTemplate
+plain	@syncfusion/ej2-charts	IAfterExportEventArgs
+member	@syncfusion/ej2-charts	IAfterExportEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IAfterExportEventArgs	dataUrl	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAfterExportEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-charts	IAccAnimationCompleteEventArgs
+member	@syncfusion/ej2-charts	IAccAnimationCompleteEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-charts	IAnnotationRenderEventArgs
+member	@syncfusion/ej2-charts	IAnnotationRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IAnnotationRenderEventArgs	content	property	false	false	false	element
+member	@syncfusion/ej2-charts	IAnnotationRenderEventArgs	location	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAnnotationRenderEventArgs.location
+chain	@syncfusion/ej2-charts	AccumulationChart.IAnnotationRenderEventArgs.location	charts.ChartLocation
+member	@syncfusion/ej2-charts	AccumulationChart.IAnnotationRenderEventArgs.location	x	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAnnotationRenderEventArgs.location	y	property	false	false	false	number
+member	@syncfusion/ej2-charts	IAnnotationRenderEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-charts	IExportEventArgs
+member	@syncfusion/ej2-charts	IExportEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IExportEventArgs	excelProperties	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IExportEventArgs.excelProperties
+plain	@syncfusion/ej2-charts	AccumulationChart.IExportEventArgs.excelProperties
+member	@syncfusion/ej2-charts	AccumulationChart.IExportEventArgs.excelProperties	columns	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IExportEventArgs.excelProperties	rows	property	false	true	false	null
+member	@syncfusion/ej2-charts	IExportEventArgs	height	property	false	true	false	null
+member	@syncfusion/ej2-charts	IExportEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IExportEventArgs	width	property	false	true	false	null
+plain	@syncfusion/ej2-charts	IPrintEventArgs
+member	@syncfusion/ej2-charts	IPrintEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IPrintEventArgs	htmlContent	property	false	false	false	element
+member	@syncfusion/ej2-charts	IPrintEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-charts	IAccBeforeResizeEventArgs
+member	@syncfusion/ej2-charts	IAccBeforeResizeEventArgs	cancelResizedEvent	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IAccBeforeResizeEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-charts	IMouseEventArgs
+member	@syncfusion/ej2-charts	IMouseEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IMouseEventArgs	target	property	false	false	false	string
+member	@syncfusion/ej2-charts	IMouseEventArgs	x	property	false	false	false	number
+member	@syncfusion/ej2-charts	IMouseEventArgs	y	property	false	false	false	number
+plain	@syncfusion/ej2-charts	IAccLegendClickEventArgs
+member	@syncfusion/ej2-charts	IAccLegendClickEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IAccLegendClickEventArgs	chart	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart
+chain	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	charts.AccumulationChart base.Component base.Base
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	accessibility	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart.accessibility
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	annotations	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	background	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	backgroundImage	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart.border
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	center	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart.center
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	centerLabel	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart.centerLabel
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	enableAnimation	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	enableBorderOnMouseMove	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	enableExport	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	enableSmartLabels	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	height	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	highlightColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	highlightMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	highlightPattern	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	isMultiSelect	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart.legendSettings
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	locale	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	margin	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart.margin
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	selectedDataIndexes	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	selectionMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	selectionPattern	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	series	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	subTitle	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	subTitleStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart.subTitleStyle
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	theme	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	title	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	titleStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart.titleStyle
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart.tooltip
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	useGroupingSeparator	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.chart	width	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAccLegendClickEventArgs	legendShape	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAccLegendClickEventArgs	legendText	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAccLegendClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAccLegendClickEventArgs	point	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point
+chain	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	charts.AccPoints
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	argsData	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point.argsData
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	color	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	degree	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	endAngle	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	index	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	initialLabelRegion	property	false	true	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point.initialLabelRegion
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	isClubbed	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	isExplode	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	isLabelUpdated	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	isSliced	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	label	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	labelAngle	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	labelCollection	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	labelPosition	property	false	true	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	labelRegion	property	false	true	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point.labelRegion
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	labelVisible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	legendImageUrl	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	linearGradient	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	midAngle	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	originalText	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	percentage	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	radialGradient	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	region	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	regions	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	separatorY	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	sliceRadius	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	start	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	startAngle	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	symbolLocation	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point.symbolLocation
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	templateElement	property	false	false	false	element
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	text	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	textSize	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point.textSize
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	tooltip	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	transform	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	x	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.point	y	property	false	false	false	number
+member	@syncfusion/ej2-charts	IAccLegendClickEventArgs	series	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series
+chain	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	charts.AccumulationSeries base.ChildProperty
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	accessibility	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series.accessibility
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	animation	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series.animation
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	applyPattern	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series.border
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	borderRadius	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	dashArray	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	dataLabel	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series.dataLabel
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	dataSource	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	emptyPointSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series.emptyPointSettings
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	enableTooltip	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	endAngle	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	explode	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	explodeAll	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	explodeIndex	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	explodeOffset	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	funnelMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	gapRatio	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	groupMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	groupTo	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	height	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	innerRadius	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	legendImageUrl	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	legendShape	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	linearGradient	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series.linearGradient
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	neckHeight	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	neckWidth	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	opacity	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	palettes	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	pointColorMapping	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	pyramidMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	query	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	radialGradient	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series.radialGradient
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	radius	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	selectionStyle	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	startAngle	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	tooltipMappingName	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	type	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	width	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	xName	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLegendClickEventArgs.series	yName	property	false	false	false	string
+plain	@syncfusion/ej2-charts	ILegendRenderEventArgs
+member	@syncfusion/ej2-charts	ILegendRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	ILegendRenderEventArgs	fill	property	false	false	false	string
+member	@syncfusion/ej2-charts	ILegendRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ILegendRenderEventArgs	shape	property	false	false	false	string
+member	@syncfusion/ej2-charts	ILegendRenderEventArgs	template	property	false	false	false	string
+member	@syncfusion/ej2-charts	ILegendRenderEventArgs	text	property	false	false	false	string
+plain	@syncfusion/ej2-charts	IAccLoadedEventArgs
+member	@syncfusion/ej2-charts	IAccLoadedEventArgs	accumulation	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation
+chain	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	charts.AccumulationChart base.Component base.Base
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	accessibility	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation.accessibility
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	annotations	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	background	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	backgroundImage	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation.border
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	center	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation.center
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	centerLabel	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation.centerLabel
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	enableAnimation	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	enableBorderOnMouseMove	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	enableExport	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	enableSmartLabels	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	height	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	highlightColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	highlightMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	highlightPattern	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	isMultiSelect	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation.legendSettings
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	locale	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	margin	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation.margin
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	selectedDataIndexes	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	selectionMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	selectionPattern	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	series	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	subTitle	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	subTitleStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation.subTitleStyle
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	theme	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	title	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	titleStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation.titleStyle
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation.tooltip
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	useGroupingSeparator	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.accumulation	width	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAccLoadedEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	IAccLoadedEventArgs	chart	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart
+chain	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	charts.AccumulationChart base.Component base.Base
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	accessibility	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart.accessibility
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	annotations	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	background	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	backgroundImage	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart.border
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	center	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart.center
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	centerLabel	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart.centerLabel
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	enableAnimation	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	enableBorderOnMouseMove	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	enableExport	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	enableSmartLabels	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	height	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	highlightColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	highlightMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	highlightPattern	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	isMultiSelect	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart.legendSettings
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	locale	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	margin	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart.margin
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	selectedDataIndexes	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	selectionMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	selectionPattern	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	series	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	subTitle	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	subTitleStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart.subTitleStyle
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	theme	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	title	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	titleStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart.titleStyle
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart.tooltip
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	useGroupingSeparator	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccLoadedEventArgs.chart	width	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAccLoadedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAccLoadedEventArgs	theme	property	true	false	false	string
+plain	@syncfusion/ej2-charts	IPointEventArgs
+member	@syncfusion/ej2-charts	IPointEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IPointEventArgs	pageX	property	false	false	false	number
+member	@syncfusion/ej2-charts	IPointEventArgs	pageY	property	false	false	false	number
+member	@syncfusion/ej2-charts	IPointEventArgs	point	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point
+chain	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	charts.AccPoints
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	argsData	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point.argsData
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	color	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	degree	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	endAngle	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	index	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	initialLabelRegion	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point.initialLabelRegion
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	isClubbed	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	isExplode	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	isLabelUpdated	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	isSliced	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	label	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	labelAngle	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	labelCollection	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	labelPosition	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	labelRegion	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point.labelRegion
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	labelVisible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	legendImageUrl	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	linearGradient	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	midAngle	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	originalText	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	percentage	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	radialGradient	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	region	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	regions	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	separatorY	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	sliceRadius	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	start	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	startAngle	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	symbolLocation	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point.symbolLocation
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	templateElement	property	false	false	false	element
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	text	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	textSize	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point.textSize
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	tooltip	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	transform	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	x	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.point	y	property	false	false	false	number
+member	@syncfusion/ej2-charts	IPointEventArgs	pointIndex	property	false	false	false	number
+member	@syncfusion/ej2-charts	IPointEventArgs	series	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series
+chain	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	charts.AccumulationSeries base.ChildProperty
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	accessibility	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series.accessibility
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	animation	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series.animation
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	applyPattern	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series.border
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	borderRadius	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	dashArray	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	dataLabel	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series.dataLabel
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	dataSource	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	emptyPointSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series.emptyPointSettings
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	enableTooltip	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	endAngle	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	explode	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	explodeAll	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	explodeIndex	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	explodeOffset	property	true	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	funnelMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	gapRatio	property	true	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	groupMode	property	true	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	groupTo	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	height	property	true	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	innerRadius	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	legendImageUrl	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	legendShape	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	linearGradient	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series.linearGradient
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	neckHeight	property	true	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	neckWidth	property	true	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	opacity	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	palettes	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	pointColorMapping	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	pyramidMode	property	true	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	query	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	radialGradient	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series.radialGradient
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	radius	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	selectionStyle	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	startAngle	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	tooltipMappingName	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	type	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	width	property	true	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	xName	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IPointEventArgs.series	yName	property	false	false	false	string
+member	@syncfusion/ej2-charts	IPointEventArgs	seriesIndex	property	false	false	false	number
+member	@syncfusion/ej2-charts	IPointEventArgs	x	property	false	false	false	number
+member	@syncfusion/ej2-charts	IPointEventArgs	y	property	false	false	false	number
+plain	@syncfusion/ej2-charts	IAccPointRenderEventArgs
+member	@syncfusion/ej2-charts	IAccPointRenderEventArgs	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.border
+plain	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.border
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.border	color	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.border	width	property	false	false	false	number
+member	@syncfusion/ej2-charts	IAccPointRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IAccPointRenderEventArgs	fill	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAccPointRenderEventArgs	linearGradient	property	false	true	false	null
+member	@syncfusion/ej2-charts	IAccPointRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAccPointRenderEventArgs	pattern	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAccPointRenderEventArgs	point	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point
+chain	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	charts.AccPoints
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	argsData	property	false	true	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point.argsData
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	color	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	degree	property	true	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	endAngle	property	true	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	index	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	initialLabelRegion	property	false	true	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point.initialLabelRegion
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	isClubbed	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	isExplode	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	isLabelUpdated	property	false	true	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	isSliced	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	label	property	true	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	labelAngle	property	true	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	labelCollection	property	true	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	labelPosition	property	true	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	labelRegion	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	labelVisible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	legendImageUrl	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	linearGradient	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	midAngle	property	true	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	originalText	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	percentage	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	radialGradient	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	region	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	regions	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	separatorY	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	sliceRadius	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	start	property	true	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	startAngle	property	true	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	symbolLocation	property	false	true	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point.symbolLocation
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	templateElement	property	true	false	false	element
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	text	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	textSize	property	true	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point.textSize
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	tooltip	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	transform	property	true	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	x	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.point	y	property	false	false	false	number
+member	@syncfusion/ej2-charts	IAccPointRenderEventArgs	radialGradient	property	false	true	false	null
+member	@syncfusion/ej2-charts	IAccPointRenderEventArgs	series	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series
+chain	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	charts.AccumulationSeries base.ChildProperty
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	accessibility	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series.accessibility
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	animation	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series.animation
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	applyPattern	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series.border
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	borderRadius	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	dashArray	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	dataLabel	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series.dataLabel
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	dataSource	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	emptyPointSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series.emptyPointSettings
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	enableTooltip	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	endAngle	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	explode	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	explodeAll	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	explodeIndex	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	explodeOffset	property	true	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	funnelMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	gapRatio	property	true	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	groupMode	property	true	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	groupTo	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	height	property	true	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	innerRadius	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	legendImageUrl	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	legendShape	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	linearGradient	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series.linearGradient
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	neckHeight	property	true	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	neckWidth	property	true	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	opacity	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	palettes	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	pointColorMapping	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	pyramidMode	property	true	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	query	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	radialGradient	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series.radialGradient
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	radius	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	selectionStyle	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	startAngle	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	tooltipMappingName	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	type	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	width	property	true	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	xName	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccPointRenderEventArgs.series	yName	property	false	false	false	string
+plain	@syncfusion/ej2-charts	IAccResizeEventArgs
+member	@syncfusion/ej2-charts	IAccResizeEventArgs	accumulation	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation
+chain	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	charts.AccumulationChart base.Component base.Base
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	accessibility	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation.accessibility
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	annotations	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	background	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	backgroundImage	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation.border
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	center	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation.center
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	centerLabel	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation.centerLabel
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	enableAnimation	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	enableBorderOnMouseMove	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	enableExport	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	enableSmartLabels	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	height	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	highlightColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	highlightMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	highlightPattern	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	isMultiSelect	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation.legendSettings
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	locale	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	margin	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation.margin
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	selectedDataIndexes	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	selectionMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	selectionPattern	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	series	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	subTitle	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	subTitleStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation.subTitleStyle
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	theme	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	title	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	titleStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation.titleStyle
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation.tooltip
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	useGroupingSeparator	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.accumulation	width	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAccResizeEventArgs	chart	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart
+chain	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	charts.AccumulationChart base.Component base.Base
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	accessibility	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart.accessibility
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	annotations	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	background	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	backgroundImage	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart.border
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	center	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart.center
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	centerLabel	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart.centerLabel
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	enableAnimation	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	enableBorderOnMouseMove	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	enableExport	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	enableSmartLabels	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	height	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	highlightColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	highlightMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	highlightPattern	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	isMultiSelect	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart.legendSettings
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	locale	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	margin	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart.margin
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	selectedDataIndexes	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	selectionMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	selectionPattern	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	series	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	subTitle	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	subTitleStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart.subTitleStyle
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	theme	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	title	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	titleStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart.titleStyle
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart.tooltip
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	useGroupingSeparator	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.chart	width	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAccResizeEventArgs	currentSize	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.currentSize
+chain	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.currentSize	svgbase.Size
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.currentSize	height	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.currentSize	width	property	false	false	false	number
+member	@syncfusion/ej2-charts	IAccResizeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAccResizeEventArgs	previousSize	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.previousSize
+chain	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.previousSize	svgbase.Size
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.previousSize	height	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccResizeEventArgs.previousSize	width	property	false	false	false	number
+plain	@syncfusion/ej2-charts	IAccSelectionCompleteEventArgs
+member	@syncfusion/ej2-charts	IAccSelectionCompleteEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IAccSelectionCompleteEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAccSelectionCompleteEventArgs	selectedDataValues	property	false	false	false	array
+plain	@syncfusion/ej2-charts	IAccSeriesRenderEventArgs
+member	@syncfusion/ej2-charts	IAccSeriesRenderEventArgs	data	property	false	false	false	array
+member	@syncfusion/ej2-charts	IAccSeriesRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAccSeriesRenderEventArgs	series	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series
+chain	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	charts.AccumulationSeries base.ChildProperty
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	accessibility	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series.accessibility
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	animation	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series.animation
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	applyPattern	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series.border
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	borderRadius	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	dashArray	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	dataLabel	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series.dataLabel
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	dataSource	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	emptyPointSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series.emptyPointSettings
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	endAngle	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	explode	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	explodeAll	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	explodeIndex	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	funnelMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	groupTo	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	innerRadius	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	legendImageUrl	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	legendShape	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	linearGradient	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series.linearGradient
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	opacity	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	palettes	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	pointColorMapping	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	query	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	radialGradient	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series.radialGradient
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	radius	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	selectionStyle	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	startAngle	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	tooltipMappingName	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	type	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	xName	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccSeriesRenderEventArgs.series	yName	property	false	false	false	string
+plain	@syncfusion/ej2-charts	IAccTextRenderEventArgs
+member	@syncfusion/ej2-charts	IAccTextRenderEventArgs	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.border
+plain	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.border
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.border	color	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.border	width	property	false	true	false	null
+member	@syncfusion/ej2-charts	IAccTextRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IAccTextRenderEventArgs	color	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAccTextRenderEventArgs	font	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.font
+plain	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.font
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.font	color	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.font	fontFamily	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.font	fontStyle	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.font	fontWeight	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.font	opacity	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.font	size	property	false	true	false	null
+member	@syncfusion/ej2-charts	IAccTextRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAccTextRenderEventArgs	point	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point
+chain	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	charts.AccPoints
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	argsData	property	false	true	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point.argsData
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	color	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	degree	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	endAngle	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	index	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	initialLabelRegion	property	false	true	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point.initialLabelRegion
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	isClubbed	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	isExplode	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	isLabelUpdated	property	false	true	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	isSliced	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	label	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	labelAngle	property	true	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	labelCollection	property	true	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	labelPosition	property	true	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	labelRegion	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	labelVisible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	legendImageUrl	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	linearGradient	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	midAngle	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	originalText	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	percentage	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	radialGradient	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	region	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	regions	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	separatorY	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	sliceRadius	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	start	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	startAngle	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	symbolLocation	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point.symbolLocation
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	templateElement	property	true	false	false	element
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	text	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	textSize	property	true	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point.textSize
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	tooltip	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	transform	property	true	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	x	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.point	y	property	false	false	false	number
+member	@syncfusion/ej2-charts	IAccTextRenderEventArgs	series	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series
+chain	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	charts.AccumulationSeries base.ChildProperty
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	accessibility	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series.accessibility
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	animation	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series.animation
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	applyPattern	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series.border
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	borderRadius	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	dashArray	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	dataLabel	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series.dataLabel
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	dataSource	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	emptyPointSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series.emptyPointSettings
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	enableTooltip	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	endAngle	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	explode	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	explodeAll	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	explodeIndex	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	explodeOffset	property	true	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	funnelMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	gapRatio	property	true	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	groupMode	property	true	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	groupTo	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	height	property	true	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	innerRadius	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	legendImageUrl	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	legendShape	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	linearGradient	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series.linearGradient
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	neckHeight	property	true	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	neckWidth	property	true	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	opacity	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	palettes	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	pointColorMapping	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	pyramidMode	property	true	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	query	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	radialGradient	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series.radialGradient
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	radius	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	selectionStyle	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	startAngle	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	tooltipMappingName	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	type	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	width	property	true	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	xName	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.IAccTextRenderEventArgs.series	yName	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAccTextRenderEventArgs	template	property	false	true	false	null
+member	@syncfusion/ej2-charts	IAccTextRenderEventArgs	text	property	false	false	false	string
+plain	@syncfusion/ej2-charts	ITooltipRenderEventArgs
+member	@syncfusion/ej2-charts	ITooltipRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	ITooltipRenderEventArgs	data	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.data
+plain	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.data
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.data	pointIndex	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.data	pointText	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.data	pointX	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.data	pointY	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.data	seriesIndex	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.data	seriesName	property	false	false	false	string
+member	@syncfusion/ej2-charts	ITooltipRenderEventArgs	headerText	property	false	false	false	string
+member	@syncfusion/ej2-charts	ITooltipRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ITooltipRenderEventArgs	point	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point
+chain	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	charts.AccPoints
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	argsData	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point.argsData
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	color	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	degree	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	endAngle	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	index	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	initialLabelRegion	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point.initialLabelRegion
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	isClubbed	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	isExplode	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	isLabelUpdated	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	isSliced	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	label	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	labelAngle	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	labelCollection	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	labelPosition	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	labelRegion	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point.labelRegion
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	labelVisible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	legendImageUrl	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	linearGradient	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	midAngle	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	originalText	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	percentage	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	radialGradient	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	region	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	regions	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	separatorY	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	sliceRadius	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	start	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	startAngle	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	symbolLocation	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point.symbolLocation
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	templateElement	property	false	false	false	element
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	text	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	textSize	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point.textSize
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	tooltip	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	transform	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	x	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.point	y	property	false	false	false	number
+member	@syncfusion/ej2-charts	ITooltipRenderEventArgs	series	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series
+chain	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	charts.AccumulationSeries base.ChildProperty
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	accessibility	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series.accessibility
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	animation	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series.animation
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	applyPattern	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series.border
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	borderRadius	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	dashArray	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	dataLabel	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series.dataLabel
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	dataSource	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	emptyPointSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series.emptyPointSettings
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	enableTooltip	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	endAngle	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	explode	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	explodeAll	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	explodeIndex	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	explodeOffset	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	funnelMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	gapRatio	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	groupMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	groupTo	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	height	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	innerRadius	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	legendImageUrl	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	legendShape	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	linearGradient	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series.linearGradient
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	neckHeight	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	neckWidth	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	opacity	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	palettes	property	false	false	false	array
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	pointColorMapping	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	pyramidMode	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	query	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	radialGradient	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series.radialGradient
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	radius	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	selectionStyle	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	startAngle	property	false	false	false	number
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	tooltipMappingName	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	type	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	width	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	xName	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.series	yName	property	false	false	false	string
+member	@syncfusion/ej2-charts	ITooltipRenderEventArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-charts	ITooltipRenderEventArgs	textStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.textStyle
+chain	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.textStyle	charts.Font base.ChildProperty
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.textStyle	color	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.textStyle	fontFamily	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.textStyle	fontStyle	property	false	false	false	string
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.textStyle	fontWeight	property	false	true	false	null
+member	@syncfusion/ej2-charts	AccumulationChart.ITooltipRenderEventArgs.textStyle	size	property	false	true	false	null
+fluent	@syncfusion/ej2-data	Query	addParams	true
+fluent	@syncfusion/ej2-data	Query	aggregate	true
+fluent	@syncfusion/ej2-data	Query	clone	false
+fluent	@syncfusion/ej2-data	Query	distinct	true
+fluent	@syncfusion/ej2-data	Query	expand	true
+fluent	@syncfusion/ej2-data	Query	foreignKey	true
+fluent	@syncfusion/ej2-data	Query	from	true
+fluent	@syncfusion/ej2-data	Query	group	true
+fluent	@syncfusion/ej2-data	Query	page	true
+fluent	@syncfusion/ej2-data	Query	range	true
+fluent	@syncfusion/ej2-data	Query	requiresCount	true
+fluent	@syncfusion/ej2-data	Query	search	true
+fluent	@syncfusion/ej2-data	Query	select	true
+fluent	@syncfusion/ej2-data	Query	setKey	true
+fluent	@syncfusion/ej2-data	Query	skip	true
+fluent	@syncfusion/ej2-data	Query	sortBy	true
+fluent	@syncfusion/ej2-data	Query	sortByDesc	true
+fluent	@syncfusion/ej2-data	Query	sortByForeignKey	true
+fluent	@syncfusion/ej2-data	Query	take	true
+fluent	@syncfusion/ej2-data	Query	where	true

@@ -89,6 +89,12 @@ public static partial class CarePages
     public const string BedsByWard = RecordContacts + "beds-by-ward";
 
     public const string WingMap = RecordContacts + "wing-map";
+
+    public const string BloodSugar = RecordContacts + "blood-sugar";
+
+    public const string AdmissionsFlow = RecordContacts + "admissions-flow";
+
+    public const string MealsEaten = RecordContacts + "meals-eaten";
 }
 
 public static partial class CareEndpoints

@@ -141,6 +141,10 @@ export default defineConfig(
       "@typescript-eslint/no-floating-promises": ["error", { allowForKnownSafeCalls: [{ from: "package", name: ["test"], package: "node:test" }] }],
     },
   },
+  {
+    files: ["Alis.Reactive.Fusion/vendor-contract.d.ts"],
+    languageOptions: { parserOptions: { projectService: false, project: "Alis.Reactive.Fusion/vendor-contract.tsconfig.json" } },
+  },
   restricted(["Alis.Reactive.Fusion/Onboarding/**/*.ts"], "^\\.\\./", "The onboarding engine imports its own files alone."),
   restricted([sliceScripts], "^(?!\\.\\./\\.\\./(Onboarding/)?(slice|facts)\\.ts$)\\.", "A slice script imports slice.ts and facts.ts of the onboarding engine alone."),
   restricted(

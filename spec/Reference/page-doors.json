@@ -4991,6 +4991,34 @@
       "/Shared/_FusionLayout.cshtml"
     ]
   },
+  "M21.F75007 M21.X75007 0": {
+    "modules": [],
+    "views": [
+      "/Care/Planning/SignedCarePlan.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F75008 M21.X75008 0": {
+    "modules": [],
+    "views": [
+      "/Care/RecordContacts/BloodSugar.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F75009 M21.X75009 0": {
+    "modules": [],
+    "views": [
+      "/Care/RecordContacts/AdmissionsFlow.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F75010 M21.X75010 0": {
+    "modules": [],
+    "views": [
+      "/Care/RecordContacts/MealsEaten.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
   "M21.F8 M21.X1004 0": {
     "modules": [],
     "views": [

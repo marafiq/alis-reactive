@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import path from "node:path";
 import { test } from "node:test";
 import { pathToFileURL } from "node:url";
+import ts from "typescript";
 import { contractTable } from "./contract.ts";
 import { coverage, declaration } from "./emit.ts";
 import { scriptEnding, sliceOf, type SliceFacts } from "./facts.ts";
@@ -177,6 +178,22 @@ test("a TypeScript file in Alis.Reactive.Fusion outside the onboarding tool and 
 
 test("Alis.Reactive.Fusion holds no TypeScript outside the onboarding tool and the slice scripts, but the files that stood outside the shape when the rule came", () => {
   assert.deepEqual(strayTypeScript(filesUnder(fusion)), strayTypeScript(runtimeOutsideTheShape));
+});
+
+function programFiles(config: string): readonly string[] {
+  const parsed = ts.getParsedCommandLineOfConfigFile(config, {}, {
+    ...ts.sys,
+    onUnRecoverableConfigFileDiagnostic: (diagnostic) => {
+      throw new Error(ts.flattenDiagnosticMessageText(diagnostic.messageText, "\n"));
+    },
+  });
+  if (parsed === undefined) throw new Error(config + " parses to no program");
+  return parsed.fileNames.map((file) => path.relative(fusion, file).split(path.sep).join("/"));
+}
+
+test("Alis.Reactive.Fusion's tsc program takes none of the vendor contract's inputs, so tsc -b checks only the vendor declarations a runtime file imports", () => {
+  const runtime = new Set(programFiles(path.join(fusion, "tsconfig.json")));
+  assert.deepEqual(programFiles(path.join(fusion, "vendor-contract.tsconfig.json")).filter((file) => runtime.has(file)), []);
 });
 
 function namingFusion(file: string, text: string, slices: readonly string[]): readonly string[] {

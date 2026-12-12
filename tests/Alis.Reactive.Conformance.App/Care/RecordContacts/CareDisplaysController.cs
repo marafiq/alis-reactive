@@ -32,6 +32,15 @@ public sealed class CareDisplaysController : Controller
 
     [HttpGet(CarePages.WingMap)]
     public IActionResult WingMap() => View("/Care/RecordContacts/WingMap.cshtml", new CareDisplay { Title = "Wings of the home" });
+
+    [HttpGet(CarePages.BloodSugar)]
+    public IActionResult BloodSugar() => View("/Care/RecordContacts/BloodSugar.cshtml", new CareDisplay { Title = "Blood sugar over the week" });
+
+    [HttpGet(CarePages.AdmissionsFlow)]
+    public IActionResult AdmissionsFlow() => View("/Care/RecordContacts/AdmissionsFlow.cshtml", new CareDisplay { Title = "Admissions by ward" });
+
+    [HttpGet(CarePages.MealsEaten)]
+    public IActionResult MealsEaten() => View("/Care/RecordContacts/MealsEaten.cshtml", new CareDisplay { Title = "Meals eaten this week" });
 }
 
 public sealed class CareDisplay

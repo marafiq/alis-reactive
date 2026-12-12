@@ -31374,6 +31374,302 @@
     }
    ],
    "verdicts": []
+  },
+  {
+   "id": "M21.F75007",
+   "summary": "FusionPdfViewer: one declaration of the Syncfusion PdfViewer of @syncfusion/ej2-pdfviewer by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionPdfViewer(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a PdfViewer slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionPdfViewer declares the EJ2 PdfViewer by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-pdfviewer/src/pdfviewer/pdfviewer.d.ts:5009), and Html.FusionPdfViewer(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionPdfViewer>(id) reaches it from any block.",
+     "doors": [
+      "M21.N75007",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's PdfViewer as its TypeScript declares it (@syncfusion/ej2-pdfviewer/src/pdfviewer/pdfviewer.d.ts, class PdfViewer at :5009), read member by member by the onboarding tool; and the browser, with pdfium.js and pdfium.wasm served from the pinned package's dist/ej2-pdfviewer-lib.",
+   "defects": [
+    {
+     "id": "M21.X75007",
+     "rung": "behavior",
+     "defect": "The declaration's PageChange door listens to pageChange, the event EJ2's PdfViewer raises once a person moves to another page (@syncfusion/ej2-pdfviewer/src/pdfviewer/pdfviewer.js:8125) (@syncfusion/ej2-pdfviewer/src/pdfviewer/pdfviewer.d.ts:6434), and its CurrentPageNumber reads the page it moved to; a door that names another event or member, or a render helper that renders the PdfViewer at an id the plan does not name or drops the view's document, leaves the page's handler unrun or its text wrong, against D17.13. The rewrite's slice is written by the tool from EJ2's declaration and its probe record, and its helper renders under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X75007",
+     "page": "A signed care plan page whose FusionPdfViewer is rendered by Html.FusionPdfViewer(plan, \"signed-care-plan\", b => ..) on a two-page care plan the app serves, its pdfium files served by the app from the pinned package, whose PageChange handler sets the element shown-page's text to the event's CurrentPageNumber; shown-page starts as 1.",
+     "gesture": "Click the viewer's next page button.",
+     "outcome": "shown-page reads 2.",
+     "opposite": "Before the click, with the viewer showing of 2, shown-page reads 1.",
+     "defect": "The PageChange door names an event EJ2 never raises or a member it never sets, or the helper renders the PdfViewer at an id the plan does not name or drops the view's document, so the handler never runs or writes another value and the output keeps 1."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F75008",
+   "summary": "FusionStockChart: one declaration of the Syncfusion StockChart of @syncfusion/ej2-charts by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionStockChart(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan, and writes a list handed to a DataSource as the plan writes it, refusing one that is no list. Neither main nor the redesign holds a StockChart slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionStockChart declares the EJ2 StockChart by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-charts/src/stock-chart/stock-chart.d.ts:40), and Html.FusionStockChart(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionStockChart>(id) reaches it from any block.",
+     "doors": [
+      "M21.N75008",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's StockChart as its TypeScript declares it (@syncfusion/ej2-charts/src/stock-chart/stock-chart.d.ts, class StockChart at :40), read member by member by the onboarding tool; and the browser.",
+   "defects": [
+    {
+     "id": "M21.X75008",
+     "rung": "behavior",
+     "defect": "The declaration's PointClick door listens to pointClick, the event EJ2's StockChart raises from the handler it sets on the Chart it builds inside it once a person clicks a point (@syncfusion/ej2-charts/src/stock-chart/renderer/cartesian-chart.js:89) (@syncfusion/ej2-charts/src/stock-chart/stock-chart.d.ts:258), and its Point.YValue reads the clicked reading; a door that names another event or member, or a render helper that renders the StockChart at an id the plan does not name or drops the view's series, leaves the page's handler unrun or its text wrong, against D17.13. The rewrite's slice is written by the tool from EJ2's declaration and its probe record, and its helper renders under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X75008",
+     "page": "A blood sugar page whose FusionStockChart is rendered by Html.FusionStockChart(plan, \"blood-sugar\", b => ..) over six morning readings of a week with their markers shown, whose PointClick handler sets the element blood-sugar-point's text to the event's Point.YValue; blood-sugar-point starts as No reading.",
+     "gesture": "Click the marker of the 6 January reading.",
+     "outcome": "blood-sugar-point reads 135.",
+     "opposite": "Before the click, with the chart titled and drawn, blood-sugar-point reads No reading.",
+     "defect": "The PointClick door names an event EJ2 never raises or a member it never sets, or the helper renders the StockChart at an id the plan does not name or drops the view's series, so the handler never runs or writes another value and the output keeps No reading."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F75009",
+   "summary": "FusionSankey: one declaration of the Syncfusion Sankey of @syncfusion/ej2-charts by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionSankey(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a Sankey slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionSankey declares the EJ2 Sankey by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-charts/src/sankey/sankey.d.ts:35), and Html.FusionSankey(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionSankey>(id) reaches it from any block.",
+     "doors": [
+      "M21.N75009",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's Sankey as its TypeScript declares it (@syncfusion/ej2-charts/src/sankey/sankey.d.ts, class Sankey at :35), read member by member by the onboarding tool; and the browser.",
+   "defects": [
+    {
+     "id": "M21.X75009",
+     "rung": "behavior",
+     "defect": "The declaration's NodeClick door listens to nodeClick, the event EJ2's Sankey raises once a person clicks a node (@syncfusion/ej2-charts/src/sankey/sankey.js:810) (@syncfusion/ej2-charts/src/sankey/sankey.d.ts:215), and its Node.Id reads the clicked node; a door that names another event or member, or a render helper that renders the Sankey at an id the plan does not name or drops the view's nodes and links, leaves the page's handler unrun or its text wrong, against D17.13. The rewrite's slice is written by the tool from EJ2's declaration and its probe record, and its helper renders under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X75009",
+     "page": "An admissions page whose FusionSankey is rendered by Html.FusionSankey(plan, \"admissions-flow\", b => ..) with the nodes Admitted, Ward A and Ward B and a link from Admitted to each ward, whose NodeClick handler sets the element admissions-node's text to the event's Node.Id; admissions-node starts as No ward.",
+     "gesture": "Click the Ward B node.",
+     "outcome": "admissions-node reads Ward B.",
+     "opposite": "Before the click, with the diagram titled and drawn, admissions-node reads No ward.",
+     "defect": "The NodeClick door names an event EJ2 never raises or a member it never sets, or the helper renders the Sankey at an id the plan does not name or drops the view's nodes, so the handler never runs or writes another value and the output keeps No ward."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F75010",
+   "summary": "FusionAccumulationChart: one declaration of the Syncfusion AccumulationChart of @syncfusion/ej2-charts by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionAccumulationChart(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan, and writes a list handed to a DataSource as the plan writes it, refusing one that is no list. Neither main nor the redesign holds a AccumulationChart slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionAccumulationChart declares the EJ2 AccumulationChart by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-charts/src/accumulation-chart/accumulation.d.ts:49), and Html.FusionAccumulationChart(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionAccumulationChart>(id) reaches it from any block.",
+     "doors": [
+      "M21.N75010",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's AccumulationChart as its TypeScript declares it (@syncfusion/ej2-charts/src/accumulation-chart/accumulation.d.ts, class AccumulationChart at :49), read member by member by the onboarding tool; and the browser.",
+   "defects": [
+    {
+     "id": "M21.X75010",
+     "rung": "behavior",
+     "defect": "The declaration's PointClick door listens to pointClick, the event EJ2's AccumulationChart raises once a person clicks a slice (@syncfusion/ej2-charts/src/accumulation-chart/accumulation.js:869) (@syncfusion/ej2-charts/src/accumulation-chart/accumulation.d.ts:515), and its Point.Percentage reads the clicked slice's share of the pie; a door that names another event or member, or a render helper that renders the AccumulationChart at an id the plan does not name or drops the view's series, leaves the page's handler unrun or its text wrong, against D17.13. The rewrite's slice is written by the tool from EJ2's declaration and its probe record, and its helper renders under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X75010",
+     "page": "A meals page whose FusionAccumulationChart is rendered by Html.FusionAccumulationChart(plan, \"meals-eaten\", b => ..) as a pie of the meals eaten, breakfast 40, lunch 35 and supper 25, whose PointClick handler sets the element meals-eaten-point's text to the event's Point.Percentage; meals-eaten-point starts as No share.",
+     "gesture": "Click the Lunch slice.",
+     "outcome": "meals-eaten-point reads 35.",
+     "opposite": "Before the click, with the pie titled and drawn, meals-eaten-point reads No share.",
+     "defect": "The PointClick door names an event EJ2 never raises or a member it never sets, or the helper renders the AccumulationChart at an id the plan does not name or drops the view's series, so the handler never runs or writes another value and the output keeps No share."
+    }
+   ],
+   "verdicts": []
   }
  ]
 }
