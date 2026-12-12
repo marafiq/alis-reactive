@@ -169,7 +169,7 @@ export default slice(import.meta, {
     }),
     calculatedFieldCreate: report(async (page) => {
       await page.locator("#subjectfieldlist").click();
-      await page.getByRole("button", { name: "Calculated Field" }).click();
+      await page.getByRole("button", { name: "Calculated Field", includeHidden: true }).click();
       await page.locator(".e-pivot-calc-input").fill("Free beds");
       await page.locator(".e-pivot-formula").fill("\"Sum(beds)\"-\"Sum(residents)\"");
       await page.getByRole("button", { name: "OK" }).click();

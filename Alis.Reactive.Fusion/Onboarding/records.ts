@@ -2,7 +2,7 @@ import type { Context } from "./context.ts";
 import { summary } from "./docs.ts";
 import { ROWS } from "./ej2.ts";
 import { mentions, named, type Branch, type CsType, type DataRecord, type Skip } from "./ir.ts";
-import { alias, identifier, modulePascal, pascal } from "./names.ts";
+import { alias, identifier, modulePascal, parameter, pascal } from "./names.ts";
 import { refusal } from "./reasons.ts";
 import { branches, shape, widened } from "./shapes.ts";
 import { documentedOf, holdsOf, membersOf, namedOf } from "./table.ts";
@@ -88,6 +88,9 @@ export function recordOf(context: Context, ref: string): CsType | null {
     }
     members.push({ js: member.name, cs: pascal(member.name), type: cs, optional: member.optional || member.readsNull, doc: summary(documented.text, "EJ2's " + member.name + ".") });
   }
+  const firsts = new Map<string, string>();
+  for (const member of members.toSorted((left, right) => (left.js < right.js ? -1 : left.js > right.js ? 1 : 0))) if (!firsts.has(member.cs)) firsts.set(member.cs, member.js);
+  members.splice(0, members.length, ...members.map((member) => (firsts.get(member.cs) === member.js ? member : { ...member, cs: parameter(member.js) })));
   context.building.delete(ref);
   if (!plain || members.length === 0) {
     context.records.set(ref, null);

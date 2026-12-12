@@ -66,6 +66,7 @@ interface RefusalValues {
   readonly doorClassShareName: [member: string, door: string];
   readonly fixedNotTrailing: [member: string];
   readonly clash: [owner: string, cs: string, doors: string];
+  readonly enumMembersShareName: [name: string, cs: string, literals: readonly string[]];
 }
 
 type RefusalId = keyof RefusalValues;
@@ -88,6 +89,7 @@ const refusalTexts: { readonly [Id in RefusalId]: (...values: RefusalValues[Id])
   doorClassShareName: (member, door) => member + ": the door " + door + " and a nested class share a name; add the rule that tells them apart",
   fixedNotTrailing: (member) => member + ": a fixed parameter follows only required ones",
   clash: (owner, cs, doors) => owner + " would hold two members named " + cs + ": " + doors,
+  enumMembersShareName: (name, cs, literals) => name + " would hold two members named " + cs + ": " + literals.join(" and ") + "; add the rule that tells them apart",
 };
 
 class Refusal extends Error {

@@ -160,6 +160,33 @@ invariant("A member EJ2 marks @hidden, @private or @deprecated, or a member of P
   assert.deepEqual([skipped(marked, "pending"), skipped(marked, "render")], ["@private", "@private"]);
 });
 
+invariant("A member the probe saw reads null where its declaration reads null, as one EJ2 declares unknown or any does, though the probe saw no null.", () => {
+  const table = extracted(["export declare class Visibility {", "  select: (args: SelectArgs) => void;", "}", "", "export interface SelectArgs {", "  internalProperties?: unknown;", "  label?: any;", "  settings?: Object;", "  caption?: string;", "}"], {});
+  const probe = [
+    "probe\t1\t33.1.47",
+    "observed\tselect",
+    "argument\tselect\t0\tobject\tfalse",
+    "member\tapi\tSelectArgs\tcaption\tproperty\tfalse\tfalse\tfalse\tstring",
+    "member\tapi\tSelectArgs\tinternalProperties\tproperty\tfalse\tfalse\tfalse\tobject",
+    "type\tapi\tVisibility.SelectArgs.internalProperties",
+    "plain\tapi\tVisibility.SelectArgs.internalProperties",
+    "member\tapi\tVisibility.SelectArgs.internalProperties\tlocale\tproperty\tfalse\tfalse\tfalse\tstring",
+    "member\tapi\tSelectArgs\tlabel\tproperty\tfalse\tfalse\tfalse\tstring",
+    "member\tapi\tSelectArgs\tsettings\tproperty\tfalse\tfalse\tfalse\tobject",
+    "type\tapi\tVisibility.SelectArgs.settings",
+    "plain\tapi\tVisibility.SelectArgs.settings",
+    "member\tapi\tVisibility.SelectArgs.settings\tlocale\tproperty\tfalse\tfalse\tfalse\tstring",
+  ].join("\n");
+  const result = generate(parseTable(table), { slice: "FusionVisibility", root: { module: "api", name: "Visibility" }, summary: "Visibility.", generic: null }, readRecord(probe, "33.1.47"));
+  assert.deepEqual(lines(result).filter((line) => !line.includes("Locale")), [
+    "public Event<SelectArgs> Select => Event<SelectArgs>();",
+    "public Property<string> Caption => Property<string>(optional: true);",
+    "public SelectArgsInternalProperties InternalProperties => LiveObject<SelectArgsInternalProperties>(optional: true, nullable: true);",
+    "public Property<string?> Label => Property<string?>(optional: true);",
+    "public SelectArgsSettings Settings => LiveObject<SelectArgsSettings>(optional: true);",
+  ]);
+});
+
 invariant("A member the probe saw keeps its door where EJ2 declares it public on its declared owner, on a class of its object's recorded chain or on an object type the last property of a chain's recorded path declares, each property of the path public and not @hidden on a type the step before it names, or where its object was recorded plain and is typed as no EJ2 class; it gets none where that declaration is @hidden or none stands.", () => {
   const table = extracted(
     [
@@ -939,6 +966,32 @@ function generic(build: (row: (...columns: readonly Cell[]) => void) => void, pr
   const model = parseTable(rows.map((row) => row.join("\t")).join("\n"));
   return generate(model, { slice: "FusionPick", root: { module: "api", name: "Pick" }, summary: "A pick.", generic: "TValue", input: { value: "value", committedBy: "change" } }, readRecord(probe, "33.1.47"));
 }
+
+invariant("Two members of one record that would share a C# name each keep one, the member that sorts first by that name and the other by its own spelling.", () => {
+  const written = declaration(generate(parseTable(extracted(["export interface FieldData {", "  Name?: string;", "  name?: string;", "  Value?: string;", "}", "export declare class Gauge {", "  save(data: FieldData): void;", "}"], {})), { slice: "FusionGauge", root: { module: "api", name: "Gauge" }, summary: "A gauge.", generic: null }));
+  const lines = written.split("\n").map((line) => line.trim());
+  assert.deepEqual(
+    lines.flatMap((line, index) => (line.startsWith("[JsonPropertyName(") ? [line + " " + (lines.slice(index + 1).find((next) => next.startsWith("public ")) ?? "")] : [])),
+    ['[JsonPropertyName("Name")] public string? Name { get; init; }', '[JsonPropertyName("Value")] public string? Value { get; init; }', '[JsonPropertyName("name")] public string? name { get; init; }'],
+  );
+});
+
+invariant("Two literals of one union that would name one enum member each keep one, the literal that sorts first by that name and the other by its own spelling, or the generator stops and names both.", () => {
+  const config = { slice: "FusionGauge", root: { module: "api", name: "Gauge" }, summary: "A gauge.", generic: null };
+  const written = (union: string): string => declaration(generate(parseTable(extracted(["export declare type LayoutOrientation = " + union + ";", "export declare class Gauge {", "  orientation: LayoutOrientation;", "}"], {})), config));
+  const members = (text: string): readonly string[] => {
+    const trimmed = text.split("\n").map((line) => line.trim());
+    return trimmed.flatMap((line, index) => (line.startsWith("[JsonStringEnumMemberName(") ? [line + " " + (trimmed[index + 1] ?? "")] : []));
+  };
+  assert.deepEqual(members(written("'TopToBottom' | 'Vertical' | 'vertical' | 'Default' | 'default'")), [
+    '[JsonStringEnumMemberName("Default")] Default,',
+    '[JsonStringEnumMemberName("TopToBottom")] TopToBottom,',
+    '[JsonStringEnumMemberName("Vertical")] Vertical,',
+    '[JsonStringEnumMemberName("default")] @default,',
+    '[JsonStringEnumMemberName("vertical")] vertical,',
+  ]);
+  assert.throws(() => written("'TopLeft' | 'top-left'"), { id: "enumMembersShareName", message: "FusionGaugeLayoutOrientation would hold two members named TopLeft: TopLeft and top-left; add the rule that tells them apart" });
+});
 
 invariant("A TypeScript enum is an enum named by the slice and the enum.", () => {
   const result = gauge((t) => {
@@ -1930,6 +1983,27 @@ invariant("A Function is a template only beside a string or under a Template nam
     t.holds(label, "read", "object", "lib:Function", "", 1);
   });
   assert.deepEqual([lines(result), skipped(result, "handler")], [["public WriteOnly<string> Label => WriteOnly<string>();", "public WriteOnly<string> RowTemplate => WriteOnly<string>();"], "a Function EJ2 gives no signature"]);
+});
+
+invariant("A function type taking only a rest of unknown and answering unknown is a Function, and one taking a typed parameter stays a callback.", () => {
+  const table = extracted(
+    [
+      "export declare type PivotTemplate = (...args: unknown[]) => unknown;",
+      "export declare type RowRenderer = (row: string) => unknown;",
+      "export declare class Gauge {",
+      "  cellTemplate: string | PivotTemplate;",
+      "  rowTemplate: PivotTemplate;",
+      "  handler: PivotTemplate;",
+      "  rendererTemplate: string | RowRenderer;",
+      "}",
+    ],
+    {},
+  );
+  const result = generate(parseTable(table), { slice: "FusionGauge", root: { module: "api", name: "Gauge" }, summary: "A gauge.", generic: null });
+  assert.deepEqual(
+    [lines(result), skipped(result, "handler"), skipped(result, "rendererTemplate")],
+    [["public WriteOnly<string> CellTemplate => WriteOnly<string>();", "public WriteOnly<string> RowTemplate => WriteOnly<string>();"], "a Function EJ2 gives no signature", "a callback whose answer or argument has no single type"],
+  );
 });
 
 invariant("A payload value holding every key of a seeded row is a row, edited or not and with EJ2's own keys beside them or not, and a list of them is rows.", () => {

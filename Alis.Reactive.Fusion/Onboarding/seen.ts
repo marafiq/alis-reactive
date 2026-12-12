@@ -50,23 +50,24 @@ export function declareSeen(context: Context, seen: SeenMember, owner: ClassEntr
     const onChain = chained.flatMap((ref) => membersOf(context.table, ref).filter((candidate) => candidate.name === seen.name));
     if (!onChain.some((declared) => !documentedOf(context.table, declared.id).hidden)) return skip(context, { kind: "skip", owner: owner.name, js: seen.name, reason: onChain.length > 0 ? "hidden" : "notPublic" });
   }
+  const readsNull = seen.readsNull || declarations.some((declared) => declared.readsNull || context.table.defaultNull.has(declared.id));
   const member = { owner: owner.name, js: seen.name, cs: csName(seen.name, owner.name), doc: "Gets " + xml(seen.name) + ", which EJ2 passes here at run time (seen by the probe)." };
-  const kind = seen.kind === "readonly" || (seen.readsNull && seen.refusesNull) ? "ReadOnly" : "Property";
+  const kind = seen.kind === "readonly" || (readsNull && seen.refusesNull) ? "ReadOnly" : "Property";
   if (seen.callable) return door(context, { kind: "Method", ...member, rowGeneric: false, optional: seen.optional, parameters: [], pins: [] });
   const value = (type: CsType, rowGeneric: boolean): readonly Door[] => door(context, { kind, ...member, type, rowGeneric, optional: seen.optional });
   const live = (form: "LiveObject" | "LiveObjects", mirror: string | null): readonly Door[] =>
-    mirror === null ? skip(context, { kind: "skip", owner: owner.name, js: seen.name, reason: "twin" }) : door(context, { kind: form, ...member, mirror, optional: seen.optional, nullable: seen.readsNull });
+    mirror === null ? skip(context, { kind: "skip", owner: owner.name, js: seen.name, reason: "twin" }) : door(context, { kind: form, ...member, mirror, optional: seen.optional, nullable: readsNull });
   switch (seen.observed) {
     case "string":
-      return value(named("string", [], seen.readsNull), false);
+      return value(named("string", [], readsNull), false);
     case "number":
-      return value(named(integer(seen.name) ? "int" : "double", [], seen.readsNull), false);
+      return value(named(integer(seen.name) ? "int" : "double", [], readsNull), false);
     case "boolean":
-      return value(named("bool", [], seen.readsNull), false);
+      return value(named("bool", [], readsNull), false);
     case "value":
-      return context.config.generic === "TValue" ? value(named("TValue", [], seen.readsNull), false) : skip(context, { kind: "skip", owner: owner.name, js: seen.name, reason: "noTValue" });
+      return context.config.generic === "TValue" ? value(named("TValue", [], readsNull), false) : skip(context, { kind: "skip", owner: owner.name, js: seen.name, reason: "noTValue" });
     case "row":
-      return value(named("TRow", [], seen.readsNull), true);
+      return value(named("TRow", [], readsNull), true);
     case "rows":
       return value(named("IReadOnlyList", [named("TRow")]), true);
     case "element":

@@ -6,6 +6,7 @@ when a line here and a test there differ. The lines under the last heading are h
 ## Which members get a door?
 
 - A member EJ2 marks @hidden, @private or @deprecated, or a member of `PLUMBING`, gets no door and a coverage line that names why, a mark on a class hiding its base's member of that name.
+- A member the probe saw reads null where its declaration reads null, as one EJ2 declares unknown or any does, though the probe saw no null.
 - A member the probe saw keeps its door where EJ2 declares it public on its declared owner, on a class of its object's recorded chain or on an object type the last property of a chain's recorded path declares, each property of the path public and not @hidden on a type the step before it names, or where its object was recorded plain and is typed as no EJ2 class; it gets none where that declaration is @hidden or none stands.
 - A name that clashes with a declaration door takes the suffix `Value` and writes its JavaScript name.
 - A JavaScript name is written when camel case of the C# name differs from it.
@@ -17,6 +18,8 @@ when a line here and a test there differ. The lines under the last heading are h
 - A number is an int when its name counts or indexes, and a double otherwise.
 - Two or more string literals are an enum named by EJ2's alias, else by the member.
 - Two unions that would share an enum name are told apart by their owner, never by a number.
+- Two literals of one union that would name one enum member each keep one, the literal that sorts first by that name and the other by its own spelling, or the generator stops and names both.
+- Two members of one record that would share a C# name each keep one, the member that sorts first by that name and the other by its own spelling.
 - A TypeScript enum is an enum named by the slice and the enum.
 - A member that reads null takes a nullable type, and one that refuses a null write is read only.
 - A union of scalars with a string is written once per branch, a date's named Date, and a branch with no form of its own gets a coverage line that names it.
@@ -103,6 +106,7 @@ when a line here and a test there differ. The lines under the last heading are h
 - A function that answers a value is a callback when its argument and answer have one type each.
 - A template is text, and a callback once the probe saw it called, whose summary says EJ2 renders its answer as HTML.
 - A Function is a template only beside a string or under a Template name.
+- A function type taking only a rest of unknown and answering unknown is a Function, and one taking a typed parameter stays a callback.
 - An event whose argument is a DOM event takes the DOM event's mirror.
 
 ## What does the probe record?

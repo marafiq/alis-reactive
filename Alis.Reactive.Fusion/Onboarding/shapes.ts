@@ -2,7 +2,7 @@ import type { Context } from "./context.ts";
 import { FIELD_MODELS, INTEGERS, ROWS, SHARED } from "./ej2.ts";
 import { enumOf, enumOfType, type Naming } from "./enums.ts";
 import { named, sameType, type Branch, type CsType } from "./ir.ts";
-import { documentedOf, holdsOf, membersOf, namedOf, type ContractTable, type TableHold } from "./table.ts";
+import { documentedOf, holdsOf, membersOf, namedOf, parametersOf, signaturesOf, type ContractTable, type TableHold } from "./table.ts";
 
 export type Part =
   | { readonly kind: "self" | "weak" | "promise" | "template" | "shared"; readonly items: boolean }
@@ -109,6 +109,15 @@ function declared(table: ContractTable, hold: TableHold, rootId: string): Part |
   return { kind: "object", ref: hold.ref, items };
 }
 
+function untyped(holds: readonly TableHold[]): boolean {
+  return holds.length > 0 && holds.every((hold) => hold.kind === "other" && weakTexts.has(hold.text));
+}
+
+function functionLike(table: ContractTable, ref: string): boolean {
+  const signatures = signaturesOf(table, ref);
+  return signatures.length > 0 && signatures.every((signature) => parametersOf(table, signature.id).every((parameter) => parameter.rest && untyped(holdsOf(table, parameter.id, "value"))) && untyped(holdsOf(table, signature.id, "returns")));
+}
+
 function part(table: ContractTable, hold: TableHold, rootId: string): Part | null {
   switch (hold.kind) {
     case "null":
@@ -117,7 +126,7 @@ function part(table: ContractTable, hold: TableHold, rootId: string): Part | nul
     case "self":
       return { kind: "self", items: false };
     case "function":
-      return { kind: "function", ref: hold.ref, items: false };
+      return functionLike(table, hold.ref) ? { kind: "template", items: false } : { kind: "function", ref: hold.ref, items: false };
     case "other":
       return written(table, hold.text, rootId, hold.ref);
     case "object":

@@ -1,7 +1,7 @@
 import type { Context, EnumEntry, Union } from "./context.ts";
 import { summary } from "./docs.ts";
 import { named, type CsType, type Enum } from "./ir.ts";
-import { enumMember, modulePascal, pascal } from "./names.ts";
+import { enumMember, identifier, modulePascal, parameter, pascal } from "./names.ts";
 import { refusal } from "./reasons.ts";
 import { documentedOf } from "./table.ts";
 
@@ -85,11 +85,27 @@ function unionNames(context: Context): ReadonlyMap<number, string> {
   return names;
 }
 
+function literalMembers(name: string, values: readonly string[]): readonly { readonly js: string; readonly cs: string }[] {
+  const taken = new Map<string, string>();
+  return values.map((value) => {
+    const cs = enumMember(value);
+    const first = taken.get(cs);
+    if (first === undefined) {
+      taken.set(cs, value);
+      return { js: value, cs };
+    }
+    const own = parameter(value);
+    if (!identifier(value) || taken.has(own)) throw refusal("enumMembersShareName", name, cs, [first, value]);
+    taken.set(own, value);
+    return { js: value, cs: own };
+  });
+}
+
 export function nameEnums(context: Context): { readonly enums: readonly Enum[]; readonly unions: readonly string[] } {
   const names = unionNames(context);
   const unions = [...context.unions.values()].map((union) => {
     const name = names.get(union.id) ?? "";
-    context.enums.set(name, { name, ref: null, values: union.values.map((value) => ({ js: value, cs: enumMember(value) })), numeric: false, doc: "" });
+    context.enums.set(name, { name, ref: null, values: literalMembers(name, union.values), numeric: false, doc: "" });
     return name;
   });
   const enums = [...context.enums.values()]
