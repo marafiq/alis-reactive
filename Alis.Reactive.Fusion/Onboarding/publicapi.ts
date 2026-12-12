@@ -1,18 +1,25 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { scriptEnding, type Slice } from "./facts.ts";
-import { components, fusion } from "./repository.ts";
+import { components, fusion, work } from "./repository.ts";
 
 export interface Owner {
   readonly slice: string;
   readonly handWritten: readonly string[];
 }
 
+interface Parked {
+  readonly shipped: readonly string[];
+  readonly unshipped: readonly string[];
+}
+
 const modifiers = ["static ", "override ", "abstract ", "virtual ", "const ", "readonly ", "~"];
 const namespace = "Alis.Reactive.Fusion.FusionComponents.";
 const nameCharacters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-const hosts = ["net48", "net10.0"];
+const formatHost = "net48";
+const otherHost = "net10.0";
+const parking = path.join(work, "public-api");
 
 function withoutModifiers(line: string): string {
   const modifier = modifiers.find((candidate) => line.startsWith(candidate));
@@ -34,18 +41,72 @@ export function ownerOf(line: string, owners: readonly Owner[]): string {
   return type === "" || owner === undefined || owner.handWritten.includes(type) ? "" : owner.slice;
 }
 
-export function merged(written: readonly string[], target: readonly string[], owners: readonly Owner[], run: readonly string[]): readonly string[] {
-  const result = [...target];
-  for (const [index, line] of written.entries()) {
-    if (!run.includes(ownerOf(line, owners)) || result.includes(line)) continue;
-    const before = written.slice(0, index).reverse().find((other) => result.includes(other));
-    result.splice(before === undefined ? 0 : result.indexOf(before) + 1, 0, line);
-  }
-  return result;
+function isHeader(line: string): boolean {
+  return line.startsWith("#");
 }
 
-function hostFile(host: string): string {
-  return path.join(fusion, "PublicAPI", host, "PublicAPI.Unshipped.txt");
+export function parked(shipped: readonly string[], unshipped: readonly string[], owners: readonly Owner[], run: readonly string[]): Parked {
+  return {
+    shipped: [...shipped, ...unshipped.filter((line) => !isHeader(line) && !run.includes(ownerOf(line, owners)))],
+    unshipped: unshipped.filter(isHeader),
+  };
+}
+
+function upperCased(text: string): string {
+  return Array.from(text, (character) => {
+    const upper = character.toUpperCase();
+    return Array.from(upper).length === 1 ? upper : character;
+  }).join("");
+}
+
+function ordinal(left: string, right: string): number {
+  return left < right ? -1 : left > right ? 1 : 0;
+}
+
+function fixerOrder(left: string, right: string): number {
+  const folded = ordinal(upperCased(left), upperCased(right));
+  return folded !== 0 ? folded : ordinal(left, right);
+}
+
+export function placed(standing: readonly string[], written: readonly string[]): readonly string[] {
+  const entering = written.toSorted(fixerOrder);
+  const result: string[] = [];
+  let next = 0;
+  for (const line of standing) {
+    for (let candidate = entering[next]; candidate !== undefined && fixerOrder(candidate, line) < 0; candidate = entering[next]) {
+      result.push(candidate);
+      next += 1;
+    }
+    result.push(line);
+  }
+  return [...result, ...entering.slice(next)];
+}
+
+export function merged(written: readonly string[], target: readonly string[], owners: readonly Owner[], run: readonly string[]): readonly string[] {
+  const standing = new Set(target);
+  const following = new Map<string, string[]>();
+  const leading: string[] = [];
+  let anchor: string[] = leading;
+  for (const line of written) {
+    if (standing.has(line)) {
+      anchor = [];
+      following.set(line, anchor);
+    } else if (run.includes(ownerOf(line, owners))) anchor.push(line);
+  }
+  return [...leading, ...target.flatMap((line) => [line, ...(following.get(line) ?? [])])];
+}
+
+function hostFile(folder: string, host: string, name: string): string {
+  return path.join(folder, host, name);
+}
+
+function linesOf(file: string): readonly string[] {
+  const text = readFileSync(file, "utf8");
+  return (text.endsWith("\n") ? text.slice(0, -1) : text).split("\n");
+}
+
+function writeLines(file: string, lines: readonly string[]): void {
+  writeFileSync(file, lines.join("\n") + "\n");
 }
 
 function handWritten(folder: string, slice: string): readonly string[] {
@@ -65,13 +126,26 @@ function repositoryOwners(): readonly Owner[] {
 export function publishPublicApi(slices: readonly Slice[]): readonly string[] {
   const owners = repositoryOwners();
   const run = slices.map((slice) => slice.name);
-  for (const host of hosts) {
-    const lines = readFileSync(hostFile(host), "utf8").split("\n");
-    writeFileSync(hostFile(host), lines.filter((line) => !run.includes(ownerOf(line, owners))).join("\n"));
-  }
-  execFileSync("dotnet", ["format", "analyzers", path.join(fusion, "Alis.Reactive.Fusion.csproj"), "--diagnostics", "RS0016", "--severity", "error", "--no-restore"], { stdio: ["ignore", "inherit", "inherit"] });
-  const written = readFileSync(hostFile("net48"), "utf8").split("\n");
-  const target = readFileSync(hostFile("net10.0"), "utf8").split("\n");
-  writeFileSync(hostFile("net10.0"), merged(written, target, owners, run).join("\n"));
+  const declared = path.join(fusion, "PublicAPI");
+  const unshipped = hostFile(declared, formatHost, "PublicAPI.Unshipped.txt");
+  const standing = linesOf(unshipped).filter((line) => !run.includes(ownerOf(line, owners)));
+  const parkedLines = parked(linesOf(hostFile(declared, formatHost, "PublicAPI.Shipped.txt")), linesOf(unshipped), owners, run);
+  mkdirSync(path.join(parking, formatHost), { recursive: true });
+  writeLines(hostFile(parking, formatHost, "PublicAPI.Shipped.txt"), parkedLines.shipped);
+  writeLines(hostFile(parking, formatHost, "PublicAPI.Unshipped.txt"), parkedLines.unshipped);
+  execFileSync("dotnet", ["format", "analyzers", path.join(fusion, "Alis.Reactive.Fusion.csproj"), "--diagnostics", "RS0016", "--severity", "error", "--no-restore"], {
+    stdio: ["ignore", "inherit", "inherit"],
+    env: { ...process.env, AlisPublicApiFolder: parking, AlisPublicApiHost: formatHost },
+  });
+  const written = linesOf(hostFile(parking, formatHost, "PublicAPI.Unshipped.txt")).filter((line) => !isHeader(line));
+  const formatHostLines = placed(standing, written);
+  const otherHostLines = merged(
+    formatHostLines,
+    linesOf(hostFile(declared, otherHost, "PublicAPI.Unshipped.txt")).filter((line) => !run.includes(ownerOf(line, owners))),
+    owners,
+    run,
+  );
+  writeLines(unshipped, formatHostLines);
+  writeLines(hostFile(declared, otherHost, "PublicAPI.Unshipped.txt"), otherHostLines);
   return run.filter((slice) => !written.some((line) => ownerOf(line, owners) === slice));
 }

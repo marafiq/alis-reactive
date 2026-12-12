@@ -5,7 +5,7 @@ import path from "node:path";
 import { test } from "node:test";
 import ts from "typescript";
 import { scriptEnding, sliceOf, type SliceFacts } from "./facts.ts";
-import { merged, ownerOf, type Owner } from "./publicapi.ts";
+import { merged, ownerOf, parked, placed, type Owner } from "./publicapi.ts";
 import { recordRows, type Call, type RecordInput } from "./record.ts";
 import { exitCode, lines, placeBuildErrors, type Outcome } from "./report.ts";
 import { components, repository } from "./repository.ts";
@@ -226,6 +226,23 @@ test("a line the format wrote for a slice enters the other host's file after the
   const line = "Alis.Reactive.Fusion.FusionComponents.FusionRating.Value.get -> int";
   assert.deepEqual(merged(["A", "B", line, "C"], ["A", "C"], owners, ["FusionRating"]), ["A", line, "C"]);
   assert.deepEqual(merged([line, "C"], ["C"], owners, ["FusionRating"]), [line, "C"]);
+});
+
+test("while the format runs, each line outside the run stands in the shipped file and the unshipped file holds the header alone", () => {
+  const owners: readonly Owner[] = [{ slice: "FusionRating", handWritten: ["FusionRatingHtml"] }];
+  const shipped = "Alis.Reactive.Fusion.FusionComponents.FusionSlider.Min.get -> int";
+  const slider = "Alis.Reactive.Fusion.FusionComponents.FusionSlider.Value.get -> int";
+  const rating = "Alis.Reactive.Fusion.FusionComponents.FusionRating.Value.get -> int";
+  const helper = "static Alis.Reactive.Fusion.FusionComponents.FusionRatingHtml.FusionRating() -> void";
+  assert.deepEqual(parked(["#nullable enable", shipped], ["#nullable enable", slider, rating, helper], owners, ["FusionRating"]), {
+    shipped: ["#nullable enable", shipped, slider, helper],
+    unshipped: ["#nullable enable"],
+  });
+});
+
+test("a line the format wrote enters its host's file before the first standing line that sorts after it, by OrdinalIgnoreCase and then Ordinal, as the format's fixer inserts it", () => {
+  const standing = ["#nullable enable", "Alpha", "Delta", "static Beta", "Charlie"];
+  assert.deepEqual(placed(standing, ["Zulu", "Echo", "Bravo", "alpha", "beta"]), ["#nullable enable", "Alpha", "alpha", "beta", "Bravo", "Delta", "Echo", "static Beta", "Charlie", "Zulu"]);
 });
 
 test("a regular expression is found in a TypeScript file by its syntax, and a string that looks like one is not", () => {

@@ -2,6 +2,8 @@
 
     <PropertyGroup>
         <TargetFrameworks>net48;net10.0</TargetFrameworks>
+        <TargetFrameworks Condition="'$(AlisPublicApiHost)' != ''">$(AlisPublicApiHost)</TargetFrameworks>
+        <AlisPublicApiFolder Condition="'$(AlisPublicApiFolder)' == ''">PublicAPI</AlisPublicApiFolder>
         <Nullable>enable</Nullable>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
         <PackageId>AlisReactive.Fusion</PackageId>
@@ -31,8 +33,8 @@
       <None Include="../Alis.Reactive.Analyzers/RenderingAndDelivery/CopyBrowserFiles.targets" Pack="true" PackagePath="build/net48/$(PackageId).targets;buildTransitive/net48/$(PackageId).targets" />
       <ProjectReference Include="..\Alis.Reactive.Analyzers\Alis.Reactive.Analyzers.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
       <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" PrivateAssets="all" />
-      <AdditionalFiles Include="PublicAPI/$(TargetFramework)/PublicAPI.Shipped.txt" />
-      <AdditionalFiles Include="PublicAPI/$(TargetFramework)/PublicAPI.Unshipped.txt" />
+      <AdditionalFiles Include="$(AlisPublicApiFolder)/$(TargetFramework)/PublicAPI.Shipped.txt" />
+      <AdditionalFiles Include="$(AlisPublicApiFolder)/$(TargetFramework)/PublicAPI.Unshipped.txt" />
       <AdditionalFiles Include="FusionComponents/**/*.probe.tsv" />
     </ItemGroup>
 

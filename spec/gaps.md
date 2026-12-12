@@ -167,10 +167,15 @@ leaves this file with the unit that closes it, or with the owner's decision that
    one component onboarded within five minutes. On 2026-12-10 FusionPivotView's script alone took 1004 to 1152 s and
    FusionGrid's 509 to 549 s, each run with its restore, probe, public API lines and build. FusionPivotView's probe
    alone, 461 to 462 s in a run of every slice, is over five minutes. The public API step, `dotnet format
-   analyzers --diagnostics RS0016` over the project in `publicapi.ts`, took 191 to 527 s for FusionChart,
-   FusionRangeNavigator or FusionMaps alone. A run of every slice probes eight side by side, the slice whose script names
-   the most gestures first, and took 655 and 658 s, its probe 462.5 and 461.5 s, where one after another took 3203 s;
-   its probe step lasts as long as FusionPivotView's probe. It closes with a script under five minutes for each slice.
+   analyzers --diagnostics RS0016` in `publicapi.ts`, took 191 to 527 s for FusionChart, FusionRangeNavigator or
+   FusionMaps alone and 2090 s for FusionDiagram alone, since PublicApiAnalyzers 5.6.0 scans each line
+   PublicAPI.Unshipped.txt holds for each line it reports. Since 2026-12-11 the step formats net48 alone, each line
+   outside the run standing in a shipped file while it runs, and writes both hosts' files once at its end: it took
+   25.9 s for FusionDiagram, 28.1 s for FusionOverview where it took 73.8 s before, and 282.8 to 401.5 s in three runs
+   of every slice beside other runs on the machine, where it took 425 to 452 s before. A run of every slice probes eight
+   side by side, the slice whose script names the most gestures first, and took 655 and 658 s, its probe 462.5 and
+   461.5 s, where one after another took 3203 s; its probe step lasts as long as FusionPivotView's probe. It closes with
+   a script under five minutes for each slice.
 24. **An event of a nested EJ2 component has no door.** A nested object that is an EJ2 component, as FusionGrid's
     `DialogObj` is a Dialog, holds addEventListener, and its events are coverage lines: the tool writes an Event door
     on the component alone and a nested class as a JsObject, which `Listen` refuses at compile time, held by
