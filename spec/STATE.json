@@ -5123,7 +5123,7 @@
     }
   },
   "passed": 40,
-  "read_at_head": "e60d860ec532ea9a4243f40b58d0d21bdf140307",
+  "read_at_head": "e5ba479345621656deb587cfa1ce52670a902016",
   "step": {
     "failing": [],
     "name": "End of session",
