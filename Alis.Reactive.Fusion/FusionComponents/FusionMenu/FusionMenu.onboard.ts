@@ -15,10 +15,12 @@ export default slice(import.meta, {
     },
     beforeClose: async (page) => {
       await page.getByRole("menuitem", { name: "Residents" }).click();
+      await page.locator(".e-menu-popup .e-ul:focus").waitFor();
       await page.keyboard.press("Escape");
     },
     onClose: async (page, probe) => {
       await page.getByRole("menuitem", { name: "Residents" }).click();
+      await page.locator(".e-menu-popup .e-ul:focus").waitFor();
       await page.keyboard.press("Escape");
       await probe.call("close");
     },

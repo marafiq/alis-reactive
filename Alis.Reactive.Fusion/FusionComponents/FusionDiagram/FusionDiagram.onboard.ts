@@ -129,6 +129,7 @@ export default slice(import.meta, {
     textEdit: async (page) => {
       const node = await at(page, 420, 320);
       await page.mouse.dblclick(node.x, node.y);
+      await page.locator("#subject_editBox:focus").waitFor();
       await page.keyboard.type(" done");
       const empty = await at(page, 640, 420);
       await page.mouse.click(empty.x, empty.y);

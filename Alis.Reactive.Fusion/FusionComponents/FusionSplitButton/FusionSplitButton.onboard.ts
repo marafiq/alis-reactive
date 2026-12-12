@@ -1,10 +1,14 @@
 import { slice } from "../../Onboarding/slice.ts";
 import type { Page } from "playwright-core";
 
+const arrow = (page: Page, expanded: "true" | "false") => page.locator(".e-split-btn-wrapper .e-dropdown-btn[aria-expanded=\"" + expanded + "\"]");
+
 const open = async (page: Page): Promise<void> => {
-  const arrow = page.locator(".e-split-btn-wrapper .e-dropdown-btn");
-  if ((await arrow.getAttribute("aria-expanded")) !== "true") await arrow.click();
+  await arrow(page, "false").click();
+  await arrow(page, "true").waitFor();
 };
+
+const opened = (page: Page): Promise<void> => arrow(page, "true").waitFor();
 
 export default slice(import.meta, {
   root: { module: "@syncfusion/ej2-splitbuttons", name: "SplitButton", global: "ej.splitbuttons.SplitButton" },
@@ -15,10 +19,10 @@ export default slice(import.meta, {
   gestures: {
     click: (page) => page.locator("#subject").click(),
     beforeOpen: open,
-    open,
-    beforeItemRender: open,
+    open: opened,
+    beforeItemRender: opened,
     select: async (page) => {
-      await open(page);
+      await opened(page);
       await page.getByRole("menuitem", { name: "Edit" }).click();
     },
     beforeClose: async (page) => {

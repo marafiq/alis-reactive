@@ -1,9 +1,14 @@
 import { slice } from "../../Onboarding/slice.ts";
 import type { Page } from "playwright-core";
 
+const button = (page: Page, expanded: "true" | "false") => page.locator("#subject[aria-expanded=\"" + expanded + "\"]");
+
 const open = async (page: Page): Promise<void> => {
-  if ((await page.locator("#subject").getAttribute("aria-expanded")) !== "true") await page.locator("#subject").click();
+  await button(page, "false").click();
+  await button(page, "true").waitFor();
 };
+
+const opened = (page: Page): Promise<void> => button(page, "true").waitFor();
 
 export default slice(import.meta, {
   root: { module: "@syncfusion/ej2-splitbuttons", name: "DropDownButton", global: "ej.splitbuttons.DropDownButton" },
@@ -13,10 +18,10 @@ export default slice(import.meta, {
   options: { content: "Actions", items: [{ text: "Edit", id: "edit", iconCss: "e-icons e-edit" }, { separator: true }, { text: "Delete", id: "delete" }] },
   gestures: {
     beforeOpen: open,
-    open,
-    beforeItemRender: open,
+    open: opened,
+    beforeItemRender: opened,
     select: async (page) => {
-      await open(page);
+      await opened(page);
       await page.getByRole("menuitem", { name: "Edit" }).click();
     },
     beforeClose: async (page) => {

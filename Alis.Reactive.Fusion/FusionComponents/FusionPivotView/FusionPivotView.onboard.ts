@@ -124,7 +124,6 @@ export default slice(import.meta, {
       inject: ["pivotview.DrillThrough"],
       act: async (page) => {
         await page.locator(".e-valuescontent").nth(2).dblclick();
-        await page.keyboard.type("11");
         await page.locator(".e-valuescontent").nth(5).click();
       },
     },

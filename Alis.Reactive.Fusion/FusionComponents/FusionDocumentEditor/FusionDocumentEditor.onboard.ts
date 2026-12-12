@@ -5,8 +5,11 @@ type Page = Parameters<Gesture>[0];
 
 const body = (page: Page) => page.locator("#subject_viewerContainer");
 
+const editorFocused = (page: Page) => page.locator("#subject_viewerContainer iframe.e-de-text-target").contentFrame().locator("[role=textbox]:focus").waitFor({ state: "attached" });
+
 const written: Gesture = async (page) => {
   await body(page).click({ position: { x: 300, y: 120 } });
+  await editorFocused(page);
   await page.keyboard.type("Ruth slept well. ");
 };
 
@@ -60,14 +63,17 @@ export default slice(import.meta, {
   gestures: {
     contentChange: written,
     requestNavigate: async (page) => {
+      await editorFocused(page);
       await page.keyboard.press("Enter");
       await page.keyboard.type("https://example.test ");
       await body(page).click({ position: { x: 370, y: 141 }, modifiers: ["ControlOrMeta"] });
     },
     searchResultsChange: async (page) => {
       await body(page).click({ position: { x: 300, y: 120 } });
+      await editorFocused(page);
       await page.keyboard.press("ControlOrMeta+f");
       await page.locator("#subject_option_search_text_box").pressSequentially("Ruth");
+      await page.locator("#subject_option_search_text_box:focus").waitFor();
       await page.keyboard.press("Enter");
     },
     beforeCommentAction: async (page) => {
@@ -82,13 +88,18 @@ export default slice(import.meta, {
     },
     customContextMenuBeforeOpen: async (page) => {
       await body(page).click({ position: { x: 140, y: 118 }, button: "right" });
+      await editorFocused(page);
       await page.keyboard.press("Escape");
     },
     zoomFactorChange: (_page, probe) => probe.call("fitPage", "FitOnePage"),
     documentChange: (_page, probe) => probe.call("openBlank"),
-    trackChange: (page) => page.keyboard.press("ControlOrMeta+Shift+E"),
+    trackChange: async (page) => {
+      await editorFocused(page);
+      await page.keyboard.press("ControlOrMeta+Shift+E");
+    },
     beforePaste: async (page) => {
       await body(page).click({ position: { x: 300, y: 120 } });
+      await editorFocused(page);
       await page.keyboard.type("Ada ate lunch. ");
       await page.keyboard.press("ControlOrMeta+a");
       await page.keyboard.press("ControlOrMeta+c");
@@ -108,6 +119,7 @@ export default slice(import.meta, {
       act: async (page, probe) => {
         await probe.call("open", forms);
         await body(page).click({ position: { x: 507, y: 124 } });
+        await editorFocused(page);
         await page.keyboard.press("Tab");
       },
     },
@@ -115,6 +127,7 @@ export default slice(import.meta, {
       act: async (page, probe) => {
         await probe.call("open", locked);
         await body(page).click({ position: { x: 440, y: 120 } });
+        await editorFocused(page);
         await page.keyboard.press("ControlOrMeta+a");
         await page.keyboard.type("x");
       },
@@ -135,6 +148,7 @@ export default slice(import.meta, {
         await page.locator("#lunch").click({ clickCount: 3 });
         await page.keyboard.press("ControlOrMeta+c");
         await body(page).click({ position: { x: 300, y: 120 } });
+        await editorFocused(page);
         await page.keyboard.press("ControlOrMeta+v");
       },
     },

@@ -19,8 +19,10 @@ export default slice(import.meta, {
     open: async (page, probe) => {
       await probe.call("hide");
       await page.locator(".e-date-icon").click();
+      await page.locator("#subject:focus").waitFor();
       await page.keyboard.press("Escape");
       await page.locator("#subject").press("Alt+ArrowDown");
+      await page.locator("#subject:focus").waitFor();
       await page.keyboard.press("Escape");
       await probe.call("show");
     },
@@ -33,6 +35,7 @@ export default slice(import.meta, {
       await probe.call("show");
       await probe.call("hide");
       await page.locator(".e-date-icon").click();
+      await page.locator("#subject:focus").waitFor();
       await page.keyboard.press("Escape");
       await page.locator(".e-date-icon").click();
       await page.locator(".e-date-icon").click();

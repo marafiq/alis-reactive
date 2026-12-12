@@ -1,10 +1,14 @@
 import { slice } from "../../Onboarding/slice.ts";
 import type { Page } from "playwright-core";
 
+const button = (page: Page, expanded: "true" | "false") => page.locator(".e-colorpicker-wrapper .e-dropdown-btn[aria-expanded=\"" + expanded + "\"]").first();
+
 const open = async (page: Page): Promise<void> => {
-  const button = page.locator(".e-colorpicker-wrapper .e-dropdown-btn").first();
-  if ((await button.getAttribute("aria-expanded")) !== "true") await button.click();
+  await button(page, "false").click();
+  await button(page, "true").waitFor();
 };
+
+const opened = (page: Page): Promise<void> => button(page, "true").waitFor();
 
 export default slice(import.meta, {
   root: { module: "@syncfusion/ej2-inputs", name: "ColorPicker", global: "ej.inputs.ColorPicker" },
@@ -16,11 +20,11 @@ export default slice(import.meta, {
   gestures: {
     beforeOpen: open,
     select: async (page) => {
-      await open(page);
+      await opened(page);
       await page.locator(".e-colorpicker-popup .e-tile").nth(3).click();
     },
     change: async (page) => {
-      await open(page);
+      await opened(page);
       await page.locator(".e-colorpicker-popup .e-tile").nth(5).click();
       await page.locator(".e-colorpicker-popup .e-apply").click();
     },
@@ -33,7 +37,7 @@ export default slice(import.meta, {
       await page.locator(".e-colorpicker-popup .e-mode-switch-btn").click();
     },
     onModeSwitch: async (page, probe) => {
-      await open(page);
+      await opened(page);
       await page.locator(".e-colorpicker-popup .e-mode-switch-btn").click();
       await probe.call("toggle");
       await probe.call("toggle");

@@ -15,6 +15,7 @@ const edit: Gesture = async (page, probe) => {
   const node = await probe.box(page.getByText("West wing", { exact: true }));
   await page.mouse.dblclick(node.x + node.width / 2, node.y + node.height / 2);
   await page.locator(".e-tree-input").fill("West annex");
+  await page.locator(".e-tree-input:focus").waitFor();
   await page.keyboard.press("Enter");
 };
 

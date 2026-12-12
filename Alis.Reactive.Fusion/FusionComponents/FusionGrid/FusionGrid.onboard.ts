@@ -1,4 +1,5 @@
 import { slice } from "../../Onboarding/slice.ts";
+import type { Locator } from "playwright-core";
 
 const filterOperator = {
   from: "data.DataUtil.fnOperators",
@@ -9,6 +10,8 @@ const filterOperator = {
     IsNull: "isnull", IsNotNull: "isnotnull", IsEmpty: "isempty", IsNotEmpty: "isnotempty", In: "in", NotIn: "notin",
   },
 };
+
+const focused = (target: Locator) => target.and(target.page().locator(":focus")).waitFor();
 
 export default slice(import.meta, {
   root: { module: "@syncfusion/ej2-grids", name: "Grid", global: "ej.grids.Grid" },
@@ -46,14 +49,17 @@ export default slice(import.meta, {
     actionComplete: (page) => page.getByRole("columnheader", { name: "Name" }).click(),
     recordDoubleClick: async (page) => {
       await page.getByRole("gridcell", { name: "Ada" }).dblclick();
+      await page.locator("#subjectname:focus").waitFor();
       await page.keyboard.press("Escape");
     },
     toolbarClick: async (page) => {
       await page.getByRole("button", { name: "Add" }).click();
+      await page.locator("#subjectid:focus").waitFor();
       await page.keyboard.press("Escape");
     },
     beforeCopy: async (page) => {
       await page.getByRole("gridcell", { name: "Ada" }).click();
+      await focused(page.getByRole("gridcell", { name: "Ada" }));
       await page.keyboard.press("ControlOrMeta+c");
     },
     columnDragStart: async (page, probe) => {
@@ -76,10 +82,12 @@ export default slice(import.meta, {
       act: async (page) => {
         await page.getByRole("gridcell", { name: "Ada" }).dblclick();
         await page.locator("#subjectname").fill("Adan");
+        await page.locator("#subjectname:focus").waitFor();
         await page.keyboard.press("Enter");
         await page.getByRole("button", { name: "Cancel" }).click();
         await page.getByRole("gridcell", { name: "Ada" }).dblclick();
         await page.locator("#subjectname").fill("Adan");
+        await page.locator("#subjectname:focus").waitFor();
         await page.keyboard.press("Enter");
         await page.getByRole("button", { name: "Add" }).click();
         await page.getByRole("gridcell", { name: "Ben" }).click();
@@ -98,13 +106,17 @@ export default slice(import.meta, {
         await page.mouse.move(target.x + 10, target.y + target.height / 2, { steps: 6 });
         await page.mouse.up();
         await page.getByRole("gridcell", { name: "North" }).first().click();
+        await focused(page.getByRole("gridcell", { name: "North" }).first());
         await page.keyboard.press("ControlOrMeta+c");
         await page.getByRole("gridcell", { name: "South" }).click();
+        await focused(page.getByRole("gridcell", { name: "South" }));
         await page.keyboard.press("ControlOrMeta+v");
         await page.getByRole("gridcell", { name: "South" }).waitFor({ state: "detached" });
         await page.getByRole("gridcell", { name: "70" }).click();
+        await focused(page.getByRole("gridcell", { name: "70" }));
         await page.keyboard.press("ControlOrMeta+c");
         await page.getByRole("gridcell", { name: "81" }).click();
+        await focused(page.getByRole("gridcell", { name: "81" }));
         await page.keyboard.press("ControlOrMeta+v");
         await page.getByRole("gridcell", { name: "81" }).waitFor({ state: "detached" });
       },
@@ -132,6 +144,7 @@ export default slice(import.meta, {
       inject: ["grids.ColumnMenu"],
       act: async (page) => {
         await page.getByRole("columnheader", { name: "Name" }).click();
+        await focused(page.getByRole("columnheader", { name: "Name" }));
         await page.keyboard.press("Alt+ArrowDown");
         await page.getByRole("menuitem", { name: "Autofit all columns" }).click();
       },
@@ -179,7 +192,8 @@ export default slice(import.meta, {
       options: { filterSettings: { type: "Excel" }, allowSorting: false },
       act: async (page) => {
         await page.getByRole("columnheader", { name: "Name" }).click();
-        await page.keyboard.press("Alt+ArrowDown");
+        await focused(page.getByRole("columnheader", { name: "Name" }));
+        await page.getByRole("columnheader", { name: "Name" }).locator(".e-filtermenudiv").click();
         await page.locator(".e-excelfilter li", { hasText: "Text Filters" }).hover();
         await page.locator("li", { hasText: "Custom Filter" }).last().click();
       },
@@ -188,8 +202,8 @@ export default slice(import.meta, {
       options: { dataSource: { result: [{ id: 1, name: "Ada", ward: "North", age: 70 }, { id: 2, name: "Ben", ward: "South", age: 81 }], count: 3 }, allowSorting: false, filterSettings: { type: "Excel" } },
       act: async (page) => {
         await page.getByRole("columnheader", { name: "Ward" }).click();
+        await focused(page.getByRole("columnheader", { name: "Ward" }));
         await page.keyboard.press("Alt+ArrowDown");
-        await page.keyboard.press("Escape");
         await page.locator(".e-numericitem").nth(1).click();
       },
     },

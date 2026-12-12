@@ -1,9 +1,12 @@
 import { slice } from "../../Onboarding/slice.ts";
 import type { Gesture, OwnPage } from "../../Onboarding/facts.ts";
+import type { Locator } from "playwright-core";
 
 const round = (page: Parameters<Gesture>[0]) => page.locator(".e-appointment", { hasText: "Morning round" });
 
 const emptyCell = (page: Parameters<Gesture>[0]) => page.locator(".e-work-cells").nth(18 * 7 + 1);
+
+const focused = (target: Locator) => target.and(target.page().locator(":focus")).waitFor();
 
 const editor: Gesture = async (page) => {
   await emptyCell(page).dblclick();
@@ -12,6 +15,7 @@ const editor: Gesture = async (page) => {
 
 const quickPopup: Gesture = async (page) => {
   await emptyCell(page).click();
+  await page.locator(".e-quick-popup-wrapper .e-subject:focus").waitFor();
   await page.keyboard.press("Escape");
 };
 
@@ -88,6 +92,7 @@ export default slice(import.meta, {
     popupClose: quickPopup,
     eventClick: async (page) => {
       await round(page).click();
+      await page.locator(".e-quick-popup-wrapper .e-edit:focus").waitFor();
       await page.keyboard.press("Escape");
     },
     tooltipOpen: (page) => round(page).hover(),
@@ -134,8 +139,10 @@ export default slice(import.meta, {
       options: { allowClipboard: true, showQuickInfo: false },
       act: async (page) => {
         await round(page).click();
+        await focused(round(page));
         await page.keyboard.press("ControlOrMeta+c");
         await emptyCell(page).click();
+        await focused(emptyCell(page));
         await page.keyboard.press("ControlOrMeta+v");
       },
     },

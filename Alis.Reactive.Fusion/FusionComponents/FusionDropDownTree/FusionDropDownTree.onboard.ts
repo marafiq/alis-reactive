@@ -19,7 +19,10 @@ export default slice(import.meta, {
   },
   gestures: {
     open: (page) => page.locator(".e-ddt-icon").click(),
-    keyPress: (page) => page.keyboard.press("ArrowDown"),
+    keyPress: async (page) => {
+      await page.locator("#subject_filter:focus").waitFor();
+      await page.keyboard.press("ArrowDown");
+    },
     select: async (page, probe) => {
       const node = await probe.box(page.getByText("West wing", { exact: true }));
       await page.mouse.click(node.x + node.width / 2, node.y + node.height / 2);

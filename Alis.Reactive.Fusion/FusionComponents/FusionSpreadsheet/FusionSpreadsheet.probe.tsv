@@ -273,7 +273,6 @@ member	@syncfusion/ej2-spreadsheet	DialogBeforeOpenEventArgs	element	property	fa
 member	@syncfusion/ej2-spreadsheet	DialogBeforeOpenEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-spreadsheet	DialogBeforeOpenEventArgs	target	property	false	false	false	element
 chain	@syncfusion/ej2-spreadsheet	OpenFailureArgs	unexported unexported
-member	@syncfusion/ej2-spreadsheet	OpenFailureArgs	message	property	false	false	false	string
 member	@syncfusion/ej2-spreadsheet	OpenFailureArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-spreadsheet	OpenFailureArgs	statusText	property	false	false	false	string
 plain	@syncfusion/ej2-spreadsheet	CellInfoEventArgs

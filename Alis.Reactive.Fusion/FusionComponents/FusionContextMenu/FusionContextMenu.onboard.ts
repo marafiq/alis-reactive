@@ -18,10 +18,12 @@ export default slice(import.meta, {
     },
     beforeClose: async (page) => {
       await open(page);
+      await page.locator("#subject:focus").waitFor();
       await page.keyboard.press("Escape");
     },
     onClose: async (page) => {
       await open(page);
+      await page.locator("#subject:focus").waitFor();
       await page.keyboard.press("Escape");
     },
     beforeItemRender: async (page, probe) => {

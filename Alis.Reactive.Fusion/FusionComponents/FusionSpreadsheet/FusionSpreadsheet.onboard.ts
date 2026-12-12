@@ -26,6 +26,7 @@ export default slice(import.meta, {
     select: (page) => cell(page, 1, 0).click(),
     cellSave: async (page) => {
       await cell(page, 1, 0).dblclick();
+      await page.locator("#subject_edit:focus").waitFor();
       await page.keyboard.type("Rose");
       await page.keyboard.press("Enter");
     },
@@ -57,7 +58,7 @@ export default slice(import.meta, {
       await page.getByRole("menuitem", { name: "New" }).click();
     },
     beforeOpen: {
-      options: { openUrl: "http://probe.test/" },
+      options: { openUrl: "http://probe.test/open" },
       act: async (page) => {
         const chooser = page.waitForEvent("filechooser");
         await tab(page, "File");
@@ -69,6 +70,6 @@ export default slice(import.meta, {
   unraisable: {
     beforeSave: "Workbook.save raises it with isFullPost true (workbook.js:821) and then submits a form through the page (save.js:270, :353), which navigates the probe page away and loses the record of the call, as a run of File, Save As, Microsoft Excel, Save shows",
     saveComplete: "EJ2 raises it only on a save that posts no form (save.js:270, :320), which needs a beforeSave handler that sets isFullPost false, and the probe's listener changes no argument",
-    openComplete: "EJ2 raises it when the server at openUrl answers a workbook as JSON (workbook open.js:102, spreadsheet open.js:176), and the probe's upload server answers an empty body, so EJ2 raises openFailure instead, as the beforeOpen gesture shows",
+    openComplete: "EJ2 raises it when the server at openUrl answers a workbook as JSON (workbook open.js:102, spreadsheet open.js:176), and the probe page refuses the request to the address the beforeOpen gesture's openUrl names, so the fetch fails and EJ2 raises openFailure instead (workbook open.js:127, :135), as the beforeOpen gesture shows",
   },
 });

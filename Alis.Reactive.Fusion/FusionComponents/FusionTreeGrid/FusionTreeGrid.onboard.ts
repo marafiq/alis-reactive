@@ -1,5 +1,6 @@
 import { slice } from "../../Onboarding/slice.ts";
 import type { Gesture, OwnPage } from "../../Onboarding/facts.ts";
+import type { Locator } from "playwright-core";
 
 const wards = [
   { id: 1, name: "North", age: 0, subtasks: [{ id: 2, name: "Ada", age: 70 }, { id: 3, name: "Ben", age: 81 }] },
@@ -16,9 +17,12 @@ const cell = (page: Parameters<Gesture>[0], name: string) => page.getByRole("gri
 
 const header = (page: Parameters<Gesture>[0], name: string) => page.getByRole("columnheader", { name });
 
+const focused = (target: Locator) => target.and(target.page().locator(":focus")).waitFor();
+
 const edited = async (page: Parameters<Gesture>[0]) => {
   await cell(page, "Ada").dblclick();
   await page.locator("#subject_gridcontrolname").fill("Adan");
+  await page.locator("#subject_gridcontrolname:focus").waitFor();
   await page.keyboard.press("Enter");
 };
 
@@ -56,8 +60,10 @@ const pasted: OwnPage = {
   options: { editSettings: { allowEditing: true, mode: "Batch", showConfirmDialog: false }, selectionSettings: { mode: "Cell", type: "Multiple", cellSelectionMode: "Box" } },
   act: async (page) => {
     await cell(page, "70").click();
+    await focused(cell(page, "70"));
     await page.keyboard.press("ControlOrMeta+c");
     await cell(page, "81").click();
+    await focused(cell(page, "81"));
     await page.keyboard.press("ControlOrMeta+v");
   },
 };
@@ -121,14 +127,17 @@ export default slice(import.meta, {
     actionComplete: (page) => header(page, "Name").click(),
     recordDoubleClick: async (page) => {
       await cell(page, "Ada").dblclick();
+      await page.locator("#subject_gridcontrolname:focus").waitFor();
       await page.keyboard.press("Escape");
     },
     toolbarClick: async (page) => {
       await page.getByRole("button", { name: "Add" }).click();
+      await page.locator("#subject_gridcontrolid:focus").waitFor();
       await page.keyboard.press("Escape");
     },
     beforeCopy: async (page) => {
       await cell(page, "Ada").click();
+      await focused(cell(page, "Ada"));
       await page.keyboard.press("ControlOrMeta+c");
     },
     columnDragStart: async (page, probe) => {
@@ -164,6 +173,7 @@ export default slice(import.meta, {
       inject: ["treegrid.ColumnMenu"],
       act: async (page) => {
         await header(page, "Name").click();
+        await focused(header(page, "Name"));
         await page.keyboard.press("Alt+ArrowDown");
         await page.getByRole("menuitem", { name: "Autofit all columns" }).click();
       },
@@ -174,6 +184,7 @@ export default slice(import.meta, {
       act: async (page) => {
         await cell(page, "Ada").click({ button: "right" });
         await page.getByRole("menuitem", { name: "Edit Record" }).click();
+        await page.locator("#subject_gridcontrolname:focus").waitFor();
         await page.keyboard.press("Escape");
       },
     },

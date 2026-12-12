@@ -5,10 +5,13 @@ type Page = Parameters<Gesture>[0];
 
 const body = (page: Page) => page.locator("#subject_editor_viewerContainer");
 
+const editorFocused = (page: Page) => page.locator("#subject_editor_viewerContainer iframe.e-de-text-target").contentFrame().locator("[role=textbox]:focus").waitFor({ state: "attached" });
+
 const tool = (page: Page, id: string) => page.locator("#subject_toolbar_" + id).click();
 
 const written: Gesture = async (page) => {
   await body(page).click({ position: { x: 300, y: 120 } });
+  await editorFocused(page);
   await page.keyboard.type("Ruth slept well. ");
   await body(page).dblclick({ position: { x: 120, y: 118 } });
 };
@@ -17,6 +20,7 @@ const pasted = (select: (page: Page) => Promise<void>): Gesture => async (page) 
   await select(page);
   await page.keyboard.press("ControlOrMeta+c");
   await body(page).click({ position: { x: 300, y: 120 } });
+  await editorFocused(page);
   await page.keyboard.press("ControlOrMeta+v");
 };
 
@@ -24,6 +28,7 @@ const accepted: OwnPage = {
   act: async (page, probe) => {
     await tool(page, "track");
     await written(page, probe);
+    await editorFocused(page);
     await page.keyboard.type("Ada ");
     await page.locator("#subject .e-tab-header").getByText("Changes", { exact: true }).click();
     await page.locator("#subject").getByRole("button", { name: "Accept", exact: true }).first().click();
@@ -62,6 +67,7 @@ export default slice(import.meta, {
     }),
     trackChange: async (page) => {
       await body(page).click({ position: { x: 300, y: 120 } });
+      await editorFocused(page);
       await page.keyboard.press("ControlOrMeta+Shift+E");
     },
     destroyed: (_page, probe) => probe.call("destroy"),

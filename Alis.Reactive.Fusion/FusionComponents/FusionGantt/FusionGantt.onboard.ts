@@ -1,5 +1,6 @@
 import { slice } from "../../Onboarding/slice.ts";
 import type { Gesture, OwnPage } from "../../Onboarding/facts.ts";
+import type { Locator } from "playwright-core";
 
 const stay = [
   {
@@ -15,6 +16,8 @@ const stay = [
 const cell = (page: Parameters<Gesture>[0], name: string) => page.getByRole("gridcell", { name, exact: true });
 
 const header = (page: Parameters<Gesture>[0], name: string) => page.locator(".e-gantt-tree-grid-pane").getByRole("columnheader", { name });
+
+const focused = (target: Locator) => target.and(target.page().locator(":focus")).waitFor();
 
 const drag = async (page: Parameters<Gesture>[0], from: { x: number; y: number }, to: { x: number; y: number }) => {
   await page.mouse.move(from.x, from.y);
@@ -56,6 +59,7 @@ const edited: OwnPage = {
   act: async (page) => {
     await cell(page, "Review").dblclick();
     await page.locator("#treeGridsubject_gridcontrolTaskName").fill("Weekly review");
+    await page.locator("#treeGridsubject_gridcontrolTaskName:focus").waitFor();
     await page.keyboard.press("Enter");
   },
 };
@@ -126,6 +130,7 @@ export default slice(import.meta, {
       inject: ["gantt.ColumnMenu"],
       act: async (page) => {
         await header(page, "Task").click();
+        await focused(header(page, "Task"));
         await page.keyboard.press("Alt+ArrowDown");
         await page.getByRole("menuitem", { name: "Autofit all columns" }).click();
       },

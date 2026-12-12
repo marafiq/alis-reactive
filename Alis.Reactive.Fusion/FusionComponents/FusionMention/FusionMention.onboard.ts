@@ -16,9 +16,15 @@ export default slice(import.meta, {
       await page.locator("#note").click();
       await page.keyboard.type("Ask @");
     },
-    filtering: (page) => page.keyboard.type("De"),
+    filtering: async (page) => {
+      await page.locator("#note:focus").waitFor();
+      await page.keyboard.type("De");
+    },
     select: (page) => page.getByRole("option", { name: "Dev Patel" }).click(),
-    closed: (page) => page.keyboard.press("Escape"),
+    closed: async (page) => {
+      await page.locator("#note:focus").waitFor();
+      await page.keyboard.press("Escape");
+    },
     destroyed: { options: { target: "#remark" }, act: (_page, probe) => probe.call("destroy") },
   },
   unraisable: {

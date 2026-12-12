@@ -22,6 +22,7 @@ export default slice(import.meta, {
     blur: (page) => page.mouse.click(600, 400),
     chipSelection: async (page) => {
       await page.locator(".e-multi-select-wrapper").click();
+      await page.locator(".e-multi-select-wrapper input:focus").waitFor();
       await page.keyboard.press("Escape");
       await page.locator(".e-chips").first().click();
     },
@@ -31,11 +32,13 @@ export default slice(import.meta, {
     },
     filtering: async (page) => {
       await page.locator(".e-multi-select-wrapper").click();
+      await page.locator(".e-multi-select-wrapper input:focus").waitFor();
       await page.keyboard.type("zz");
       await page.mouse.click(600, 400);
     },
     customValueSelection: async (page) => {
       await page.locator(".e-multi-select-wrapper").click();
+      await page.locator(".e-multi-select-wrapper input:focus").waitFor();
       await page.keyboard.type("Sesame");
       await page.keyboard.press("Enter");
       await page.mouse.click(600, 400);
