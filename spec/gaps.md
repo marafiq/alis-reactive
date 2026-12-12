@@ -157,12 +157,20 @@ leaves this file with the unit that closes it, or with the owner's decision that
 4. **The analyzers for value types, Argument doors and members only the probe saw are not built.** The owner's
    decision of 2026-12-02 puts them in an analyzer unit after the tool; the
    analyzers check each door's member, kind, promise, null and event.
-5. **No Syncfusion upgrade has run through the tool.** EJ2 stays at 33.1.47. The decision of 2026-12-02 regenerates
+5. **A move to EJ2 35.2.17 waits on two facts.** EJ2 stays at 33.1.47. The decision of 2026-12-02 regenerates
    every slice on a new version through `scripts/pin-syncfusion.mjs`, then "npm ci", which the pin script prints as
    its next step, then `Alis.Reactive.Fusion/Onboarding/onboard-all.ts`, which refuses each slice while the EJ2
    installed is not the pinned one. The pin script moves `Directory.Packages.props` and not the NuGet lock files, and
    a run restores `Alis.Reactive.Fusion` in locked mode, so the lock files take the new pin by
-   `dotnet restore Alis.Reactive.slnx --force-evaluate` before the run. None of these has run on a second version.
+   `dotnet restore Alis.Reactive.slnx --force-evaluate` before the run. On 2026-12-12 the tool ran on EJ2 35.2.17 and
+   the tree went back to 33.1.47: onboard-all onboarded 99 of 99 slices and its last run changed no file, the Release
+   build had 0 warnings, and `scripts/playwright.sh FusionComponents` passed 490 of 490 on net10. The tool fixes it
+   needed landed at 590376f9a. The hand changes 35.2.17 asks for: an empty TextBox reads '' (ej2-inputs textbox.js:836),
+   so WristbandNames' conditions read IsEmpty; the calendar's buttons read "Next month" and "Clear"; weekday headings
+   and input-group icons are aria-hidden, so their locators take IncludeHidden; FusionGridSortDirection is
+   FusionGridGridSortDirection. Two facts wait on the owner: npm audit fails at 35.2.17 on GHSA-37g9-w4hg-h9qr, ws 8.21.3
+   through ej2-collaborator-server; and Syncfusion.EJ2.Grids.PagerBuilder is public in neither 35.2.17 server package,
+   so FusionPager leaves there. Not run at 35.2.17: the net48 hosts and the whole suite.
 6. **A complex component's script alone takes more than five minutes.** The owner's direction of 2026-12-01 asks for
    one component onboarded within five minutes. On 2026-12-10 FusionPivotView's script alone took 1004 to 1152 s and
    FusionGrid's 509 to 549 s, each run with its restore, probe, public API lines and build. FusionPivotView's probe
