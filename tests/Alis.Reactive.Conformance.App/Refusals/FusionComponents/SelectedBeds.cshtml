@@ -1,0 +1,22 @@
+@using System.Globalization
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Syncfusion.EJ2.Grids
+@model SelectedBeds
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Ward beds";
+    var plan = Html.ReactivePlan<SelectedBeds>();
+    var columns = FusionGridColumns.Of<WardOfBeds>();
+}
+<h1>Ward beds</h1>
+@(Html.FusionGrid(plan, "ward-beds", Model.Wards, build => build
+    .EditSettings(new GridEditSettings { AllowEditing = true, Mode = EditMode.Normal })
+    .Columns(new List<GridColumn>
+    {
+        new() { Field = columns.Field(w => w.WardId), HeaderText = "Ward id", IsPrimaryKey = true, Visible = false },
+        new() { Field = columns.Field(w => w.Name), HeaderText = "Ward", AllowEditing = false },
+        new() { Field = columns.Field(w => w.Beds), HeaderText = "Beds", EditTemplate = FusionGridEditTemplates.Select((WardOfBeds w) => w.Beds, Model.BedCounts, beds => beds.ToString(CultureInfo.InvariantCulture)) },
+    })))
+@Html.RenderPlan(plan)

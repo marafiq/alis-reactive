@@ -14,7 +14,10 @@ namespace Alis.Reactive.Fusion.FusionComponents;
 public static class FusionListBoxHtml
 {
     /// <summary>Renders a list box under the id the view gives it, with what the view sets on EJ2's builder.</summary>
-    /// <remarks>Name every type argument: the model and the list the values of the selected items make.</remarks>
+    /// <remarks>
+    /// A list the view hands EJ2's DataSource reaches the box named as the app's JSON names it. Name every type argument:
+    /// the model and the list the values of the selected items make.
+    /// </remarks>
     /// <param name="html">The view's HTML helper.</param>
     /// <param name="plan">The view's plan.</param>
     /// <param name="elementId">The id the view gives the box's element.</param>
@@ -40,6 +43,7 @@ public static class FusionListBoxHtml
     private static Rendered<FusionListBox<TValue>, TModel> Rendered<TModel, TValue>(ReactivePlan<TModel> plan, string elementId, ListBoxBuilder list, Action<ListBoxBuilder> build)
     {
         (build ?? throw new ArgumentNullException(nameof(build)))(list);
+        if (list.model.DataSource is { } items) list.model.DataSource = FusionData.AsWrittenIfAList(items, plan.Json);
         return plan.Render<FusionListBox<TValue>>(elementId, list.Render());
     }
 }

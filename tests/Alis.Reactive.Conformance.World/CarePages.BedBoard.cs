@@ -20,11 +20,19 @@ public static partial class CarePages
 
     public const string ResidentRemovals = BedBoard + "resident-removals";
 
+    public const string StandingCorrections = BedBoard + "standing-corrections";
+
+    public const string StandingCorrectionDialog = BedBoard + "standing-correction-dialog";
+
     public const string RoomBeds = BedBoard + "room-beds";
 
     public const string RoomBedsByTheBuilder = RoomBeds + "/by-the-builder";
 
     public const string RoomBedsOfAWing = RoomBeds + "/of-a-wing";
+
+    public const string RoomBedsSortedByRoom = RoomBeds + "/sorted-by-room";
+
+    public const string RoomBedsFilteredByRoom = RoomBeds + "/filtered-by-room";
 
     public const string LinenCount = BedBoard + "linen-count";
 

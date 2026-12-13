@@ -14,6 +14,12 @@ public sealed class RoomBedsController : Controller
 
     [HttpGet(CarePages.RoomBedsOfAWing)]
     public IActionResult OfAWing() => View("/Care/BedBoard/RoomBedsOfAWing.cshtml", new RoomBeds([new RoomBed("East 1", "East"), new RoomBed("West 1", "West"), new RoomBed("East 2", "East")]));
+
+    [HttpGet(CarePages.RoomBedsSortedByRoom)]
+    public IActionResult SortedByRoom() => View("/Care/BedBoard/RoomBedsSortedByRoom.cshtml", new RoomBeds([new RoomBed("East 1", "East"), new RoomBed("West 1", "West"), new RoomBed("East 2", "East")]));
+
+    [HttpGet(CarePages.RoomBedsFilteredByRoom)]
+    public IActionResult FilteredByRoom() => View("/Care/BedBoard/RoomBedsFilteredByRoom.cshtml", new RoomBeds([new RoomBed("East 1", "East"), new RoomBed("West 1", "West"), new RoomBed("East 2", "East")]));
 }
 
 public sealed record RoomBeds(IReadOnlyList<RoomBed> Beds);

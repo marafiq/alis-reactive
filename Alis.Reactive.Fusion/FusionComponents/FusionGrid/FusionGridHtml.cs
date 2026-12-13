@@ -17,6 +17,8 @@ public static partial class FusionGridHtml
         if (grid.model.GroupSettings is { Columns: { } grouped }) NameEach(grouped, names);
         if (grid.model.SearchSettings is { Fields: { } searched }) NameEach(searched, names);
         foreach (var aggregate in grid.model.Aggregates ?? []) NameEach(aggregate.Columns ?? [], names);
+        if (grid.model.SortSettings is { Columns: { } sorted } sorting) sorting.Columns = FusionData.EachNamed<FusionGridSortedColumn>(sorted, column => column.Named(names));
+        if (grid.model.FilterSettings is { Columns: { } filtered } filtering) filtering.Columns = FusionData.EachNamed<FusionGridFilteredColumn>(filtered, column => column.Named(names));
         if (names.NamedAny && grid.model.DataSource is { } rows) grid.model.DataSource = FusionData.AsWrittenIfAList(rows, plan.Json);
         return grid;
     }

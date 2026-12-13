@@ -984,6 +984,7 @@ public static class Promises
         public const string M21_X43013_0 = "M21.F2 M21.X43013 0";
         public const string M21_X52003_0 = "M21.F2 M21.X52003 0";
         public const string M21_X52004_0 = "M21.F2 M21.X52004 0";
+        public const string M21_X52006_0 = "M21.F2 M21.X52006 0";
     }
 
     public static class M21_F3
@@ -1313,6 +1314,11 @@ public static class Promises
         public const string M21_X52005_0 = "M21.F23 M21.X52005 0";
         public const string M21_X55002_0 = "M21.F23 M21.X55002 0";
         public const string M21_X76001_0 = "M21.F23 M21.X76001 0";
+        public const string M21_X28001_0 = "M21.F23 M21.X28001 0";
+        public const string M21_X28002_0 = "M21.F23 M21.X28002 0";
+        public const string M21_X77001_0 = "M21.F23 M21.X77001 0";
+        public const string M21_X77001_1 = "M21.F23 M21.X77001 1";
+        public const string M21_X77002_0 = "M21.F23 M21.X77002 0";
     }
 
     public static class M21_F24
@@ -1332,6 +1338,7 @@ public static class Promises
         public const string M21_X1055_0 = "M21.F26 M21.X1055 0";
         public const string M21_X1017_0 = "M21.F26 M21.X1017 0";
         public const string M21_X1051_0 = "M21.F26 M21.X1051 0";
+        public const string M21_X28003_0 = "M21.F26 M21.X28003 0";
     }
 
     public static class M21_F27

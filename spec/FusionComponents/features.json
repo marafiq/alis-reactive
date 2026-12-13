@@ -547,6 +547,14 @@
     },
     {
      "line": "proposed",
+     "text": "Html.FusionListBox writes a list its build callback hands EJ2's DataSource as the plan writes it, as its items overload writes its items, so a typed read of the box's rows, DataSource<TRow>(), GetDataList<TRow>(), GetSortedList<TRow>(), GetDataByValue<TRow>() and GetDataByValues<TRow>(), finds each member under the name it reads (M21.D1, M21.X52006); a data source that is no list stays the vendor's.",
+     "doors": [
+      "M21.N2",
+      "M21.N27"
+     ]
+    },
+    {
+     "line": "proposed",
      "text": "No Fusion door writes a Newtonsoft setting: an app's own JsonConvert calls keep the app's settings, and AddReactiveFusion leaves.",
      "doors": [
       "M21.N2"
@@ -636,7 +644,7 @@
    "meanings": [
     {
      "id": "M21.D1",
-     "meaning": "A Fusion render helper gives EJ2 each C# value it writes into the component's options, its starting value and the items the view hands it, as a Newtonsoft JRaw of the text the plan's one literal writer writes (D17.13, N17.10, D7.7), under the app's System.Text.Json options and escaped as M19.D3 escapes the plan, so the data names each member as every framework read names it (D2.9); EJ2 writes a JRaw as its text (probe:fusion-ej2-builder-raw-json). Html.FusionSchedule, Html.FusionKanban, Html.FusionListView, Html.FusionPivotView and field.FusionDropDownTree, which take their items through the build callback alone, write the list of items that callback sets as the plan writes it, and refuse a data source that is no list, a DataManager among them (M21.X43013). Where a helper's own door names an item's members as the app's JSON names them, Fields or a column's Field, the list the build callback hands EJ2's DataSource is written as the plan writes it too (M21.X52003, M21.X52004). Any other vendor builder's own DataSource(object), reached through the build callback, stays the vendor's, named by the app's own Newtonsoft settings, since EJ2 writes C# data through JsonConvert.DefaultSettings (probe:fusion-ej2-builder-newtonsoft-defaults); no Fusion door writes a Newtonsoft setting, and AddReactiveFusion, which only set that default to camel case for the whole process, leaves."
+     "meaning": "A Fusion render helper gives EJ2 each C# value it writes into the component's options, its starting value and the items the view hands it, as a Newtonsoft JRaw of the text the plan's one literal writer writes (D17.13, N17.10, D7.7), under the app's System.Text.Json options and escaped as M19.D3 escapes the plan, so the data names each member as every framework read names it (D2.9); EJ2 writes a JRaw as its text (probe:fusion-ej2-builder-raw-json). Html.FusionSchedule, Html.FusionKanban, Html.FusionListView, Html.FusionPivotView and field.FusionDropDownTree, which take their items through the build callback alone, write the list of items that callback sets as the plan writes it, and refuse a data source that is no list, a DataManager among them (M21.X43013). Where a helper's own door names an item's members as the app's JSON names them, Fields or a column's Field, the list the build callback hands EJ2's DataSource is written as the plan writes it too (M21.X52003, M21.X52004). Html.FusionListBox, whose declaration reads the box's rows typed, DataSource<TRow>(), GetDataList<TRow>(), GetSortedList<TRow>(), GetDataByValue<TRow>() and GetDataByValues<TRow>(), writes a list its build callback hands EJ2's DataSource as the plan writes it, as its items overload writes its items, so each typed read finds a row's members under the names it reads (M21.X52006). Any other vendor builder's own DataSource(object), reached through the build callback, stays the vendor's, named by the app's own Newtonsoft settings, since EJ2 writes C# data through JsonConvert.DefaultSettings (probe:fusion-ej2-builder-newtonsoft-defaults); no Fusion door writes a Newtonsoft setting, and AddReactiveFusion, which only set that default to camel case for the whole process, leaves."
     }
    ],
    "oracle": "Syncfusion.EJ2.AspNet.Core 33.1.47's builder and ScriptManager as ASP.NET Core 10 MVC renders them (spec/probes/AspNetCoreBinding/FusionProbes.cs: fusion-ej2-builder-newtonsoft-defaults, fusion-ej2-builder-raw-json, fusion-ej2-script-text-escaped); Newtonsoft.Json 13.0.3's JsonConvert.DefaultSettings, process-wide by its type; EJ2 33.1.47's Component base as @syncfusion/ej2-base declares it; and the browser.",
@@ -669,6 +677,11 @@
      "id": "M21.X52004",
      "rung": "behavior",
      "defect": "Html.FusionGrid names a column's field by the app's JSON name through FusionGridColumns.Of<TRow>().Field and leaves a list the build callback hands EJ2's DataSource to EJ2 (Alis.Reactive.Fusion/FusionComponents/FusionGrid/FusionGridHtml.cs:10-18 at 3a6c8f52e), which writes it through Newtonsoft (probe:fusion-ej2-builder-newtonsoft-defaults), so over beds whose RoomNumber member carries [JsonPropertyName(\"room\")] the Room column shows empty cells. Where a name of that door reaches the grid, the rows the callback hands DataSource are written as the plan writes them (M21.D1)."
+    },
+    {
+     "id": "M21.X52006",
+     "rung": "behavior",
+     "defect": "Html.FusionListBox leaves a list its build callback hands EJ2's DataSource to EJ2 (Alis.Reactive.Fusion/FusionComponents/FusionListBox/FusionListBoxHtml.Net10.cs:42-46 at b722ef0f9), which writes it through Newtonsoft's process-wide default settings and so names each member by its C# name (probe:fusion-ej2-builder-newtonsoft-defaults), while GetDataList<TRow>() and DataSource<TRow>() read a row's members by the app's System.Text.Json names (Alis.Reactive.Fusion/FusionComponents/FusionListBox/FusionListBox.cs:58, :163 at b722ef0f9), so over companions whose Table member the app's JSON names table the read finds no row. The rewrite's helper writes the list the callback hands DataSource as the plan writes it (M21.D1)."
     }
    ],
    "promises": [
@@ -719,6 +732,14 @@
      "outcome": "The Room column shows East 1 and East 2.",
      "opposite": "The Ward column shows East in each row.",
      "defect": "EJ2's builder writes the rows through Newtonsoft, which never reads the JsonPropertyName, so no row holds room, the column's field, and the Room column shows empty cells."
+    },
+    {
+     "for": "M21.X52006",
+     "page": "A dining tables page whose Html.FusionListBox<DiningTables, string[]>(plan, \"dining-tables\", build => ..) sets EJ2's DataSource in its build callback to the companions Carey, at Table 2, and Dev, at Table 4, with a button Find Dev's table whose step finds Dev's row in GetDataList<SeatedCompanion>() and one Find Carey's table whose step finds Carey's row in DataSource<SeatedCompanion>(), each writing the row's Table to the page.",
+     "gesture": "Click Find Dev's table.",
+     "outcome": "The page reads Table 4.",
+     "opposite": "Click Find Carey's table: the page reads Table 2.",
+     "defect": "EJ2's builder writes the companions through Newtonsoft under their C# names, Text and Table, so the read, which names text and table, finds no row and the line that held Not looked up is left empty."
     }
    ],
    "verdicts": [
@@ -11045,6 +11066,13 @@
     },
     {
      "line": "proposed",
+     "text": "FusionGridColumns.Of<TRow>().Sorted(r => r.Member, direction) and .Filtered(r => r.Member, filterOperator, filterValue) each return a column Html.FusionGrid names where the sort settings' or the filter settings' Columns, which EJ2 types as object, holds it, alone or in a list, and writes as EJ2 reads it: a sort column's field and direction, and a filter column's field, operator and value, the value typed by the member and written as the plan writes it (M21.X28001, M21.X28002; the owner's direction of 2026-12-13).",
+     "doors": [
+      "M21.N23"
+     ]
+    },
+    {
+     "line": "proposed",
      "text": "The rendered grid's Reactive(g => g.RecordClick<TRow>(), pipeline) and its other events handle the grid from the plan's start, and pipeline.Component<FusionGrid>(id) reaches it from any block.",
      "doors": [
       "M12.N3",
@@ -11063,7 +11091,7 @@
     },
     {
      "line": "proposed",
-     "text": "FusionGridEditTemplates.Select, DateInput and DialogForm write a column's editor and an edit dialog, each select opening at the row's value; a select edits a string member, whose text its options' texts are compared with, and takes it as an Expression<Func<TRow, string?>>, so one over any other member does not compile (M21.X43011).",
+     "text": "FusionGridEditTemplates.Select, DateInput and DialogForm write a column's editor and an edit dialog, each select opening at the row's value; a select over option texts edits a string member, whose text its options' texts are compared with, and takes it as an Expression<Func<TRow, string?>>, so one over any other member does not compile (M21.X43011); a select over values of the member's type edits a member the plan writes as text, each option's value written as the plan writes it in the row's member (M21.X77001), and a value written as no text is refused where the view renders (M21.X77002).",
      "doors": [
       "M21.N23"
      ]
@@ -11485,7 +11513,7 @@
     {
      "id": "M21.X43011",
      "rung": "type",
-     "defect": "The grid's edit selects take a member of any type (Alis.Reactive.Fusion/FusionComponents/FusionGrid/FusionGridEditTemplates.cs:27, :42, :129 at 9e30a7bb4) and mark an option selected where the row's member is strictly equal to the option's text (:168 at 9e30a7bb4), so over an int Beds, which the rows hold as a number, no option is equal and the editor opens at its first option on every row, and saving it unchanged writes that option. The rewrite's FusionGridEditTemplates.Select and the dialog form's Select in M21.N23 take the edited member as an Expression<Func<TRow, string?>>, so a select over any other member does not compile."
+     "defect": "The grid's edit selects take a member of any type (Alis.Reactive.Fusion/FusionComponents/FusionGrid/FusionGridEditTemplates.cs:27, :42, :129 at 9e30a7bb4) and mark an option selected where the row's member is strictly equal to the option's text (:168 at 9e30a7bb4), so over an int Beds, which the rows hold as a number, no option is equal and the editor opens at its first option on every row, and saving it unchanged writes that option. The rewrite's FusionGridEditTemplates.Select and the dialog form's Select over option texts in M21.N23 take the edited member as an Expression<Func<TRow, string?>>, so a select of texts over any other member does not compile; a member of another type is edited by the select over values of its own type (M21.X77001)."
     },
     {
      "id": "M21.X52005",
@@ -11501,6 +11529,26 @@
      "id": "M21.X76001",
      "rung": "behavior",
      "defect": "The onboarding tool wrote an event door on the component alone: an event of a nested object was a coverage line (Alis.Reactive.Fusion/Onboarding/events.ts:94 at f0844cf8c) and every nested class a JsObject (Alis.Reactive.Fusion/Onboarding/emit.ts:175), so FusionGrid.Dialog, the Dialog EJ2 holds as the grid's Edit.dialogObj (@syncfusion/ej2-grids/src/grid/actions/edit.d.ts:26), declared no BeforeOpen (FusionGrid.cs:5847), and Pipeline.Listen, which takes an EventedObject alone (Alis.Reactive/TriggersAndPipelines/Pipeline.cs:311), refused it at compile time: no page could hear the grid ask to confirm a removal (edit.js:256, dialog.js:1621). The tool now writes a nested object whose class extends EJ2's Component as an EventedObject that listens by its callback properties, as FusionComponent's vendor does, with an Event door for each event whose payload EJ2 names (@syncfusion/ej2-popups/src/dialog/dialog.d.ts:588), so FusionGrid.Dialog declares BeforeOpen."
+    },
+    {
+     "id": "M21.X28001",
+     "rung": "behavior",
+     "defect": "EJ2 33.1.47's GridSortSettings.Columns is typed object (Syncfusion.EJ2.dll, Syncfusion.EJ2.Grids.GridSortSettings.Columns), which a view fills with anonymous objects, and Html.FusionGrid names a field of FusionGridColumns.Of<TRow>().Field only where EJ2's builder takes it as text (Alis.Reactive.Fusion/FusionComponents/FusionGrid/FusionGridHtml.cs:15-19 at b722ef0f9), so a field handed to a sort column reaches EJ2 as the text named where Html.FusionGrid renders (FusionGridNames.cs:11 at b722ef0f9), which names no column, and the grid does not open sorted by it. FusionGridColumns.Of<TRow>().Sorted(r => r.Member, direction) returns a FusionGridSortedColumn, which the helper names under the view's plan where the sort settings' Columns holds it, alone or in a list, and writes as EJ2 reads a sort column, its field and its direction (the owner's direction of 2026-12-13)."
+    },
+    {
+     "id": "M21.X28002",
+     "rung": "behavior",
+     "defect": "EJ2 33.1.47's GridFilterSettings.Columns is typed object (Syncfusion.EJ2.dll, Syncfusion.EJ2.Grids.GridFilterSettings.Columns), filled with anonymous objects as the sort settings' Columns is (M21.X28001), so a field of FusionGridColumns.Of<TRow>().Field handed to a filter column reaches EJ2 as the text named where Html.FusionGrid renders, which names no column, and the grid does not open filtered by it. FusionGridColumns.Of<TRow>().Filtered(r => r.Member, filterOperator, filterValue) returns a FusionGridFilteredColumn, whose value has the member's type and is written as the plan writes it (M21.D1); the helper names it where the filter settings' Columns holds it, alone or in a list, and writes it as EJ2 reads a filter column, its field, operator and value (@syncfusion/ej2-grids/src/grid/actions/filter.js:387) (the owner's direction of 2026-12-13)."
+    },
+    {
+     "id": "M21.X77001",
+     "rung": "behavior",
+     "defect": "The grid's edit selects took a string member alone (Alis.Reactive.Fusion/FusionComponents/FusionGrid/FusionGridEditTemplates.cs:27, :42, :129 at b722ef0f9), so a member the plan writes as text whose type is no string, an enum whose type or member carries a string converter, a Guid, a DateOnly or a char, did not compile under a select, and a view edited it with a text field or a string member of its own. FusionGridEditTemplates.Select and the dialog form's Select in M21.N23 also take a member of any type with a list of values of that type and the text each shows, and write each option's value as the plan writes that value in the row's member (ReactivePlan.ViewValueJson), the member's own converter included, so the editor opens at the row's value."
+    },
+    {
+     "id": "M21.X77002",
+     "rung": "refusal",
+     "defect": "The select over values of the member's type compares the row's value with each option's value as text, so over a member the plan writes as no text, an int Beds and an enum with no string converter among them, no option is equal and the editor opens at its first option on every row, the defect of M21.X43011. The rewrite refuses it where the view renders: \"'w => w.Beds' is edited by a select that offers a value the plan writes as 1, which is no text, so no row's value is equal to it; edit a member the plan writes as text, as it writes an enum whose type or member carries a JsonStringEnumConverter by its JsonConverter attribute.\""
     }
    ],
    "promises": [
@@ -11959,6 +12007,46 @@
      "outcome": "The confirm dialog asks Are you sure you want to Delete Record?, and the removal notice reads Removing a resident also cancels their booked visits.",
      "opposite": "While the alert No records selected for delete operation shows, a dialog the page does not listen to, the notice reads No removal asked.",
      "defect": "The page never hears the confirm dialog open, so its notice keeps reading No removal asked while the dialog asks."
+    },
+    {
+     "for": "M21.X28001",
+     "page": "A beds grid rendered by Html.FusionGrid(plan, \"beds\", rows, build => ..) over the rows East 1, West 1 and East 2, handed in that order, of a bed class whose RoomNumber member carries [JsonPropertyName(\"room\")], with a Room column and a Ward column, sorting allowed, and sort settings whose Columns holds a list of FusionGridColumns.Of<RoomBed>().Sorted(b => b.RoomNumber, FusionGridSortDirection.Descending).",
+     "gesture": "Open the page.",
+     "outcome": "The grid shows its rows by room from last to first: West 1 of the ward West, then East 2 and East 1, each of the ward East.",
+     "opposite": "East 1, the row the page handed first, is not the first row.",
+     "defect": "The sort column reaches EJ2 naming no column of the grid, the text named where Html.FusionGrid renders or the member's C# name RoomNumber, so the grid does not show West 1, East 2, East 1."
+    },
+    {
+     "for": "M21.X28002",
+     "page": "A beds grid rendered by Html.FusionGrid(plan, \"beds\", rows, build => ..) over the rows East 1, West 1 and East 2, of a bed class whose RoomNumber member carries [JsonPropertyName(\"room\")], with a Room column and a Ward column, filtering allowed, and filter settings whose Columns holds FusionGridColumns.Of<RoomBed>().Filtered(b => b.RoomNumber, FusionGridFilterOperator.StartsWith, \"East\").",
+     "gesture": "Open the page.",
+     "outcome": "The grid shows two rows, East 1 and East 2, each of the ward East.",
+     "opposite": "West 1, whose room starts with no East, is not among the rows.",
+     "defect": "The filter column reaches EJ2 naming no column of the grid, the text named where Html.FusionGrid renders or the member's C# name RoomNumber, so the grid does not show East 1 and East 2 alone."
+    },
+    {
+     "for": "M21.X77001",
+     "page": "A standing corrections grid of Ann, Discharged, and Bo, OnLeave, values of the enum ResidentStanding whose string converter writes OnLeave as on-leave, whose Standing column edits with FusionGridEditTemplates.Select over Admitted, Discharged and OnLeave, shown as Admitted, Discharged and On leave.",
+     "gesture": "Double-click Bo's Standing cell, on-leave.",
+     "outcome": "The editor's select is at the option whose value is on-leave, On leave.",
+     "opposite": "On Ann's row, Discharged, the select is at the option whose value is Discharged.",
+     "defect": "Each option's value is the C# name of its enum member, OnLeave, which no row holds, so the select opens at its first option, Admitted, and saving the row unchanged writes it."
+    },
+    {
+     "for": "M21.X77001",
+     "page": "A standing corrections grid of Ann, Discharged, and Bo, OnLeave, values of the enum ResidentStanding whose string converter writes OnLeave as on-leave, that edits in a dialog written by FusionGridEditTemplates.DialogForm with a Standing select over Admitted, Discharged and OnLeave, shown as Admitted, Discharged and On leave.",
+     "gesture": "Select Bo's row, on-leave, and click Edit.",
+     "outcome": "The dialog's Standing select is at the option whose value is on-leave, On leave.",
+     "opposite": "On Ann's row, Discharged, the dialog's select is at the option whose value is Discharged.",
+     "defect": "Each option's value is the C# name of its enum member, OnLeave, which no row holds, so the dialog's select opens at its first option, Admitted, and saving the dialog unchanged writes it."
+    },
+    {
+     "for": "M21.X77002",
+     "page": "A ward beds page whose FusionGrid edits its Beds column, an int the plan writes as a number, with FusionGridEditTemplates.Select over the values 1, 2 and 4.",
+     "gesture": "Open the page.",
+     "outcome": "The page is refused where the view renders with InvalidOperationException: 'w => w.Beds' is edited by a select that offers a value the plan writes as 1, which is no text, so no row's value is equal to it; edit a member the plan writes as text, as it writes an enum whose type or member carries a JsonStringEnumConverter by its JsonConverter attribute.",
+     "opposite": "Over the enum ResidentStanding, which the plan writes as text by its string converter, the standing corrections page renders, and double-clicking Ann's Standing cell, Discharged, opens the select at Discharged.",
+     "defect": "The page renders with each option's value a number's text, which no row's number is strictly equal to, so every editor opens at its first option."
     }
    ],
    "verdicts": [
@@ -14648,6 +14736,13 @@
       "M12.N2",
       "M21.N26"
      ]
+    },
+    {
+     "line": "proposed",
+     "text": "FusionKanbanFields.Of<TCard>().DialogField(c => c.Member, type) and .DialogField(c => c.Member, type, text) each return a field of the board's dialog, which Html.FusionKanban names where the dialog settings' Fields, which EJ2 types as object, holds it, alone or in a list, and writes as EJ2 reads it: its key, one member of a card, its type, and the text of its label, the key where the view gives none (M21.X28003; the owner's direction of 2026-12-13).",
+     "doors": [
+      "M21.N26"
+     ]
     }
    ],
    "nodes": [
@@ -14753,6 +14848,11 @@
      "id": "M21.X1055",
      "rung": "refusal",
      "defect": "The rewrite's FusionKanbanFields.Of<TCard>().Field(..) (M21.X1051), a door neither line has, takes a lambda of the card, which C# lets name a path past one member, while EJ2 33.1.47's Kanban reads each field as one member of a card, data[keyField] and data[cardSettings.headerField] (@syncfusion/ej2-kanban/src/kanban/base/layout-render.js:404, :424, :1020): a path's members joined with dots name a field no card holds, so the board shows the card under no column, or with no header, and says nothing. No type stages a lambda's shape, and the analyzers no unit has built wait until after 1.0 (the owner, 2026-11-15), so the rewrite's render helper refuses it where the view renders, as M21.X1041 refuses one: \"FusionKanbanFields names 'c => c.Nurse.Name', a path past one member of the card, and the board reads each field as one member of a card; name one member, such as card => card.Status.\""
+    },
+    {
+     "id": "M21.X28003",
+     "rung": "behavior",
+     "defect": "EJ2 33.1.47's KanbanDialogSettings.Fields is typed object (Syncfusion.EJ2.dll, Syncfusion.EJ2.Kanban.KanbanDialogSettings.Fields), which a view fills with anonymous objects, and Html.FusionKanban names a field of FusionKanbanFields.Of<TCard>().Field only where EJ2's builder takes it as text (Alis.Reactive.Fusion/FusionComponents/FusionKanban/FusionKanbanHtml.cs:13-16 at b722ef0f9), so a field handed to a dialog field's key reaches EJ2 as the text named where Html.FusionKanban renders (FusionKanbanNames.cs:10 at b722ef0f9), which no card holds, and the dialog opened on a card shows the field empty (@syncfusion/ej2-kanban/src/kanban/actions/dialog.js:147-148). FusionKanbanFields.Of<TCard>().DialogField(c => c.Member, type) and .DialogField(c => c.Member, type, text) return a FusionKanbanDialogField, one member of a card as M21.X1055 holds it, which the helper names under the view's plan where the dialog settings' Fields holds it, alone or in a list, and writes as EJ2 reads a dialog field, its key, its type and the text of its label (the owner's direction of 2026-12-13)."
     }
    ],
    "promises": [
@@ -14779,6 +14879,14 @@
      "opposite": "Each card headed by .Field(c => c.Medicine), the page renders and the To give column shows Aspirin.",
      "defect": "The path's members are joined with dots as nurse.name, which no card holds, so the page renders and the card shows no header.",
      "for": "M21.X1055"
+    },
+    {
+     "page": "A staged round's corrections board, Html.FusionKanban(plan, \"staged-round\", build => ..) with the columns To give (Due) and Given (Given), of a card class whose Medicine member carries [JsonPropertyName(\"drug\")] and whose Status member carries [JsonPropertyName(\"stage\")], keyed and headed by FusionKanbanFields.Of<StagedDose>().Field(..), whose dialog settings' Fields holds a list of .DialogField(c => c.Medicine, FusionKanbanDialogFieldType.TextBox, \"Medicine\") and .DialogField(c => c.Status, FusionKanbanDialogFieldType.TextBox), over Aspirin, Due, and Paracetamol, Given.",
+     "gesture": "Open the page, then double-click the Aspirin card.",
+     "outcome": "The dialog's Medicine field shows Aspirin, and its other field, labelled stage, the name the cards hold, shows Due.",
+     "opposite": "Opened after the round, Aspirin Given: the dialog on the Aspirin card shows Aspirin and Given.",
+     "defect": "A dialog field's key reaches EJ2 as the text named where Html.FusionKanban renders or the member's C# name, which no card holds, so the dialog shows each field empty.",
+     "for": "M21.X28003"
     }
    ],
    "verdicts": [

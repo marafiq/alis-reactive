@@ -42,6 +42,8 @@ public static partial class CarePages
 
     public const string DiningCompanions = RecordContacts + "dining-companions";
 
+    public const string DiningTables = RecordContacts + "dining-tables";
+
     public const string VisitActionsToBook = RecordContacts + "visit-actions/book";
 
     public const string VisitActionsToCancel = RecordContacts + "visit-actions/cancel";

@@ -33,7 +33,7 @@ git push origin "HEAD:refs/heads/$branch" || exit 1
 test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$(git rev-parse HEAD)" || { echo "remote differs after the content push"; exit 1; }
 git add spec/STATE.json || exit 1
 {
-  printf 'spec: STATE at %s\n\n' "$checked"
+  printf 'spec: STATE at %s\n\n[skip ci]\n\n' "$checked"
   cat .work/attribution.txt
   printf '\n'
 } > "$W/message-state-$checked.txt"

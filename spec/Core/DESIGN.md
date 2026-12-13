@@ -3480,7 +3480,9 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
   removal is not called.
 - D12.6 A hub or a stream is held by every owner whose plans name it. The connection opens at the first hold
   and closes at the last release, and its retry offer goes with it. A step reaches only a held connection
-  (`Ownership.tla:HubKeptWhileHeld`).
+  (`Ownership.tla:HubKeptWhileHeld`). A plan holds its connections once its admission has passed, before its slots
+  and its handlers, so a plan its admission refuses holds none (X14.17,
+  `Ownership.tla:ARefusedPlanHoldsNoConnection`).
 - D12.7 Live validation is one capture-phase listener per page, which hears typing and blur. An input an event
   reaches is checked by the live checks of the containers that hold it (D16.15). A component commits its value by
   its own event, which raises no DOM event (M7.X3), so each input's commit is heard through its own object by its
@@ -3493,7 +3495,7 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
   - belongs to the owner of the plan whose pipeline added it, and leaves at that owner's release (D12.5);
   - is added once per object and step: the same object reached again adds no second listener, a reach from a raise
     its own subscribe delivers included, since the step takes the object before it subscribes and gives it back when
-    the subscribe throws, and another object gets its own (M12.X57003);
+    the subscribe throws, and another object gets its own (M12.X57003, `Subscribe.tla:OneListenerPerObjectAndStep`);
   - holds its object weakly, and its listener too, since the listener's scope can hold the payload that holds the
     object: the object lives as long as its vendor keeps it, at release a living object's listener is removed by its
     listening kind, and a collected object took its listener with it. A returned subscribe's remover is the vendor's
@@ -3568,6 +3570,7 @@ plans name.
 - `Ownership.tla:RulesLeaveWithTheirOwner`
 - `Ownership.tla:HubKeptWhileHeld`
 - `Ownership.tla:OfferOnlyWhileHeld`
+- `Ownership.tla:ARefusedPlanHoldsNoConnection`
 - `Ownership.tla:NoUnsubscribeOnDestroyed`
 - `Ownership.tla:ListenOncePerObject`
 - `Ownership.tla:ListenLeavesWithItsOwner`
@@ -4105,7 +4108,7 @@ and a request's state, which no node holds: it is its `request` statement's, in 
 - `X14.16` refusal (R14.2): a plan rendered after its view's prefix moved is refused with "The field prefix of
   {view} changed from {old} to {new} inside its plan, so what the view renders after the change posts under names its
   plan does not send or check: render a member's view with Html.PartialFor, which leaves the view's prefix as it is."
-- `X14.17` behavior (R14.6, D12.6): a slot's plan refused for an input id the page holds, which names a stream, holds
+- `X14.17` behavior (R14.6, D12.6; `Ownership.tla:ARefusedPlanHoldsNoConnection`): a slot's plan refused for an input id the page holds, which names a stream, holds
   no connection: the stream closes when the last plan that started holding it leaves.
 
 ## Q15. Templates
@@ -4218,7 +4221,7 @@ and a request's state, which no node holds: it is its `request` statement's, in 
     binding name of another argument, one of the request's own type among them (M8.X66004), or of a member of another object argument that the request type does not hold,
     is that argument's, by its binder or by MVC's validation of its attributes, and the action reads it from its
     `ModelState`. MVC 5 hands the controller no argument of its action, so on net48 the door adds only an entry whose
-    first name is a member MVC 5's own metadata binds on the request's type (gap 29): the framework sends each of
+    first name is a member MVC 5's own metadata binds on the request's type: the framework sends each of
     the request's members under a name rooted at a member of the request, and MVC 5 binds such a member from a field
     another argument shares, so an entry under a shared name is the request's too. The registration's names are not
     used, since a member the app's JSON options leave out is still bound from form data.
@@ -4845,7 +4848,9 @@ calls, each with the request's sent inputs and summary place. The grammar gains 
     listener once the subscribe has returned and the owner holds the listener's removal and its lane, in the order
     raised, a raise made while they are delivered waiting behind them, so a handler such a raise runs that ends its
     own owner leaves no listener and no lane behind (M12.X50003, M12.X57001); a subscribe that throws or returns no
-    unsubscriber, and a callback property that refuses the framework's function, delivers none, and a raise that reaches a released listener is dropped (D12.5). A callback property's listeners chain, gate 1's P4
+    unsubscriber, and a callback property that refuses the framework's function, delivers none, and a raise that reaches a released listener is dropped (D12.5).
+    `spec/Vendors/Subscribe.tla` holds this order over every raise, throw, returned promise and owner's end. A callback
+    property's listeners chain, gate 1's P4
     (`spec/Vendors/CallbackProperty.tla`):
     - The first listener of an object's property, a handler's or a `listen` step's (D12.8), assigns the framework's
       function, which keeps the value it replaced; every later listener joins that function's list, and the property
@@ -5233,6 +5238,11 @@ plans (Q19).
 - `CallbackProperty.tla:TheLastReleasePutsBackItsValue`
 - `CallbackProperty.tla:ARefusedAssignmentStartsNoHandler`
 - `CallbackProperty.tla:AReplacedObjectIsNotWritten`
+- `Subscribe.tla:AnEndedOwnerLeavesNoListener`
+- `Subscribe.tla:EveryRaiseIsHeardOnceInTheOrderRaised`
+- `Subscribe.tla:ARefusedSubscribeDeliversNone`
+- `Subscribe.tla:OneListenerPerObjectAndStep`
+- `Subscribe.tla:APromisedSubscribesListenerIsTakenBack`
 - `probe:ej2-methods-returning-promise`
 - `probe:ej2-destroy-removes-instance`
 - `probe:ej2-max-public-method-arity`

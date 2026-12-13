@@ -69,6 +69,8 @@ for folder in map(Path, folders):
 parts += ["",
           "Here: {here}",
           "",
+          "[skip ci]",
+          "",
           *attribution.read_text().splitlines()]
 Path(out).write_text("\n".join(parts) + "\n")
 PYMESSAGE

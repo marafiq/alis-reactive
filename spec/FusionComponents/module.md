@@ -331,7 +331,10 @@ Each name is gate 2's; each door is the capability it carries.
   `FusionGridSortDirection` and `FusionGridFilterOperator` with System.Text.Json's string enum converter; the render
   helper `Html.FusionGrid(plan, id, build => ..)` and `Html.FusionGrid(plan, id, rows, build => ..)`, which hands EJ2
   the rows by M21.D1; `FusionGridColumns.Of<TRow>().Field(..)`, named in a column's field and in the group, search
-  and aggregate settings (M21.X52005); `FusionGridEditTemplates` and its dialog form; and
+  and aggregate settings (M21.X52005), with `.Sorted(r => r.Member, direction)` and
+  `.Filtered(r => r.Member, filterOperator, filterValue)`, each a column the helper names where the sort or the filter
+  settings' `Columns` holds it, alone or in a list (M21.X28001, M21.X28002, the owner's direction of 2026-12-13);
+  `FusionGridEditTemplates` and its dialog form; and
   the planned projection of a validator into column rules (N16.2, the five open validator cases). It replaces main's
   twenty-two files (`Alis.Reactive.Fusion/Components/FusionGrid/` at 623dd4a27), whose doors carry their verdicts in
   `spec/FusionComponents/features.json`. Each JavaScript name is EJ2 33.1.47's public member
@@ -415,7 +418,10 @@ Each name is gate 2's; each door is the capability it carries.
   EJ2's names, each cancel a `Property<bool>` and `DataSourceChanged`'s `EndEdit` and `CancelEdit` its methods;
   `FusionKanban.ColumnsModel<TKey>` and `FusionKanban.HeaderArgs<TKey>`, each member named by `[JsonPropertyName]` and a
   column's key typed by the cards' key (M21.X303); and the render helper `Html.FusionKanban(plan, id, build => ..)`,
-  with `FusionKanbanFields.Of<TCard>().Field(..)` naming its key field and a card's fields, one member each (M21.X1051, M21.X1055). It
+  with `FusionKanbanFields.Of<TCard>().Field(..)` naming its key field and a card's fields, one member each (M21.X1051, M21.X1055),
+  and `.DialogField(c => c.Member, type)` and `.DialogField(c => c.Member, type, text)`, each a field of its dialog the
+  helper names where the dialog settings' `Fields` holds it, alone or in a list (M21.X28003, the owner's direction of
+  2026-12-13). It
   replaces main's seven files (`Alis.Reactive.Fusion/Components/FusionKanban/` at 623dd4a27), whose doors carry their
   verdicts in `spec/FusionComponents/features.json`. Each JavaScript name is EJ2 33.1.47's public member
   (`@syncfusion/ej2-kanban/src/kanban/base/kanban.d.ts:112`, `:234`, `:429`, `:468`, `:484`, `:502`, `:511`, `:527`).
@@ -935,6 +941,13 @@ features they give.
   list the build callback handed EJ2's `DataSource` to EJ2's Newtonsoft writing (`:78-83` at 3a6c8f52e), so the items
   showed no text. Where the door names the items, the rewrite writes that list as the plan writes it; a data source
   that is no list stays the vendor's.
+- A list box's rows are read under the names they are written under (M21.X52006, M21.D1). Html.FusionListBox left a
+  list the build callback handed EJ2's `DataSource` to EJ2's Newtonsoft writing
+  (`Alis.Reactive.Fusion/FusionComponents/FusionListBox/FusionListBoxHtml.Net10.cs:42-46` at b722ef0f9), while
+  `GetDataList<TRow>()` and `DataSource<TRow>()` read a row's members by the app's JSON names
+  (`Alis.Reactive.Fusion/FusionComponents/FusionListBox/FusionListBox.cs:58`, `:163` at b722ef0f9), so over an app
+  whose JSON names `table` what Newtonsoft wrote as `Table` the read found no row. The rewrite writes that list as the
+  plan writes it, as the items overload writes its items; a data source that is no list stays the vendor's.
 - A declaration types what the vendor holds (M21.X1). The redesign declares `Value` as `Property<string[]>`
   (`Alis.Reactive.Fusion/Components/FusionMultiSelect/FusionMultiSelect.cs:19` at 65fdf118d) where EJ2's `value` holds a
   list of one of four kinds or null by default (`@syncfusion/ej2-dropdowns/src/multi-select/multi-select.d.ts:416`), so
@@ -973,8 +986,16 @@ features they give.
 - A select editor edits a string member (M21.X43011). Its template marks the option whose text is strictly equal to
   the row's member (`Alis.Reactive.Fusion/FusionComponents/FusionGrid/FusionGridEditTemplates.cs:168` at 9e30a7bb4), so
   over a member the rows hold as no text, an int Beds among them, every row opened at the first option. The rewrite's
-  column and dialog selects take the member as an `Expression<Func<TRow, string?>>`, so a select over any other member
-  does not compile; a number is edited by the column's EditType "numericedit" or the dialog form's Number.
+  column and dialog selects over option texts take the member as an `Expression<Func<TRow, string?>>`, so a select of
+  texts over any other member does not compile; a number is edited by the column's EditType "numericedit" or the
+  dialog form's Number.
+- A select editor edits a member the plan writes as text (M21.X77001). `FusionGridEditTemplates.Select(field,
+  options, text)` and the dialog form's `Select(field, label, options, text)` take a member of any type with values of
+  that type and the text each shows, so an enum whose type or member carries a string converter, a `Guid`, a
+  `DateOnly` and a `char` compile under a select. Each option's value is the text the plan writes that value as in the row's member
+  (`ReactivePlan.ViewValueJson`), the member's own converter included, so the editor opens at the row's value. A value
+  the plan writes as no text, an int Beds and an enum with no string converter among them, is refused where the view
+  renders (M21.X77002).
 - A grid's email or URL is checked as the server checks it (M21.X205). Main gives a column EJ2's own email and url
   rules (`@syncfusion/ej2-inputs/src/form-validator/form-validator.js:29-32`), which need a dotted domain; the
   container's check runs the validator's own EmailAddress and Url, as the redesign's patterns did
@@ -1188,3 +1209,10 @@ features they give.
   alone, so a page could not listen to the Dialog a grid holds as its confirm dialog. A nested object whose class
   extends EJ2's Component is an `EventedObject` listened to by its callback properties, as the component is, with a
   door for each event whose payload EJ2 types; any other nested object's event stays a coverage line that names why.
+- A slot EJ2's builder types as object takes a typed door (M21.X28001, M21.X28002, M21.X28003; the owner's direction
+  of 2026-12-13). EJ2 33.1.47 types the sort and the filter settings' `Columns` and the Kanban dialog settings'
+  `Fields` as object, which a view fills with anonymous objects, so a field of `FusionGridColumns` or
+  `FusionKanbanFields` handed there reached EJ2 as the text named where the helper renders. A door returns the slot's
+  item, `FusionGridSortedColumn`, `FusionGridFilteredColumn` or `FusionKanbanDialogField`, which the render helper
+  names under the view's plan where the slot holds it, alone or in a list, and writes as EJ2 reads it; anything else
+  the slot holds stays the vendor's.

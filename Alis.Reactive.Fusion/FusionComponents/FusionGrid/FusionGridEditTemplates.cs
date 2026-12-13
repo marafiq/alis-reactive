@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
+using System.Text.Json;
 using Alis.Reactive.Fusion.FusionTemplates;
 
 namespace Alis.Reactive.Fusion.FusionComponents;
@@ -12,10 +13,11 @@ namespace Alis.Reactive.Fusion.FusionComponents;
 /// </summary>
 /// <remarks>
 /// Each door writes the markup EJ2's builder takes: a column's <c>EditTemplate</c>, or the edit settings'
-/// <c>Template</c> in the dialog edit mode. A select edits a string member and opens at the value the row holds, and
-/// each option's value is plain text, ASCII letters, digits, single spaces, underscores, hyphens and dots, which
-/// Syncfusion's template engine reads back as written; a select that offers any other value is refused where the view
-/// renders.
+/// <c>Template</c> in the dialog edit mode. A select edits a member the plan writes as text and opens at the value
+/// the row holds: one over option texts edits a string member, and one over values of the member's type writes each
+/// option's value as the plan writes it in the row's member. Each option's value is plain text, ASCII letters,
+/// digits, single spaces, underscores, hyphens and dots, which Syncfusion's template engine reads back as written; a
+/// select that offers any other value is refused where the view renders.
 /// </remarks>
 public static class FusionGridEditTemplates
 {
@@ -48,6 +50,25 @@ public static class FusionGridEditTemplates
         return Edits(field, path => GridEditors.Select(path, TemplateReads.Named(field.Body), offered, ""));
     }
 
+    /// <summary>Writes a select that edits a member of a cell the plan writes as text, over values of the member's type.</summary>
+    /// <remarks>
+    /// Each option's value is the text the plan writes that value as in the row's member, as an enum whose type or member
+    /// carries a string converter is written by its name. A value the plan writes as no text is refused where the view renders.
+    /// </remarks>
+    /// <typeparam name="TRow">The class of the rows.</typeparam>
+    /// <typeparam name="TField">The type of the edited member.</typeparam>
+    /// <param name="field">The edited member, as <c>(Resident r) =&gt; r.Standing</c>.</param>
+    /// <param name="options">The values the select offers.</param>
+    /// <param name="text">Reads the text a value's option shows.</param>
+    /// <returns>The editor's markup.</returns>
+    public static string Select<TRow, TField>(Expression<Func<TRow, TField>> field, IReadOnlyList<TField> options, Func<TField, string> text)
+    {
+        _ = field ?? throw new ArgumentNullException(nameof(field));
+        _ = options ?? throw new ArgumentNullException(nameof(options));
+        _ = text ?? throw new ArgumentNullException(nameof(text));
+        return FusionGridNames.Defer(names => GridEditors.Select(names.Of(field), TemplateReads.Named(field.Body), OfferedAsWritten(field, options, text, names), ""));
+    }
+
     /// <summary>Writes a date input that edits a cell.</summary>
     /// <typeparam name="TRow">The class of the rows.</typeparam>
     /// <typeparam name="TField">The type of the edited member.</typeparam>
@@ -75,6 +96,18 @@ public static class FusionGridEditTemplates
 
     internal static IReadOnlyList<(string Text, string Value)> Offered<TItem>(LambdaExpression field, IReadOnlyList<TItem> items, Func<TItem, string> text, Func<TItem, string> value)
         => [.. items.Select(item => (text(item), Plain(field, value(item))))];
+
+    internal static IReadOnlyList<(string Text, string Value)> OfferedAsWritten<TRow, TField>(Expression<Func<TRow, TField>> field, IReadOnlyList<TField> options, Func<TField, string> text, RowNames names)
+        => Offered(field, options, text, option => WrittenAsText(field, names.Written(field, option)));
+
+    private static string WrittenAsText(LambdaExpression field, string written)
+    {
+        using var json = JsonDocument.Parse(written);
+        return json.RootElement.ValueKind == JsonValueKind.String && json.RootElement.GetString() is { } text
+            ? text
+            : throw new InvalidOperationException($"'{field}' is edited by a select that offers a value the plan writes as {written}, which is no text, so no row's value is equal to it; " +
+                "edit a member the plan writes as text, as it writes an enum whose type or member carries a JsonStringEnumConverter by its JsonConverter attribute.");
+    }
 
     private static string Plain(LambdaExpression field, string value)
         => TemplateReads.IsPlain(value)
@@ -134,6 +167,25 @@ public sealed class FusionGridDialogFormBuilder<TRow>
         return Adds(field, label, (path, named) => GridEditors.Select(path, TemplateReads.Named(field.Body), offered, named));
     }
 
+    /// <summary>Adds a labeled select that edits a member the plan writes as text, over values of the member's type.</summary>
+    /// <remarks>
+    /// Each option's value is the text the plan writes that value as in the row's member, as an enum whose type or member
+    /// carries a string converter is written by its name. A value the plan writes as no text is refused where the view renders.
+    /// </remarks>
+    /// <typeparam name="TField">The type of the edited member.</typeparam>
+    /// <param name="field">The edited member, as <c>r =&gt; r.Standing</c>.</param>
+    /// <param name="label">The text the field's label shows.</param>
+    /// <param name="options">The values the select offers.</param>
+    /// <param name="text">Reads the text a value's option shows.</param>
+    /// <returns>The builder.</returns>
+    public FusionGridDialogFormBuilder<TRow> Select<TField>(Expression<Func<TRow, TField>> field, string label, IReadOnlyList<TField> options, Func<TField, string> text)
+    {
+        _ = field ?? throw new ArgumentNullException(nameof(field));
+        _ = options ?? throw new ArgumentNullException(nameof(options));
+        _ = text ?? throw new ArgumentNullException(nameof(text));
+        return Adds(field, label, (names, path, named) => GridEditors.Select(path, TemplateReads.Named(field.Body), FusionGridEditTemplates.OfferedAsWritten(field, options, text, names), named));
+    }
+
     internal string Written(RowNames names)
     {
         var form = new StringBuilder("<div class=\"e-gridform\">");
@@ -142,10 +194,13 @@ public sealed class FusionGridDialogFormBuilder<TRow>
     }
 
     private FusionGridDialogFormBuilder<TRow> Adds<TField>(Expression<Func<TRow, TField>> field, string label, Func<IReadOnlyList<string>, string, string> editor)
+        => Adds(field, label, (_, path, named) => editor(path, named));
+
+    private FusionGridDialogFormBuilder<TRow> Adds<TField>(Expression<Func<TRow, TField>> field, string label, Func<RowNames, IReadOnlyList<string>, string, string> editor)
     {
         _ = field ?? throw new ArgumentNullException(nameof(field));
         var named = GridEditors.Named(label ?? throw new ArgumentNullException(nameof(label)));
-        _fields.Add(names => "<label class=\"e-form-group\"><span>" + TemplateLiterals.Text(label) + "</span>" + editor(names.Of(field), named) + "</label>");
+        _fields.Add(names => "<label class=\"e-form-group\"><span>" + TemplateLiterals.Text(label) + "</span>" + editor(names, names.Of(field), named) + "</label>");
         return this;
     }
 }

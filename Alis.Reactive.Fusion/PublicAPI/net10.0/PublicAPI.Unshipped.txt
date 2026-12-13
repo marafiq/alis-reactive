@@ -32525,6 +32525,8 @@ static Alis.Reactive.Fusion.FusionComponents.FusionImageEditorHtml.FusionImageEd
 Alis.Reactive.Fusion.FusionComponents.FusionGridColumns
 Alis.Reactive.Fusion.FusionComponents.FusionGridColumns<TRow>
 Alis.Reactive.Fusion.FusionComponents.FusionGridColumns<TRow>.Field<TValue>(System.Linq.Expressions.Expression<System.Func<TRow, TValue>!>! member) -> string!
+Alis.Reactive.Fusion.FusionComponents.FusionGridColumns<TRow>.Filtered<TValue>(System.Linq.Expressions.Expression<System.Func<TRow, TValue>!>! member, Alis.Reactive.Fusion.FusionComponents.FusionGridFilterOperator filterOperator, TValue filterValue) -> Alis.Reactive.Fusion.FusionComponents.FusionGridFilteredColumn!
+Alis.Reactive.Fusion.FusionComponents.FusionGridColumns<TRow>.Sorted<TValue>(System.Linq.Expressions.Expression<System.Func<TRow, TValue>!>! member, Alis.Reactive.Fusion.FusionComponents.FusionGridSortDirection direction) -> Alis.Reactive.Fusion.FusionComponents.FusionGridSortedColumn!
 Alis.Reactive.Fusion.FusionComponents.FusionGridCommandButtonType
 Alis.Reactive.Fusion.FusionComponents.FusionGridCommandButtonType.Cancel = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionGridCommandButtonType
 Alis.Reactive.Fusion.FusionComponents.FusionGridCommandButtonType.Delete = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionGridCommandButtonType
@@ -32642,6 +32644,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionGridDialogFormBuilder<TRow>
 Alis.Reactive.Fusion.FusionComponents.FusionGridDialogFormBuilder<TRow>.Date<TField>(System.Linq.Expressions.Expression<System.Func<TRow, TField>!>! field, string! label) -> Alis.Reactive.Fusion.FusionComponents.FusionGridDialogFormBuilder<TRow>!
 Alis.Reactive.Fusion.FusionComponents.FusionGridDialogFormBuilder<TRow>.Number<TField>(System.Linq.Expressions.Expression<System.Func<TRow, TField>!>! field, string! label) -> Alis.Reactive.Fusion.FusionComponents.FusionGridDialogFormBuilder<TRow>!
 Alis.Reactive.Fusion.FusionComponents.FusionGridDialogFormBuilder<TRow>.Select(System.Linq.Expressions.Expression<System.Func<TRow, string?>!>! field, string! label, System.Collections.Generic.IReadOnlyList<string!>! options) -> Alis.Reactive.Fusion.FusionComponents.FusionGridDialogFormBuilder<TRow>!
+Alis.Reactive.Fusion.FusionComponents.FusionGridDialogFormBuilder<TRow>.Select<TField>(System.Linq.Expressions.Expression<System.Func<TRow, TField>!>! field, string! label, System.Collections.Generic.IReadOnlyList<TField>! options, System.Func<TField, string!>! text) -> Alis.Reactive.Fusion.FusionComponents.FusionGridDialogFormBuilder<TRow>!
 Alis.Reactive.Fusion.FusionComponents.FusionGridDialogFormBuilder<TRow>.Text<TField>(System.Linq.Expressions.Expression<System.Func<TRow, TField>!>! field, string! label) -> Alis.Reactive.Fusion.FusionComponents.FusionGridDialogFormBuilder<TRow>!
 Alis.Reactive.Fusion.FusionComponents.FusionGridDisplayMode
 Alis.Reactive.Fusion.FusionComponents.FusionGridDisplayMode.Both = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionGridDisplayMode
@@ -32777,6 +32780,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionGridExportType.CurrentPage = 1 -> Al
 Alis.Reactive.Fusion.FusionComponents.FusionGridFilterBarMode
 Alis.Reactive.Fusion.FusionComponents.FusionGridFilterBarMode.Immediate = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionGridFilterBarMode
 Alis.Reactive.Fusion.FusionComponents.FusionGridFilterBarMode.OnEnter = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionGridFilterBarMode
+Alis.Reactive.Fusion.FusionComponents.FusionGridFilteredColumn
 Alis.Reactive.Fusion.FusionComponents.FusionGridFilterOperator
 Alis.Reactive.Fusion.FusionComponents.FusionGridFilterOperator.Contains = 6 -> Alis.Reactive.Fusion.FusionComponents.FusionGridFilterOperator
 Alis.Reactive.Fusion.FusionComponents.FusionGridFilterOperator.DoesNotContain = 7 -> Alis.Reactive.Fusion.FusionComponents.FusionGridFilterOperator
@@ -33166,6 +33170,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionGridSelectionType.Single = 1 -> Alis
 Alis.Reactive.Fusion.FusionComponents.FusionGridSortDirection
 Alis.Reactive.Fusion.FusionComponents.FusionGridSortDirection.Ascending = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionGridSortDirection
 Alis.Reactive.Fusion.FusionComponents.FusionGridSortDirection.Descending = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionGridSortDirection
+Alis.Reactive.Fusion.FusionComponents.FusionGridSortedColumn
 Alis.Reactive.Fusion.FusionComponents.FusionGridToolbarItem
 Alis.Reactive.Fusion.FusionComponents.FusionGridToolbarItem.Add = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionGridToolbarItem
 Alis.Reactive.Fusion.FusionComponents.FusionGridToolbarItem.Cancel = 4 -> Alis.Reactive.Fusion.FusionComponents.FusionGridToolbarItem
@@ -36439,6 +36444,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionKanbanDialogEffect.SlideLeft = 12 ->
 Alis.Reactive.Fusion.FusionComponents.FusionKanbanDialogEffect.SlideRight = 13 -> Alis.Reactive.Fusion.FusionComponents.FusionKanbanDialogEffect
 Alis.Reactive.Fusion.FusionComponents.FusionKanbanDialogEffect.SlideTop = 14 -> Alis.Reactive.Fusion.FusionComponents.FusionKanbanDialogEffect
 Alis.Reactive.Fusion.FusionComponents.FusionKanbanDialogEffect.Zoom = 15 -> Alis.Reactive.Fusion.FusionComponents.FusionKanbanDialogEffect
+Alis.Reactive.Fusion.FusionComponents.FusionKanbanDialogField
 Alis.Reactive.Fusion.FusionComponents.FusionKanbanDialogFieldType
 Alis.Reactive.Fusion.FusionComponents.FusionKanbanDialogFieldType.DropDown = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionKanbanDialogFieldType
 Alis.Reactive.Fusion.FusionComponents.FusionKanbanDialogFieldType.Numeric = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionKanbanDialogFieldType
@@ -36457,6 +36463,8 @@ Alis.Reactive.Fusion.FusionComponents.FusionKanbanExpandOnSettings.DblClick = 2 
 Alis.Reactive.Fusion.FusionComponents.FusionKanbanExpandOnSettings.None = 3 -> Alis.Reactive.Fusion.FusionComponents.FusionKanbanExpandOnSettings
 Alis.Reactive.Fusion.FusionComponents.FusionKanbanFields
 Alis.Reactive.Fusion.FusionComponents.FusionKanbanFields<TCard>
+Alis.Reactive.Fusion.FusionComponents.FusionKanbanFields<TCard>.DialogField<TValue>(System.Linq.Expressions.Expression<System.Func<TCard, TValue>!>! member, Alis.Reactive.Fusion.FusionComponents.FusionKanbanDialogFieldType type) -> Alis.Reactive.Fusion.FusionComponents.FusionKanbanDialogField!
+Alis.Reactive.Fusion.FusionComponents.FusionKanbanFields<TCard>.DialogField<TValue>(System.Linq.Expressions.Expression<System.Func<TCard, TValue>!>! member, Alis.Reactive.Fusion.FusionComponents.FusionKanbanDialogFieldType type, string! text) -> Alis.Reactive.Fusion.FusionComponents.FusionKanbanDialogField!
 Alis.Reactive.Fusion.FusionComponents.FusionKanbanFields<TCard>.Field<TValue>(System.Linq.Expressions.Expression<System.Func<TCard, TValue>!>! member) -> string!
 Alis.Reactive.Fusion.FusionComponents.FusionKanbanFieldsSettingsModel<TRow>
 Alis.Reactive.Fusion.FusionComponents.FusionKanbanFieldsSettingsModel<TRow>.DataSource.get -> System.Collections.Generic.IReadOnlyList<TRow>?
@@ -89946,6 +89954,7 @@ static Alis.Reactive.Fusion.FusionComponents.FusionFabHtml.FusionFab<TModel>(thi
 static Alis.Reactive.Fusion.FusionComponents.FusionGridColumns.Of<TRow>() -> Alis.Reactive.Fusion.FusionComponents.FusionGridColumns<TRow>!
 static Alis.Reactive.Fusion.FusionComponents.FusionGridEditTemplates.DateInput<TRow, TField>(System.Linq.Expressions.Expression<System.Func<TRow, TField>!>! field) -> string!
 static Alis.Reactive.Fusion.FusionComponents.FusionGridEditTemplates.DialogForm<TRow>(System.Action<Alis.Reactive.Fusion.FusionComponents.FusionGridDialogFormBuilder<TRow>!>! build) -> string!
+static Alis.Reactive.Fusion.FusionComponents.FusionGridEditTemplates.Select<TRow, TField>(System.Linq.Expressions.Expression<System.Func<TRow, TField>!>! field, System.Collections.Generic.IReadOnlyList<TField>! options, System.Func<TField, string!>! text) -> string!
 static Alis.Reactive.Fusion.FusionComponents.FusionGridEditTemplates.Select<TRow, TItem>(System.Linq.Expressions.Expression<System.Func<TRow, string?>!>! field, System.Collections.Generic.IReadOnlyList<TItem>! items, System.Func<TItem, string!>! text, System.Func<TItem, string!>! value) -> string!
 static Alis.Reactive.Fusion.FusionComponents.FusionGridEditTemplates.Select<TRow>(System.Linq.Expressions.Expression<System.Func<TRow, string?>!>! field, System.Collections.Generic.IReadOnlyList<string!>! options) -> string!
 static Alis.Reactive.Fusion.FusionComponents.FusionGridHtml.FusionGrid<TModel, TRow>(this Microsoft.AspNetCore.Mvc.Rendering.IHtmlHelper<TModel>! html, Alis.Reactive.RenderingAndDelivery.ReactivePlan<TModel>! plan, string! elementId, System.Action<Syncfusion.EJ2.Grids.GridBuilder<TRow!>!>! build) -> Alis.Reactive.RenderingAndDelivery.Rendered<Alis.Reactive.Fusion.FusionComponents.FusionGrid!, TModel>!

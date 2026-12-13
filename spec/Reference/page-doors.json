@@ -2559,6 +2559,13 @@
       "/Shared/_FusionLayout.cshtml"
     ]
   },
+  "M21.F2 M21.X52006 0": {
+    "modules": [],
+    "views": [
+      "/Care/RecordContacts/DiningTables.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
   "M21.F20 M21.X1800 0": {
     "modules": [],
     "views": [
@@ -3241,6 +3248,20 @@
       "/Shared/_FusionLayout.cshtml"
     ]
   },
+  "M21.F23 M21.X28001 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/RoomBedsSortedByRoom.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X28002 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/RoomBedsFilteredByRoom.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
   "M21.F23 M21.X281 0": {
     "modules": [],
     "views": [
@@ -3374,6 +3395,28 @@
       "/Shared/_FusionLayout.cshtml"
     ]
   },
+  "M21.F23 M21.X77001 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/StandingCorrections.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X77001 1": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/StandingCorrectionDialog.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X77002 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/StandingCorrections.cshtml",
+      "/Refusals/FusionComponents/SelectedBeds.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
   "M21.F24 M21.X1015 0": {
     "modules": [],
     "views": [
@@ -3420,6 +3463,13 @@
     "modules": [],
     "views": [
       "/Refusals/FusionComponents/NursedRound.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F26 M21.X28003 0": {
+    "modules": [],
+    "views": [
+      "/Care/Handover/StagedRoundCorrections.cshtml",
       "/Shared/_FusionLayout.cshtml"
     ]
   },

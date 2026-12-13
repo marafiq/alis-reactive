@@ -70,7 +70,7 @@ net10's `Half`, and `double` for every other type, as JavaScript holds a number.
 of that type nearest the text's exact digits, ties to even, as net10 parses it, held as the double of the shortest text
 .NET writes for that value, so a `Half` typed 2049 reads 2048 and one typed 36.6 reads 36.6, the text .NET writes for
 36.59375 (M2.X59002); one past the type's largest value reads as the shape's `overflow` states. net48 parses a
-`float`'s text to a double and rounds that double (gap 14). A number a component already holds keeps its value (gap 13).
+`float`'s text to a double and rounds that double. A number a component already holds keeps its value.
 
 ## boolean
 

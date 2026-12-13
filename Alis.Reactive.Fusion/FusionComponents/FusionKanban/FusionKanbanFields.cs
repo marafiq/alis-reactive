@@ -1,5 +1,7 @@
 using System;
 using System.Linq.Expressions;
+using System.Text.Json.Serialization;
+using Newtonsoft.Json.Linq;
 
 namespace Alis.Reactive.Fusion.FusionComponents;
 
@@ -33,5 +35,56 @@ public sealed class FusionKanbanFields<TCard>
     {
         _ = member ?? throw new ArgumentNullException(nameof(member));
         return FusionKanbanNames.Defer(names => names.Of(member));
+    }
+
+    /// <summary>Names a field of the board's dialog by the member of a card it shows, labelled with the name the board's cards hold.</summary>
+    /// <remarks>Hand the field, or a list of fields in the order the dialog shows them, to the <c>Fields</c> of the dialog settings on EJ2's builder; the board's render helper names it under the view's plan. The dialog reads each field as one member of a card, so a path past one member is refused where the view renders.</remarks>
+    /// <typeparam name="TValue">The type of the member.</typeparam>
+    /// <param name="member">The member, as <c>c =&gt; c.Status</c>.</param>
+    /// <param name="type">The editor the dialog shows the member in.</param>
+    /// <returns>The dialog field.</returns>
+    public FusionKanbanDialogField DialogField<TValue>(Expression<Func<TCard, TValue>> member, FusionKanbanDialogFieldType type)
+    {
+        _ = member ?? throw new ArgumentNullException(nameof(member));
+        return new FusionKanbanDialogField(names => names.Written(new FusionKanbanDialogField.Field(names.Of(member), type, null)));
+    }
+
+    /// <summary>Names a field of the board's dialog by the member of a card it shows, labelled with the text the view gives.</summary>
+    /// <remarks>Hand the field, or a list of fields in the order the dialog shows them, to the <c>Fields</c> of the dialog settings on EJ2's builder; the board's render helper names it under the view's plan. The dialog reads each field as one member of a card, so a path past one member is refused where the view renders.</remarks>
+    /// <typeparam name="TValue">The type of the member.</typeparam>
+    /// <param name="member">The member, as <c>c =&gt; c.Status</c>.</param>
+    /// <param name="type">The editor the dialog shows the member in.</param>
+    /// <param name="text">The text the field's label shows.</param>
+    /// <returns>The dialog field.</returns>
+    public FusionKanbanDialogField DialogField<TValue>(Expression<Func<TCard, TValue>> member, FusionKanbanDialogFieldType type, string text)
+    {
+        _ = member ?? throw new ArgumentNullException(nameof(member));
+        _ = text ?? throw new ArgumentNullException(nameof(text));
+        return new FusionKanbanDialogField(names => names.Written(new FusionKanbanDialogField.Field(names.Of(member), type, text)));
+    }
+}
+
+/// <summary>
+/// A field of a Kanban board's dialog, which the board's render helper names under the view's plan.
+/// </summary>
+public sealed class FusionKanbanDialogField
+{
+    private readonly Func<CardNames, string> _written;
+
+    internal FusionKanbanDialogField(Func<CardNames, string> written) => _written = written;
+
+    internal JRaw Named(CardNames names) => FusionData.AsWritten(_written(names));
+
+    internal sealed class Field(string key, FusionKanbanDialogFieldType type, string? text)
+    {
+        [JsonPropertyName("key")]
+        public string Key { get; } = key;
+
+        [JsonPropertyName("type")]
+        public FusionKanbanDialogFieldType Type { get; } = type;
+
+        [JsonPropertyName("text")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? Text { get; } = text;
     }
 }

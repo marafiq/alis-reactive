@@ -24,6 +24,8 @@ internal static class FusionKanbanNames
 internal abstract class CardNames
 {
     internal abstract string Of<TCard, TMember>(Expression<Func<TCard, TMember>> member);
+
+    internal abstract string Written<TValue>(TValue value);
 }
 
 internal sealed class PlanCardNames<TModel>(ReactivePlan<TModel> plan) : CardNames
@@ -34,4 +36,6 @@ internal sealed class PlanCardNames<TModel>(ReactivePlan<TModel> plan) : CardNam
         if (names.Count != 1) throw new InvalidOperationException($"FusionKanbanFields names '{member}', a path past one member of the card, and the board reads each field as one member of a card; name one member, such as card => card.Status.");
         return names[0];
     }
+
+    internal override string Written<TValue>(TValue value) => plan.Json(value);
 }

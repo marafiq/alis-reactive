@@ -435,11 +435,12 @@ rests on in its `checker` field, and a test names the action it observes.
 | `Schema.tla` | Schema | the closed node set and its handlers |
 | `DateWire.tla` | PathsAndWire | a date's text on each host |
 | `Absence.tla` | ValuesAndSources | what a missing member, holder or value reads |
-| `Ownership.tla` | OwnershipAndState | page, plan and slot holds, listens, destroys and collection |
+| `Ownership.tla` | OwnershipAndState | page, plan and slot holds, a plan's holds after its admission, listens, destroys and collection |
 | `Run.tla` | Execution | a handler run's awaits, settles and stops |
 | `Lanes.tla` | Execution | the async lanes and their policies |
 | `Tracing.tla` | Tracing | spans, attempts and propagation |
 | `CallbackProperty.tla` | Vendors | the callback property's listener chain |
+| `Subscribe.tla` | Vendors | a subscribe: the raises it holds while the vendor's method runs, delivered in the order raised once the owner holds the removal and the lane, a throw or a returned promise that delivers none, and a `listen` step's take of its object before it subscribes |
 | `MountedProperty.tla` | Vendors | an event property a component's own code gives its object on `alis:mount`, before a plan's listener assigns it, at boot and at each slot load |
 | `Validation.tla`, `ValidationToday.tla` | Validation | the rewrite's checks, and the redesign's for contrast |
 | `Request.tla` | RequestsAndResponses | a request's loading, guard, routes and finally |
@@ -483,7 +484,7 @@ actions its tests will observe. A change to an async lane is a spec change first
 | Playwright | Microsoft.Playwright 1.64.1, CI's image `mcr.microsoft.com/playwright/dotnet:v1.64.1-noble` by digest | every browser test and probe |
 | Java, TLC | OpenJDK 27.0.1, tla2tools v1.7.4 (TLC 2.19) by SHA-256 in `spec/tools/tla2tools.lock` | model checking; v1.8.0 is a prerelease |
 | Python | 3.15.2, standard library | `spec/tools/check.py`, and `spec/tools/landings.py`, which prints where the spec lands each test |
-| Syncfusion | 33.1.47: Syncfusion.EJ2.AspNet.Core on net10, Syncfusion.EJ2.MVC5 on net48, @syncfusion/ej2, together | `node scripts/pin-syncfusion.mjs <version>` moves both; the owner's hold (the latest is 35.1.43) |
+| Syncfusion | 33.1.47: Syncfusion.EJ2.AspNet.Core on net10, Syncfusion.EJ2.MVC5 on net48, @syncfusion/ej2, together | `node scripts/pin-syncfusion.mjs <version>` moves both; the owner's hold: 1.0 ships on 33.1.47 (the owner, 2026-12-13) |
 | Actions | by SHA with Dependabot's version comment | CI |
 | The framework's own packages | AlisReactive and the five beside it in section 2.9 (AlisReactive.Native, AlisReactive.Fusion, AlisReactive.OpenTelemetry, AlisReactive.DesignSystem and AlisReactive.NativeTagHelpers), at the version the run packs from the source: 0.0.0-playwright.<UTC> under the runner, 0.0.0-delivery.<UTC> under delivery.sh, else PACKAGE_VERSION | what a fresh app restores, from nupkgs/ alone, so it runs the packages the source builds and never a registry's |
 

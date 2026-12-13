@@ -7,7 +7,7 @@ Mutants == {"none", "ReleaseOnlyLoadedSlot", "LoadKeepsOldListeners", "BootConte
             "ReloadSkipsRegistration", "ReleaseLeavesRules", "FirstReleaseStopsHub", "ReleaseKeepsOffer", "UnsubscribeDestroyed",
             "ListenTwice", "ListenSurvivesRelease", "RemoveOnCollected", "RemoveOnDestroyed", "InlineByName",
             "SummaryOnlyWithoutInline", "ReleaseEndsAtFirstThrow", "ThrownListenerStillRuns", "ThrowLeavesTheContent",
-            "LoadRestartsThePage"}
+            "LoadRestartsThePage", "HoldsBeforeAdmission"}
 
 ASSUME Mutant \in Mutants
 
@@ -19,12 +19,12 @@ MaxLoads == 2
 VARIABLES live, aContent, aGen, bGen, aLoads, bLoads, listenersOf, registeredOn, fieldRegistered, rules, managed, offer,
           destroyed, threw, releasedDestroyed, listenOn, listenGen, alive, listenThrew, gone, listenOffGone,
           req, sentGen, inline, inlineGen, summarized,
-          throws, attached, heard, met, covered, lastStep, loadedGen, selfRun, joined, ran
+          throws, attached, heard, met, covered, lastStep, loadedGen, selfRun, joined, ran, bAdmitted, stream
 
 vars == <<live, aContent, aGen, bGen, aLoads, bLoads, listenersOf, registeredOn, fieldRegistered, rules, managed, offer,
           destroyed, threw, releasedDestroyed, listenOn, listenGen, alive, listenThrew, gone, listenOffGone,
           req, sentGen, inline, inlineGen, summarized,
-          throws, attached, heard, met, covered, lastStep, loadedGen, selfRun, joined, ran>>
+          throws, attached, heard, met, covered, lastStep, loadedGen, selfRun, joined, ran, bAdmitted, stream>>
 
 listens == <<listenOn, listenGen, alive, listenThrew, gone, listenOffGone>>
 
@@ -33,6 +33,8 @@ checks == <<req, sentGen, inline, inlineGen, summarized>>
 releases == <<throws, attached, heard, met, covered, lastStep, loadedGen, selfRun, joined, ran>>
 
 stepOutcome == <<selfRun>>
+
+admission == <<bAdmitted, stream>>
 
 HasField(content) == content \in {"boot", "card"}
 
@@ -44,7 +46,13 @@ Joined(s, left, added) ==
     LET next == Without(s, left) \o (IF added = {} THEN <<>> ELSE <<CHOOSE e \in added : TRUE>>)
     IN IF Mutant = "LoadRestartsThePage" /\ added # {} THEN Without(next, {Page}) \o <<Page>> ELSE next
 
-Holders(l, content) == {o \in {"a"} : l[o] /\ content = "card"} \cup {o \in {"b"} : l[o]}
+Holders(l, content) == {o \in {"a"} : l[o] /\ content = "card"} \cup {o \in {"b"} : l[o] /\ bAdmitted}
+
+Admitted(o) == o = "b" => bAdmitted
+
+AdmissionAfter(l) ==
+    /\ bAdmitted' = (bAdmitted /\ l["b"])
+    /\ stream' = (stream /\ l["b"])
 
 Init ==
     /\ live = [o \in Slots |-> o = "a" /\ Mutant # "BootContentUnderPage"]
@@ -85,6 +93,8 @@ Init ==
     /\ lastStep = "none"
     /\ loadedGen = 0
     /\ selfRun = FALSE
+    /\ bAdmitted = FALSE
+    /\ stream = FALSE
 
 KeepsB == Mutant = "ReleaseOnlyLoadedSlot"
 
@@ -147,7 +157,8 @@ EndedAtTheThrow(order, step, by, x) ==
               /\ managed' = HubAfter(l, aContent)
               /\ offer' = OfferAfter(HubAfter(l, aContent))
               /\ listenersOf' = [listenersOf EXCEPT !["b"] = 0]
-         ELSE UNCHANGED <<live, managed, offer, listenersOf>>
+              /\ AdmissionAfter(l)
+         ELSE UNCHANGED <<live, managed, offer, listenersOf, bAdmitted, stream>>
     /\ UNCHANGED <<aContent, aGen, bGen, aLoads, bLoads, registeredOn, fieldRegistered, rules, destroyed, threw, releasedDestroyed>>
     /\ UNCHANGED listens
     /\ UNCHANGED checks
@@ -165,6 +176,7 @@ EndedAtTheThrow(order, step, by, x) ==
 ReleasedLeavingTheContent(order, step, by) ==
     LET l == [o \in Slots |-> FALSE] IN
     /\ live' = l
+    /\ AdmissionAfter(l)
     /\ managed' = HubAfter(l, aContent)
     /\ offer' = OfferAfter(HubAfter(l, aContent))
     /\ listenersOf' = [listenersOf EXCEPT !["a"] = 0, !["b"] = 0]
@@ -183,6 +195,7 @@ LoadReplaces(by) ==
     /\ LET l == [o \in Slots |-> IF o = "a" THEN TRUE ELSE live["b"] /\ KeepsB]
            released == [o \in Slots |-> IF o = "a" THEN FALSE ELSE live["b"] /\ KeepsB] IN
        /\ live' = l
+       /\ AdmissionAfter(l)
        /\ managed' = TRUE
        /\ offer' = IF Holders(released, "empty") # {} /\ Mutant # "FirstReleaseStopsHub" THEN offer
                    ELSE IF Mutant = "ReleaseKeepsOffer" THEN offer ELSE FALSE
@@ -213,6 +226,7 @@ LoadA ==
 UnloadEmpties(by) ==
     /\ LET l == [o \in Slots |-> IF o = "a" THEN FALSE ELSE live["b"] /\ KeepsB] IN
        /\ live' = l
+       /\ AdmissionAfter(l)
        /\ managed' = HubAfter(l, "empty")
        /\ offer' = OfferAfter(HubAfter(l, "empty"))
     /\ aContent' = "empty"
@@ -236,21 +250,25 @@ UnloadA ==
            [] LeavesTheContent(ReleaseOrder) -> ReleasedLeavingTheContent(ReleaseOrder, "unload", by)
            [] OTHER -> UnloadEmpties(by)
 
-LoadsB(by) ==
+LoadsB(by, admits) ==
+    LET starts == IF admits THEN 1 ELSE 0
+        added == IF admits THEN {<<"b", bLoads + 1>>} ELSE {} IN
     /\ live' = [live EXCEPT !["b"] = TRUE]
     /\ bGen' = aGen
     /\ bLoads' = bLoads + 1
-    /\ listenersOf' = [listenersOf EXCEPT !["b"] = IF Mutant = "LoadKeepsOldListeners" /\ live["b"] THEN @ + 1 ELSE 1]
+    /\ bAdmitted' = admits
+    /\ stream' = (admits \/ Mutant = "HoldsBeforeAdmission")
+    /\ listenersOf' = [listenersOf EXCEPT !["b"] = IF Mutant = "LoadKeepsOldListeners" /\ live["b"] THEN @ + starts ELSE starts]
     /\ managed' = TRUE
     /\ UNCHANGED <<aContent, aGen, aLoads, registeredOn, fieldRegistered, rules, offer, destroyed, threw, releasedDestroyed>>
     /\ UNCHANGED listens
     /\ UNCHANGED checks
     /\ IF live["b"]
-         THEN ReleasedWhole(<<"b">>, {<<"b", bLoads + 1>>}, by, "b")
+         THEN ReleasedWhole(<<"b">>, added, by, "b")
          ELSE /\ met' = {}
               /\ covered' = {}
-              /\ attached' = attached \cup {<<"b", bLoads + 1>>}
-              /\ joined' = Joined(joined, {}, {<<"b", bLoads + 1>>})
+              /\ attached' = attached \cup added
+              /\ joined' = Joined(joined, {}, added)
               /\ heard' = NoneHeard
               /\ ran' = <<>>
               /\ UNCHANGED throws
@@ -263,11 +281,12 @@ LoadB ==
     /\ aContent = "card"
     /\ bLoads < MaxLoads
     /\ \E by \in Issuers("b") :
-         IF live["b"] /\ EndsAt(<<"b">>) > 0 THEN EndedAtTheThrow(<<"b">>, "loadB", by, "b") ELSE LoadsB(by)
+         IF live["b"] /\ EndsAt(<<"b">>) > 0 THEN EndedAtTheThrow(<<"b">>, "loadB", by, "b") ELSE \E admits \in BOOLEAN : LoadsB(by, admits)
 
 UnloadsB(by) ==
     /\ LET l == [live EXCEPT !["b"] = FALSE] IN
        /\ live' = l
+       /\ AdmissionAfter(l)
        /\ managed' = HubAfter(l, aContent)
        /\ offer' = OfferAfter(HubAfter(l, aContent))
     /\ listenersOf' = [listenersOf EXCEPT !["b"] = IF Mutant = "LoadKeepsOldListeners" THEN @ ELSE 0]
@@ -285,6 +304,7 @@ UnloadB ==
 
 UnsubscribeThrows(o) ==
     /\ live[o]
+    /\ Admitted(o)
     /\ o \notin throws
     /\ throws' = throws \cup {o}
     /\ UNCHANGED <<live, aContent, aGen, bGen, aLoads, bLoads, listenersOf, registeredOn, fieldRegistered, rules, managed, offer,
@@ -293,6 +313,7 @@ UnsubscribeThrows(o) ==
     /\ UNCHANGED checks
     /\ UNCHANGED <<attached, heard, met, covered, lastStep, loadedGen, joined, ran>>
     /\ UNCHANGED stepOutcome
+    /\ UNCHANGED admission
 
 Running == IF Mutant = "ThrownListenerStillRuns" THEN attached ELSE {e \in attached : live[e[1]] /\ OwnerGen(e[1]) = e[2]}
 
@@ -305,6 +326,7 @@ Raise ==
     /\ UNCHANGED checks
     /\ UNCHANGED <<throws, attached, met, covered, lastStep, loadedGen, joined>>
     /\ UNCHANGED stepOutcome
+    /\ UNCHANGED admission
 
 HostDestroys ==
     /\ live["a"]
@@ -316,6 +338,7 @@ HostDestroys ==
     /\ UNCHANGED listens
     /\ UNCHANGED checks
     /\ UNCHANGED releases
+    /\ UNCHANGED admission
 
 ServerHangsUp ==
     /\ managed
@@ -326,6 +349,7 @@ ServerHangsUp ==
     /\ UNCHANGED listens
     /\ UNCHANGED checks
     /\ UNCHANGED releases
+    /\ UNCHANGED admission
 
 Retry ==
     /\ offer
@@ -336,6 +360,7 @@ Retry ==
     /\ UNCHANGED listens
     /\ UNCHANGED checks
     /\ UNCHANGED releases
+    /\ UNCHANGED admission
 
 ListenA(o) ==
     /\ live["a"]
@@ -349,6 +374,7 @@ ListenA(o) ==
                    destroyed, threw, releasedDestroyed, alive, listenThrew, gone, listenOffGone>>
     /\ UNCHANGED checks
     /\ UNCHANGED releases
+    /\ UNCHANGED admission
 
 Collect(o) ==
     /\ o \in alive
@@ -357,6 +383,7 @@ Collect(o) ==
                    destroyed, threw, releasedDestroyed, listenOn, listenGen, listenThrew, gone, listenOffGone>>
     /\ UNCHANGED checks
     /\ UNCHANGED releases
+    /\ UNCHANGED admission
 
 HostDestroysListened(o) ==
     /\ o \in alive
@@ -366,6 +393,7 @@ HostDestroysListened(o) ==
                    destroyed, threw, releasedDestroyed, listenOn, listenGen, alive, listenThrew, listenOffGone>>
     /\ UNCHANGED checks
     /\ UNCHANGED releases
+    /\ UNCHANGED admission
 
 pageState == <<live, aContent, aGen, bGen, aLoads, bLoads, listenersOf, registeredOn, fieldRegistered, rules, managed, offer,
                destroyed, threw, releasedDestroyed>>
@@ -382,6 +410,7 @@ SendsSlotInput ==
     /\ UNCHANGED pageState
     /\ UNCHANGED listens
     /\ UNCHANGED releases
+    /\ UNCHANGED admission
 
 ShowsFailures ==
     /\ req = "attempt"
@@ -395,6 +424,7 @@ ShowsFailures ==
     /\ UNCHANGED pageState
     /\ UNCHANGED listens
     /\ UNCHANGED releases
+    /\ UNCHANGED admission
 
 Next == LoadA \/ UnloadA \/ LoadB \/ UnloadB \/ HostDestroys \/ ServerHangsUp \/ Retry \/ SendsSlotInput \/ ShowsFailures
         \/ Raise \/ \E s \in Slots : UnsubscribeThrows(s)
@@ -404,7 +434,7 @@ Spec == Init /\ [][Next]_vars
 
 NoSlotOutlivesItsContainer == live["b"] => (live["a"] /\ aContent = "card" /\ bGen = aGen)
 
-ListenersDoNotAccumulate == \A o \in Slots : listenersOf[o] = IF live[o] THEN 1 ELSE 0
+ListenersDoNotAccumulate == \A o \in Slots : listenersOf[o] = IF live[o] /\ Admitted(o) THEN 1 ELSE 0
 
 BootContentBelongsToItsSlot == aContent # "boot" => listenersOf["page"] = 1
 
@@ -418,6 +448,8 @@ RulesLeaveWithTheirOwner ==
 HubKeptWhileHeld == managed <=> Holders(live, aContent) # {}
 
 OfferOnlyWhileHeld == offer => Holders(live, aContent) # {}
+
+ARefusedPlanHoldsNoConnection == stream => (live["b"] /\ bAdmitted)
 
 NoUnsubscribeOnDestroyed == ~threw
 
@@ -452,6 +484,8 @@ StepReplacesTheContent ==
 ReachNestedReleased == ~(bLoads > 0 /\ ~live["b"] /\ aLoads = MaxLoads)
 
 ReachDestroyedThenReleased == ~(releasedDestroyed /\ live["a"])
+
+ReachARefusedPlanHoldsNone == ~(live["b"] /\ ~bAdmitted /\ ~stream /\ managed)
 
 ReachSharedHubOneReleased == ~(live["a"] /\ aContent = "card" /\ ~live["b"] /\ bLoads > 0 /\ managed /\ offer)
 

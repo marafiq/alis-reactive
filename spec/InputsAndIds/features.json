@@ -540,7 +540,8 @@
       "checker": [
         "core:Q14",
         "core:Q12",
-        "Ownership.tla:BootContentBelongsToItsSlot"
+        "Ownership.tla:BootContentBelongsToItsSlot",
+        "Ownership.tla:ARefusedPlanHoldsNoConnection"
       ],
       "defects": [
         {

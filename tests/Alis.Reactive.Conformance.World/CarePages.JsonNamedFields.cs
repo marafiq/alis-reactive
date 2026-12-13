@@ -14,6 +14,10 @@ public static partial class CarePages
 
     public const string StagedRoundAfterTheRound = Handover + "staged-round/after-the-round";
 
+    public const string StagedRoundCorrections = Handover + "staged-round/corrections";
+
+    public const string StagedRoundCorrectionsAfterTheRound = Handover + "staged-round/corrections/after-the-round";
+
     public const string NamedShifts = RecordContacts + "named-shifts";
     public const string TeamShifts = RecordContacts + "team-shifts";
 

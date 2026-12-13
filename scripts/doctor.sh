@@ -57,7 +57,8 @@ compare ".NET SDK" "$sdk_pin" "$(found_or_empty dotnet --version)" "global.json"
 compare "Node" "$(cat .node-version)" "$(found_or_empty node --version | sed 's/^v//')" ".node-version"
 compare "Python" "$(cat .python-version)" "$(found_or_empty python3 --version | sed 's/^Python //')" ".python-version"
 
-java_bin="${JAVA_HOME:+$JAVA_HOME/bin/}java"
+java_bin="${JAVA_HOME:+$JAVA_HOME/bin/java}"
+java_bin="${java_bin:-/opt/homebrew/opt/openjdk/bin/java}"
 java_found="$(found_or_empty "$java_bin" -version | sed -n 's/.*version "\([0-9]*\.[0-9]*\.[0-9]*\).*/\1/p' | head -1)"
 compare "Java" "$(cat .java-version)" "$java_found" ".java-version"
 
