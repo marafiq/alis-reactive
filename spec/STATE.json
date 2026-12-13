@@ -14,22 +14,22 @@
       "counts": {
         "cells": 117,
         "hosts": 27,
-        "placed": 1301,
+        "placed": 1308,
         "problems": 0,
         "rewrite": 0,
         "screens": 29
       },
-      "detail": "1301 feature tests and 117 cell tests on 29 screens under 27 hosts; no core test loads Syncfusion, a placed test reaches every D17.3 vendor kind on a conformance declaration, each Native or Fusion component a test's page names is held by a part it lists, and a test that fills a field or reads what the server sends lists the part that does it",
+      "detail": "1308 feature tests and 117 cell tests on 29 screens under 27 hosts; no core test loads Syncfusion, a placed test reaches every D17.3 vendor kind on a conformance declaration, each Native or Fusion component a test's page names is held by a part it lists, and a test that fills a field or reads what the server sends lists the part that does it",
       "pass": true
     },
     "bindings": {
       "counts": {
-        "constants": 1428,
+        "constants": 1435,
         "gates": 79,
         "marks": 139,
         "problems": 0
       },
-      "detail": "Gates.g.cs holds 79 gates and Promises.g.cs 1428 constants, 139 of a held gate marked on them, each as the spec writes it",
+      "detail": "Gates.g.cs holds 79 gates and Promises.g.cs 1435 constants, 139 of a held gate marked on them, each as the spec writes it",
       "pass": true
     },
     "carriers": {
@@ -39,7 +39,7 @@
         "d_lines": 243,
         "defect": 256,
         "delivery": 1,
-        "invariant": 40,
+        "invariant": 41,
         "meanings": 58,
         "probe": 77,
         "uncarried": 0
@@ -669,14 +669,23 @@
         "Ownership": {
           "Ownership.cfg": {
             "green": true,
-            "hash": "7c146a7d3ba6ecaf371e645792448b26dcaf6dfa55d322c6f222bc791d9c6220",
+            "hash": "e0ca9423e090af58d35d254ba143d2af8f2e3755010debfcc0967fa5872accf5",
             "line": "Model checking completed. No error has been found.",
-            "states": "50591361 states generated, 4883200 distinct states found, 0 states left on queue.",
+            "states": "60329601 states generated, 5559040 distinct states found, 0 states left on queue.",
             "violated": []
+          },
+          "Ownership.violates.ARefusedPlanHoldsNoConnection.cfg": {
+            "green": false,
+            "hash": "72f8d26390b5e63e0d3412920eb1dd4e2fc21b55a576e40685743526ade4771f",
+            "line": "violated: ARefusedPlanHoldsNoConnection",
+            "states": "233 states generated, 123 distinct states found, 102 states left on queue.",
+            "violated": [
+              "ARefusedPlanHoldsNoConnection"
+            ]
           },
           "Ownership.violates.BootContentBelongsToItsSlot.cfg": {
             "green": false,
-            "hash": "c5cedb8a5555151679f6bb3d95e23414874ff91f768cb840386fc3702c9e952f",
+            "hash": "6bd6e5665c65692d63a524ba875cfb3e2d67af966083011af2636a4b33f00c8c",
             "line": "violated: BootContentBelongsToItsSlot",
             "states": "2 states generated, 2 distinct states found, 0 states left on queue.",
             "violated": [
@@ -685,7 +694,7 @@
           },
           "Ownership.violates.EveryLoadedFieldRegistered.cfg": {
             "green": false,
-            "hash": "6430a48794f4df97a0d76792e3f6b6f61cca27300f7e24ce16eb664eedb6d3c1",
+            "hash": "969c50c388ce8f724c11d1f38e32d412863028057ff671f72ca49a6028fe3a35",
             "line": "violated: EveryLoadedFieldRegistered",
             "states": "2 states generated, 2 distinct states found, 0 states left on queue.",
             "violated": [
@@ -694,70 +703,70 @@
           },
           "Ownership.violates.EveryOwnerReleasedPastAThrow.cfg": {
             "green": false,
-            "hash": "8c46d93df169df69936ff5d0da96578fbf0a0bb2598d460184f68df9e5ea8da6",
+            "hash": "888f44ed7083d38a447e8346376f9a0d309cf5e8bface63796f626d654adebaf",
             "line": "violated: EveryOwnerReleasedPastAThrow",
-            "states": "748 states generated, 356 distinct states found, 302 states left on queue.",
+            "states": "444 states generated, 232 distinct states found, 202 states left on queue.",
             "violated": [
               "EveryOwnerReleasedPastAThrow"
             ]
           },
           "Ownership.violates.FailureReachesSummary.cfg": {
             "green": false,
-            "hash": "1bfa31a4529ec8d49bee34666d45d542f87ca7615096ed2fc23d99d500fa2c63",
+            "hash": "f6f4027437ef7806b448447610e0c688badd1b08d354d9def5d46c60890dfb1b",
             "line": "violated: FailureReachesSummary",
-            "states": "1106 states generated, 449 distinct states found, 357 states left on queue.",
+            "states": "872 states generated, 385 distinct states found, 316 states left on queue.",
             "violated": [
               "FailureReachesSummary"
             ]
           },
           "Ownership.violates.HandlersHearInTheOrderTheySubscribed.cfg": {
             "green": false,
-            "hash": "41fc722789a40505b02540ac2dc041cb15d8babbe4605baa029a95415bcb443a",
+            "hash": "d446c95f3fb3734e183e548c544c868b9feccf78a2115643329ffa5a61a4a4cb",
             "line": "violated: HandlersHearInTheOrderTheySubscribed",
-            "states": "194 states generated, 126 distinct states found, 95 states left on queue.",
+            "states": "225 states generated, 118 distinct states found, 94 states left on queue.",
             "violated": [
               "HandlersHearInTheOrderTheySubscribed"
             ]
           },
           "Ownership.violates.HubKeptWhileHeld.cfg": {
             "green": false,
-            "hash": "ea754b8deaac78f6d8f2d70049da003635e0e2fefb839569b8c251c39d198513",
+            "hash": "c477e0e38fc1c22ec10e1aad07aa6675c58e0b20c37ec579de03b7df0edf8f6f",
             "line": "violated: HubKeptWhileHeld",
-            "states": "1165 states generated, 482 distinct states found, 383 states left on queue.",
+            "states": "1081 states generated, 436 distinct states found, 365 states left on queue.",
             "violated": [
               "HubKeptWhileHeld"
             ]
           },
           "Ownership.violates.InlineOnlyAtTheSentInput.cfg": {
             "green": false,
-            "hash": "6629813b3be83e8b82dcc73439b6605720c452a782def37e621ce52578af8f54",
+            "hash": "16d5cd4672c34fd19420195feddae457a6a3b5ffb3acd20c3cb97656f2488eb0",
             "line": "violated: InlineOnlyAtTheSentInput",
-            "states": "1879 states generated, 706 distinct states found, 568 states left on queue.",
+            "states": "1569 states generated, 624 distinct states found, 511 states left on queue.",
             "violated": [
               "InlineOnlyAtTheSentInput"
             ]
           },
           "Ownership.violates.ListenLeavesWithItsOwner.cfg": {
             "green": false,
-            "hash": "a27f9f422628c134ad04a67451fa5e012593c4bcbf48fb2873f0a66667713b71",
+            "hash": "26f8e11ca8c7a6932ff5a2548b0c30aa36de0ac639bf8630b95b282b65894df6",
             "line": "violated: ListenLeavesWithItsOwner",
-            "states": "628 states generated, 327 distinct states found, 284 states left on queue.",
+            "states": "1044 states generated, 439 distinct states found, 349 states left on queue.",
             "violated": [
               "ListenLeavesWithItsOwner"
             ]
           },
           "Ownership.violates.ListenOncePerObject.cfg": {
             "green": false,
-            "hash": "1507ca85008ca773f5eb968377331a7034587e612ece10271bfaf8099de20265",
+            "hash": "bfa06a330067449cc7c7e83063b8914797d19ef707c29986b90aae1293ae82a4",
             "line": "violated: ListenOncePerObject",
-            "states": "1143 states generated, 477 distinct states found, 385 states left on queue.",
+            "states": "1402 states generated, 546 distinct states found, 436 states left on queue.",
             "violated": [
               "ListenOncePerObject"
             ]
           },
           "Ownership.violates.ListenersDoNotAccumulate.cfg": {
             "green": false,
-            "hash": "26e9317e6500cbc3875bbd94f82e2543b160556e3e1a5ecd8eb34e8b7f585c66",
+            "hash": "2bdc004ce1b1b720a6de94873f474430946f113fbf584afa71077395cde18685",
             "line": "violated: ListenersDoNotAccumulate",
             "states": "2 states generated, 2 distinct states found, 0 states left on queue.",
             "violated": [
@@ -766,160 +775,169 @@
           },
           "Ownership.violates.NoRemoveOnCollected.cfg": {
             "green": false,
-            "hash": "61ac4ad6eaa9efb434c6c6c025270f4adb29bbe62592201bcc6e5781a7ef5b2a",
+            "hash": "ea7e4d23841e68bf288c22aa0baa8292683fc27d05613c80349da6322c48a054",
             "line": "violated: NoRemoveOnCollected",
-            "states": "3793 states generated, 1271 distinct states found, 1004 states left on queue.",
+            "states": "4899 states generated, 1608 distinct states found, 1296 states left on queue.",
             "violated": [
               "NoRemoveOnCollected"
             ]
           },
           "Ownership.violates.NoRemoveOnDestroyedListened.cfg": {
             "green": false,
-            "hash": "f56659d4fa4197101ed8fd91c07ad4bcdf95dc0fbca4559eae36dc4261c85aa7",
+            "hash": "8f0c5ca151e26f1add6d29df7477329b4197c11769e385c06f06a0397cc7b407",
             "line": "violated: NoRemoveOnDestroyedListened",
-            "states": "4100 states generated, 1390 distinct states found, 1122 states left on queue.",
+            "states": "2979 states generated, 1056 distinct states found, 860 states left on queue.",
             "violated": [
               "NoRemoveOnDestroyedListened"
             ]
           },
           "Ownership.violates.NoSlotOutlivesItsContainer.cfg": {
             "green": false,
-            "hash": "07c7a077c0a84aafda21dd84aa86e55474cf23252f78da4365778f47114bcdac",
+            "hash": "671641ba767ceac352756755e085310544024f69415c5b3a50bcd8b66d8f0a4f",
             "line": "violated: NoSlotOutlivesItsContainer",
-            "states": "588 states generated, 274 distinct states found, 223 states left on queue.",
+            "states": "503 states generated, 263 distinct states found, 222 states left on queue.",
             "violated": [
               "NoSlotOutlivesItsContainer"
             ]
           },
           "Ownership.violates.NoUnsubscribeOnDestroyed.cfg": {
             "green": false,
-            "hash": "a99194b1bd70c0487dab655302d4f281a21af2160885167d32db223d7fe80f60",
+            "hash": "3d57b50c6e3626e78f4994ff306095436f5c3d99b09a69ffbeeecfde1a866903",
             "line": "violated: NoUnsubscribeOnDestroyed",
-            "states": "859 states generated, 387 distinct states found, 313 states left on queue.",
+            "states": "543 states generated, 285 distinct states found, 246 states left on queue.",
             "violated": [
               "NoUnsubscribeOnDestroyed"
             ]
           },
           "Ownership.violates.OfferOnlyWhileHeld.cfg": {
             "green": false,
-            "hash": "c3f1f0104109ea270fcf7737cc9ea99a3ea8d817d8728612c612de99b6ae12a4",
+            "hash": "dece59b127cdec8bbb6f7a2a63a8021442137bd919122c73a777b399f9217d95",
             "line": "violated: OfferOnlyWhileHeld",
-            "states": "692 states generated, 323 distinct states found, 263 states left on queue.",
+            "states": "908 states generated, 413 distinct states found, 347 states left on queue.",
             "violated": [
               "OfferOnlyWhileHeld"
             ]
           },
+          "Ownership.violates.ReachARefusedPlanHoldsNone.cfg": {
+            "green": false,
+            "hash": "4b2b70aee00742b50108e9171ffd065571bd1ef282c849cff6893123b4a1da40",
+            "line": "violated: ReachARefusedPlanHoldsNone",
+            "states": "310 states generated, 158 distinct states found, 120 states left on queue.",
+            "violated": [
+              "ReachARefusedPlanHoldsNone"
+            ]
+          },
           "Ownership.violates.ReachAnsweredAfterReload.cfg": {
             "green": false,
-            "hash": "740c7871cd2c21543517cad96da47e508f3ae54f152e0785593431f47642d56c",
+            "hash": "4dbcf6ffb845932c72c9198d1b200d5cf330a93ab063460c2d162d5e6f6f3242",
             "line": "violated: ReachAnsweredAfterReload",
-            "states": "1292 states generated, 497 distinct states found, 400 states left on queue.",
+            "states": "1371 states generated, 559 distinct states found, 465 states left on queue.",
             "violated": [
               "ReachAnsweredAfterReload"
             ]
           },
           "Ownership.violates.ReachAnsweredAfterUnload.cfg": {
             "green": false,
-            "hash": "bebf45ee6fa1f88e549672838cdec71c19da788525905b3dbf9e8c158fd986b7",
+            "hash": "1e59879edd953e1d4809989067dead14cb7c5c868e95abf0a511e5c0438f29df",
             "line": "violated: ReachAnsweredAfterUnload",
-            "states": "1695 states generated, 644 distinct states found, 512 states left on queue.",
+            "states": "1863 states generated, 727 distinct states found, 593 states left on queue.",
             "violated": [
               "ReachAnsweredAfterUnload"
             ]
           },
           "Ownership.violates.ReachCollectedWhileListened.cfg": {
             "green": false,
-            "hash": "7ed8eba30629ef576c3c5d894bdf875e832003c827f3691c593370296bdf7f68",
+            "hash": "edc4eabfe404f6f8ec428dfe8c40510083758d73e162bfd9b67fd05df66aeacc",
             "line": "violated: ReachCollectedWhileListened",
-            "states": "694 states generated, 334 distinct states found, 283 states left on queue.",
+            "states": "714 states generated, 350 distinct states found, 302 states left on queue.",
             "violated": [
               "ReachCollectedWhileListened"
             ]
           },
           "Ownership.violates.ReachDestroyedThenReleased.cfg": {
             "green": false,
-            "hash": "0f2dbf0cd689bc37da9c64e33a194dd17d1e158ce5580a603cebcdc58f45cc96",
+            "hash": "aefb98cb1023ab56b0dd9a99de9fb89b93df6e4dd15141e17e5896fdaf63fa45",
             "line": "violated: ReachDestroyedThenReleased",
-            "states": "988 states generated, 432 distinct states found, 355 states left on queue.",
+            "states": "567 states generated, 293 distinct states found, 251 states left on queue.",
             "violated": [
               "ReachDestroyedThenReleased"
             ]
           },
           "Ownership.violates.ReachDestroyedWhileListened.cfg": {
             "green": false,
-            "hash": "a900ffe4a786715c7e17927915e1d94de15f01adf65c5e6960521aad9a6746f6",
+            "hash": "995719097c3fc435983fa3c4c12c33dff3078e8e63711e3620b39c9fab48a738",
             "line": "violated: ReachDestroyedWhileListened",
-            "states": "1089 states generated, 476 distinct states found, 390 states left on queue.",
+            "states": "579 states generated, 278 distinct states found, 233 states left on queue.",
             "violated": [
               "ReachDestroyedWhileListened"
             ]
           },
           "Ownership.violates.ReachEachObjectListened.cfg": {
             "green": false,
-            "hash": "5db66021e40d22b116328f34a669afbde7d9491ed93f99a4c83a16267327d6fe",
+            "hash": "75c4b2f9cdf04e8d314142c8ef9ea8cbc775968c91ce11d0edbe96b925b81ceb",
             "line": "violated: ReachEachObjectListened",
-            "states": "620 states generated, 319 distinct states found, 277 states left on queue.",
+            "states": "824 states generated, 376 distinct states found, 318 states left on queue.",
             "violated": [
               "ReachEachObjectListened"
             ]
           },
           "Ownership.violates.ReachInlineAtTheSentInput.cfg": {
             "green": false,
-            "hash": "76bb74cf30990f28970b1c88ef3dc1c11be0cd321cf3d9e85723138b4522e977",
+            "hash": "6b2829b0ca22abab53484be6fbeadbc96b8b6d01af53eb5f07cdfd37fd5316e6",
             "line": "violated: ReachInlineAtTheSentInput",
-            "states": "562 states generated, 254 distinct states found, 204 states left on queue.",
+            "states": "738 states generated, 362 distinct states found, 308 states left on queue.",
             "violated": [
               "ReachInlineAtTheSentInput"
             ]
           },
           "Ownership.violates.ReachNestedReleased.cfg": {
             "green": false,
-            "hash": "15cb8e8435973513f1bf1cb2e4756f12aede7f1da692fd30ed445e94de346714",
+            "hash": "071738b25a71f8019dfc03f5c4e9c39314af118d3b356bf64b9e320e7b3acd16",
             "line": "violated: ReachNestedReleased",
-            "states": "542 states generated, 253 distinct states found, 210 states left on queue.",
+            "states": "813 states generated, 356 distinct states found, 286 states left on queue.",
             "violated": [
               "ReachNestedReleased"
             ]
           },
           "Ownership.violates.ReachNestedThrowReleased.cfg": {
             "green": false,
-            "hash": "ee98701e69a4aeae6f6794a4c8b1443061d22024452bd60f28a19701052b3c40",
+            "hash": "311f41836cb505d965aa0f2a34f318301c8681c530c7e4c5b36f86304944dc19",
             "line": "violated: ReachNestedThrowReleased",
-            "states": "25019 states generated, 6164 distinct states found, 4521 states left on queue.",
+            "states": "24549 states generated, 6038 distinct states found, 4559 states left on queue.",
             "violated": [
               "ReachNestedThrowReleased"
             ]
           },
           "Ownership.violates.ReachOwnUnloadThrew.cfg": {
             "green": false,
-            "hash": "714565434aebde9387210cc669bcdf2b195d360595e7e2a390e9d5e26daa1dd4",
+            "hash": "3fb2b9065f0b191a314bcbfa15d94ac184e334493dc14f5cc4fb7d6ce3a967a5",
             "line": "violated: ReachOwnUnloadThrew",
-            "states": "1127 states generated, 454 distinct states found, 368 states left on queue.",
+            "states": "821 states generated, 383 distinct states found, 318 states left on queue.",
             "violated": [
               "ReachOwnUnloadThrew"
             ]
           },
           "Ownership.violates.ReachSharedHubOneReleased.cfg": {
             "green": false,
-            "hash": "769af156f49a991608fc6dd3b68a7446e4d8a0dbb4f1d8437462af89cc515fe7",
+            "hash": "c41b57c8d4c43a9a5b6f2909f54d9a633e3092fd654b52c21ac4add3a2ce9205",
             "line": "violated: ReachSharedHubOneReleased",
-            "states": "2296 states generated, 871 distinct states found, 696 states left on queue.",
+            "states": "2962 states generated, 1039 distinct states found, 834 states left on queue.",
             "violated": [
               "ReachSharedHubOneReleased"
             ]
           },
           "Ownership.violates.ReachThrownListenerOutlivesItsLoad.cfg": {
             "green": false,
-            "hash": "8e558a8296335c6d6a16fc317fac4443dfbe6fc61754cf8fdd2f2c4afe5bf5eb",
+            "hash": "c5b7efc54ff4a35600bdac1e71421f28a1e063209a42c876242fa78a306aa293",
             "line": "violated: ReachThrownListenerOutlivesItsLoad",
-            "states": "3040 states generated, 1108 distinct states found, 897 states left on queue.",
+            "states": "2224 states generated, 790 distinct states found, 630 states left on queue.",
             "violated": [
               "ReachThrownListenerOutlivesItsLoad"
             ]
           },
           "Ownership.violates.RegistrationsDoNotAccumulate.cfg": {
             "green": false,
-            "hash": "eedba5fa0b65e8edf9b758b8aad91fc7f9520fd3d206b555afb0df241af70817",
+            "hash": "d9e55f3711c459471d847532a9b7f331fa7653916d7e49aec7f85a605c030607",
             "line": "violated: RegistrationsDoNotAccumulate",
             "states": "2 states generated, 2 distinct states found, 0 states left on queue.",
             "violated": [
@@ -928,7 +946,7 @@
           },
           "Ownership.violates.RulesLeaveWithTheirOwner.cfg": {
             "green": false,
-            "hash": "65986f48f5c80e599e60709db579d767e5621aff211675b8473528bffb43bea8",
+            "hash": "ea4d868a69cb189ad37c325ae9f4c24068592e0979c56d17e7ad0a65d40cae10",
             "line": "violated: RulesLeaveWithTheirOwner",
             "states": "2 states generated, 2 distinct states found, 0 states left on queue.",
             "violated": [
@@ -937,18 +955,18 @@
           },
           "Ownership.violates.StepReplacesTheContent.cfg": {
             "green": false,
-            "hash": "1cfea505d17fd457de6887a0a415989d9e36b400b011f16eb0fda44e407bf8c1",
+            "hash": "d8d46e07c8855f93828a47b8a492cdf7a7e1e34693fa6ba299a81d56000c9d08",
             "line": "violated: StepReplacesTheContent",
-            "states": "1354 states generated, 558 distinct states found, 446 states left on queue.",
+            "states": "974 states generated, 425 distinct states found, 354 states left on queue.",
             "violated": [
               "StepReplacesTheContent"
             ]
           },
           "Ownership.violates.ThrownListenerRunsNothing.cfg": {
             "green": false,
-            "hash": "0c4fe611f4cc5d3d744454c9616f48ba800a09bd76f94977324d1b6236671d6f",
+            "hash": "73aa7c6f80e9a4aee672664963acb10ff81e520daf2cca546343c5572cf8d48c",
             "line": "violated: ThrownListenerRunsNothing",
-            "states": "1666 states generated, 636 distinct states found, 507 states left on queue.",
+            "states": "2090 states generated, 809 distinct states found, 663 states left on queue.",
             "violated": [
               "ThrownListenerRunsNothing"
             ]
@@ -1553,7 +1571,7 @@
     "defects": {
       "counts": {
         "core_defects_unplaced": 0,
-        "defects": 1439,
+        "defects": 1445,
         "doubled": 0,
         "features": 160,
         "mapped": 8909,
@@ -1742,7 +1760,7 @@
     },
     "module_cites": {
       "counts": {
-        "cites": 1209,
+        "cites": 1212,
         "unresolved": 0
       },
       "detail": "every cite a module.md makes resolves at the SHA it names, or at HEAD, the redesign or main, and a package's in the installed node_modules",
@@ -1755,9 +1773,9 @@
         "problems": 0,
         "slice_rows": 16,
         "spec_entries": 41,
-        "tla": 18
+        "tla": 19
       },
-      "detail": "each of the module table's 20 core modules is a folder of section 2.1's Alis.Reactive/ and in one of 16 SliceTree rows, each of its 26 modules a folder of section 2.1's projects and spec/<Module>/module.md; each of 18 TLA+ specs in section 2.6 sits at spec/<Owner>/ and TLC runs it; each of spec/'s 41 entries is a module folder or named by section 2.1's spec line",
+      "detail": "each of the module table's 20 core modules is a folder of section 2.1's Alis.Reactive/ and in one of 16 SliceTree rows, each of its 26 modules a folder of section 2.1's projects and spec/<Module>/module.md; each of 19 TLA+ specs in section 2.6 sits at spec/<Owner>/ and TLC runs it; each of spec/'s 41 entries is a module folder or named by section 2.1's spec line",
       "pass": true
     },
     "native_behaviors": {
@@ -1804,7 +1822,7 @@
         "unrefused": 0
       },
       "detail": "271 refused plants caught and 87 accepted plants kept green; 39 of 39 checks proven both ways",
-      "digest": "7019c6abdf1422bacca382869a202ed586b08f75e4a4b7d526afe0d005957d23",
+      "digest": "e97b20669e3e561f8521e34adcd5cdb95e97a879415fe941d7efe67e0cdd02df",
       "pass": true
     },
     "probes": {
@@ -1825,7 +1843,7 @@
         "mapped": 8909,
         "matrix_promised": 117,
         "matrix_runs": 117,
-        "promises": 1301,
+        "promises": 1308,
         "rows": 8909,
         "unmapped": 0
       },
@@ -1853,10 +1871,10 @@
       "counts": {
         "features": 160,
         "problems": 0,
-        "tests": 1418,
+        "tests": 1425,
         "units": 27
       },
-      "detail": "27 units hold 160 features once; the browser tests land U1 0, U2 0, U3 1, U4 1, U5 1, U6 0, U7 0, U8 2, U9 7, U10 7, U11 23, U12 0, U13 102, U14 9, U15 44, U16 0, U17 1, U18 141, U19 25, U20 20, U21 107, U22 9, U23 339, U24 57, U25 49, U26 469, U27 4",
+      "detail": "27 units hold 160 features once; the browser tests land U1 0, U2 0, U3 1, U4 1, U5 1, U6 0, U7 0, U8 2, U9 7, U10 7, U11 23, U12 0, U13 102, U14 9, U15 44, U16 0, U17 1, U18 141, U19 25, U20 20, U21 107, U22 9, U23 339, U24 57, U25 50, U26 475, U27 4",
       "pass": true
     },
     "slice_tests": {
@@ -1886,8 +1904,8 @@
     },
     "tlc": {
       "counts": {
-        "met": 18,
-        "specs": 18
+        "met": 19,
+        "specs": 19
       },
       "detail": "every spec green, every invariant killed by its mutant, every witness reached",
       "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
@@ -3030,14 +3048,23 @@
         "Ownership": {
           "Ownership.cfg": {
             "green": true,
-            "hash": "7c146a7d3ba6ecaf371e645792448b26dcaf6dfa55d322c6f222bc791d9c6220",
+            "hash": "e0ca9423e090af58d35d254ba143d2af8f2e3755010debfcc0967fa5872accf5",
             "line": "Model checking completed. No error has been found.",
-            "states": "50591361 states generated, 4883200 distinct states found, 0 states left on queue.",
+            "states": "60329601 states generated, 5559040 distinct states found, 0 states left on queue.",
             "violated": []
+          },
+          "Ownership.violates.ARefusedPlanHoldsNoConnection.cfg": {
+            "green": false,
+            "hash": "72f8d26390b5e63e0d3412920eb1dd4e2fc21b55a576e40685743526ade4771f",
+            "line": "violated: ARefusedPlanHoldsNoConnection",
+            "states": "233 states generated, 123 distinct states found, 102 states left on queue.",
+            "violated": [
+              "ARefusedPlanHoldsNoConnection"
+            ]
           },
           "Ownership.violates.BootContentBelongsToItsSlot.cfg": {
             "green": false,
-            "hash": "c5cedb8a5555151679f6bb3d95e23414874ff91f768cb840386fc3702c9e952f",
+            "hash": "6bd6e5665c65692d63a524ba875cfb3e2d67af966083011af2636a4b33f00c8c",
             "line": "violated: BootContentBelongsToItsSlot",
             "states": "2 states generated, 2 distinct states found, 0 states left on queue.",
             "violated": [
@@ -3046,7 +3073,7 @@
           },
           "Ownership.violates.EveryLoadedFieldRegistered.cfg": {
             "green": false,
-            "hash": "6430a48794f4df97a0d76792e3f6b6f61cca27300f7e24ce16eb664eedb6d3c1",
+            "hash": "969c50c388ce8f724c11d1f38e32d412863028057ff671f72ca49a6028fe3a35",
             "line": "violated: EveryLoadedFieldRegistered",
             "states": "2 states generated, 2 distinct states found, 0 states left on queue.",
             "violated": [
@@ -3055,70 +3082,70 @@
           },
           "Ownership.violates.EveryOwnerReleasedPastAThrow.cfg": {
             "green": false,
-            "hash": "8c46d93df169df69936ff5d0da96578fbf0a0bb2598d460184f68df9e5ea8da6",
+            "hash": "888f44ed7083d38a447e8346376f9a0d309cf5e8bface63796f626d654adebaf",
             "line": "violated: EveryOwnerReleasedPastAThrow",
-            "states": "748 states generated, 356 distinct states found, 302 states left on queue.",
+            "states": "444 states generated, 232 distinct states found, 202 states left on queue.",
             "violated": [
               "EveryOwnerReleasedPastAThrow"
             ]
           },
           "Ownership.violates.FailureReachesSummary.cfg": {
             "green": false,
-            "hash": "1bfa31a4529ec8d49bee34666d45d542f87ca7615096ed2fc23d99d500fa2c63",
+            "hash": "f6f4027437ef7806b448447610e0c688badd1b08d354d9def5d46c60890dfb1b",
             "line": "violated: FailureReachesSummary",
-            "states": "1106 states generated, 449 distinct states found, 357 states left on queue.",
+            "states": "872 states generated, 385 distinct states found, 316 states left on queue.",
             "violated": [
               "FailureReachesSummary"
             ]
           },
           "Ownership.violates.HandlersHearInTheOrderTheySubscribed.cfg": {
             "green": false,
-            "hash": "41fc722789a40505b02540ac2dc041cb15d8babbe4605baa029a95415bcb443a",
+            "hash": "d446c95f3fb3734e183e548c544c868b9feccf78a2115643329ffa5a61a4a4cb",
             "line": "violated: HandlersHearInTheOrderTheySubscribed",
-            "states": "194 states generated, 126 distinct states found, 95 states left on queue.",
+            "states": "225 states generated, 118 distinct states found, 94 states left on queue.",
             "violated": [
               "HandlersHearInTheOrderTheySubscribed"
             ]
           },
           "Ownership.violates.HubKeptWhileHeld.cfg": {
             "green": false,
-            "hash": "ea754b8deaac78f6d8f2d70049da003635e0e2fefb839569b8c251c39d198513",
+            "hash": "c477e0e38fc1c22ec10e1aad07aa6675c58e0b20c37ec579de03b7df0edf8f6f",
             "line": "violated: HubKeptWhileHeld",
-            "states": "1165 states generated, 482 distinct states found, 383 states left on queue.",
+            "states": "1081 states generated, 436 distinct states found, 365 states left on queue.",
             "violated": [
               "HubKeptWhileHeld"
             ]
           },
           "Ownership.violates.InlineOnlyAtTheSentInput.cfg": {
             "green": false,
-            "hash": "6629813b3be83e8b82dcc73439b6605720c452a782def37e621ce52578af8f54",
+            "hash": "16d5cd4672c34fd19420195feddae457a6a3b5ffb3acd20c3cb97656f2488eb0",
             "line": "violated: InlineOnlyAtTheSentInput",
-            "states": "1879 states generated, 706 distinct states found, 568 states left on queue.",
+            "states": "1569 states generated, 624 distinct states found, 511 states left on queue.",
             "violated": [
               "InlineOnlyAtTheSentInput"
             ]
           },
           "Ownership.violates.ListenLeavesWithItsOwner.cfg": {
             "green": false,
-            "hash": "a27f9f422628c134ad04a67451fa5e012593c4bcbf48fb2873f0a66667713b71",
+            "hash": "26f8e11ca8c7a6932ff5a2548b0c30aa36de0ac639bf8630b95b282b65894df6",
             "line": "violated: ListenLeavesWithItsOwner",
-            "states": "628 states generated, 327 distinct states found, 284 states left on queue.",
+            "states": "1044 states generated, 439 distinct states found, 349 states left on queue.",
             "violated": [
               "ListenLeavesWithItsOwner"
             ]
           },
           "Ownership.violates.ListenOncePerObject.cfg": {
             "green": false,
-            "hash": "1507ca85008ca773f5eb968377331a7034587e612ece10271bfaf8099de20265",
+            "hash": "bfa06a330067449cc7c7e83063b8914797d19ef707c29986b90aae1293ae82a4",
             "line": "violated: ListenOncePerObject",
-            "states": "1143 states generated, 477 distinct states found, 385 states left on queue.",
+            "states": "1402 states generated, 546 distinct states found, 436 states left on queue.",
             "violated": [
               "ListenOncePerObject"
             ]
           },
           "Ownership.violates.ListenersDoNotAccumulate.cfg": {
             "green": false,
-            "hash": "26e9317e6500cbc3875bbd94f82e2543b160556e3e1a5ecd8eb34e8b7f585c66",
+            "hash": "2bdc004ce1b1b720a6de94873f474430946f113fbf584afa71077395cde18685",
             "line": "violated: ListenersDoNotAccumulate",
             "states": "2 states generated, 2 distinct states found, 0 states left on queue.",
             "violated": [
@@ -3127,160 +3154,169 @@
           },
           "Ownership.violates.NoRemoveOnCollected.cfg": {
             "green": false,
-            "hash": "61ac4ad6eaa9efb434c6c6c025270f4adb29bbe62592201bcc6e5781a7ef5b2a",
+            "hash": "ea7e4d23841e68bf288c22aa0baa8292683fc27d05613c80349da6322c48a054",
             "line": "violated: NoRemoveOnCollected",
-            "states": "3793 states generated, 1271 distinct states found, 1004 states left on queue.",
+            "states": "4899 states generated, 1608 distinct states found, 1296 states left on queue.",
             "violated": [
               "NoRemoveOnCollected"
             ]
           },
           "Ownership.violates.NoRemoveOnDestroyedListened.cfg": {
             "green": false,
-            "hash": "f56659d4fa4197101ed8fd91c07ad4bcdf95dc0fbca4559eae36dc4261c85aa7",
+            "hash": "8f0c5ca151e26f1add6d29df7477329b4197c11769e385c06f06a0397cc7b407",
             "line": "violated: NoRemoveOnDestroyedListened",
-            "states": "4100 states generated, 1390 distinct states found, 1122 states left on queue.",
+            "states": "2979 states generated, 1056 distinct states found, 860 states left on queue.",
             "violated": [
               "NoRemoveOnDestroyedListened"
             ]
           },
           "Ownership.violates.NoSlotOutlivesItsContainer.cfg": {
             "green": false,
-            "hash": "07c7a077c0a84aafda21dd84aa86e55474cf23252f78da4365778f47114bcdac",
+            "hash": "671641ba767ceac352756755e085310544024f69415c5b3a50bcd8b66d8f0a4f",
             "line": "violated: NoSlotOutlivesItsContainer",
-            "states": "588 states generated, 274 distinct states found, 223 states left on queue.",
+            "states": "503 states generated, 263 distinct states found, 222 states left on queue.",
             "violated": [
               "NoSlotOutlivesItsContainer"
             ]
           },
           "Ownership.violates.NoUnsubscribeOnDestroyed.cfg": {
             "green": false,
-            "hash": "a99194b1bd70c0487dab655302d4f281a21af2160885167d32db223d7fe80f60",
+            "hash": "3d57b50c6e3626e78f4994ff306095436f5c3d99b09a69ffbeeecfde1a866903",
             "line": "violated: NoUnsubscribeOnDestroyed",
-            "states": "859 states generated, 387 distinct states found, 313 states left on queue.",
+            "states": "543 states generated, 285 distinct states found, 246 states left on queue.",
             "violated": [
               "NoUnsubscribeOnDestroyed"
             ]
           },
           "Ownership.violates.OfferOnlyWhileHeld.cfg": {
             "green": false,
-            "hash": "c3f1f0104109ea270fcf7737cc9ea99a3ea8d817d8728612c612de99b6ae12a4",
+            "hash": "dece59b127cdec8bbb6f7a2a63a8021442137bd919122c73a777b399f9217d95",
             "line": "violated: OfferOnlyWhileHeld",
-            "states": "692 states generated, 323 distinct states found, 263 states left on queue.",
+            "states": "908 states generated, 413 distinct states found, 347 states left on queue.",
             "violated": [
               "OfferOnlyWhileHeld"
             ]
           },
+          "Ownership.violates.ReachARefusedPlanHoldsNone.cfg": {
+            "green": false,
+            "hash": "4b2b70aee00742b50108e9171ffd065571bd1ef282c849cff6893123b4a1da40",
+            "line": "violated: ReachARefusedPlanHoldsNone",
+            "states": "310 states generated, 158 distinct states found, 120 states left on queue.",
+            "violated": [
+              "ReachARefusedPlanHoldsNone"
+            ]
+          },
           "Ownership.violates.ReachAnsweredAfterReload.cfg": {
             "green": false,
-            "hash": "740c7871cd2c21543517cad96da47e508f3ae54f152e0785593431f47642d56c",
+            "hash": "4dbcf6ffb845932c72c9198d1b200d5cf330a93ab063460c2d162d5e6f6f3242",
             "line": "violated: ReachAnsweredAfterReload",
-            "states": "1292 states generated, 497 distinct states found, 400 states left on queue.",
+            "states": "1371 states generated, 559 distinct states found, 465 states left on queue.",
             "violated": [
               "ReachAnsweredAfterReload"
             ]
           },
           "Ownership.violates.ReachAnsweredAfterUnload.cfg": {
             "green": false,
-            "hash": "bebf45ee6fa1f88e549672838cdec71c19da788525905b3dbf9e8c158fd986b7",
+            "hash": "1e59879edd953e1d4809989067dead14cb7c5c868e95abf0a511e5c0438f29df",
             "line": "violated: ReachAnsweredAfterUnload",
-            "states": "1695 states generated, 644 distinct states found, 512 states left on queue.",
+            "states": "1863 states generated, 727 distinct states found, 593 states left on queue.",
             "violated": [
               "ReachAnsweredAfterUnload"
             ]
           },
           "Ownership.violates.ReachCollectedWhileListened.cfg": {
             "green": false,
-            "hash": "7ed8eba30629ef576c3c5d894bdf875e832003c827f3691c593370296bdf7f68",
+            "hash": "edc4eabfe404f6f8ec428dfe8c40510083758d73e162bfd9b67fd05df66aeacc",
             "line": "violated: ReachCollectedWhileListened",
-            "states": "694 states generated, 334 distinct states found, 283 states left on queue.",
+            "states": "714 states generated, 350 distinct states found, 302 states left on queue.",
             "violated": [
               "ReachCollectedWhileListened"
             ]
           },
           "Ownership.violates.ReachDestroyedThenReleased.cfg": {
             "green": false,
-            "hash": "0f2dbf0cd689bc37da9c64e33a194dd17d1e158ce5580a603cebcdc58f45cc96",
+            "hash": "aefb98cb1023ab56b0dd9a99de9fb89b93df6e4dd15141e17e5896fdaf63fa45",
             "line": "violated: ReachDestroyedThenReleased",
-            "states": "988 states generated, 432 distinct states found, 355 states left on queue.",
+            "states": "567 states generated, 293 distinct states found, 251 states left on queue.",
             "violated": [
               "ReachDestroyedThenReleased"
             ]
           },
           "Ownership.violates.ReachDestroyedWhileListened.cfg": {
             "green": false,
-            "hash": "a900ffe4a786715c7e17927915e1d94de15f01adf65c5e6960521aad9a6746f6",
+            "hash": "995719097c3fc435983fa3c4c12c33dff3078e8e63711e3620b39c9fab48a738",
             "line": "violated: ReachDestroyedWhileListened",
-            "states": "1089 states generated, 476 distinct states found, 390 states left on queue.",
+            "states": "579 states generated, 278 distinct states found, 233 states left on queue.",
             "violated": [
               "ReachDestroyedWhileListened"
             ]
           },
           "Ownership.violates.ReachEachObjectListened.cfg": {
             "green": false,
-            "hash": "5db66021e40d22b116328f34a669afbde7d9491ed93f99a4c83a16267327d6fe",
+            "hash": "75c4b2f9cdf04e8d314142c8ef9ea8cbc775968c91ce11d0edbe96b925b81ceb",
             "line": "violated: ReachEachObjectListened",
-            "states": "620 states generated, 319 distinct states found, 277 states left on queue.",
+            "states": "824 states generated, 376 distinct states found, 318 states left on queue.",
             "violated": [
               "ReachEachObjectListened"
             ]
           },
           "Ownership.violates.ReachInlineAtTheSentInput.cfg": {
             "green": false,
-            "hash": "76bb74cf30990f28970b1c88ef3dc1c11be0cd321cf3d9e85723138b4522e977",
+            "hash": "6b2829b0ca22abab53484be6fbeadbc96b8b6d01af53eb5f07cdfd37fd5316e6",
             "line": "violated: ReachInlineAtTheSentInput",
-            "states": "562 states generated, 254 distinct states found, 204 states left on queue.",
+            "states": "738 states generated, 362 distinct states found, 308 states left on queue.",
             "violated": [
               "ReachInlineAtTheSentInput"
             ]
           },
           "Ownership.violates.ReachNestedReleased.cfg": {
             "green": false,
-            "hash": "15cb8e8435973513f1bf1cb2e4756f12aede7f1da692fd30ed445e94de346714",
+            "hash": "071738b25a71f8019dfc03f5c4e9c39314af118d3b356bf64b9e320e7b3acd16",
             "line": "violated: ReachNestedReleased",
-            "states": "542 states generated, 253 distinct states found, 210 states left on queue.",
+            "states": "813 states generated, 356 distinct states found, 286 states left on queue.",
             "violated": [
               "ReachNestedReleased"
             ]
           },
           "Ownership.violates.ReachNestedThrowReleased.cfg": {
             "green": false,
-            "hash": "ee98701e69a4aeae6f6794a4c8b1443061d22024452bd60f28a19701052b3c40",
+            "hash": "311f41836cb505d965aa0f2a34f318301c8681c530c7e4c5b36f86304944dc19",
             "line": "violated: ReachNestedThrowReleased",
-            "states": "25019 states generated, 6164 distinct states found, 4521 states left on queue.",
+            "states": "24549 states generated, 6038 distinct states found, 4559 states left on queue.",
             "violated": [
               "ReachNestedThrowReleased"
             ]
           },
           "Ownership.violates.ReachOwnUnloadThrew.cfg": {
             "green": false,
-            "hash": "714565434aebde9387210cc669bcdf2b195d360595e7e2a390e9d5e26daa1dd4",
+            "hash": "3fb2b9065f0b191a314bcbfa15d94ac184e334493dc14f5cc4fb7d6ce3a967a5",
             "line": "violated: ReachOwnUnloadThrew",
-            "states": "1127 states generated, 454 distinct states found, 368 states left on queue.",
+            "states": "821 states generated, 383 distinct states found, 318 states left on queue.",
             "violated": [
               "ReachOwnUnloadThrew"
             ]
           },
           "Ownership.violates.ReachSharedHubOneReleased.cfg": {
             "green": false,
-            "hash": "769af156f49a991608fc6dd3b68a7446e4d8a0dbb4f1d8437462af89cc515fe7",
+            "hash": "c41b57c8d4c43a9a5b6f2909f54d9a633e3092fd654b52c21ac4add3a2ce9205",
             "line": "violated: ReachSharedHubOneReleased",
-            "states": "2296 states generated, 871 distinct states found, 696 states left on queue.",
+            "states": "2962 states generated, 1039 distinct states found, 834 states left on queue.",
             "violated": [
               "ReachSharedHubOneReleased"
             ]
           },
           "Ownership.violates.ReachThrownListenerOutlivesItsLoad.cfg": {
             "green": false,
-            "hash": "8e558a8296335c6d6a16fc317fac4443dfbe6fc61754cf8fdd2f2c4afe5bf5eb",
+            "hash": "c5b7efc54ff4a35600bdac1e71421f28a1e063209a42c876242fa78a306aa293",
             "line": "violated: ReachThrownListenerOutlivesItsLoad",
-            "states": "3040 states generated, 1108 distinct states found, 897 states left on queue.",
+            "states": "2224 states generated, 790 distinct states found, 630 states left on queue.",
             "violated": [
               "ReachThrownListenerOutlivesItsLoad"
             ]
           },
           "Ownership.violates.RegistrationsDoNotAccumulate.cfg": {
             "green": false,
-            "hash": "eedba5fa0b65e8edf9b758b8aad91fc7f9520fd3d206b555afb0df241af70817",
+            "hash": "d9e55f3711c459471d847532a9b7f331fa7653916d7e49aec7f85a605c030607",
             "line": "violated: RegistrationsDoNotAccumulate",
             "states": "2 states generated, 2 distinct states found, 0 states left on queue.",
             "violated": [
@@ -3289,7 +3325,7 @@
           },
           "Ownership.violates.RulesLeaveWithTheirOwner.cfg": {
             "green": false,
-            "hash": "65986f48f5c80e599e60709db579d767e5621aff211675b8473528bffb43bea8",
+            "hash": "ea4d868a69cb189ad37c325ae9f4c24068592e0979c56d17e7ad0a65d40cae10",
             "line": "violated: RulesLeaveWithTheirOwner",
             "states": "2 states generated, 2 distinct states found, 0 states left on queue.",
             "violated": [
@@ -3298,18 +3334,18 @@
           },
           "Ownership.violates.StepReplacesTheContent.cfg": {
             "green": false,
-            "hash": "1cfea505d17fd457de6887a0a415989d9e36b400b011f16eb0fda44e407bf8c1",
+            "hash": "d8d46e07c8855f93828a47b8a492cdf7a7e1e34693fa6ba299a81d56000c9d08",
             "line": "violated: StepReplacesTheContent",
-            "states": "1354 states generated, 558 distinct states found, 446 states left on queue.",
+            "states": "974 states generated, 425 distinct states found, 354 states left on queue.",
             "violated": [
               "StepReplacesTheContent"
             ]
           },
           "Ownership.violates.ThrownListenerRunsNothing.cfg": {
             "green": false,
-            "hash": "0c4fe611f4cc5d3d744454c9616f48ba800a09bd76f94977324d1b6236671d6f",
+            "hash": "73aa7c6f80e9a4aee672664963acb10ff81e520daf2cca546343c5572cf8d48c",
             "line": "violated: ThrownListenerRunsNothing",
-            "states": "1666 states generated, 636 distinct states found, 507 states left on queue.",
+            "states": "2090 states generated, 809 distinct states found, 663 states left on queue.",
             "violated": [
               "ThrownListenerRunsNothing"
             ]
@@ -4609,6 +4645,114 @@
             ]
           }
         },
+        "Subscribe": {
+          "Subscribe.cfg": {
+            "green": true,
+            "hash": "da98121ffd8efc2e5f4247ca2d20ae979649124fdae81d67ffed2a93ae2e02fe",
+            "line": "Model checking completed. No error has been found.",
+            "states": "1342 states generated, 603 distinct states found, 0 states left on queue.",
+            "violated": []
+          },
+          "Subscribe.violates.APromisedSubscribesListenerIsTakenBack.cfg": {
+            "green": false,
+            "hash": "022bc025e107ab74d86b8b827ef002dcd49be08780cb64f0829b04503a147af9",
+            "line": "violated: APromisedSubscribesListenerIsTakenBack",
+            "states": "137 states generated, 124 distinct states found, 49 states left on queue.",
+            "violated": [
+              "APromisedSubscribesListenerIsTakenBack"
+            ]
+          },
+          "Subscribe.violates.ARefusedSubscribeDeliversNone.cfg": {
+            "green": false,
+            "hash": "d58bae9e727229b8d870490221d2802b0ea0888e449f73c8ea39a70fe180cf95",
+            "line": "violated: ARefusedSubscribeDeliversNone",
+            "states": "191 states generated, 143 distinct states found, 54 states left on queue.",
+            "violated": [
+              "ARefusedSubscribeDeliversNone"
+            ]
+          },
+          "Subscribe.violates.AnEndedOwnerLeavesNoListener.DeliversBeforeTheOwnerHolds.cfg": {
+            "green": false,
+            "hash": "5ba950cc802e538cf32cb91ab379c5fec02a5661676d3c91001a125d7b5c48f7",
+            "line": "violated: AnEndedOwnerLeavesNoListener",
+            "states": "172 states generated, 150 distinct states found, 55 states left on queue.",
+            "violated": [
+              "AnEndedOwnerLeavesNoListener"
+            ]
+          },
+          "Subscribe.violates.AnEndedOwnerLeavesNoListener.cfg": {
+            "green": false,
+            "hash": "35cd9433b7b07e90881121feb195ed7f234cfa34e89b0839716976330eba0e99",
+            "line": "violated: AnEndedOwnerLeavesNoListener",
+            "states": "193 states generated, 135 distinct states found, 45 states left on queue.",
+            "violated": [
+              "AnEndedOwnerLeavesNoListener"
+            ]
+          },
+          "Subscribe.violates.EveryRaiseIsHeardOnceInTheOrderRaised.cfg": {
+            "green": false,
+            "hash": "454d10446be0f80b63bace8756ba85525777d1add03bb6f3bc078e851c8fd4db",
+            "line": "violated: EveryRaiseIsHeardOnceInTheOrderRaised",
+            "states": "385 states generated, 299 distinct states found, 105 states left on queue.",
+            "violated": [
+              "EveryRaiseIsHeardOnceInTheOrderRaised"
+            ]
+          },
+          "Subscribe.violates.OneListenerPerObjectAndStep.cfg": {
+            "green": false,
+            "hash": "526fbd2acf56882a284104a6e3bf7fb4a4dd45a89ddbd85545bdf6e2bf0547aa",
+            "line": "violated: OneListenerPerObjectAndStep",
+            "states": "208 states generated, 175 distinct states found, 63 states left on queue.",
+            "violated": [
+              "OneListenerPerObjectAndStep"
+            ]
+          },
+          "Subscribe.violates.ReachAHandlerEndsItsOwnerAsItIsDelivered.cfg": {
+            "green": false,
+            "hash": "518968649f3695653f88b769e6daa9ae821198f79ca60ea9f471ac72c4a554e7",
+            "line": "violated: ReachAHandlerEndsItsOwnerAsItIsDelivered",
+            "states": "169 states generated, 136 distinct states found, 53 states left on queue.",
+            "violated": [
+              "ReachAHandlerEndsItsOwnerAsItIsDelivered"
+            ]
+          },
+          "Subscribe.violates.ReachAPromisedSubscribeTakenBack.cfg": {
+            "green": false,
+            "hash": "60487baac254435681d2cd4520be60b47060b1691a197d176d6bc5f5cae59168",
+            "line": "violated: ReachAPromisedSubscribeTakenBack",
+            "states": "237 states generated, 174 distinct states found, 60 states left on queue.",
+            "violated": [
+              "ReachAPromisedSubscribeTakenBack"
+            ]
+          },
+          "Subscribe.violates.ReachARaiseMadeWhileDeliveringWaits.cfg": {
+            "green": false,
+            "hash": "dde4101381c4a44d7484a114f3bb982e2a332349d14315be4c11ef97abf76c45",
+            "line": "violated: ReachARaiseMadeWhileDeliveringWaits",
+            "states": "391 states generated, 272 distinct states found, 82 states left on queue.",
+            "violated": [
+              "ReachARaiseMadeWhileDeliveringWaits"
+            ]
+          },
+          "Subscribe.violates.ReachListenedAgainAfterAThrow.cfg": {
+            "green": false,
+            "hash": "aecdfc7f22cd6d7ef0e42ad373b302fa8cc7f96780b01a08c1f3adf5ab6c78d2",
+            "line": "violated: ReachListenedAgainAfterAThrow",
+            "states": "515 states generated, 329 distinct states found, 89 states left on queue.",
+            "violated": [
+              "ReachListenedAgainAfterAThrow"
+            ]
+          },
+          "Subscribe.violates.ReachTheStepReachedAgainAsItDelivers.cfg": {
+            "green": false,
+            "hash": "46d4e2a14cebc251a95a006bf1a165565bbdfc00d25dad6922a7cdab8d5435da",
+            "line": "violated: ReachTheStepReachedAgainAsItDelivers",
+            "states": "254 states generated, 204 distinct states found, 64 states left on queue.",
+            "violated": [
+              "ReachTheStepReachedAgainAsItDelivers"
+            ]
+          }
+        },
         "Tracing": {
           "Tracing.cfg": {
             "green": true,
@@ -5105,7 +5249,7 @@
         "problems": 0,
         "units": 27
       },
-      "detail": "each of 27 units proves something, as browser tests (b), the nodes its core features write, which its module tests read (m), analyzer cases (a) or harness tests (h): U1 6a, U2 3h, U3 1b 53m 3h, U4 1b 18m 4a, U5 1b 21m 2a, U6 9m, U7 10m 1a, U8 2b 16m, U9 7b 17m 3a, U10 7b 16m 11a, U11 23b 22m 27a 2h, U12 15m 2a, U13 102b 17m 24a, U14 9b 15m 2a, U15 44b 12m 1a 1h, U16 13m 5a, U17 1b 21m 21a, U18 141b 17m 9a, U19 25b 15m 1a, U20 20b 20m 3a, U21 107b 14m 1a 1h, U22 9b 4m, U23 339b, U24 57b 1a, U25 49b 1a, U26 469b 35a, U27 4b",
+      "detail": "each of 27 units proves something, as browser tests (b), the nodes its core features write, which its module tests read (m), analyzer cases (a) or harness tests (h): U1 6a, U2 3h, U3 1b 53m 3h, U4 1b 18m 4a, U5 1b 21m 2a, U6 9m, U7 10m 1a, U8 2b 16m, U9 7b 17m 3a, U10 7b 16m 11a, U11 23b 22m 27a 2h, U12 15m 2a, U13 102b 17m 24a, U14 9b 15m 2a, U15 44b 12m 1a 1h, U16 13m 5a, U17 1b 21m 21a, U18 141b 17m 9a, U19 25b 15m 1a, U20 20b 20m 3a, U21 107b 14m 1a 1h, U22 9b 4m, U23 339b, U24 57b 1a, U25 50b 1a, U26 475b 35a, U27 4b",
       "pass": true
     },
     "verdicts": {
@@ -5123,7 +5267,7 @@
     }
   },
   "passed": 40,
-  "read_at_head": "f3f6329932b4ca4d90fe72398a312fcfbc709fb8",
+  "read_at_head": "2b4537787573b017209ff6aed80ccf7967ad1f9d",
   "step": {
     "failing": [],
     "name": "End of session",
