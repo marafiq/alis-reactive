@@ -31670,6 +31670,119 @@
     }
    ],
    "verdicts": []
+  },
+  {
+   "id": "M21.F75011",
+   "summary": "FusionSpeechToText: one declaration of the Syncfusion SpeechToText of @syncfusion/ej2-inputs by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionSpeechToText(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Its events are heard in a browser whose SpeechRecognition the harness's speech verb stands in, since headless Chromium's own raises nothing without a speech service. Neither main nor the redesign holds a SpeechToText slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionSpeechToText declares the EJ2 SpeechToText by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-inputs/src/speech-to-text/speech-to-text.d.ts:241), and Html.FusionSpeechToText(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionSpeechToText>(id) reaches it from any block.",
+     "doors": [
+      "M21.N75011",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's SpeechToText as its TypeScript declares it (@syncfusion/ej2-inputs/src/speech-to-text/speech-to-text.d.ts, class SpeechToText at :241), read member by member by the onboarding tool; and the browser, whose SpeechRecognition, which EJ2 reads from the window (@syncfusion/ej2-inputs/src/speech-to-text/speech-to-text.js:310), the harness's speech verb stands in.",
+   "defects": [
+    {
+     "id": "M21.X75011",
+     "rung": "behavior",
+     "defect": "The declaration's OnStart door listens to onStart, the event EJ2's SpeechToText raises from its recognition's onstart once a person presses the button (@syncfusion/ej2-inputs/src/speech-to-text/speech-to-text.js:319-330) (@syncfusion/ej2-inputs/src/speech-to-text/speech-to-text.d.ts:352), and its ListeningState reads Listening; a door that names another event or member, or a render helper that renders the SpeechToText at an id the plan does not name, leaves the page's handler unrun or its text wrong, against D17.13. The rewrite's slice is written by the tool from EJ2's declaration and its probe record, and its helper renders under the plan's id with the options the view sets."
+    },
+    {
+     "id": "M21.X75012",
+     "rung": "behavior",
+     "defect": "The declaration's TranscriptChanged door listens to transcriptChanged, the event EJ2's SpeechToText raises from its recognition's onresult with the words it heard (@syncfusion/ej2-inputs/src/speech-to-text/speech-to-text.js:378-396) (@syncfusion/ej2-inputs/src/speech-to-text/speech-to-text.d.ts:395), and its Transcript reads those words; a door that names another event or member, or a render helper that renders the SpeechToText at an id the plan does not name, leaves the page's handler unrun or its text wrong, against D17.13. The rewrite's slice is written by the tool from EJ2's declaration and its probe record, and its helper renders under the plan's id with the options the view sets."
+    },
+    {
+     "id": "M21.X75013",
+     "rung": "behavior",
+     "defect": "The declaration's OnStop door listens to onStop, the event EJ2's SpeechToText raises once its recognition ends after a second press stops it (@syncfusion/ej2-inputs/src/speech-to-text/speech-to-text.js:340-344, :479) (@syncfusion/ej2-inputs/src/speech-to-text/speech-to-text.d.ts:361), and its ListeningState reads Stopped; a door that names another event or member, or a render helper that renders the SpeechToText at an id the plan does not name, leaves the page's handler unrun or its text wrong, against D17.13. The rewrite's slice is written by the tool from EJ2's declaration and its probe record, and its helper renders under the plan's id with the options the view sets."
+    },
+    {
+     "id": "M21.X75014",
+     "rung": "behavior",
+     "defect": "The declaration's OnError door listens to onError, the event EJ2's SpeechToText raises from its recognition's onerror (@syncfusion/ej2-inputs/src/speech-to-text/speech-to-text.js:346-375) (@syncfusion/ej2-inputs/src/speech-to-text/speech-to-text.d.ts:386), and its ErrorMessage reads EJ2's words for the error, Microphone access denied. Allow microphone permissions. for not-allowed (@syncfusion/ej2-inputs/src/speech-to-text/speech-to-text.js:160, :350); a door that names another event or member, or a render helper that renders the SpeechToText at an id the plan does not name, leaves the page's handler unrun or its text wrong, against D17.13. The rewrite's slice is written by the tool from EJ2's declaration and its probe record, and its helper renders under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X75011",
+     "page": "A handover dictation page whose FusionSpeechToText is rendered by Html.FusionSpeechToText(plan, \"handover-dictation\", b => ..), whose OnStart and OnStop handlers each set the element dictation-state's text to the event's ListeningState, whose TranscriptChanged handler sets the element dictated-note's text to the event's Transcript, and whose OnError handler sets the element dictation-problem's text to the event's ErrorMessage; dictation-state starts as Not started, dictated-note as Nothing dictated and dictation-problem as None. The harness's speech verb stands in a recognition that hears Mrs Patel would like tea at four.",
+     "gesture": "Press the button Press to start speaking and transcribe your words.",
+     "outcome": "dictation-state reads Listening.",
+     "opposite": "Before the press, dictation-state reads Not started.",
+     "defect": "The OnStart door names an event EJ2 never raises or a member it never sets, or the helper renders the SpeechToText at an id the plan does not name, so the handler never runs or writes another value and dictation-state keeps Not started."
+    },
+    {
+     "for": "M21.X75012",
+     "page": "A handover dictation page whose FusionSpeechToText is rendered by Html.FusionSpeechToText(plan, \"handover-dictation\", b => ..), whose OnStart and OnStop handlers each set the element dictation-state's text to the event's ListeningState, whose TranscriptChanged handler sets the element dictated-note's text to the event's Transcript, and whose OnError handler sets the element dictation-problem's text to the event's ErrorMessage; dictation-state starts as Not started, dictated-note as Nothing dictated and dictation-problem as None. The harness's speech verb stands in a recognition that hears Mrs Patel would like tea at four.",
+     "gesture": "Press the button Press to start speaking and transcribe your words.",
+     "outcome": "dictated-note reads Mrs Patel would like tea at four.",
+     "opposite": "Before the press, dictated-note reads Nothing dictated.",
+     "defect": "The TranscriptChanged door names an event EJ2 never raises or a member it never sets, so the handler never runs or writes another value and dictated-note keeps Nothing dictated."
+    },
+    {
+     "for": "M21.X75013",
+     "page": "A handover dictation page whose FusionSpeechToText is rendered by Html.FusionSpeechToText(plan, \"handover-dictation\", b => ..), whose OnStart and OnStop handlers each set the element dictation-state's text to the event's ListeningState, whose TranscriptChanged handler sets the element dictated-note's text to the event's Transcript, and whose OnError handler sets the element dictation-problem's text to the event's ErrorMessage; dictation-state starts as Not started, dictated-note as Nothing dictated and dictation-problem as None. The harness's speech verb stands in a recognition that hears Mrs Patel would like tea at four.",
+     "gesture": "Press the button Press to start speaking and transcribe your words, wait until dictation-state reads Listening, then press the button Press to stop speaking and end transcription.",
+     "outcome": "dictation-state reads Stopped.",
+     "opposite": "Between the presses, dictation-state reads Listening.",
+     "defect": "The OnStop door names an event EJ2 never raises or a member it never sets, so the handler never runs or writes another value and dictation-state keeps Listening."
+    },
+    {
+     "for": "M21.X75014",
+     "page": "A handover dictation page whose FusionSpeechToText is rendered by Html.FusionSpeechToText(plan, \"handover-dictation\", b => ..), whose OnStart and OnStop handlers each set the element dictation-state's text to the event's ListeningState, whose TranscriptChanged handler sets the element dictated-note's text to the event's Transcript, and whose OnError handler sets the element dictation-problem's text to the event's ErrorMessage; dictation-state starts as Not started, dictated-note as Nothing dictated and dictation-problem as None. The harness's speech verb stands in a recognition whose microphone is refused.",
+     "gesture": "Press the button Press to start speaking and transcribe your words.",
+     "outcome": "dictation-problem reads Microphone access denied. Allow microphone permissions., and dictation-state still reads Not started.",
+     "opposite": "Before the press, dictation-problem reads None.",
+     "defect": "The OnError door names an event EJ2 never raises or a member it never sets, so the handler never runs or writes another value and dictation-problem keeps None."
+    }
+   ],
+   "verdicts": []
   }
  ]
 }

@@ -153,7 +153,8 @@ public sealed class WhenATestTakesAMemberOfPlaywright
                 + "        await _page.{|#4:RequestGCAsync|}();\n"
                 + "        IBrowserContext context = null!;\n"
                 + "        await context.{|#5:Tracing|}.{|#6:StartAsync|}();\n"
-                + "        await context.{|#7:Tracing|}.{|#8:StopAsync|}();"
+                + "        await context.{|#7:Tracing|}.{|#8:StopAsync|}();\n"
+                + "        await context.{|#9:AddInitScriptAsync|}(\"window.round = 1\");"
                 + Closing)
             .Expecting(
                 TheHarnesss(0, "IPage.SetDefaultTimeout"),
@@ -164,7 +165,8 @@ public sealed class WhenATestTakesAMemberOfPlaywright
                 TheHarnesss(5, "IBrowserContext.Tracing"),
                 TheHarnesss(6, "ITracing.StartAsync"),
                 TheHarnesss(7, "IBrowserContext.Tracing"),
-                TheHarnesss(8, "ITracing.StopAsync"))
+                TheHarnesss(8, "ITracing.StopAsync"),
+                TheHarnesss(9, "IBrowserContext.AddInitScriptAsync"))
             .RunAsync();
 
     [AcceptedCase]
@@ -177,6 +179,7 @@ public sealed class WhenATestTakesAMemberOfPlaywright
                 + "        var browser = await playwright.Chromium.LaunchAsync();\n"
                 + "        var context = await browser.NewContextAsync(new() { Locale = \"en-US\", TimezoneId = \"America/Los_Angeles\" });\n"
                 + "        await context.AddCookiesAsync(new[] { new Cookie { Name = \"world\", Value = \"1\", Url = \"http://localhost\" } });\n"
+                + "        await context.AddInitScriptAsync(\"window.round = 1\");\n"
                 + "        context.SetDefaultTimeout(1000);\n"
                 + "        context.SetDefaultNavigationTimeout(1000);\n"
                 + "        Assertions.SetDefaultExpectTimeout(1000);\n"

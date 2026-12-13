@@ -899,6 +899,9 @@ Each name is gate 2's; each door is the capability it carries.
 - `M21.N75010` new: `FusionAccumulationChart`, the AccumulationChart of `@syncfusion/ej2-charts`, declared by the onboarding tool by its
   JavaScript names, each EJ2 33.1.47's public member (`@syncfusion/ej2-charts/src/accumulation-chart/accumulation.d.ts:49`); and the
   render helper `Html.FusionAccumulationChart(plan, elementId, build => ..)`.
+- `M21.N75011` new: `FusionSpeechToText`, the SpeechToText of `@syncfusion/ej2-inputs`, declared by the onboarding tool by its JavaScript
+  names, each EJ2 33.1.47's public member (`@syncfusion/ej2-inputs/src/speech-to-text/speech-to-text.d.ts:241`); and the render helper
+  `Html.FusionSpeechToText(plan, elementId, build => ..)`.
 
 The meaning `M21.D1` and the defects `M21.X1` to `M21.X4` are in `spec/FusionComponents/features.json`, on the
 features they give.

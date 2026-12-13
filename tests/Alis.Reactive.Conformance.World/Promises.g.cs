@@ -1846,6 +1846,14 @@ public static class Promises
         public const string M21_X75010_0 = "M21.F75010 M21.X75010 0";
     }
 
+    public static class M21_F75011
+    {
+        public const string M21_X75011_0 = "M21.F75011 M21.X75011 0";
+        public const string M21_X75012_0 = "M21.F75011 M21.X75012 0";
+        public const string M21_X75013_0 = "M21.F75011 M21.X75013 0";
+        public const string M21_X75014_0 = "M21.F75011 M21.X75014 0";
+    }
+
     public static class M22_F1
     {
         public const string X15_1_0 = "M22.F1 X15.1 0";

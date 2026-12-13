@@ -16,7 +16,8 @@
     "restart": "the test app's host script, in the layout of every screen, destroys a component's object and puts a new one on the same element when the harness tells it through the world's own channel, as the component's host does, and reports it done; no page holds a control for it",
     "clock": "Playwright's Page.Clock, for every page timer: a plan's waits and the hub client's start and reconnection waits; a stream's reconnection runs on the browser's own timer, outside the clock, after the retry: the harness's stream endpoints write",
     "gc": "Playwright's Page.RequestGCAsync, confirmed by the page's own weak hold",
-    "clipboard": "a fresh browser context grants clipboard read permission so a page reads text the person copied"
+    "clipboard": "a fresh browser context grants clipboard read permission so a page reads text the person copied",
+    "speech": "an init script the harness adds to a fresh browser context, run before any page of it loads, stands a scripted SpeechRecognition in for the browser's own, which hears nothing without a speech service: a start raises start and then the words the test gave as one final result, a stop raises end, and in a world whose microphone is refused a start raises the not-allowed error and then end; the app and the framework know nothing of it, and no page holds a control for it"
   },
   "partKinds": {
     "native": "a plain element or a hand-written control in the view's markup: the core reaches an element by id (M5.N1) and markup raises an app event from it (M1.D3); never a framework input, which a consumer renders (M7.N2)",
@@ -1323,6 +1324,11 @@
           "id": "censusLoading",
           "kind": "fusion",
           "role": "the census placeholder, FusionSkeleton"
+        },
+        {
+          "id": "dictation",
+          "kind": "fusion",
+          "role": "the handover dictation, FusionSpeechToText"
         }
       ]
     },
@@ -24522,6 +24528,98 @@
       ],
       "harness": [
         "seed"
+      ]
+    },
+    {
+      "feature": "M21.F75011",
+      "for": "M21.X75011",
+      "index": 0,
+      "screen": "handover",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "dictation"
+      ],
+      "harness": [
+        "seed",
+        "speech"
+      ],
+      "held": [
+        {
+          "verb": "speech",
+          "action": null,
+          "on": "the words the nurse dictates"
+        }
+      ]
+    },
+    {
+      "feature": "M21.F75011",
+      "for": "M21.X75012",
+      "index": 0,
+      "screen": "handover",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "dictation"
+      ],
+      "harness": [
+        "seed",
+        "speech"
+      ],
+      "held": [
+        {
+          "verb": "speech",
+          "action": null,
+          "on": "the words the nurse dictates"
+        }
+      ]
+    },
+    {
+      "feature": "M21.F75011",
+      "for": "M21.X75013",
+      "index": 0,
+      "screen": "handover",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "dictation"
+      ],
+      "harness": [
+        "seed",
+        "speech"
+      ],
+      "held": [
+        {
+          "verb": "speech",
+          "action": null,
+          "on": "the words the nurse dictates"
+        }
+      ]
+    },
+    {
+      "feature": "M21.F75011",
+      "for": "M21.X75014",
+      "index": 0,
+      "screen": "handover",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "dictation"
+      ],
+      "harness": [
+        "seed",
+        "speech"
+      ],
+      "held": [
+        {
+          "verb": "speech",
+          "action": null,
+          "on": "the refused microphone"
+        }
       ]
     }
   ],

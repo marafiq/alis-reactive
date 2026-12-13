@@ -16,6 +16,10 @@ public abstract class ConformanceFixture(string host)
 
     protected Task<TestWorld> NewWorldWithClipboard() => OpenWorld(host, Zones.LosAngeles, clipboard: true);
 
+    protected Task<TestWorld> NewWorldHearing(string words) => OpenWorld(host, Zones.LosAngeles, speech: Speech.Hearing(words));
+
+    protected Task<TestWorld> NewWorldWithTheMicrophoneRefused() => OpenWorld(host, Zones.LosAngeles, speech: Speech.WithTheMicrophoneRefused);
+
     protected Task<TestWorld> NewWorldUnder(string otherHost) => OpenWorld(otherHost, Zones.LosAngeles);
 
     protected Task<TestWorld> NewWorldInZone(string zone) => OpenWorld(host, zone);
@@ -25,9 +29,9 @@ public abstract class ConformanceFixture(string host)
     [SetUp]
     public void SetTheExpectationWait() => Waits.SetOnEveryExpectation(IsAFusionFixture);
 
-    private async Task<TestWorld> OpenWorld(string under, string zone, bool clipboard = false)
+    private async Task<TestWorld> OpenWorld(string under, string zone, bool clipboard = false, Speech? speech = null)
     {
-        var world = await TestWorld.Open(await ConformanceHost.Of(under), zone, IsAFusionFixture, clipboard);
+        var world = await TestWorld.Open(await ConformanceHost.Of(under), zone, IsAFusionFixture, clipboard, speech);
         _worlds.GetOrAdd(TestContext.CurrentContext.Test.ID, _ => []).Add(world);
         Watch(world.Page);
         return world;

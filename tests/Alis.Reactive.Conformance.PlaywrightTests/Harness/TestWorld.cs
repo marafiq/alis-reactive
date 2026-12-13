@@ -129,17 +129,17 @@ public sealed class TestWorld
         if (message.Type == "error") _consoleErrors.Enqueue(message.Text);
     }
 
-    internal static async Task<TestWorld> Open(ConformanceHost host, string zone, bool ofAFusionFixture, bool clipboard)
+    internal static async Task<TestWorld> Open(ConformanceHost host, string zone, bool ofAFusionFixture, bool clipboard, Speech? speech)
     {
         var key = Guid.NewGuid().ToString("N");
         var harness = new HttpClient { BaseAddress = host.Address };
         harness.DefaultRequestHeaders.Add("Cookie", $"{WorldKey.Cookie}={key}");
-        var context = await NewContext(host, zone, javaScriptEnabled: true, ofAFusionFixture, clipboard);
+        var context = await NewContext(host, zone, javaScriptEnabled: true, ofAFusionFixture, clipboard, speech);
         await context.AddCookiesAsync([new Cookie { Name = WorldKey.Cookie, Value = key, Url = host.Address.ToString() }]);
         return new TestWorld(harness, context, await context.NewPageAsync());
     }
 
-    internal static async Task<IBrowserContext> NewContext(ConformanceHost host, string zone, bool javaScriptEnabled, bool ofAFusionFixture, bool clipboard = false)
+    internal static async Task<IBrowserContext> NewContext(ConformanceHost host, string zone, bool javaScriptEnabled, bool ofAFusionFixture, bool clipboard = false, Speech? speech = null)
     {
         var context = await Run.Browser.NewContextAsync(new BrowserNewContextOptions
         {
@@ -149,6 +149,7 @@ public sealed class TestWorld
             JavaScriptEnabled = javaScriptEnabled,
             Permissions = clipboard ? ["clipboard-read"] : null,
         });
+        if (speech is not null) await context.AddInitScriptAsync(speech.InitScript);
         await Waits.Open(context, ofAFusionFixture);
         return context;
     }

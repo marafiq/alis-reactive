@@ -178,19 +178,6 @@ leaves this file with the unit that closes it, or with the owner's decision that
     a nested object a coverage line that names why." A door to such a component's events is a new door, the owner's
     design: the component written as an EventedObject with its listening. Not built. It closes with that design built
     and a browser test that listens to one.
-34. **SpeechToText's events have no browser test: a press in headless Chromium changes nothing a page reads.**
-    FusionSpeechToText is onboarded from a probe page that stands a scripted SpeechRecognition in for the browser's
-    (`Alis.Reactive.Fusion/Onboarding/speech.ts`). The conformance browser is headless Chromium, which builds its own
-    SpeechRecognition (`@syncfusion/ej2-inputs/src/speech-to-text/speech-to-text.js:310-315`); a press runs
-    `handleButtonClick` (:290-299), which sets EJ2's private `isUserInteracted` and `micOn` and calls that
-    recognition's start (:446), and the start raises nothing without a speech service. `listeningState`, the button's
-    content and the onStart, onStop, onError and transcriptChanged events change only from the recognition's handlers
-    (:319, :340, :346, :378) or from `triggerUnSupportedStart` (:423), which runs only in a browser with no
-    SpeechRecognition. So no public property a press changes and no event a press raises exists there: OnStart,
-    TranscriptChanged and OnStop are reached only by the probe's stand-in, and OnError by nothing; found by the
-    ProbeReachesEvery unit. It closes with a speech service in the test browser, or a harness that stands a
-    SpeechRecognition in for the conformance page's browser (the owner's decision), and a browser test that presses
-    the button and reads what a listen shows.
 
 ## The browser tests
 

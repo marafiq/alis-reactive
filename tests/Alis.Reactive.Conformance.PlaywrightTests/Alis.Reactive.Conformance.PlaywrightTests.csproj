@@ -23,6 +23,7 @@
 
     <ItemGroup>
         <None Update="Harness\measured.json" CopyToOutputDirectory="PreserveNewest" />
+        <None Update="Harness\speech.js" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 
     <Import Project="..\Alis.Reactive.TestRules\Alis.Reactive.TestRules.targets" />

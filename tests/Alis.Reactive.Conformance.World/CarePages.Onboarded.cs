@@ -35,4 +35,6 @@ public static partial class CarePages
     public const string WingTree = BedBoard + "wing-tree";
 
     public const string WardDashboard = BedBoard + "ward-dashboard";
+
+    public const string HandoverDictation = Handover + "dictation";
 }

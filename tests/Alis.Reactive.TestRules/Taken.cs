@@ -46,7 +46,7 @@ internal static class Taken
 
     internal static readonly ImmutableHashSet<string> ByTheHarness = Members(
         "Playwright.CreateAsync", "IPlaywright.Chromium", "IBrowserType.LaunchAsync", "IBrowser.NewContextAsync",
-        "IBrowserContext.NewPageAsync", "IBrowserContext.AddCookiesAsync",
+        "IBrowserContext.NewPageAsync", "IBrowserContext.AddCookiesAsync", "IBrowserContext.AddInitScriptAsync",
         "IBrowser.CloseAsync", "IBrowserContext.CloseAsync", "IPage.CloseAsync",
         "IPage.SetDefaultTimeout", "IPage.SetDefaultNavigationTimeout", "IBrowserContext.SetDefaultTimeout", "IBrowserContext.SetDefaultNavigationTimeout",
         "Assertions.SetDefaultExpectTimeout", "IBrowserContext.Tracing", "ITracing.StartAsync", "ITracing.StopAsync",

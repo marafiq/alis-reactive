@@ -5019,6 +5019,34 @@
       "/Shared/_FusionLayout.cshtml"
     ]
   },
+  "M21.F75011 M21.X75011 0": {
+    "modules": [],
+    "views": [
+      "/Care/Handover/HandoverDictation.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F75011 M21.X75012 0": {
+    "modules": [],
+    "views": [
+      "/Care/Handover/HandoverDictation.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F75011 M21.X75013 0": {
+    "modules": [],
+    "views": [
+      "/Care/Handover/HandoverDictation.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F75011 M21.X75014 0": {
+    "modules": [],
+    "views": [
+      "/Care/Handover/HandoverDictation.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
   "M21.F8 M21.X1004 0": {
     "modules": [],
     "views": [
