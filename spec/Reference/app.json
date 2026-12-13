@@ -21663,6 +21663,21 @@
       ]
     },
     {
+      "feature": "M21.F23",
+      "for": "M21.X76001",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
       "feature": "M21.F2",
       "for": "M21.X43013",
       "index": 0,

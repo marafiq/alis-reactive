@@ -3,7 +3,7 @@ import type { CsType, DataRecord, Door, Skip, Verdict } from "./ir.ts";
 import { modulePascal, pascal, reserved, writtenType } from "./names.ts";
 import { refusal } from "./reasons.ts";
 import type { ProbeRecord } from "./record.ts";
-import { declaredTwice, documentedOf, holdsOf, membersOf, parametersOf, pathType, signaturesOf, typeId, walkedPath, type ContractTable } from "./table.ts";
+import { declaredTwice, documentedOf, extendsComponent, holdsOf, membersOf, parametersOf, pathType, signaturesOf, typeId, walkedPath, type ContractTable } from "./table.ts";
 
 export interface ClassEntry {
   readonly name: string;
@@ -15,6 +15,7 @@ export interface ClassEntry {
   readonly probed: boolean;
   readonly only: readonly string[] | null;
   readonly declaredBy: readonly string[];
+  readonly evented: boolean;
   readonly doors: Door[];
 }
 
@@ -105,7 +106,7 @@ export function createContext(table: ContractTable, config: GenerateConfig, prob
     config,
     probe,
     rootId,
-    root: { name: config.slice, key: rootId, module: config.root.module, mirror: config.root.name, bare: config.root.name, doc: "", probed: false, only: null, declaredBy: [], doors: [] },
+    root: { name: config.slice, key: rootId, module: config.root.module, mirror: config.root.name, bare: config.root.name, doc: "", probed: false, only: null, declaredBy: [], evented: true, doors: [] },
     classes: new Map(),
     queue: [],
     verdicts: [],
@@ -171,6 +172,7 @@ export function nested(context: Context, ref: string, only: readonly string[] | 
     probed: false,
     only,
     declaredBy: [],
+    evented: extendsComponent(context.table, ref),
     doors: [],
   };
   context.classes.set(ref, entry);
@@ -182,7 +184,7 @@ export function synthetic(context: Context, mirror: string, candidates: readonly
   const key = module + "|" + mirror;
   const known = context.classes.get(key);
   if (known !== undefined) return known.name;
-  const entry: ClassEntry = { name: className(context, candidates), key, module, mirror, bare: mirror, doc: "", probed: true, only: null, declaredBy, doors: [] };
+  const entry: ClassEntry = { name: className(context, candidates), key, module, mirror, bare: mirror, doc: "", probed: true, only: null, declaredBy, evented: false, doors: [] };
   context.classes.set(key, entry);
   context.queue.push(entry);
   return entry.name;

@@ -19,7 +19,7 @@ export const skipTexts = {
   noSignature: "a function with no signature",
   payloadTwin: "its payload is " + TWIN,
   unraised: "the probe's gestures did not raise it",
-  nestedEvent: "an event of a nested object: only the component's own events are listened to",
+  nestedEvent: "an event of a nested object that is no EJ2 component: a page listens to a component's events alone",
   untypedPayload: "its payload has no type and the probe saw none",
   promiseCallback: "a callback that answers with a promise",
   untypedCallback: "a callback whose answer or argument has no single type",

@@ -79,7 +79,7 @@ HTMLElement	scrollWidth	door	ReadOnly<double>
 HTMLElement	tagName	door	ReadOnly<string>
 HTMLElement	textContent	door	Property<string>
 HTMLElement	title	door	Property<string>
-OverviewModel	created	skip	an event of a nested object: only the component's own events are listened to
+OverviewModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 OverviewModel	enablePersistence	door	Property<bool>
 OverviewModel	enableRtl	door	Property<bool>
 OverviewModel	height	door	WriteOnly<double>

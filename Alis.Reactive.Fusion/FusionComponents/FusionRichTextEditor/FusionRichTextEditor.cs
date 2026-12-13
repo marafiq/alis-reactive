@@ -2644,8 +2644,11 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
 
     /// <summary>The AIAssistView component is designed to enhance user interaction by integrating AI driven assistance features.</summary>
     [Mirrors("@syncfusion/ej2-interactive-chat", "AIAssistView")]
-    public sealed class AIAssistView : JsObject
+    public sealed class AIAssistView : EventedObject
     {
+        /// <inheritdoc />
+        protected override EventListening Listening => EventListening.CallbackProperties;
+
         /// <summary>Specifies the index of the active view in the AIAssistView component.</summary>
         public Property<double> ActiveView => Property<double>();
 
@@ -2672,6 +2675,9 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
 
         /// <summary>Specifies the template for the banner in the AIAssistView component.</summary>
         public WriteOnly<string> BannerTemplate => WriteOnly<string>();
+
+        /// <summary>Event triggered before an attachment upload is initiated.</summary>
+        public Event<BeforeUploadEventArgs> BeforeAttachmentUpload => Event<BeforeUploadEventArgs>();
 
         /// <summary>Specifies custom CSS classes for the AIAssistView component.</summary>
         public Property<string> CssClass => Property<string>();
@@ -2745,6 +2751,9 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
         /// <summary>Specifies the text input prompt for the AIAssistView component.</summary>
         public Property<string> Prompt => Property<string>();
 
+        /// <summary>Event triggered when the prompt text changed in the AIAssistView component.</summary>
+        public Event<PromptChangedEventArgs> PromptChanged => Event<PromptChangedEventArgs>();
+
         /// <summary>Specifies the CSS class for the prompter avatar in the AIAssistView component.</summary>
         public Property<string?> PromptIconCss => Property<string?>();
 
@@ -2753,6 +2762,9 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
 
         /// <summary>Specifies the placeholder text for the prompt input text area in the AIAssistView component.</summary>
         public Property<string> PromptPlaceholder => Property<string>();
+
+        /// <summary>Event triggered when a prompt request is made in the AIAssistView component.</summary>
+        public Event<PromptRequestEventArgs> PromptRequest => Event<PromptRequestEventArgs>();
 
         /// <summary>Specifies the template for rendering prompt suggestion items in the AIAssistView component.</summary>
         public WriteOnly<string> PromptSuggestionItemTemplate => WriteOnly<string>();
@@ -2796,6 +2808,9 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
         /// <summary>Configuration object for rendering Speech-to-Text in the AssistView footer.</summary>
         public SpeechToTextSettingsModel SpeechToTextSettings => LiveObject<SpeechToTextSettingsModel>();
 
+        /// <summary>Triggers when the 'Stop Responding' button is clicked while a prompt request is in progress.</summary>
+        public Event<StopRespondingEventArgs> StopRespondingClick => Event<StopRespondingEventArgs>();
+
         /// <summary>Specifies the toolbar settings for the AIAssistView component.</summary>
         public InteractiveChatToolbarSettingsModel ToolbarSettings => LiveObject<InteractiveChatToolbarSettingsModel>();
 
@@ -2814,8 +2829,11 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
 
     /// <summary>Represents the Popup Component html Popup Content typescript var popupObj = new Popup(); popupObj.appendTo("#popup");.</summary>
     [Mirrors("@syncfusion/ej2-popups", "Popup")]
-    public sealed class Popup : JsObject
+    public sealed class Popup : EventedObject
     {
+        /// <inheritdoc />
+        protected override EventListening Listening => EventListening.CallbackProperties;
+
         /// <summary>specifies the action that should happen when scroll the target-parent container.</summary>
         public Property<FusionRichTextEditorActionOnScrollType> ActionOnScroll => Property<FusionRichTextEditorActionOnScrollType>();
 
@@ -4042,6 +4060,55 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
         public Property<FusionRichTextEditorInteractiveChatToolbarPosition> ToolbarPosition => Property<FusionRichTextEditorInteractiveChatToolbarPosition>(optional: true);
     }
 
+    /// <summary>What EJ2 passes or holds as PromptChangedEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-interactive-chat", "PromptChangedEventArgs")]
+    public sealed class PromptChangedEventArgs : JsObject
+    {
+        /// <summary>Specifies the HTML element of the text area container.</summary>
+        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
+
+        /// <summary>Specifies the event object associated with the prompt change.</summary>
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
+
+        /// <summary>Specifies name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Specifies the previous value of the prompt before the change.</summary>
+        public Property<string?> PreviousValue => Property<string?>(optional: true);
+
+        /// <summary>Specifies the current value of the prompt.</summary>
+        public Property<string?> Value => Property<string?>(optional: true);
+
+        /// <summary>Specifies the HTML element of the text area container.</summary>
+        public ReadOnly<HTMLElement?> ElementSource => ReadOnly<HTMLElement?>(name: "element", optional: true);
+
+        /// <summary>Specifies the event object associated with the prompt change.</summary>
+        public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as PromptRequestEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-interactive-chat", "PromptRequestEventArgs")]
+    public sealed class PromptRequestEventArgs : JsObject
+    {
+        /// <summary>Specifies the files attached with the prompt request.</summary>
+        public LiveObjects<FileInfo> AttachedFiles => LiveObjects<FileInfo>(optional: true);
+
+        /// <summary>Specifies whether the prompt request should be cancelled.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Specifies name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Specifies the text of the prompt request.</summary>
+        public Property<string?> Prompt => Property<string?>(optional: true);
+
+        /// <summary>Specifies the list of prompt suggestions.</summary>
+        public Property<IReadOnlyList<string>?> PromptSuggestions => Property<IReadOnlyList<string>?>(optional: true);
+
+        /// <summary>Specifies the toolbar items for the output view in the AIAssistView component.</summary>
+        public LiveObjects<ToolbarItemModel> ResponseToolbarItems => LiveObjects<ToolbarItemModel>(optional: true, nullable: true);
+    }
+
     /// <summary>Interface for a class PromptToolbarSettings.</summary>
     [Mirrors("@syncfusion/ej2-interactive-chat", "PromptToolbarSettingsModel")]
     public sealed class PromptToolbarSettingsModel : JsObject
@@ -4103,6 +4170,26 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
 
         /// <summary>Stores the recognized speech transcript.</summary>
         public Property<string> Transcript => Property<string>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as StopRespondingEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-interactive-chat", "StopRespondingEventArgs")]
+    public sealed class StopRespondingEventArgs : JsObject
+    {
+        /// <summary>Specifies the index of the prompt in the prompt list.</summary>
+        public Property<int> DataIndex => Property<int>(optional: true);
+
+        /// <summary>Specifies the event object associated with the stop responding action.</summary>
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true, nullable: true);
+
+        /// <summary>Specifies name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Specifies the prompt text associated with the request.</summary>
+        public Property<string> Prompt => Property<string>(optional: true);
+
+        /// <summary>Specifies the event object associated with the stop responding action.</summary>
+        public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
     }
 
     /// <summary>Interface for a class ToolbarSettings.</summary>

@@ -325,23 +325,23 @@ Dialog	allowDragging	door	Property<bool>
 Dialog	allowServerDataBinding	door	Property<bool>
 Dialog	animationSettings	door	LiveObject<AnimationSettingsModel>
 Dialog	appendTo	door	3 overloads
-Dialog	beforeClose	skip	an event of a nested object: only the component's own events are listened to
-Dialog	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
-Dialog	beforeSanitizeHtml	skip	an event of a nested object: only the component's own events are listened to
+Dialog	beforeClose	door	Event<BeforeCloseEventArgs>
+Dialog	beforeOpen	door	Event<BeforeOpenEventArgs>
+Dialog	beforeSanitizeHtml	door	Event<BeforeSanitizeHtmlArgs>
 Dialog	buttons	door	LiveObjects<ButtonPropsModel>
-Dialog	close	skip	an event of a nested object: only the component's own events are listened to
+Dialog	close	skip	its payload has no type and the probe saw none
 Dialog	closeOnEscape	door	Property<bool>
 Dialog	content	door	WriteOnly<string>
 Dialog	content as a function	skip	a template the probe never saw called
-Dialog	created	skip	an event of a nested object: only the component's own events are listened to
+Dialog	created	skip	EJ2 base plumbing
 Dialog	cssClass	door	Property<string>
 Dialog	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 Dialog	dataBind	door	1 overload
 Dialog	destroy	door	1 overload
-Dialog	destroyed	skip	an event of a nested object: only the component's own events are listened to
-Dialog	drag	skip	an event of a nested object: only the component's own events are listened to
-Dialog	dragStart	skip	an event of a nested object: only the component's own events are listened to
-Dialog	dragStop	skip	an event of a nested object: only the component's own events are listened to
+Dialog	destroyed	door	Event<EventObject>
+Dialog	drag	skip	its payload has no type and the probe saw none
+Dialog	dragStart	skip	its payload has no type and the probe saw none
+Dialog	dragStop	skip	its payload has no type and the probe saw none
 Dialog	ej2StatePersistenceVersion	door	Property<string>
 Dialog	element	door	LiveObject<HTMLElement>
 Dialog	enableHtmlSanitizer	door	Property<bool>
@@ -368,17 +368,17 @@ Dialog	isVue	door	Property<bool>
 Dialog	locale	door	Property<string>
 Dialog	minHeight	door	WriteOnly<double>
 Dialog	minHeight	door	WriteOnly<string>
-Dialog	open	skip	an event of a nested object: only the component's own events are listened to
-Dialog	overlayClick	skip	an event of a nested object: only the component's own events are listened to
+Dialog	open	skip	its payload has no type and the probe saw none
+Dialog	overlayClick	skip	its payload has no type and the probe saw none
 Dialog	portals	skip	untyped (any or Object), not observed by the probe
 Dialog	position	door	LiveObject<PositionDataModel>
 Dialog	refresh	door	1 overload
 Dialog	refreshPosition	door	1 overload
 Dialog	removeEventListener	skip	parameter handler has no usable type
 Dialog	resizeHandles	door	Property<IReadOnlyList<FusionFileManagerResizeHandles>>
-Dialog	resizeStart	skip	an event of a nested object: only the component's own events are listened to
-Dialog	resizeStop	skip	an event of a nested object: only the component's own events are listened to
-Dialog	resizing	skip	an event of a nested object: only the component's own events are listened to
+Dialog	resizeStart	skip	its payload has no type and the probe saw none
+Dialog	resizeStop	skip	its payload has no type and the probe saw none
+Dialog	resizing	skip	its payload has no type and the probe saw none
 Dialog	root	skip	untyped (any or Object), not observed by the probe
 Dialog	sanitizeHelper	door	1 overload
 Dialog	serverDataBind	door	1 overload
@@ -522,12 +522,12 @@ FusionFileManagerPanePropertiesModel	content	skip	a union of element lib.dom:HTM
 Splitter	addPane	door	1 overload
 Splitter	allowServerDataBinding	door	Property<bool>
 Splitter	appendTo	door	3 overloads
-Splitter	beforeCollapse	skip	an event of a nested object: only the component's own events are listened to
-Splitter	beforeExpand	skip	an event of a nested object: only the component's own events are listened to
-Splitter	beforeSanitizeHtml	skip	an event of a nested object: only the component's own events are listened to
+Splitter	beforeCollapse	door	Event<BeforeExpandEventArgs>
+Splitter	beforeExpand	door	Event<BeforeExpandEventArgs>
+Splitter	beforeSanitizeHtml	door	Event<BeforeSanitizeHtmlArgsObject>
 Splitter	collapse	door	1 overload
-Splitter	collapsed	skip	an event of a nested object: only the component's own events are listened to
-Splitter	created	skip	an event of a nested object: only the component's own events are listened to
+Splitter	collapsed	door	Event<ExpandedEventArgs>
+Splitter	created	skip	EJ2 base plumbing
 Splitter	cssClass	door	Property<string>
 Splitter	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 Splitter	dataBind	door	1 overload
@@ -540,7 +540,7 @@ Splitter	enableReversePanes	door	Property<bool>
 Splitter	enableRtl	door	Property<bool>
 Splitter	enabled	door	Property<bool>
 Splitter	expand	door	1 overload
-Splitter	expanded	skip	an event of a nested object: only the component's own events are listened to
+Splitter	expanded	door	Event<ExpandedEventArgs>
 Splitter	getRootElement	door	1 overload
 Splitter	height	door	Property<string>
 Splitter	ignoreCollectionWatch	door	Property<bool>
@@ -557,9 +557,9 @@ Splitter	portals	skip	untyped (any or Object), not observed by the probe
 Splitter	refresh	door	1 overload
 Splitter	removeEventListener	skip	parameter handler has no usable type
 Splitter	removePane	door	1 overload
-Splitter	resizeStart	skip	an event of a nested object: only the component's own events are listened to
-Splitter	resizeStop	skip	an event of a nested object: only the component's own events are listened to
-Splitter	resizing	skip	an event of a nested object: only the component's own events are listened to
+Splitter	resizeStart	door	Event<ResizeEventArgs>
+Splitter	resizeStop	door	Event<ResizingEventArgs>
+Splitter	resizing	door	Event<ResizingEventArgs>
 Splitter	root	skip	untyped (any or Object), not observed by the probe
 Splitter	sanitizeHelper	skip	@hidden
 Splitter	separatorSize	door	Property<double?>
@@ -611,7 +611,7 @@ ToolbarItemModel	width	door	WriteOnly<double>
 ToolbarItemModel	width	door	WriteOnly<string>
 ToolbarSettingsModel	items	door	Property<IReadOnlyList<string>>
 ToolbarSettingsModel	visible	door	Property<bool>
-TreeView	actionFailure	skip	an event of a nested object: only the component's own events are listened to
+TreeView	actionFailure	door	Event<FailureEventArgsObject>
 TreeView	addEventListener	skip	parameter handler has no usable type
 TreeView	addNodes	skip	parameter nodes has no usable type
 TreeView	allowDragAndDrop	door	Property<bool>
@@ -628,20 +628,20 @@ TreeView	checkDisabledChildren	door	Property<bool>
 TreeView	checkOnClick	door	Property<bool>
 TreeView	checkedNodes	door	Property<IReadOnlyList<string>>
 TreeView	collapseAll	door	4 overloads
-TreeView	created	skip	an event of a nested object: only the component's own events are listened to
+TreeView	created	skip	EJ2 base plumbing
 TreeView	cssClass	door	Property<string>
 TreeView	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 TreeView	dataBind	door	1 overload
-TreeView	dataBound	skip	an event of a nested object: only the component's own events are listened to
-TreeView	dataSourceChanged	skip	an event of a nested object: only the component's own events are listened to
+TreeView	dataBound	door	Event<DataBoundEventArgs>
+TreeView	dataSourceChanged	door	Event<DataSourceChangedEventArgs>
 TreeView	destroy	door	1 overload
-TreeView	destroyed	skip	an event of a nested object: only the component's own events are listened to
+TreeView	destroyed	skip	its payload has no type and the probe saw none
 TreeView	disableHtmlEncode	door	Property<bool>
 TreeView	disableNodes	door	1 overload
 TreeView	disabled	door	Property<bool>
 TreeView	dragArea	door	Property<string?>
 TreeView	dragArea	door	LiveObject<HTMLElement>
-TreeView	drawNode	skip	an event of a nested object: only the component's own events are listened to
+TreeView	drawNode	door	Event<DrawNodeEventArgs>
 TreeView	ej2StatePersistenceVersion	door	Property<string>
 TreeView	element	door	LiveObject<HTMLElement>
 TreeView	enableHtmlSanitizer	door	Property<bool>
@@ -668,24 +668,24 @@ TreeView	isFilter	door	Property<bool>
 TreeView	isReact	door	Property<bool>
 TreeView	isServerRendered	door	Property<bool>
 TreeView	isVue	door	Property<bool>
-TreeView	keyPress	skip	an event of a nested object: only the component's own events are listened to
+TreeView	keyPress	door	Event<NodeKeyPressEventArgs>
 TreeView	loadOnDemand	door	Property<bool>
 TreeView	moveNodes	door	4 overloads
-TreeView	nodeChecked	skip	an event of a nested object: only the component's own events are listened to
-TreeView	nodeChecking	skip	an event of a nested object: only the component's own events are listened to
-TreeView	nodeClicked	skip	an event of a nested object: only the component's own events are listened to
-TreeView	nodeCollapsed	skip	an event of a nested object: only the component's own events are listened to
-TreeView	nodeCollapsing	skip	an event of a nested object: only the component's own events are listened to
-TreeView	nodeDragStart	skip	an event of a nested object: only the component's own events are listened to
-TreeView	nodeDragStop	skip	an event of a nested object: only the component's own events are listened to
-TreeView	nodeDragging	skip	an event of a nested object: only the component's own events are listened to
-TreeView	nodeDropped	skip	an event of a nested object: only the component's own events are listened to
-TreeView	nodeEdited	skip	an event of a nested object: only the component's own events are listened to
-TreeView	nodeEditing	skip	an event of a nested object: only the component's own events are listened to
-TreeView	nodeExpanded	skip	an event of a nested object: only the component's own events are listened to
-TreeView	nodeExpanding	skip	an event of a nested object: only the component's own events are listened to
-TreeView	nodeSelected	skip	an event of a nested object: only the component's own events are listened to
-TreeView	nodeSelecting	skip	an event of a nested object: only the component's own events are listened to
+TreeView	nodeChecked	door	Event<NodeCheckEventArgs>
+TreeView	nodeChecking	door	Event<NodeCheckEventArgs>
+TreeView	nodeClicked	door	Event<NodeClickEventArgs>
+TreeView	nodeCollapsed	door	Event<NodeExpandEventArgs>
+TreeView	nodeCollapsing	door	Event<NodeExpandEventArgs>
+TreeView	nodeDragStart	door	Event<DragAndDropEventArgs>
+TreeView	nodeDragStop	door	Event<DragAndDropEventArgs>
+TreeView	nodeDragging	door	Event<DragAndDropEventArgs>
+TreeView	nodeDropped	door	Event<DragAndDropEventArgs>
+TreeView	nodeEdited	door	Event<NodeEditEventArgs>
+TreeView	nodeEditing	door	Event<NodeEditEventArgs>
+TreeView	nodeExpanded	door	Event<NodeExpandEventArgs>
+TreeView	nodeExpanding	door	Event<NodeExpandEventArgs>
+TreeView	nodeSelected	door	Event<NodeSelectEventArgs>
+TreeView	nodeSelecting	door	Event<NodeSelectEventArgs>
 TreeView	nodeTemplate	door	WriteOnly<string>
 TreeView	nodeTemplate as a function	skip	a template the probe never saw called
 TreeView	portals	skip	untyped (any or Object), not observed by the probe
@@ -721,27 +721,27 @@ UploadListCreateArgs	fileInfo	door	LiveObject<FileInfoObject>
 UploadListCreateArgs	index	door	Property<int>
 UploadListCreateArgs	isPreload	door	Property<bool>
 UploadListCreateArgs	name	door	Property<string>
-Uploader	actionComplete	skip	an event of a nested object: only the component's own events are listened to
+Uploader	actionComplete	door	Event<ActionCompleteEventArgs>
 Uploader	addEventListener	skip	parameter handler has no usable type
 Uploader	allowServerDataBinding	door	Property<bool>
 Uploader	allowedExtensions	door	Property<string>
 Uploader	appendTo	door	3 overloads
 Uploader	asyncSettings	door	LiveObject<AsyncSettingsModel>
 Uploader	autoUpload	door	Property<bool>
-Uploader	beforeRemove	skip	an event of a nested object: only the component's own events are listened to
-Uploader	beforeUpload	skip	an event of a nested object: only the component's own events are listened to
+Uploader	beforeRemove	door	Event<BeforeRemoveEventArgs>
+Uploader	beforeUpload	door	Event<BeforeUploadEventArgs>
 Uploader	buttons	door	LiveObject<ButtonsPropsModel>
 Uploader	bytesToSize	door	1 overload
 Uploader	cancel	door	1 overload
-Uploader	canceling	skip	an event of a nested object: only the component's own events are listened to
-Uploader	change	skip	an event of a nested object: only the component's own events are listened to
-Uploader	chunkFailure	skip	an event of a nested object: only the component's own events are listened to
-Uploader	chunkSuccess	skip	an event of a nested object: only the component's own events are listened to
-Uploader	chunkUploading	skip	an event of a nested object: only the component's own events are listened to
+Uploader	canceling	door	Event<CancelEventArgs>
+Uploader	change	skip	its payload has no type and the probe saw none
+Uploader	chunkFailure	skip	its payload has no type and the probe saw none
+Uploader	chunkSuccess	skip	its payload has no type and the probe saw none
+Uploader	chunkUploading	door	Event<UploadingEventArgs>
 Uploader	clearAll	door	1 overload
-Uploader	clearing	skip	an event of a nested object: only the component's own events are listened to
+Uploader	clearing	door	Event<ClearingEventArgs>
 Uploader	createFileList	skip	parameter fileData has no usable type
-Uploader	created	skip	an event of a nested object: only the component's own events are listened to
+Uploader	created	skip	EJ2 base plumbing
 Uploader	cssClass	door	Property<string>
 Uploader	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 Uploader	dataBind	door	1 overload
@@ -756,10 +756,10 @@ Uploader	enableHtmlSanitizer	door	Property<bool>
 Uploader	enablePersistence	door	Property<bool>
 Uploader	enableRtl	door	Property<bool>
 Uploader	enabled	door	Property<bool>
-Uploader	failure	skip	an event of a nested object: only the component's own events are listened to
-Uploader	fileListRendering	skip	an event of a nested object: only the component's own events are listened to
+Uploader	failure	skip	its payload has no type and the probe saw none
+Uploader	fileListRendering	door	Event<FileListRenderingEventArgs>
 Uploader	files	door	LiveObjects<FilesPropModel>
-Uploader	filesChanged	skip	an event of a nested object: only the component's own events are listened to
+Uploader	filesChanged	door	Event<FilesChangedEventArgs>
 Uploader	getFilesData	door	2 overloads
 Uploader	getModuleName	door	1 overload
 Uploader	getRootElement	door	1 overload
@@ -775,29 +775,29 @@ Uploader	maxFileSize	door	Property<double>
 Uploader	minFileSize	door	Property<double>
 Uploader	multiple	door	Property<bool>
 Uploader	pause	door	3 overloads
-Uploader	pausing	skip	an event of a nested object: only the component's own events are listened to
+Uploader	pausing	door	Event<PauseResumeEventArgs>
 Uploader	portals	skip	untyped (any or Object), not observed by the probe
-Uploader	progress	skip	an event of a nested object: only the component's own events are listened to
+Uploader	progress	skip	its payload has no type and the probe saw none
 Uploader	refresh	door	1 overload
 Uploader	remove	door	7 overloads
 Uploader	removeEventListener	skip	parameter handler has no usable type
-Uploader	removing	skip	an event of a nested object: only the component's own events are listened to
-Uploader	rendering	skip	an event of a nested object: only the component's own events are listened to
+Uploader	removing	door	Event<RemovingEventArgs>
+Uploader	rendering	door	Event<RenderingEventArgs>
 Uploader	resume	door	3 overloads
-Uploader	resuming	skip	an event of a nested object: only the component's own events are listened to
+Uploader	resuming	door	Event<PauseResumeEventArgs>
 Uploader	retry	door	4 overloads
 Uploader	root	skip	untyped (any or Object), not observed by the probe
-Uploader	selected	skip	an event of a nested object: only the component's own events are listened to
+Uploader	selected	door	Event<SelectedEventArgs>
 Uploader	sequentialUpload	door	Property<bool>
 Uploader	serverDataBind	door	1 overload
 Uploader	showFileList	door	Property<bool>
 Uploader	sortFileList	door	1 overload
-Uploader	success	skip	an event of a nested object: only the component's own events are listened to
+Uploader	success	skip	its payload has no type and the probe saw none
 Uploader	template	door	WriteOnly<string>
 Uploader	template as a function	skip	a template the probe never saw called
 Uploader	traverseFileTree	door	2 overloads
 Uploader	upload	door	3 overloads
-Uploader	uploading	skip	an event of a nested object: only the component's own events are listened to
+Uploader	uploading	door	Event<UploadingEventArgs>
 Uploader	attachUnloadEvent	skip	@private
 Uploader	createElement	skip	@private
 Uploader	detachUnloadEvent	skip	@private
@@ -868,13 +868,49 @@ ColumnModel	width	door	WriteOnly<string>
 AnimationSettingsModel	delay	door	Property<double>
 AnimationSettingsModel	duration	door	Property<double>
 AnimationSettingsModel	effect	door	Property<FusionFileManagerDialogEffect>
+BeforeCloseEventArgs	cancel	door	Property<bool>
+BeforeCloseEventArgs	closedBy	door	Property<string>
+BeforeCloseEventArgs	container	door	LiveObject<HTMLElement>
+BeforeCloseEventArgs	element	door	LiveObject<ElementObject>
+BeforeCloseEventArgs	event	door	LiveObject<EventObject>
+BeforeCloseEventArgs	isInteracted	door	Property<bool>
+BeforeCloseEventArgs	preventFocus	door	Property<bool>
+BeforeCloseEventArgs	target	door	Property<string>
+BeforeCloseEventArgs	target	door	LiveObject<HTMLElement>
+BeforeOpenEventArgs	cancel	door	Property<bool>
+BeforeOpenEventArgs	container	door	LiveObject<HTMLElement>
+BeforeOpenEventArgs	element	door	LiveObject<ElementObject>
+BeforeOpenEventArgs	maxHeight	door	Property<string>
+BeforeOpenEventArgs	target	door	Property<string>
+BeforeOpenEventArgs	target	door	LiveObject<HTMLElement>
+BeforeSanitizeHtmlArgs	cancel	door	Property<bool>
+BeforeSanitizeHtmlArgs	helper	skip	a Function EJ2 gives no signature
+BeforeSanitizeHtmlArgs	selectors	door	LiveObject<SanitizeSelectors>
 ButtonPropsModel	buttonModel	door	LiveObject<ButtonModel>
-ButtonPropsModel	click	skip	an event of a nested object: only the component's own events are listened to
+ButtonPropsModel	click	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ButtonPropsModel	isFlat	door	Property<bool>
 ButtonPropsModel	type	door	Property<string>
+EventObject	AT_TARGET	skip	not a C# identifier
+EventObject	BUBBLING_PHASE	skip	not a C# identifier
+EventObject	CAPTURING_PHASE	skip	not a C# identifier
+EventObject	NONE	door	ReadOnly<double>
+EventObject	bubbles	door	ReadOnly<bool>
+EventObject	cancelBubble	skip	@deprecated
+EventObject	cancelable	door	ReadOnly<bool>
+EventObject	composed	door	ReadOnly<bool>
+EventObject	composedPath	door	1 overload
+EventObject	currentTarget	door	LiveObject<EventTarget>
+EventObject	defaultPrevented	door	ReadOnly<bool>
+EventObject	eventPhase	door	ReadOnly<double>
+EventObject	initEvent	skip	@deprecated
 EventObject	isTrusted	door	ReadOnly<bool>
 EventObject	preventDefault	door	1 overload
+EventObject	returnValue	skip	@deprecated
+EventObject	srcElement	skip	@deprecated
+EventObject	stopImmediatePropagation	door	1 overload
 EventObject	stopPropagation	door	1 overload
+EventObject	target	door	LiveObject<EventTarget>
+EventObject	timeStamp	door	ReadOnly<double>
 EventObject	type	door	ReadOnly<string>
 PositionDataModel	X	door	WriteOnly<double>
 PositionDataModel	X	door	WriteOnly<string>
@@ -937,11 +973,11 @@ ContextMenu	addEventListener	skip	parameter handler has no usable type
 ContextMenu	allowServerDataBinding	door	Property<bool>
 ContextMenu	animationSettings	door	LiveObject<MenuAnimationSettingsModel>
 ContextMenu	appendTo	door	3 overloads
-ContextMenu	beforeClose	skip	an event of a nested object: only the component's own events are listened to
-ContextMenu	beforeItemRender	skip	an event of a nested object: only the component's own events are listened to
-ContextMenu	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
+ContextMenu	beforeClose	door	Event<BeforeOpenCloseMenuEventArgs>
+ContextMenu	beforeItemRender	door	Event<MenuEventArgs>
+ContextMenu	beforeOpen	door	Event<BeforeOpenCloseMenuEventArgs>
 ContextMenu	close	door	1 overload
-ContextMenu	created	skip	an event of a nested object: only the component's own events are listened to
+ContextMenu	created	skip	EJ2 base plumbing
 ContextMenu	cssClass	door	Property<string>
 ContextMenu	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 ContextMenu	dataBind	door	1 overload
@@ -973,15 +1009,15 @@ ContextMenu	itemTemplate	door	WriteOnly<string>
 ContextMenu	itemTemplate as a function	skip	a template the probe never saw called
 ContextMenu	items	door	LiveObjects<MenuItemModel>
 ContextMenu	locale	door	Property<string>
-ContextMenu	onClose	skip	an event of a nested object: only the component's own events are listened to
-ContextMenu	onOpen	skip	an event of a nested object: only the component's own events are listened to
+ContextMenu	onClose	door	Event<OpenCloseMenuEventArgs>
+ContextMenu	onOpen	door	Event<OpenCloseMenuEventArgs>
 ContextMenu	open	door	2 overloads
 ContextMenu	portals	skip	untyped (any or Object), not observed by the probe
 ContextMenu	refresh	door	1 overload
 ContextMenu	removeEventListener	skip	parameter handler has no usable type
 ContextMenu	removeItems	door	2 overloads
 ContextMenu	root	skip	untyped (any or Object), not observed by the probe
-ContextMenu	select	skip	an event of a nested object: only the component's own events are listened to
+ContextMenu	select	door	Event<MenuEventArgs>
 ContextMenu	serverDataBind	door	1 overload
 ContextMenu	setItem	door	3 overloads
 ContextMenu	showItemOnClick	door	Property<bool>
@@ -1036,6 +1072,20 @@ HTMLInputElement	textContent	door	Property<string>
 HTMLInputElement	title	door	Property<string>
 ValidationMessages	maxSize	door	Property<string>
 ValidationMessages	minSize	door	Property<string>
+BeforeExpandEventArgs	cancel	door	Property<bool>
+BeforeExpandEventArgs	element	door	LiveObject<HTMLElement>
+BeforeExpandEventArgs	event	door	LiveObject<EventObject>
+BeforeExpandEventArgs	index	door	Property<IReadOnlyList<int>>
+BeforeExpandEventArgs	pane	door	LiveObjects<HTMLElement>
+BeforeExpandEventArgs	separator	door	LiveObject<HTMLElement>
+BeforeSanitizeHtmlArgsObject	cancel	door	Property<bool>
+BeforeSanitizeHtmlArgsObject	helper	skip	a Function EJ2 gives no signature
+BeforeSanitizeHtmlArgsObject	selectors	door	LiveObject<SanitizeSelectorsObject>
+ExpandedEventArgs	element	door	LiveObject<HTMLElement>
+ExpandedEventArgs	event	door	LiveObject<EventObject>
+ExpandedEventArgs	index	door	Property<IReadOnlyList<int>>
+ExpandedEventArgs	pane	door	LiveObjects<HTMLElement>
+ExpandedEventArgs	separator	door	LiveObject<HTMLElement>
 PanePropertiesModel	collapsed	door	Property<bool>
 PanePropertiesModel	collapsible	door	Property<bool>
 PanePropertiesModel	content	door	Property<string>
@@ -1045,6 +1095,18 @@ PanePropertiesModel	max	door	Property<string?>
 PanePropertiesModel	min	door	Property<string?>
 PanePropertiesModel	resizable	door	Property<bool>
 PanePropertiesModel	size	door	Property<string>
+ResizeEventArgs	cancel	door	Property<bool>
+ResizeEventArgs	element	door	LiveObject<HTMLElement>
+ResizeEventArgs	event	door	LiveObject<EventObject>
+ResizeEventArgs	index	door	Property<IReadOnlyList<int>>
+ResizeEventArgs	pane	door	LiveObjects<HTMLElement>
+ResizeEventArgs	separator	door	LiveObject<HTMLElement>
+ResizingEventArgs	element	door	LiveObject<HTMLElement>
+ResizingEventArgs	event	door	LiveObject<EventObject>
+ResizingEventArgs	index	door	Property<IReadOnlyList<int>>
+ResizingEventArgs	pane	door	LiveObjects<HTMLElement>
+ResizingEventArgs	paneSize	door	Property<IReadOnlyList<double>>
+ResizingEventArgs	separator	door	LiveObject<HTMLElement>
 SuccessEventArgsResult	cwd	door	LiveObject<SuccessEventArgsResultCwd>
 SuccessEventArgsResult	details	skip	the probe saw null
 SuccessEventArgsResult	e	door	LiveObject<ProgressEvent>
@@ -1056,7 +1118,7 @@ SuccessEventArgsResult	operation	door	Property<string>
 SuccessEventArgsResult	response	door	LiveObject<SuccessEventArgsResultResponse>
 SuccessEventArgsResult	statusText	door	Property<string>
 ItemModel	align	door	Property<FusionFileManagerItemAlign>
-ItemModel	click	skip	an event of a nested object: only the component's own events are listened to
+ItemModel	click	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ItemModel	cssClass	door	Property<string>
 ItemModel	disabled	door	Property<bool>
 ItemModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>?>
@@ -1075,8 +1137,16 @@ ItemModel	type	door	Property<FusionFileManagerItemType>
 ItemModel	visible	door	Property<bool>
 ItemModel	width	door	WriteOnly<double>
 ItemModel	width	door	WriteOnly<string>
+FailureEventArgsObject	error	skip	holds other Error
 NodeAnimationSettingsModel	collapse	door	LiveObject<ActionSettingsModel>
 NodeAnimationSettingsModel	expand	door	LiveObject<ActionSettingsModel>
+DataBoundEventArgs	data	door	Property<IReadOnlyList<TRow>>
+DataSourceChangedEventArgs	action	door	Property<string>
+DataSourceChangedEventArgs	data	door	Property<IReadOnlyList<TRow>>
+DataSourceChangedEventArgs	nodeData	skip	untyped (any or Object), not observed by the probe
+DrawNodeEventArgs	node	door	LiveObject<HTMLLIElement>
+DrawNodeEventArgs	nodeData	skip	untyped (any or Object), not observed by the probe
+DrawNodeEventArgs	text	door	Property<string>
 FieldsSettingsModel	child	door	Property<string>
 FusionFileManagerFieldsSettingsModel	child	skip	a union of object %40syncfusion%2Fej2-navigations:FieldsSettingsModel@1, value string
 FusionFileManagerFieldsSettingsModel	query	skip	holds object %40syncfusion%2Fej2-data:Query@1
@@ -1097,20 +1167,91 @@ FieldsSettingsModel	selected	door	Property<string>
 FieldsSettingsModel	tableName	door	Property<string>
 FieldsSettingsModel	text	door	Property<string>
 FieldsSettingsModel	tooltip	door	Property<string>
+NodeKeyPressEventArgs	cancel	door	Property<bool>
+NodeKeyPressEventArgs	event	door	LiveObject<KeyboardEventArgs>
+NodeKeyPressEventArgs	node	door	LiveObject<HTMLLIElement>
+NodeCheckEventArgs	action	door	Property<string>
+NodeCheckEventArgs	cancel	door	Property<bool>
+NodeCheckEventArgs	data	door	Property<IReadOnlyList<TRow>>
+NodeCheckEventArgs	isInteracted	door	Property<bool>
+NodeCheckEventArgs	node	door	LiveObject<HTMLLIElement>
+NodeClickEventArgs	event	door	LiveObject<MouseEvent>
+NodeClickEventArgs	node	door	LiveObject<HTMLLIElement>
+NodeExpandEventArgs	cancel	door	Property<bool>
+NodeExpandEventArgs	event	skip	a union of object %40syncfusion%2Fej2-base:KeyboardEventArgs@1, object lib.dom:MouseEvent@1, object %40syncfusion%2Fej2-base:TapEventArgs@1
+NodeExpandEventArgs	isInteracted	door	Property<bool>
+NodeExpandEventArgs	node	door	LiveObject<HTMLLIElement>
+NodeExpandEventArgs	nodeData	skip	untyped (any or Object), not observed by the probe
+DragAndDropEventArgs	cancel	door	Property<bool>
+DragAndDropEventArgs	clonedNode	door	LiveObject<HTMLElement>
+DragAndDropEventArgs	draggedNode	door	LiveObject<HTMLLIElement>
+DragAndDropEventArgs	draggedNodeData	skip	untyped (any or Object), not observed by the probe
+DragAndDropEventArgs	draggedParentNode	door	LiveObject<ElementObject>
+DragAndDropEventArgs	dropIndex	door	Property<int>
+DragAndDropEventArgs	dropIndicator	door	Property<string>
+DragAndDropEventArgs	dropLevel	door	Property<double>
+DragAndDropEventArgs	dropTarget	door	LiveObject<ElementObject>
+DragAndDropEventArgs	droppedNode	door	LiveObject<HTMLLIElement>
+DragAndDropEventArgs	droppedNodeData	skip	untyped (any or Object), not observed by the probe
+DragAndDropEventArgs	event	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+DragAndDropEventArgs	position	door	Property<string>
+DragAndDropEventArgs	preventTargetExpand	door	Property<bool>
+DragAndDropEventArgs	target	door	LiveObject<HTMLElement>
+NodeEditEventArgs	cancel	door	Property<bool>
+NodeEditEventArgs	innerHtml	door	Property<string>
+NodeEditEventArgs	newText	door	Property<string>
+NodeEditEventArgs	node	door	LiveObject<HTMLLIElement>
+NodeEditEventArgs	nodeData	skip	untyped (any or Object), not observed by the probe
+NodeEditEventArgs	oldText	door	Property<string>
+NodeSelectEventArgs	action	door	Property<string>
+NodeSelectEventArgs	cancel	door	Property<bool>
+NodeSelectEventArgs	isInteracted	door	Property<bool>
+NodeSelectEventArgs	node	door	LiveObject<HTMLLIElement>
+NodeSelectEventArgs	nodeData	skip	untyped (any or Object), not observed by the probe
+ActionCompleteEventArgs	fileData	door	LiveObjects<FileInfo>
 AsyncSettingsModel	chunkSize	door	Property<double>
 AsyncSettingsModel	removeUrl	door	Property<string>
 AsyncSettingsModel	retryAfterDelay	door	Property<double>
 AsyncSettingsModel	retryCount	door	Property<int>
 AsyncSettingsModel	saveUrl	door	Property<string>
+BeforeRemoveEventArgs	cancel	door	Property<bool>
+BeforeRemoveEventArgs	currentRequest	door	Property<IReadOnlyList<IReadOnlyDictionary<string, string>>>
+BeforeRemoveEventArgs	customFormData	skip	untyped (any or Object), not observed by the probe
+BeforeUploadEventArgs	cancel	door	Property<bool>
+BeforeUploadEventArgs	currentRequest	door	Property<IReadOnlyList<IReadOnlyDictionary<string, string>>>
+BeforeUploadEventArgs	customFormData	skip	untyped (any or Object), not observed by the probe
 ButtonsPropsModel	browse	door	Property<string>
 ButtonsPropsModel	browse	door	LiveObject<HTMLElement>
 ButtonsPropsModel	clear	door	Property<string>
 ButtonsPropsModel	clear	door	LiveObject<HTMLElement>
 ButtonsPropsModel	upload	door	Property<string>
 ButtonsPropsModel	upload	door	LiveObject<HTMLElement>
+CancelEventArgs	cancel	door	Property<bool>
+CancelEventArgs	currentRequest	door	Property<IReadOnlyList<IReadOnlyDictionary<string, string>>>
+CancelEventArgs	customFormData	skip	untyped (any or Object), not observed by the probe
+CancelEventArgs	event	skip	holds other ProgressEventInit
+CancelEventArgs	fileData	door	LiveObject<FileInfo>
+UploadingEventArgs	cancel	door	Property<bool>
+UploadingEventArgs	chunkSize	door	Property<double>
+UploadingEventArgs	currentChunkIndex	door	Property<int>
+UploadingEventArgs	currentRequest	skip	holds other XMLHttpRequest
+UploadingEventArgs	customFormData	skip	untyped (any or Object), not observed by the probe
+UploadingEventArgs	fileData	door	LiveObject<FileInfo>
+ClearingEventArgs	cancel	door	Property<bool>
+ClearingEventArgs	filesData	door	LiveObjects<FileInfo>
+FileListRenderingEventArgs	element	door	LiveObject<HTMLElement>
+FileListRenderingEventArgs	fileInfo	door	LiveObject<FileInfo>
+FileListRenderingEventArgs	index	door	Property<int>
+FileListRenderingEventArgs	isPreload	door	Property<bool>
 FilesPropModel	name	door	Property<string>
 FilesPropModel	size	door	Property<double?>
 FilesPropModel	type	door	Property<string>
+FilesChangedEventArgs	filesData	door	LiveObjects<FileInfo>
+PauseResumeEventArgs	chunkCount	door	Property<int>
+PauseResumeEventArgs	chunkIndex	door	Property<int>
+PauseResumeEventArgs	chunkSize	door	Property<double>
+PauseResumeEventArgs	event	door	LiveObject<EventObject>
+PauseResumeEventArgs	file	door	LiveObject<FileInfo>
 KeyboardEventArgs	AT_TARGET	skip	not a C# identifier
 KeyboardEventArgs	BUBBLING_PHASE	skip	not a C# identifier
 KeyboardEventArgs	CAPTURING_PHASE	skip	not a C# identifier
@@ -1155,8 +1296,29 @@ KeyboardEventArgs	timeStamp	door	ReadOnly<double>
 KeyboardEventArgs	type	door	ReadOnly<string>
 KeyboardEventArgs	view	skip	holds other Window
 KeyboardEventArgs	which	skip	@deprecated
+RemovingEventArgs	cancel	door	Property<bool>
+RemovingEventArgs	currentRequest	skip	holds other XMLHttpRequest
+RemovingEventArgs	customFormData	skip	untyped (any or Object), not observed by the probe
+RemovingEventArgs	event	skip	a union of object %40syncfusion%2Fej2-base:KeyboardEventArgs@1, object lib.dom:MouseEvent@1, object lib.dom:TouchEvent@1
+RemovingEventArgs	filesData	door	LiveObjects<FileInfo>
+RemovingEventArgs	postRawFile	door	Property<bool>
+RenderingEventArgs	element	door	LiveObject<HTMLElement>
+RenderingEventArgs	fileInfo	door	LiveObject<FileInfo>
+RenderingEventArgs	index	door	Property<int>
+RenderingEventArgs	isPreload	door	Property<bool>
+SelectedEventArgs	cancel	door	Property<bool>
+SelectedEventArgs	currentRequest	door	Property<IReadOnlyList<IReadOnlyDictionary<string, string>>>
+SelectedEventArgs	customFormData	skip	untyped (any or Object), not observed by the probe
+SelectedEventArgs	event	door	LiveObject<EventObject>
+SelectedEventArgs	filesData	door	LiveObjects<FileInfo>
+SelectedEventArgs	isCanceled	door	Property<bool>
+SelectedEventArgs	isModified	door	Property<bool>
+SelectedEventArgs	modifiedFilesData	door	LiveObjects<FileInfo>
+SelectedEventArgs	progressInterval	door	Property<string>
+SanitizeSelectors	attributes	door	LiveObjects<SanitizeRemoveAttrs>
+SanitizeSelectors	tags	door	Property<IReadOnlyList<string>>
 ButtonModel	content	door	Property<string>
-ButtonModel	created	skip	an event of a nested object: only the component's own events are listened to
+ButtonModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ButtonModel	cssClass	door	Property<string>
 ButtonModel	disabled	door	Property<bool>
 ButtonModel	enableHtmlSanitizer	door	Property<bool>
@@ -1170,6 +1332,20 @@ ButtonModel	locale	skip	@private
 MenuAnimationSettingsModel	duration	door	Property<double>
 MenuAnimationSettingsModel	easing	door	Property<string>
 MenuAnimationSettingsModel	effect	door	Property<FusionFileManagerMenuEffect>
+BeforeOpenCloseMenuEventArgs	cancel	door	Property<bool>
+BeforeOpenCloseMenuEventArgs	element	door	LiveObject<HTMLElement>
+BeforeOpenCloseMenuEventArgs	event	door	LiveObject<EventObject>
+BeforeOpenCloseMenuEventArgs	isFocused	door	Property<bool>
+BeforeOpenCloseMenuEventArgs	items	door	LiveObjects<MenuItemModel>
+BeforeOpenCloseMenuEventArgs	left	door	Property<double>
+BeforeOpenCloseMenuEventArgs	name	door	Property<string>
+BeforeOpenCloseMenuEventArgs	parentItem	door	LiveObject<MenuItemModel>
+BeforeOpenCloseMenuEventArgs	showSubMenuOn	door	Property<FusionFileManagerMenuOpenType>
+BeforeOpenCloseMenuEventArgs	top	door	Property<double>
+MenuEventArgs	element	door	LiveObject<HTMLElement>
+MenuEventArgs	event	door	LiveObject<EventObject>
+MenuEventArgs	item	door	LiveObject<MenuItemModel>
+MenuEventArgs	name	door	Property<string>
 HTMLUListElement	blur	door	1 overload
 HTMLUListElement	className	door	Property<string>
 HTMLUListElement	click	door	1 overload
@@ -1200,8 +1376,14 @@ MenuItem	items	door	LiveObjects<MenuItemModel>
 MenuItem	separator	door	Property<bool>
 MenuItem	text	door	Property<string>
 MenuItem	url	door	Property<string>
+OpenCloseMenuEventArgs	element	door	LiveObject<HTMLElement>
+OpenCloseMenuEventArgs	items	door	Property<IReadOnlyList<TRow>>
+OpenCloseMenuEventArgs	name	door	Property<string>
+OpenCloseMenuEventArgs	parentItem	door	LiveObject<MenuItemModel>
 ValidationMessagesObject	maxSize	door	Property<string>
 ValidationMessagesObject	minSize	door	Property<string>
+SanitizeSelectorsObject	attributes	door	LiveObjects<SanitizeRemoveAttrsObject>
+SanitizeSelectorsObject	tags	door	Property<IReadOnlyList<string>>
 ProgressEvent	isTrusted	door	ReadOnly<bool>
 ProgressEvent	preventDefault	door	1 overload
 ProgressEvent	stopPropagation	door	1 overload
@@ -1209,6 +1391,29 @@ ProgressEvent	type	door	ReadOnly<string>
 ActionSettingsModel	duration	door	Property<double>
 ActionSettingsModel	easing	door	Property<string>
 ActionSettingsModel	effect	door	Property<FusionFileManagerEffect>
+HTMLLIElement	blur	door	1 overload
+HTMLLIElement	className	door	Property<string>
+HTMLLIElement	click	door	1 overload
+HTMLLIElement	clientHeight	door	ReadOnly<double>
+HTMLLIElement	clientWidth	door	ReadOnly<double>
+HTMLLIElement	focus	door	1 overload
+HTMLLIElement	getAttribute	door	1 overload
+HTMLLIElement	hasAttribute	door	1 overload
+HTMLLIElement	id	door	Property<string>
+HTMLLIElement	innerText	door	Property<string>
+HTMLLIElement	nodeName	door	ReadOnly<string>
+HTMLLIElement	nodeType	door	ReadOnly<double>
+HTMLLIElement	offsetHeight	door	ReadOnly<double>
+HTMLLIElement	offsetLeft	door	ReadOnly<double>
+HTMLLIElement	offsetTop	door	ReadOnly<double>
+HTMLLIElement	offsetWidth	door	ReadOnly<double>
+HTMLLIElement	scrollHeight	door	ReadOnly<double>
+HTMLLIElement	scrollLeft	door	Property<double>
+HTMLLIElement	scrollTop	door	Property<double>
+HTMLLIElement	scrollWidth	door	ReadOnly<double>
+HTMLLIElement	tagName	door	ReadOnly<string>
+HTMLLIElement	textContent	door	Property<string>
+HTMLLIElement	title	door	Property<string>
 Query	addParams	door	1 overload
 Query	aggregate	door	1 overload
 Query	clone	door	1 overload
@@ -1250,6 +1455,23 @@ Query	subQuerySelector	skip	@hidden
 Query	take	door	1 overload
 Query	using	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
 Query	where	door	36 overloads
+MouseEvent	altKey	door	ReadOnly<bool>
+MouseEvent	button	door	ReadOnly<double>
+MouseEvent	clientX	door	ReadOnly<double>
+MouseEvent	clientY	door	ReadOnly<double>
+MouseEvent	ctrlKey	door	ReadOnly<bool>
+MouseEvent	isTrusted	door	ReadOnly<bool>
+MouseEvent	metaKey	door	ReadOnly<bool>
+MouseEvent	pageX	door	ReadOnly<double>
+MouseEvent	pageY	door	ReadOnly<double>
+MouseEvent	preventDefault	door	1 overload
+MouseEvent	shiftKey	door	ReadOnly<bool>
+MouseEvent	stopPropagation	door	1 overload
+MouseEvent	type	door	ReadOnly<string>
+SanitizeRemoveAttrs	attribute	door	Property<string>
+SanitizeRemoveAttrs	selector	door	Property<string>
+SanitizeRemoveAttrsObject	attribute	door	Property<string>
+SanitizeRemoveAttrsObject	selector	door	Property<string>
 Predicate	[index]	skip	not a C# identifier
 Predicate	and	door	28 overloads
 Predicate	andnot	door	28 overloads
@@ -1291,7 +1513,45 @@ TreeView	dragArea	door	ReadOnly<HTMLElement?>
 TreeView	element	door	ReadOnly<HTMLElement>
 UploadListCreateArgs	element	door	ReadOnly<HTMLElement>
 Uploader	dropArea	door	ReadOnly<HTMLElement?>
+BeforeCloseEventArgs	container	door	ReadOnly<HTMLElement>
+BeforeCloseEventArgs	element	door	ReadOnly<ElementObject>
+BeforeCloseEventArgs	event	door	ReadOnly<EventObject>
+BeforeCloseEventArgs	target	door	ReadOnly<HTMLElement?>
+BeforeOpenEventArgs	container	door	ReadOnly<HTMLElement>
+BeforeOpenEventArgs	element	door	ReadOnly<ElementObject>
+BeforeOpenEventArgs	target	door	ReadOnly<HTMLElement?>
+BeforeExpandEventArgs	element	door	ReadOnly<HTMLElement?>
+BeforeExpandEventArgs	event	door	ReadOnly<EventObject?>
+BeforeExpandEventArgs	separator	door	ReadOnly<HTMLElement?>
+ExpandedEventArgs	element	door	ReadOnly<HTMLElement?>
+ExpandedEventArgs	event	door	ReadOnly<EventObject?>
+ExpandedEventArgs	separator	door	ReadOnly<HTMLElement?>
 PanePropertiesModel	content	door	ReadOnly<HTMLElement?>
+ResizeEventArgs	element	door	ReadOnly<HTMLElement?>
+ResizeEventArgs	event	door	ReadOnly<EventObject?>
+ResizeEventArgs	separator	door	ReadOnly<HTMLElement?>
+ResizingEventArgs	element	door	ReadOnly<HTMLElement?>
+ResizingEventArgs	event	door	ReadOnly<EventObject?>
+ResizingEventArgs	separator	door	ReadOnly<HTMLElement?>
+NodeKeyPressEventArgs	event	door	ReadOnly<KeyboardEventArgs>
+DragAndDropEventArgs	clonedNode	door	ReadOnly<HTMLElement>
+DragAndDropEventArgs	draggedParentNode	door	ReadOnly<ElementObject>
+DragAndDropEventArgs	dropTarget	door	ReadOnly<ElementObject>
+DragAndDropEventArgs	target	door	ReadOnly<HTMLElement>
 ButtonsPropsModel	browse	door	ReadOnly<HTMLElement?>
 ButtonsPropsModel	clear	door	ReadOnly<HTMLElement?>
 ButtonsPropsModel	upload	door	ReadOnly<HTMLElement?>
+CancelEventArgs	fileData	door	ReadOnly<FileInfo>
+UploadingEventArgs	fileData	door	ReadOnly<FileInfo>
+FileListRenderingEventArgs	element	door	ReadOnly<HTMLElement>
+FileListRenderingEventArgs	fileInfo	door	ReadOnly<FileInfo>
+PauseResumeEventArgs	event	door	ReadOnly<EventObject>
+PauseResumeEventArgs	file	door	ReadOnly<FileInfo>
+RenderingEventArgs	element	door	ReadOnly<HTMLElement>
+RenderingEventArgs	fileInfo	door	ReadOnly<FileInfo>
+SelectedEventArgs	event	door	ReadOnly<EventObject>
+BeforeOpenCloseMenuEventArgs	element	door	ReadOnly<HTMLElement>
+BeforeOpenCloseMenuEventArgs	event	door	ReadOnly<EventObject>
+MenuEventArgs	element	door	ReadOnly<HTMLElement>
+MenuEventArgs	event	door	ReadOnly<EventObject?>
+OpenCloseMenuEventArgs	element	door	ReadOnly<HTMLElement>

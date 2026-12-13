@@ -346,19 +346,19 @@ SelectEventArgs	isInteracted	door	Property<bool>
 SelectEventArgs	item	door	LiveObject<HTMLLIElement>
 SelectEventArgs	itemData	door	Property<TRow>
 SelectEventArgs	name	door	Property<string>
-AnimationModel	begin	skip	an event of a nested object: only the component's own events are listened to
+AnimationModel	begin	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 AnimationModel	delay	door	Property<double>
 AnimationModel	duration	door	Property<double>
-AnimationModel	end	skip	an event of a nested object: only the component's own events are listened to
-AnimationModel	fail	skip	an event of a nested object: only the component's own events are listened to
+AnimationModel	end	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+AnimationModel	fail	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 AnimationModel	name	door	Property<FusionComboBoxEffect>
-AnimationModel	progress	skip	an event of a nested object: only the component's own events are listened to
+AnimationModel	progress	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 AnimationModel	timingFunction	door	Property<string>
 Popup	actionOnScroll	door	Property<FusionComboBoxActionOnScrollType>
 Popup	addEventListener	skip	parameter handler has no usable type
 Popup	allowServerDataBinding	door	Property<bool>
 Popup	appendTo	door	3 overloads
-Popup	close	skip	an event of a nested object: only the component's own events are listened to
+Popup	close	skip	its payload has no type and the probe saw none
 Popup	collision	door	LiveObject<CollisionAxis>
 Popup	content	door	Property<string?>
 Popup	content	door	LiveObject<HTMLElement>
@@ -384,7 +384,7 @@ Popup	isVue	door	Property<bool>
 Popup	locale	door	Property<string>
 Popup	offsetX	door	Property<double>
 Popup	offsetY	door	Property<double>
-Popup	open	skip	an event of a nested object: only the component's own events are listened to
+Popup	open	skip	its payload has no type and the probe saw none
 Popup	portals	skip	untyped (any or Object), not observed by the probe
 Popup	position	door	LiveObject<PositionDataModel>
 Popup	refresh	door	1 overload
@@ -397,7 +397,7 @@ Popup	root	skip	untyped (any or Object), not observed by the probe
 Popup	serverDataBind	door	1 overload
 Popup	show	door	3 overloads
 Popup	showAnimation	door	LiveObject<AnimationModel>
-Popup	targetExitViewport	skip	an event of a nested object: only the component's own events are listened to
+Popup	targetExitViewport	skip	its payload has no type and the probe saw none
 Popup	targetType	door	Property<FusionComboBoxTargetType>
 Popup	unwireScrollEvents	door	1 overload
 Popup	viewPortElement	door	LiveObject<HTMLElement>

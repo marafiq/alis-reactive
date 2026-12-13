@@ -168,13 +168,6 @@ leaves this file with the unit that closes it, or with the owner's decision that
    FusionGridGridSortDirection. Two facts wait on the owner: npm audit fails at 35.2.17 on GHSA-37g9-w4hg-h9qr, ws 8.21.3
    through ej2-collaborator-server; and Syncfusion.EJ2.Grids.PagerBuilder is public in neither 35.2.17 server package,
    so FusionPager leaves there. Not run at 35.2.17: the net48 hosts and the whole suite.
-24. **An event of a nested EJ2 component has no door.** A nested object that is an EJ2 component, as FusionGrid's
-    `DialogObj` is a Dialog, holds addEventListener, and its events are coverage lines: the tool writes an Event door
-    on the component alone and a nested class as a JsObject, which `Listen` refuses at compile time, held by
-    `Alis.Reactive.Fusion/Onboarding/generate.test.ts`'s "An event gets a door on the component alone, and an event of
-    a nested object a coverage line that names why." A door to such a component's events is a new door, the owner's
-    design: the component written as an EventedObject with its listening. Not built. It closes with that design built
-    and a browser test that listens to one.
 
 ## The browser tests
 

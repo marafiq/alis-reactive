@@ -1885,27 +1885,78 @@ invariant("An event door never takes optional.", () => {
   assert.equal(lines(result)[0], "public Event<ChangeArgs> Change => Event<ChangeArgs>();");
 });
 
-invariant("An event gets a door on the component alone, and an event of a nested object a coverage line that names why.", () => {
-  const result = gauge((t) => {
-    t.type("api:ChangeArgs", "ChangeArgs");
-    t.holds(t.member("api:ChangeArgs", "value"), "read", "other", "", "number");
-    t.type("api:Settings", "Settings");
-    t.holds(t.member("api:Gauge", "settings"), "read", "object", "api:Settings");
-    for (const owner of ["api:Gauge", "api:Settings"]) {
-      const id = t.member(owner, "change", "property", { callable: true });
-      t.holds(id, "read", "function", "api:Fn");
-      const signature = t.signature(id);
-      t.holds(signature, "returns", "other", "", "void");
-      t.holds(t.parameter(signature, "args", 0), "value", "object", "api:ChangeArgs");
-    }
-  });
-  assert.deepEqual(lines(result), ["public Event<ChangeArgs> Change => Event<ChangeArgs>();", "public SettingsObject Settings => LiveObject<SettingsObject>();", "public Property<double> Value => Property<double>();"]);
-  assert.deepEqual(
+invariant("An event gets a door on the component and on a nested object whose class extends EJ2's Component, written as an EventedObject that listens by its callback properties, with the payload type EJ2 names and the component's plumbing, and an event of any other nested object a coverage line that names why.", () => {
+  const event = (t: Table, owner: string, name: string, kind: string, ref = "", text = ""): void => {
+    const id = t.member(owner, name, "property", { callable: true });
+    t.holds(id, "read", "function", "api:Fn");
+    const signature = t.signature(id);
+    t.holds(signature, "returns", "other", "", "void");
+    t.holds(t.parameter(signature, "args", 0), "value", kind, ref, text);
+  };
+  const build =
+    (component: boolean) =>
+    (t: Table): void => {
+      t.row("type", "base:Component#1", "@syncfusion/ej2-base", "Component#1", "listed", "Component<HTMLElement>");
+      t.type("api:Popup", "Popup", "class");
+      if (component) t.row("base", "api:Popup", 0, "base:Component#1");
+      t.type("api:ChangeArgs", "ChangeArgs");
+      t.holds(t.member("api:ChangeArgs", "value"), "read", "other", "", "number");
+      t.type("api:Settings", "Settings");
+      t.holds(t.member("api:Gauge", "settings"), "read", "object", "api:Settings");
+      t.holds(t.member("api:Gauge", "popup"), "read", "object", "api:Popup");
+      for (const owner of ["api:Gauge", "api:Settings", "api:Popup"]) event(t, owner, "change", "object", "api:ChangeArgs");
+      for (const owner of ["api:Gauge", "api:Popup"]) for (const name of ["close", "load"]) event(t, owner, name, "other", "", "any");
+      event(t, "api:Popup", "created", "object", "api:ChangeArgs");
+    };
+  const probe = "probe\t1\t33.1.47\ntype\tapi\tGauge.load\nunraised\tclose";
+  const events = (result: SliceModel): readonly string[] =>
     coverage(result)
       .split("\n")
-      .filter((row) => row.split("\t")[1] === "change"),
-    ["FusionGauge\tchange\tdoor\tEvent<ChangeArgs>", "SettingsObject\tchange\tskip\tan event of a nested object: only the component's own events are listened to"],
+      .filter((row) => ["change", "close", "created", "load"].includes(row.split("\t")[1] ?? ""));
+  const component = gauge(build(true), probe);
+  assert.deepEqual(lines(component), [
+    "public Event<ChangeArgs> Change => Event<ChangeArgs>();",
+    "public Event<LoadEventArgs> Load => Event<LoadEventArgs>();",
+    "public PopupObject Popup => LiveObject<PopupObject>();",
+    "public SettingsObject Settings => LiveObject<SettingsObject>();",
+    "public Property<double> Value => Property<double>();",
+    "public Event<ChangeArgs> Change => Event<ChangeArgs>();",
+  ]);
+  assert.deepEqual(
+    unfound(declaration(component), [
+      "public sealed class PopupObject : EventedObject\n    {\n        /// <inheritdoc />\n        protected override EventListening Listening => EventListening.CallbackProperties;\n\n        /// <summary>",
+      "public Event<ChangeArgs> Change => Event<ChangeArgs>();",
+      "public sealed class SettingsObject : JsObject",
+    ]),
+    [],
   );
+  assert.deepEqual(events(component), [
+    "FusionGauge\tchange\tdoor\tEvent<ChangeArgs>",
+    "FusionGauge\tclose\tskip\t" + skipTexts.unraised,
+    "FusionGauge\tload\tdoor\tEvent<LoadEventArgs>",
+    "PopupObject\tchange\tdoor\tEvent<ChangeArgs>",
+    "PopupObject\tclose\tskip\t" + skipTexts.untypedPayload,
+    "PopupObject\tcreated\tskip\t" + skipTexts.plumbing,
+    "PopupObject\tload\tskip\t" + skipTexts.untypedPayload,
+    "SettingsObject\tchange\tskip\tan event of a nested object that is no EJ2 component: a page listens to a component's events alone",
+  ]);
+  const unheard = gauge(build(true), probe, { unheard: { close: "Gauge.render raises it as the gauge is built" } });
+  assert.deepEqual(
+    events(unheard).filter((row) => row.split("\t")[1] === "close"),
+    ["FusionGauge\tclose\tskip\ta page never hears it: Gauge.render raises it as the gauge is built", "PopupObject\tclose\tskip\t" + skipTexts.untypedPayload],
+  );
+  const plain = gauge(build(false), probe);
+  assert.deepEqual(unfound(declaration(plain), ["public sealed class PopupObject : JsObject", "public sealed class SettingsObject : JsObject"]), []);
+  assert.deepEqual(events(plain), [
+    "FusionGauge\tchange\tdoor\tEvent<ChangeArgs>",
+    "FusionGauge\tclose\tskip\t" + skipTexts.unraised,
+    "FusionGauge\tload\tdoor\tEvent<LoadEventArgs>",
+    "PopupObject\tchange\tskip\tan event of a nested object that is no EJ2 component: a page listens to a component's events alone",
+    "PopupObject\tclose\tskip\tan event of a nested object that is no EJ2 component: a page listens to a component's events alone",
+    "PopupObject\tcreated\tskip\tan event of a nested object that is no EJ2 component: a page listens to a component's events alone",
+    "PopupObject\tload\tskip\tan event of a nested object that is no EJ2 component: a page listens to a component's events alone",
+    "SettingsObject\tchange\tskip\tan event of a nested object that is no EJ2 component: a page listens to a component's events alone",
+  ]);
 });
 
 invariant("An event the slice names under unheard, one a page never hears, gets no door and a coverage line that carries the slice's reason.", () => {

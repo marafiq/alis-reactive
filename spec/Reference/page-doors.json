@@ -3367,6 +3367,13 @@
       "/Shared/_FusionLayout.cshtml"
     ]
   },
+  "M21.F23 M21.X76001 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/ResidentRemovals.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
   "M21.F24 M21.X1015 0": {
     "modules": [],
     "views": [

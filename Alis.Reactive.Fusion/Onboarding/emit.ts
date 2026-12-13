@@ -172,8 +172,13 @@ export function declaration(model: SliceModel): string {
     write(1, "");
     write(1, "/// <summary>" + entry.doc + "</summary>");
     write(1, "[Mirrors(\"" + entry.module + "\", \"" + entry.mirror + "\")]");
-    write(1, "public sealed class " + entry.name + " : JsObject");
+    write(1, "public sealed class " + entry.name + (entry.evented ? " : EventedObject" : " : JsObject"));
     write(1, "{");
+    if (entry.evented) {
+      write(2, "/// <inheritdoc />");
+      write(2, "protected override EventListening Listening => EventListening.CallbackProperties;");
+      if (entry.doors.length > 0) write(2, "");
+    }
     members(entry, 2);
     write(1, "}");
   };

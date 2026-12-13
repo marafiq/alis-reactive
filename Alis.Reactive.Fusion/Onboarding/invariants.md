@@ -100,7 +100,7 @@ when a line here and a test there differ. The lines under the last heading are h
 
 - An event's payload is its named type, else what the probe saw, else no door.
 - An event door never takes optional.
-- An event gets a door on the component alone, and an event of a nested object a coverage line that names why.
+- An event gets a door on the component and on a nested object whose class extends EJ2's Component, written as an EventedObject that listens by its callback properties, with the payload type EJ2 names and the component's plumbing, and an event of any other nested object a coverage line that names why.
 - An event the slice names under `unheard`, one a page never hears, gets no door and a coverage line that carries the slice's reason.
 - An event the slice names under `hand`, one whose door the slice's hand part declares, gets no generated door and a coverage line that carries the slice's reason.
 - An event the slice names under `inPlaceOf`, one EJ2 raises in place of another while its own property holds a handler, is probed on pages that do not listen to the other, so each of the pair is seen raised, and both doors' docs say that a page listening to it hears no other.

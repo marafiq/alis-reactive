@@ -289,24 +289,24 @@ HeaderTemplateArgs	notCondition	skip	the probe saw null
 HeaderTemplateArgs	requestType	door	Property<string>
 HeaderTemplateArgs	rule	door	LiveObject<HeaderTemplateArgsRule>
 HeaderTemplateArgs	ruleID	door	Property<string>
-QueryBuilderModel	actionBegin	skip	an event of a nested object: only the component's own events are listened to
+QueryBuilderModel	actionBegin	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 QueryBuilderModel	addRuleToNewGroups	door	Property<bool>
 QueryBuilderModel	allowDragAndDrop	door	Property<bool>
 QueryBuilderModel	allowValidation	door	Property<bool>
 QueryBuilderModel	autoSelectField	door	Property<bool>
 QueryBuilderModel	autoSelectOperator	door	Property<bool>
-QueryBuilderModel	beforeChange	skip	an event of a nested object: only the component's own events are listened to
-QueryBuilderModel	change	skip	an event of a nested object: only the component's own events are listened to
+QueryBuilderModel	beforeChange	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+QueryBuilderModel	change	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 QueryBuilderModel	columns	door	LiveObjects<ColumnsModel>
-QueryBuilderModel	created	skip	an event of a nested object: only the component's own events are listened to
+QueryBuilderModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 QueryBuilderModel	cssClass	door	Property<string>
-QueryBuilderModel	dataBound	skip	an event of a nested object: only the component's own events are listened to
+QueryBuilderModel	dataBound	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 QueryBuilderModel	dataSource	door	Property<IReadOnlyList<TRow>>
-QueryBuilderModel	destroyed	skip	an event of a nested object: only the component's own events are listened to
+QueryBuilderModel	destroyed	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 QueryBuilderModel	displayMode	door	Property<FusionQueryBuilderDisplayMode>
-QueryBuilderModel	drag	skip	an event of a nested object: only the component's own events are listened to
-QueryBuilderModel	dragStart	skip	an event of a nested object: only the component's own events are listened to
-QueryBuilderModel	drop	skip	an event of a nested object: only the component's own events are listened to
+QueryBuilderModel	drag	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+QueryBuilderModel	dragStart	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+QueryBuilderModel	drop	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 QueryBuilderModel	enableNotCondition	door	Property<bool>
 QueryBuilderModel	enablePersistence	door	Property<bool>
 QueryBuilderModel	enableRtl	door	Property<bool>
@@ -323,31 +323,31 @@ QueryBuilderModel	maxGroupCount	door	Property<int>
 QueryBuilderModel	operatorModel	door	LiveObject<DropDownListModel>
 QueryBuilderModel	readonly	door	Property<bool>
 QueryBuilderModel	rule	door	LiveObject<RuleModel>
-QueryBuilderModel	ruleChange	skip	an event of a nested object: only the component's own events are listened to
+QueryBuilderModel	ruleChange	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 QueryBuilderModel	separator	door	Property<string>
 QueryBuilderModel	showButtons	door	LiveObject<ShowButtonsModel>
 QueryBuilderModel	sortDirection	door	Property<FusionQueryBuilderSortDirection>
 QueryBuilderModel	summaryView	door	Property<bool>
 QueryBuilderModel	valueModel	door	LiveObject<ValueModelObject>
 QueryBuilderModel	width	door	Property<string>
-DropDownListModel	actionBegin	skip	an event of a nested object: only the component's own events are listened to
-DropDownListModel	actionComplete	skip	an event of a nested object: only the component's own events are listened to
-DropDownListModel	actionFailure	skip	an event of a nested object: only the component's own events are listened to
+DropDownListModel	actionBegin	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DropDownListModel	actionComplete	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DropDownListModel	actionFailure	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DropDownListModel	actionFailureTemplate	door	WriteOnly<string>
 DropDownListModel	actionFailureTemplate as a function	skip	a template the probe never saw called
 DropDownListModel	allowFiltering	door	Property<bool>
 DropDownListModel	allowObjectBinding	door	Property<bool>
 DropDownListModel	allowResize	door	Property<bool>
-DropDownListModel	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
-DropDownListModel	blur	skip	an event of a nested object: only the component's own events are listened to
-DropDownListModel	change	skip	an event of a nested object: only the component's own events are listened to
-DropDownListModel	close	skip	an event of a nested object: only the component's own events are listened to
-DropDownListModel	created	skip	an event of a nested object: only the component's own events are listened to
+DropDownListModel	beforeOpen	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DropDownListModel	blur	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DropDownListModel	change	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DropDownListModel	close	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DropDownListModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DropDownListModel	cssClass	door	Property<string?>
-DropDownListModel	dataBound	skip	an event of a nested object: only the component's own events are listened to
+DropDownListModel	dataBound	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DropDownListModel	dataSource	door	Property<IReadOnlyList<TRow>>
 DropDownListModel	debounceDelay	door	Property<double>
-DropDownListModel	destroyed	skip	an event of a nested object: only the component's own events are listened to
+DropDownListModel	destroyed	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DropDownListModel	enablePersistence	door	Property<bool>
 DropDownListModel	enableRtl	door	Property<bool>
 DropDownListModel	enableVirtualization	door	Property<bool>
@@ -355,9 +355,9 @@ DropDownListModel	enabled	door	Property<bool>
 DropDownListModel	fields	door	LiveObject<FieldSettingsModel>
 DropDownListModel	filterBarPlaceholder	door	Property<string?>
 DropDownListModel	filterType	door	Property<FusionQueryBuilderFilterType>
-DropDownListModel	filtering	skip	an event of a nested object: only the component's own events are listened to
+DropDownListModel	filtering	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DropDownListModel	floatLabelType	door	Property<FusionQueryBuilderFloatLabelType>
-DropDownListModel	focus	skip	an event of a nested object: only the component's own events are listened to
+DropDownListModel	focus	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DropDownListModel	footerTemplate	door	WriteOnly<string>
 DropDownListModel	footerTemplate as a function	skip	a template the probe never saw called
 DropDownListModel	groupTemplate	door	WriteOnly<string>
@@ -374,7 +374,7 @@ DropDownListModel	itemTemplate as a function	skip	a template the probe never saw
 DropDownListModel	locale	door	Property<string>
 DropDownListModel	noRecordsTemplate	door	WriteOnly<string>
 DropDownListModel	noRecordsTemplate as a function	skip	a template the probe never saw called
-DropDownListModel	open	skip	an event of a nested object: only the component's own events are listened to
+DropDownListModel	open	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DropDownListModel	placeholder	door	Property<string?>
 DropDownListModel	popupHeight	door	WriteOnly<double>
 DropDownListModel	popupHeight	door	WriteOnly<string>
@@ -382,10 +382,10 @@ DropDownListModel	popupWidth	door	WriteOnly<double>
 DropDownListModel	popupWidth	door	WriteOnly<string>
 DropDownListModel	query	door	LiveObject<Query>
 DropDownListModel	readonly	door	Property<bool>
-DropDownListModel	resizeStart	skip	an event of a nested object: only the component's own events are listened to
-DropDownListModel	resizeStop	skip	an event of a nested object: only the component's own events are listened to
-DropDownListModel	resizing	skip	an event of a nested object: only the component's own events are listened to
-DropDownListModel	select	skip	an event of a nested object: only the component's own events are listened to
+DropDownListModel	resizeStart	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DropDownListModel	resizeStop	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DropDownListModel	resizing	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DropDownListModel	select	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DropDownListModel	showClearButton	door	Property<bool>
 DropDownListModel	sortOrder	door	Property<FusionQueryBuilderSortOrder?>
 DropDownListModel	text	door	Property<string?>
@@ -438,23 +438,23 @@ FieldSettingsModel	iconCss	door	Property<string?>
 FieldSettingsModel	text	door	Property<string?>
 FieldSettingsModel	value	door	Property<string?>
 DatePickerModel	allowEdit	door	Property<bool>
-DatePickerModel	blur	skip	an event of a nested object: only the component's own events are listened to
+DatePickerModel	blur	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DatePickerModel	calendarMode	door	Property<FusionQueryBuilderCalendarType>
-DatePickerModel	change	skip	an event of a nested object: only the component's own events are listened to
-DatePickerModel	cleared	skip	an event of a nested object: only the component's own events are listened to
-DatePickerModel	close	skip	an event of a nested object: only the component's own events are listened to
-DatePickerModel	created	skip	an event of a nested object: only the component's own events are listened to
+DatePickerModel	change	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DatePickerModel	cleared	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DatePickerModel	close	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DatePickerModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DatePickerModel	cssClass	door	Property<string?>
 DatePickerModel	dayHeaderFormat	door	Property<FusionQueryBuilderDayHeaderFormats>
 DatePickerModel	depth	door	Property<FusionQueryBuilderCalendarView>
-DatePickerModel	destroyed	skip	an event of a nested object: only the component's own events are listened to
+DatePickerModel	destroyed	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DatePickerModel	enableMask	door	Property<bool>
 DatePickerModel	enablePersistence	door	Property<bool>
 DatePickerModel	enableRtl	door	Property<bool>
 DatePickerModel	enabled	door	Property<bool>
 DatePickerModel	firstDayOfWeek	door	Property<double>
 DatePickerModel	floatLabelType	door	Property<FusionQueryBuilderFloatLabelType>
-DatePickerModel	focus	skip	an event of a nested object: only the component's own events are listened to
+DatePickerModel	focus	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DatePickerModel	format	door	Property<string?>
 DatePickerModel	format	door	WriteOnly<FusionQueryBuilderCalendarsFormatObject?>
 DatePickerModel	fullScreenMode	door	Property<bool>
@@ -466,12 +466,12 @@ DatePickerModel	locale	door	Property<string>
 DatePickerModel	maskPlaceholder	door	LiveObject<MaskPlaceholderModel>
 DatePickerModel	max	door	Property<DateTime>
 DatePickerModel	min	door	Property<DateTime>
-DatePickerModel	navigated	skip	an event of a nested object: only the component's own events are listened to
-DatePickerModel	open	skip	an event of a nested object: only the component's own events are listened to
+DatePickerModel	navigated	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DatePickerModel	open	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DatePickerModel	openOnFocus	door	Property<bool>
 DatePickerModel	placeholder	door	Property<string?>
 DatePickerModel	readonly	door	Property<bool>
-DatePickerModel	renderDayCell	skip	an event of a nested object: only the component's own events are listened to
+DatePickerModel	renderDayCell	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DatePickerModel	serverTimezoneOffset	door	Property<double?>
 DatePickerModel	showClearButton	door	Property<bool>
 DatePickerModel	showTodayButton	door	Property<bool>
@@ -485,9 +485,9 @@ DatePickerModel	width	door	WriteOnly<string>
 DatePickerModel	zIndex	door	Property<int>
 DatePickerModel	isMultiSelection	skip	@private
 DatePickerModel	values	skip	@private
-MultiSelectModel	actionBegin	skip	an event of a nested object: only the component's own events are listened to
-MultiSelectModel	actionComplete	skip	an event of a nested object: only the component's own events are listened to
-MultiSelectModel	actionFailure	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	actionBegin	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+MultiSelectModel	actionComplete	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+MultiSelectModel	actionFailure	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 MultiSelectModel	actionFailureTemplate	door	WriteOnly<string>
 MultiSelectModel	actionFailureTemplate as a function	skip	a template the probe never saw called
 MultiSelectModel	addTagOnBlur	door	Property<bool>
@@ -495,22 +495,22 @@ MultiSelectModel	allowCustomValue	door	Property<bool>
 MultiSelectModel	allowFiltering	door	Property<bool?>
 MultiSelectModel	allowObjectBinding	door	Property<bool>
 MultiSelectModel	allowResize	door	Property<bool>
-MultiSelectModel	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
-MultiSelectModel	beforeSelectAll	skip	an event of a nested object: only the component's own events are listened to
-MultiSelectModel	blur	skip	an event of a nested object: only the component's own events are listened to
-MultiSelectModel	change	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	beforeOpen	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+MultiSelectModel	beforeSelectAll	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+MultiSelectModel	blur	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+MultiSelectModel	change	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 MultiSelectModel	changeOnBlur	door	Property<bool>
-MultiSelectModel	chipSelection	skip	an event of a nested object: only the component's own events are listened to
-MultiSelectModel	close	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	chipSelection	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+MultiSelectModel	close	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 MultiSelectModel	closePopupOnSelect	door	Property<bool>
-MultiSelectModel	created	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 MultiSelectModel	cssClass	door	Property<string?>
-MultiSelectModel	customValueSelection	skip	an event of a nested object: only the component's own events are listened to
-MultiSelectModel	dataBound	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	customValueSelection	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+MultiSelectModel	dataBound	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 MultiSelectModel	dataSource	door	Property<IReadOnlyList<TRow>>
 MultiSelectModel	debounceDelay	door	Property<double>
 MultiSelectModel	delimiterChar	door	Property<string>
-MultiSelectModel	destroyed	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	destroyed	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 MultiSelectModel	enableGroupCheckBox	door	Property<bool>
 MultiSelectModel	enableHtmlSanitizer	door	Property<bool>
 MultiSelectModel	enablePersistence	door	Property<bool>
@@ -521,9 +521,9 @@ MultiSelectModel	enabled	door	Property<bool>
 MultiSelectModel	fields	door	LiveObject<FieldSettingsModel>
 MultiSelectModel	filterBarPlaceholder	door	Property<string?>
 MultiSelectModel	filterType	door	Property<FusionQueryBuilderFilterType>
-MultiSelectModel	filtering	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	filtering	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 MultiSelectModel	floatLabelType	door	Property<FusionQueryBuilderFloatLabelType>
-MultiSelectModel	focus	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	focus	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 MultiSelectModel	footerTemplate	door	WriteOnly<string>
 MultiSelectModel	footerTemplate as a function	skip	a template the probe never saw called
 MultiSelectModel	groupTemplate	door	WriteOnly<string>
@@ -542,7 +542,7 @@ MultiSelectModel	maximumSelectionLength	door	Property<double>
 MultiSelectModel	mode	door	Property<FusionQueryBuilderMode>
 MultiSelectModel	noRecordsTemplate	door	WriteOnly<string>
 MultiSelectModel	noRecordsTemplate as a function	skip	a template the probe never saw called
-MultiSelectModel	open	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	open	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 MultiSelectModel	openOnClick	door	Property<bool>
 MultiSelectModel	placeholder	door	Property<string?>
 MultiSelectModel	popupHeight	door	WriteOnly<double>
@@ -551,19 +551,19 @@ MultiSelectModel	popupWidth	door	WriteOnly<double>
 MultiSelectModel	popupWidth	door	WriteOnly<string>
 MultiSelectModel	query	door	LiveObject<Query>
 MultiSelectModel	readonly	door	Property<bool>
-MultiSelectModel	removed	skip	an event of a nested object: only the component's own events are listened to
-MultiSelectModel	removing	skip	an event of a nested object: only the component's own events are listened to
-MultiSelectModel	resizeStart	skip	an event of a nested object: only the component's own events are listened to
-MultiSelectModel	resizeStop	skip	an event of a nested object: only the component's own events are listened to
-MultiSelectModel	resizing	skip	an event of a nested object: only the component's own events are listened to
-MultiSelectModel	select	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	removed	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+MultiSelectModel	removing	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+MultiSelectModel	resizeStart	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+MultiSelectModel	resizeStop	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+MultiSelectModel	resizing	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+MultiSelectModel	select	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 MultiSelectModel	selectAllText	door	Property<string>
-MultiSelectModel	selectedAll	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	selectedAll	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 MultiSelectModel	showClearButton	door	Property<bool>
 MultiSelectModel	showDropDownIcon	door	Property<bool>
 MultiSelectModel	showSelectAll	door	Property<bool>
 MultiSelectModel	sortOrder	door	Property<FusionQueryBuilderSortOrder?>
-MultiSelectModel	tagging	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	tagging	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 MultiSelectModel	text	door	Property<string?>
 MultiSelectModel	unSelectAllText	door	Property<string>
 MultiSelectModel	value	skip	a union of values IReadOnlyList<bool>, values IReadOnlyList<double>, weak, values IReadOnlyList<string>
@@ -575,18 +575,18 @@ MultiSelectModel	zIndex	door	Property<int>
 NumericTextBoxModel	allowMouseWheel	door	Property<bool>
 NumericTextBoxModel	appendTemplate	door	WriteOnly<string>
 NumericTextBoxModel	appendTemplate as a function	skip	a template the probe never saw called
-NumericTextBoxModel	blur	skip	an event of a nested object: only the component's own events are listened to
-NumericTextBoxModel	change	skip	an event of a nested object: only the component's own events are listened to
-NumericTextBoxModel	created	skip	an event of a nested object: only the component's own events are listened to
+NumericTextBoxModel	blur	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+NumericTextBoxModel	change	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+NumericTextBoxModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 NumericTextBoxModel	cssClass	door	Property<string?>
 NumericTextBoxModel	currency	door	Property<string?>
 NumericTextBoxModel	decimals	door	Property<double?>
-NumericTextBoxModel	destroyed	skip	an event of a nested object: only the component's own events are listened to
+NumericTextBoxModel	destroyed	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 NumericTextBoxModel	enablePersistence	door	Property<bool>
 NumericTextBoxModel	enableRtl	door	Property<bool>
 NumericTextBoxModel	enabled	door	Property<bool>
 NumericTextBoxModel	floatLabelType	door	Property<FusionQueryBuilderFloatLabelType>
-NumericTextBoxModel	focus	skip	an event of a nested object: only the component's own events are listened to
+NumericTextBoxModel	focus	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 NumericTextBoxModel	format	door	Property<string>
 NumericTextBoxModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
 NumericTextBoxModel	locale	door	Property<string>
@@ -605,9 +605,9 @@ NumericTextBoxModel	value	door	Property<double?>
 NumericTextBoxModel	width	door	WriteOnly<double>
 NumericTextBoxModel	width	door	WriteOnly<string>
 NumericTextBoxModel	currencyCode	skip	@private
-RadioButtonModel	change	skip	an event of a nested object: only the component's own events are listened to
+RadioButtonModel	change	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 RadioButtonModel	checked	door	Property<bool>
-RadioButtonModel	created	skip	an event of a nested object: only the component's own events are listened to
+RadioButtonModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 RadioButtonModel	cssClass	door	Property<string>
 RadioButtonModel	disabled	door	Property<bool>
 RadioButtonModel	enableHtmlSanitizer	door	Property<bool>
@@ -622,18 +622,18 @@ RadioButtonModel	value	door	Property<string>
 TextBoxModel	appendTemplate	door	WriteOnly<string>
 TextBoxModel	appendTemplate as a function	skip	a template the probe never saw called
 TextBoxModel	autocomplete	door	Property<string>
-TextBoxModel	blur	skip	an event of a nested object: only the component's own events are listened to
-TextBoxModel	change	skip	an event of a nested object: only the component's own events are listened to
-TextBoxModel	created	skip	an event of a nested object: only the component's own events are listened to
+TextBoxModel	blur	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+TextBoxModel	change	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+TextBoxModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 TextBoxModel	cssClass	door	Property<string>
-TextBoxModel	destroyed	skip	an event of a nested object: only the component's own events are listened to
+TextBoxModel	destroyed	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 TextBoxModel	enablePersistence	door	Property<bool>
 TextBoxModel	enableRtl	door	Property<bool>
 TextBoxModel	enabled	door	Property<bool>
 TextBoxModel	floatLabelType	door	Property<FusionQueryBuilderFloatLabelType>
-TextBoxModel	focus	skip	an event of a nested object: only the component's own events are listened to
+TextBoxModel	focus	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 TextBoxModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
-TextBoxModel	input	skip	an event of a nested object: only the component's own events are listened to
+TextBoxModel	input	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 TextBoxModel	locale	door	Property<string>
 TextBoxModel	multiline	door	Property<bool>
 TextBoxModel	placeholder	door	Property<string?>

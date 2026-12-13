@@ -104,7 +104,7 @@ QRCodeGeneratorModel	errorCorrectionLevel	door	Property<FusionQRCodeGeneratorErr
 QRCodeGeneratorModel	foreColor	door	Property<string>
 QRCodeGeneratorModel	height	door	WriteOnly<double>
 QRCodeGeneratorModel	height	door	WriteOnly<string>
-QRCodeGeneratorModel	invalid	skip	an event of a nested object: only the component's own events are listened to
+QRCodeGeneratorModel	invalid	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 QRCodeGeneratorModel	locale	door	Property<string>
 QRCodeGeneratorModel	logo	door	LiveObject<QRCodeLogoModel>
 QRCodeGeneratorModel	margin	door	LiveObject<MarginModel>

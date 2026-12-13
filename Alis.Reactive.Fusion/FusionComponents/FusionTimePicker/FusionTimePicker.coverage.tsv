@@ -180,7 +180,7 @@ Popup	actionOnScroll	door	Property<FusionTimePickerActionOnScrollType>
 Popup	addEventListener	skip	parameter handler has no usable type
 Popup	allowServerDataBinding	door	Property<bool>
 Popup	appendTo	door	3 overloads
-Popup	close	skip	an event of a nested object: only the component's own events are listened to
+Popup	close	skip	its payload has no type and the probe saw none
 Popup	collision	door	LiveObject<CollisionAxis>
 Popup	content	door	Property<string?>
 Popup	content	door	LiveObject<HTMLElement>
@@ -206,7 +206,7 @@ Popup	isVue	door	Property<bool>
 Popup	locale	door	Property<string>
 Popup	offsetX	door	Property<double>
 Popup	offsetY	door	Property<double>
-Popup	open	skip	an event of a nested object: only the component's own events are listened to
+Popup	open	skip	its payload has no type and the probe saw none
 Popup	portals	skip	untyped (any or Object), not observed by the probe
 Popup	position	door	LiveObject<PositionDataModel>
 Popup	refresh	door	1 overload
@@ -219,7 +219,7 @@ Popup	root	skip	untyped (any or Object), not observed by the probe
 Popup	serverDataBind	door	1 overload
 Popup	show	door	3 overloads
 Popup	showAnimation	door	LiveObject<AnimationModel>
-Popup	targetExitViewport	skip	an event of a nested object: only the component's own events are listened to
+Popup	targetExitViewport	skip	its payload has no type and the probe saw none
 Popup	targetType	door	Property<FusionTimePickerTargetType>
 Popup	unwireScrollEvents	door	1 overload
 Popup	viewPortElement	door	LiveObject<HTMLElement>
@@ -269,13 +269,13 @@ FocusEventArgsModel	width	skip	the probe saw null
 FocusEventArgsModel	zIndex	door	Property<int>
 CollisionAxis	X	door	Property<FusionTimePickerCollisionType>
 CollisionAxis	Y	door	Property<FusionTimePickerCollisionType>
-AnimationModel	begin	skip	an event of a nested object: only the component's own events are listened to
+AnimationModel	begin	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 AnimationModel	delay	door	Property<double>
 AnimationModel	duration	door	Property<double>
-AnimationModel	end	skip	an event of a nested object: only the component's own events are listened to
-AnimationModel	fail	skip	an event of a nested object: only the component's own events are listened to
+AnimationModel	end	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+AnimationModel	fail	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 AnimationModel	name	door	Property<FusionTimePickerEffect>
-AnimationModel	progress	skip	an event of a nested object: only the component's own events are listened to
+AnimationModel	progress	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 AnimationModel	timingFunction	door	Property<string>
 PositionDataModel	X	door	WriteOnly<double>
 PositionDataModel	X	door	WriteOnly<string>

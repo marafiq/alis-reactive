@@ -1057,8 +1057,11 @@ public static class FusionMultiColumnComboBox
 
     /// <summary>Represents the Popup Component html Popup Content typescript var popupObj = new Popup(); popupObj.appendTo("#popup");.</summary>
     [Mirrors("@syncfusion/ej2-popups", "Popup")]
-    public sealed class Popup : JsObject
+    public sealed class Popup : EventedObject
     {
+        /// <inheritdoc />
+        protected override EventListening Listening => EventListening.CallbackProperties;
+
         /// <summary>specifies the action that should happen when scroll the target-parent container.</summary>
         public Property<FusionMultiColumnComboBoxActionOnScrollType> ActionOnScroll => Property<FusionMultiColumnComboBoxActionOnScrollType>();
 

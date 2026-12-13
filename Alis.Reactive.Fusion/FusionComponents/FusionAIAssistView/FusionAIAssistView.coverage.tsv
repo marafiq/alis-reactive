@@ -94,7 +94,7 @@ AttachmentRemovedEventArgs	name	door	Property<string>
 AttachmentRemovedEventArgs	operation	door	Property<string>
 AttachmentRemovedEventArgs	response	door	LiveObject<AttachmentRemovedEventArgsResponse>
 AttachmentSettingsModel	allowedFileTypes	door	Property<string>
-AttachmentSettingsModel	attachmentClick	skip	an event of a nested object: only the component's own events are listened to
+AttachmentSettingsModel	attachmentClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 AttachmentSettingsModel	maxFileSize	door	Property<double>
 AttachmentSettingsModel	maximumCount	door	Property<int>
 AttachmentSettingsModel	removeUrl	door	Property<string>
@@ -139,7 +139,7 @@ HTMLElement	scrollWidth	door	ReadOnly<double>
 HTMLElement	tagName	door	ReadOnly<string>
 HTMLElement	textContent	door	Property<string>
 HTMLElement	title	door	Property<string>
-FooterToolbarSettingsModel	itemClick	skip	an event of a nested object: only the component's own events are listened to
+FooterToolbarSettingsModel	itemClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 FooterToolbarSettingsModel	items	door	LiveObjects<ToolbarItemModel>
 FooterToolbarSettingsModel	toolbarPosition	door	Property<FusionAIAssistViewToolbarPosition>
 PromptChangedEventArgs	element	door	LiveObject<HTMLElement>
@@ -159,7 +159,7 @@ PromptRequestEventArgs	promptSuggestions	door	Property<IReadOnlyList<string>?>
 PromptRequestEventArgs	responseToolbarItems	door	LiveObjects<ToolbarItemModel>
 PromptSuggestionItemTemplateArgs	index	door	Property<int>
 PromptSuggestionItemTemplateArgs	promptSuggestion	door	Property<string>
-PromptToolbarSettingsModel	itemClicked	skip	an event of a nested object: only the component's own events are listened to
+PromptToolbarSettingsModel	itemClicked	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 PromptToolbarSettingsModel	items	door	LiveObjects<ToolbarItemModel>
 PromptToolbarSettingsModel	width	door	WriteOnly<double>
 PromptToolbarSettingsModel	width	door	WriteOnly<string>
@@ -171,7 +171,7 @@ ResponseItemTemplateArgs	index	door	Property<int>
 ResponseItemTemplateArgs	prompt	door	Property<string>
 ResponseItemTemplateArgs	response	door	Property<string>
 ResponseItemTemplateArgs	toolbarItems	skip	the probe saw array
-ResponseToolbarSettingsModel	itemClicked	skip	an event of a nested object: only the component's own events are listened to
+ResponseToolbarSettingsModel	itemClicked	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ResponseToolbarSettingsModel	items	door	LiveObjects<ToolbarItemModel>
 ResponseToolbarSettingsModel	width	door	WriteOnly<double>
 ResponseToolbarSettingsModel	width	door	WriteOnly<string>
@@ -182,18 +182,18 @@ SpeechToTextSettingsModel	disabled	door	Property<bool>
 SpeechToTextSettingsModel	enable	door	Property<bool>
 SpeechToTextSettingsModel	lang	door	Property<string>
 SpeechToTextSettingsModel	listeningState	door	Property<FusionAIAssistViewSpeechToTextState>
-SpeechToTextSettingsModel	onError	skip	an event of a nested object: only the component's own events are listened to
-SpeechToTextSettingsModel	onStart	skip	an event of a nested object: only the component's own events are listened to
-SpeechToTextSettingsModel	onStop	skip	an event of a nested object: only the component's own events are listened to
+SpeechToTextSettingsModel	onError	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+SpeechToTextSettingsModel	onStart	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+SpeechToTextSettingsModel	onStop	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 SpeechToTextSettingsModel	showTooltip	door	Property<bool>
 SpeechToTextSettingsModel	tooltipSettings	door	LiveObject<TooltipSettingsModel>
 SpeechToTextSettingsModel	transcript	door	Property<string>
-SpeechToTextSettingsModel	transcriptChanged	skip	an event of a nested object: only the component's own events are listened to
+SpeechToTextSettingsModel	transcriptChanged	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 StopRespondingEventArgs	dataIndex	door	Property<int>
 StopRespondingEventArgs	event	door	LiveObject<EventObject>
 StopRespondingEventArgs	name	door	Property<string>
 StopRespondingEventArgs	prompt	door	Property<string>
-ToolbarSettingsModel	itemClicked	skip	an event of a nested object: only the component's own events are listened to
+ToolbarSettingsModel	itemClicked	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ToolbarSettingsModel	items	door	LiveObjects<ToolbarItemModel>
 AssistViewModel	iconCss	door	Property<string?>
 AssistViewModel	name	door	Property<string>

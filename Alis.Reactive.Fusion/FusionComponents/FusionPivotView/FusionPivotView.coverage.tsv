@@ -410,23 +410,23 @@ ChartSeriesCreatedEventArgs	cancel	door	Property<bool>
 ChartSeriesCreatedEventArgs	series	door	LiveObjects<SeriesModel>
 ChartSeriesCreatedEventArgs	name	door	Property<string>
 ChartSettingsModel	accumulationSelectionMode	door	Property<FusionPivotViewAccumulationSelectionMode>
-ChartSettingsModel	animationComplete	skip	an event of a nested object: only the component's own events are listened to
-ChartSettingsModel	axisLabelRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	animationComplete	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ChartSettingsModel	axisLabelRender	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ChartSettingsModel	background	door	Property<string?>
-ChartSettingsModel	beforePrint	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	beforePrint	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ChartSettingsModel	border	door	LiveObject<BorderModel>
 ChartSettingsModel	chartArea	door	LiveObject<ChartAreaModel>
-ChartSettingsModel	chartMouseClick	skip	an event of a nested object: only the component's own events are listened to
-ChartSettingsModel	chartMouseDown	skip	an event of a nested object: only the component's own events are listened to
-ChartSettingsModel	chartMouseLeave	skip	an event of a nested object: only the component's own events are listened to
-ChartSettingsModel	chartMouseMove	skip	an event of a nested object: only the component's own events are listened to
-ChartSettingsModel	chartMouseUp	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	chartMouseClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ChartSettingsModel	chartMouseDown	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ChartSettingsModel	chartMouseLeave	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ChartSettingsModel	chartMouseMove	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ChartSettingsModel	chartMouseUp	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ChartSettingsModel	chartSeries	door	LiveObject<PivotSeriesModel>
 ChartSettingsModel	columnDelimiter	door	Property<string>
 ChartSettingsModel	columnHeader	door	Property<string>
 ChartSettingsModel	crosshair	door	LiveObject<CrosshairSettingsModel>
 ChartSettingsModel	description	door	Property<string?>
-ChartSettingsModel	dragComplete	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	dragComplete	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ChartSettingsModel	enableAnimation	door	Property<bool>
 ChartSettingsModel	enableBorderOnMouseMove	door	Property<bool>
 ChartSettingsModel	enableCanvas	door	Property<bool>
@@ -439,44 +439,44 @@ ChartSettingsModel	highlightMode	door	Property<FusionPivotViewAccumulationSelect
 ChartSettingsModel	highlightPattern	door	Property<FusionPivotViewSelectionPattern>
 ChartSettingsModel	isMultiSelect	door	Property<bool>
 ChartSettingsModel	isTransposed	door	Property<bool>
-ChartSettingsModel	legendClick	skip	an event of a nested object: only the component's own events are listened to
-ChartSettingsModel	legendRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	legendClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ChartSettingsModel	legendRender	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ChartSettingsModel	legendSettings	door	LiveObject<LegendSettingsModel>
-ChartSettingsModel	load	skip	an event of a nested object: only the component's own events are listened to
-ChartSettingsModel	loaded	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	load	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ChartSettingsModel	loaded	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ChartSettingsModel	margin	door	LiveObject<MarginModel>
-ChartSettingsModel	multiLevelLabelClick	skip	an event of a nested object: only the component's own events are listened to
-ChartSettingsModel	multiLevelLabelRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	multiLevelLabelClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ChartSettingsModel	multiLevelLabelRender	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ChartSettingsModel	multipleAxisMode	door	Property<FusionPivotViewMultipleAxisMode>
 ChartSettingsModel	palettes	door	Property<IReadOnlyList<string>>
 ChartSettingsModel	pieCenter	door	LiveObject<PivotPieChartCenterModel>
-ChartSettingsModel	pointClick	skip	an event of a nested object: only the component's own events are listened to
-ChartSettingsModel	pointMove	skip	an event of a nested object: only the component's own events are listened to
-ChartSettingsModel	pointRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	pointClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ChartSettingsModel	pointMove	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ChartSettingsModel	pointRender	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ChartSettingsModel	primaryXAxis	door	LiveObject<PivotAxisModel>
 ChartSettingsModel	primaryYAxis	door	LiveObject<PivotAxisModel>
-ChartSettingsModel	resized	skip	an event of a nested object: only the component's own events are listened to
-ChartSettingsModel	scrollChanged	skip	an event of a nested object: only the component's own events are listened to
-ChartSettingsModel	scrollEnd	skip	an event of a nested object: only the component's own events are listened to
-ChartSettingsModel	scrollStart	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	resized	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ChartSettingsModel	scrollChanged	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ChartSettingsModel	scrollEnd	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ChartSettingsModel	scrollStart	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ChartSettingsModel	selectedDataIndexes	door	LiveObjects<IndexesModel>
 ChartSettingsModel	selectionMode	door	Property<FusionPivotViewChartSelectionMode>
-ChartSettingsModel	seriesRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	seriesRender	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ChartSettingsModel	showMemberSeries	door	Property<bool>
 ChartSettingsModel	showMultiLevelLabels	door	Property<bool>
 ChartSettingsModel	showPointColorByMembers	door	Property<bool>
 ChartSettingsModel	subTitle	door	Property<string>
 ChartSettingsModel	subTitleStyle	door	LiveObject<TitleSettingsModel>
 ChartSettingsModel	tabIndex	door	Property<int>
-ChartSettingsModel	textRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	textRender	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ChartSettingsModel	theme	door	Property<FusionPivotViewChartTheme>
 ChartSettingsModel	title	door	Property<string>
 ChartSettingsModel	titleStyle	door	LiveObject<TitleSettingsModel>
 ChartSettingsModel	tooltip	door	LiveObject<PivotTooltipSettingsModel>
-ChartSettingsModel	tooltipRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	tooltipRender	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ChartSettingsModel	useGroupingSeparator	door	Property<bool>
 ChartSettingsModel	value	door	Property<string>
-ChartSettingsModel	zoomComplete	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsModel	zoomComplete	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ChartSettingsModel	zoomSettings	door	LiveObject<PivotZoomSettingsModel>
 IConditionalFormatSettings	applyGrandTotals	door	Property<bool>
 IConditionalFormatSettings	conditions	door	Property<FusionPivotViewCondition>
@@ -629,47 +629,47 @@ GridSettingsModel	allowReordering	door	Property<bool>
 GridSettingsModel	allowResizing	door	Property<bool>
 GridSettingsModel	allowSelection	door	Property<bool>
 GridSettingsModel	allowTextWrap	door	Property<bool>
-GridSettingsModel	beforeCopy	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsModel	beforeExcelExport	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsModel	beforePdfExport	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsModel	beforePrint	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsModel	cellDeselected	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsModel	cellDeselecting	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsModel	cellSelected	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsModel	cellSelecting	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	beforeCopy	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsModel	beforeExcelExport	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsModel	beforePdfExport	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsModel	beforePrint	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsModel	cellDeselected	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsModel	cellDeselecting	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsModel	cellSelected	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsModel	cellSelecting	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridSettingsModel	clipMode	door	Property<FusionPivotViewClipMode>
-GridSettingsModel	columnDrag	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsModel	columnDragStart	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsModel	columnDrop	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsModel	columnRender	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	columnDrag	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsModel	columnDragStart	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsModel	columnDrop	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsModel	columnRender	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridSettingsModel	columnWidth	door	Property<double>
-GridSettingsModel	contextMenuClick	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	contextMenuClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridSettingsModel	contextMenuItems	door	Property<IReadOnlyList<FusionPivotViewGridSettingsContextMenuItems>?>
 FusionPivotViewMenuItemModel	htmlAttributes	skip	holds weak
 FusionPivotViewMenuItemModel	items	skip	holds objects %40syncfusion%2Fej2-navigations:MenuItemModel@1
 FusionPivotViewContextMenuItemModel	htmlAttributes	skip	holds weak
 GridSettingsModel	contextMenuItems	door	WriteOnly<IReadOnlyList<FusionPivotViewContextMenuItemModel>?>
-GridSettingsModel	contextMenuOpen	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsModel	excelHeaderQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsModel	excelQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	contextMenuOpen	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsModel	excelHeaderQueryCellInfo	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsModel	excelQueryCellInfo	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridSettingsModel	gridLines	door	Property<FusionPivotViewGridLine>
-GridSettingsModel	headerCellInfo	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	headerCellInfo	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridSettingsModel	height	door	WriteOnly<double>
 GridSettingsModel	height	door	WriteOnly<string>
 GridSettingsModel	layout	door	Property<FusionPivotViewGridLayout>
-GridSettingsModel	pdfHeaderQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsModel	pdfQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsModel	printComplete	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	pdfHeaderQueryCellInfo	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsModel	pdfQueryCellInfo	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsModel	printComplete	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridSettingsModel	printMode	door	Property<FusionPivotViewExcelExportPropertiesExportType>
-GridSettingsModel	queryCellInfo	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsModel	resizeStart	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsModel	resizeStop	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsModel	resizing	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsModel	rowDeselected	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsModel	rowDeselecting	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	queryCellInfo	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsModel	resizeStart	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsModel	resizeStop	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsModel	resizing	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsModel	rowDeselected	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsModel	rowDeselecting	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridSettingsModel	rowHeight	door	Property<double?>
-GridSettingsModel	rowSelected	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsModel	rowSelecting	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	rowSelected	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsModel	rowSelecting	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridSettingsModel	selectedRowIndex	door	Property<int>
 GridSettingsModel	selectionSettings	skip	a union of object %40syncfusion%2Fej2-pivotview:SelectionSettings@1, object %40syncfusion%2Fej2-grids:SelectionSettingsModel@1
 GridSettingsModel	textWrapSettings	door	LiveObject<TextWrapSettings>
@@ -755,7 +755,7 @@ SaveReportArgs	report	door	Property<string>
 SaveReportArgs	reportName	door	Property<string>
 SaveReportArgs	name	door	Property<string>
 ItemModel	align	door	Property<FusionPivotViewItemAlign>
-ItemModel	click	skip	an event of a nested object: only the component's own events are listened to
+ItemModel	click	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ItemModel	cssClass	door	Property<string>
 ItemModel	disabled	door	Property<bool>
 ItemModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>?>
@@ -1000,9 +1000,9 @@ BeforeServiceInvokeEventArgsInternalProperties	showTooltip	door	Property<bool>
 ISort	membersOrder	skip	a union of values IReadOnlyList<double>, values IReadOnlyList<string>
 ISort	name	door	Property<string>
 ISort	order	door	Property<FusionPivotViewSorting>
-GridObject	actionBegin	skip	an event of a nested object: only the component's own events are listened to
-GridObject	actionComplete	skip	an event of a nested object: only the component's own events are listened to
-GridObject	actionFailure	skip	an event of a nested object: only the component's own events are listened to
+GridObject	actionBegin	skip	its payload has no type and the probe saw none
+GridObject	actionComplete	skip	its payload has no type and the probe saw none
+GridObject	actionFailure	door	Event<FailureEventArgs>
 GridObject	adaptiveDlgTarget	door	LiveObject<HTMLElement>
 GridObject	adaptiveUIMode	door	Property<FusionPivotViewAdaptiveMode>
 GridObject	addEventListener	skip	parameter handler has no usable type
@@ -1035,39 +1035,39 @@ GridObject	ariaService	skip	@hidden
 GridObject	asyncTimeOut	skip	@hidden
 GridObject	autoFit	door	Property<bool>
 GridObject	autoFitColumns	door	4 overloads
-GridObject	batchAdd	skip	an event of a nested object: only the component's own events are listened to
+GridObject	batchAdd	door	Event<BatchAddArgs>
 GridObject	batchAsyncUpdate	door	1 overload
-GridObject	batchCancel	skip	an event of a nested object: only the component's own events are listened to
-GridObject	batchDelete	skip	an event of a nested object: only the component's own events are listened to
+GridObject	batchCancel	door	Event<BatchCancelArgs>
+GridObject	batchDelete	door	Event<BatchDeleteArgs>
 GridObject	batchUpdate	door	1 overload
-GridObject	beforeAutoFill	skip	an event of a nested object: only the component's own events are listened to
-GridObject	beforeBatchAdd	skip	an event of a nested object: only the component's own events are listened to
-GridObject	beforeBatchDelete	skip	an event of a nested object: only the component's own events are listened to
-GridObject	beforeBatchSave	skip	an event of a nested object: only the component's own events are listened to
-GridObject	beforeCopy	skip	an event of a nested object: only the component's own events are listened to
-GridObject	beforeCustomFilterOpen	skip	an event of a nested object: only the component's own events are listened to
-GridObject	beforeDataBound	skip	an event of a nested object: only the component's own events are listened to
-GridObject	beforeDetailTemplateDetach	skip	an event of a nested object: only the component's own events are listened to
-GridObject	beforeExcelExport	skip	an event of a nested object: only the component's own events are listened to
-GridObject	beforeOpenAdaptiveDialog	skip	an event of a nested object: only the component's own events are listened to
-GridObject	beforeOpenColumnChooser	skip	an event of a nested object: only the component's own events are listened to
-GridObject	beforePaste	skip	an event of a nested object: only the component's own events are listened to
-GridObject	beforePdfExport	skip	an event of a nested object: only the component's own events are listened to
-GridObject	beforePrint	skip	an event of a nested object: only the component's own events are listened to
-GridObject	beginEdit	skip	an event of a nested object: only the component's own events are listened to
+GridObject	beforeAutoFill	door	Event<BeforeAutoFillEventArgs>
+GridObject	beforeBatchAdd	door	Event<BeforeBatchAddArgs>
+GridObject	beforeBatchDelete	door	Event<BeforeBatchDeleteArgs>
+GridObject	beforeBatchSave	door	Event<BeforeBatchSaveArgs>
+GridObject	beforeCopy	door	Event<BeforeCopyEventArgs>
+GridObject	beforeCustomFilterOpen	door	Event<BeforeCustomFilterOpenEventArgs>
+GridObject	beforeDataBound	door	Event<BeforeDataBoundArgs>
+GridObject	beforeDetailTemplateDetach	skip	its payload has no type and the probe saw none
+GridObject	beforeExcelExport	skip	its payload has no type and the probe saw none
+GridObject	beforeOpenAdaptiveDialog	door	Event<AdaptiveDialogEventArgs>
+GridObject	beforeOpenColumnChooser	door	Event<ColumnChooserEventArgs>
+GridObject	beforePaste	door	Event<BeforePasteEventArgs>
+GridObject	beforePdfExport	skip	its payload has no type and the probe saw none
+GridObject	beforePrint	door	Event<PrintEventArgs>
+GridObject	beginEdit	door	Event<BeginEditArgs>
 GridObject	calculatePageSizeByParentHeight	door	2 overloads
-GridObject	cellDeselected	skip	an event of a nested object: only the component's own events are listened to
-GridObject	cellDeselecting	skip	an event of a nested object: only the component's own events are listened to
-GridObject	cellEdit	skip	an event of a nested object: only the component's own events are listened to
-GridObject	cellSave	skip	an event of a nested object: only the component's own events are listened to
-GridObject	cellSaved	skip	an event of a nested object: only the component's own events are listened to
-GridObject	cellSelected	skip	an event of a nested object: only the component's own events are listened to
-GridObject	cellSelecting	skip	an event of a nested object: only the component's own events are listened to
+GridObject	cellDeselected	door	Event<CellDeselectEventArgs>
+GridObject	cellDeselecting	door	Event<CellDeselectEventArgs>
+GridObject	cellEdit	door	Event<CellEditArgs>
+GridObject	cellSave	door	Event<CellSaveArgs>
+GridObject	cellSaved	door	Event<CellSaveArgs>
+GridObject	cellSelected	door	Event<CellSelectEventArgs>
+GridObject	cellSelecting	door	Event<CellSelectingEventArgs>
 FusionPivotViewDataResult	aggregates	skip	holds weak
 FusionPivotViewCommandModel	buttonOption	skip	holds object %40syncfusion%2Fej2-grids:CommandButtonOptions@1
 GridObject	changeDataSource	door	5 overloads
 GridObject	checkAllRows	skip	@hidden
-GridObject	checkBoxChange	skip	an event of a nested object: only the component's own events are listened to
+GridObject	checkBoxChange	door	Event<CheckBoxChangeEventArgs>
 GridObject	childGrid	door	LiveObject<GridModel>
 GridObject	clearCellSelection	door	1 overload
 GridObject	clearFiltering	door	2 overloads
@@ -1084,38 +1084,38 @@ GridObject	clipboardModule	door	LiveObject<Clipboard>
 GridObject	closeEdit	door	1 overload
 GridObject	columnChooserModule	skip	@hidden
 GridObject	columnChooserSettings	door	LiveObject<ColumnChooserSettingsModel>
-GridObject	columnDataStateChange	skip	an event of a nested object: only the component's own events are listened to
-GridObject	columnDeselected	skip	an event of a nested object: only the component's own events are listened to
-GridObject	columnDeselecting	skip	an event of a nested object: only the component's own events are listened to
-GridObject	columnDrag	skip	an event of a nested object: only the component's own events are listened to
-GridObject	columnDragStart	skip	an event of a nested object: only the component's own events are listened to
-GridObject	columnDrop	skip	an event of a nested object: only the component's own events are listened to
-GridObject	columnMenuClick	skip	an event of a nested object: only the component's own events are listened to
-GridObject	columnMenuClose	skip	an event of a nested object: only the component's own events are listened to
+GridObject	columnDataStateChange	door	Event<ColumnDataStateChangeEventArgs>
+GridObject	columnDeselected	door	Event<ColumnDeselectEventArgs>
+GridObject	columnDeselecting	door	Event<ColumnDeselectEventArgs>
+GridObject	columnDrag	door	Event<ColumnDragEventArgs>
+GridObject	columnDragStart	door	Event<ColumnDragEventArgs>
+GridObject	columnDrop	door	Event<ColumnDragEventArgs>
+GridObject	columnMenuClick	door	Event<MenuEventArgs>
+GridObject	columnMenuClose	door	Event<ColumnMenuOpenEventArgs>
 GridObject	columnMenuItems	door	Property<IReadOnlyList<FusionPivotViewColumnMenuItems>?>
 FusionPivotViewColumnMenuItemModel	htmlAttributes	skip	holds weak
 GridObject	columnMenuItems	door	WriteOnly<IReadOnlyList<FusionPivotViewColumnMenuItemModel>?>
 GridObject	columnMenuModule	skip	a live object of a type EJ2 marks @hidden
-GridObject	columnMenuOpen	skip	an event of a nested object: only the component's own events are listened to
+GridObject	columnMenuOpen	door	Event<ColumnMenuOpenEventArgs>
 GridObject	columnQueryMode	door	Property<FusionPivotViewColumnQueryModeType>
-GridObject	columnSelected	skip	an event of a nested object: only the component's own events are listened to
-GridObject	columnSelecting	skip	an event of a nested object: only the component's own events are listened to
+GridObject	columnSelected	door	Event<ColumnSelectEventArgs>
+GridObject	columnSelecting	door	Event<ColumnSelectingEventArgs>
 GridObject	columns	skip	a union of objects %40syncfusion%2Fej2-grids:ColumnModel@1, objects %40syncfusion%2Fej2-grids:Column@1, values IReadOnlyList<string>
-GridObject	commandClick	skip	an event of a nested object: only the component's own events are listened to
+GridObject	commandClick	door	Event<CommandClickEventArgs>
 GridObject	commandDelIndex	skip	@hidden
 GridObject	commonQuery	skip	@hidden
 GridObject	contentModule	skip	@hidden
 GridObject	contentRowIndexes	skip	@hidden
-GridObject	contextMenuClick	skip	an event of a nested object: only the component's own events are listened to
-GridObject	contextMenuClose	skip	an event of a nested object: only the component's own events are listened to
+GridObject	contextMenuClick	door	Event<ContextMenuClickEventArgs>
+GridObject	contextMenuClose	door	Event<ContextMenuOpenEventArgs>
 GridObject	contextMenuItems	door	Property<IReadOnlyList<FusionPivotViewGridContextMenuItems>?>
 GridObject	contextMenuItems	door	WriteOnly<IReadOnlyList<FusionPivotViewContextMenuItemModel>?>
 GridObject	contextMenuModule	door	LiveObject<ContextMenu>
-GridObject	contextMenuOpen	skip	an event of a nested object: only the component's own events are listened to
+GridObject	contextMenuOpen	door	Event<ContextMenuOpenEventArgs>
 GridObject	copy	door	2 overloads
 GridObject	createColumnchooser	skip	@hidden
 GridObject	createTooltip	skip	@hidden
-GridObject	created	skip	an event of a nested object: only the component's own events are listened to
+GridObject	created	skip	EJ2 base plumbing
 GridObject	cssClass	door	Property<string>
 FusionPivotViewGridsExcelExportProperties	columns	skip	holds objects %40syncfusion%2Fej2-grids:Column@1
 FusionPivotViewGridsExcelExportProperties	query	skip	holds object %40syncfusion%2Fej2-data:Query@1
@@ -1124,12 +1124,12 @@ GridObject	currentAction	door	LiveObject<ActionArgs>
 GridObject	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 GridObject	currentViewData	skip	untyped (any or Object), not observed by the probe
 GridObject	dataBind	door	1 overload
-GridObject	dataBound	skip	an event of a nested object: only the component's own events are listened to
+GridObject	dataBound	skip	its payload has no type and the probe saw none
 GridObject	dataReady	door	1 overload
 GridObject	dataSource	door	Property<IReadOnlyList<TRow>>
 GridObject	dataSource	door	WriteOnly<FusionPivotViewDataResult<TRow>>
-GridObject	dataSourceChanged	skip	an event of a nested object: only the component's own events are listened to
-GridObject	dataStateChange	skip	an event of a nested object: only the component's own events are listened to
+GridObject	dataSourceChanged	door	Event<DataSourceChangedEventArgs>
+GridObject	dataStateChange	door	Event<DataStateChangeEventArgs>
 GridObject	defaultChartLocale	skip	@hidden
 GridObject	deleteRecord	door	3 overloads
 GridObject	deleteRecordAsync	door	3 overloads
@@ -1137,11 +1137,11 @@ GridObject	deleteRow	door	1 overload
 GridObject	deleteRowAsync	door	1 overload
 GridObject	destroy	door	1 overload
 GridObject	destroyTemplate	door	2 overloads
-GridObject	destroyed	skip	an event of a nested object: only the component's own events are listened to
-GridObject	detailCollapse	skip	an event of a nested object: only the component's own events are listened to
+GridObject	destroyed	skip	its payload has no type and the probe saw none
+GridObject	detailCollapse	door	Event<DetailExpandCollapseArgs>
 GridObject	detailCollapseAll	door	1 overload
-GridObject	detailDataBound	skip	an event of a nested object: only the component's own events are listened to
-GridObject	detailExpand	skip	an event of a nested object: only the component's own events are listened to
+GridObject	detailDataBound	door	Event<DetailDataBoundEventArgs>
+GridObject	detailExpand	door	Event<DetailExpandCollapseArgs>
 GridObject	detailExpandAll	door	1 overload
 GridObject	detailRowModule	skip	@hidden
 GridObject	detailTemplate	door	WriteOnly<string>
@@ -1177,17 +1177,17 @@ GridObject	enableVirtualization	door	Property<bool>
 GridObject	endEdit	door	1 overload
 GridObject	endEditAsync	door	1 overload
 GridObject	ensureModuleInjected	skip	@hidden
-GridObject	excelAggregateQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
+GridObject	excelAggregateQueryCellInfo	door	Event<AggregateQueryCellInfoEventArgs>
 GridObject	excelExport	door	5 overloads
-GridObject	excelExportComplete	skip	an event of a nested object: only the component's own events are listened to
+GridObject	excelExportComplete	door	Event<ExcelExportCompleteArgs>
 GridObject	excelExportModule	skip	a live object of a type EJ2 marks @hidden
-GridObject	excelHeaderQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
-GridObject	excelQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
-GridObject	exportDetailDataBound	skip	an event of a nested object: only the component's own events are listened to
-GridObject	exportDetailTemplate	skip	an event of a nested object: only the component's own events are listened to
+GridObject	excelHeaderQueryCellInfo	door	Event<ExcelHeaderQueryCellInfoEventArgs>
+GridObject	excelQueryCellInfo	door	Event<ExcelQueryCellInfoEventArgs>
+GridObject	exportDetailDataBound	door	Event<ExportDetailDataBoundEventArgs>
+GridObject	exportDetailTemplate	door	Event<ExportDetailTemplateEventArgs>
 GridObject	exportGrid	skip	@hidden
 GridObject	exportGrids	door	Property<IReadOnlyList<string>?>
-GridObject	exportGroupCaption	skip	an event of a nested object: only the component's own events are listened to
+GridObject	exportGroupCaption	door	Event<ExportGroupCaptionEventArgs>
 GridObject	extendRequiredModules	skip	parameter modules has no usable type
 GridObject	filterByColumn	door	48 overloads
 GridObject	filterByColumnAsync	door	48 overloads
@@ -1308,7 +1308,7 @@ GridObject	groupColumnAsync	door	1 overload
 GridObject	groupExpandAll	door	1 overload
 GridObject	groupModule	door	LiveObject<Group>
 GridObject	groupSettings	door	LiveObject<GroupSettingsModelObject>
-GridObject	headerCellInfo	skip	an event of a nested object: only the component's own events are listened to
+GridObject	headerCellInfo	door	Event<HeaderCellInfoEventArgs>
 GridObject	headerModule	skip	@hidden
 GridObject	height	door	WriteOnly<double>
 GridObject	height	door	WriteOnly<string>
@@ -1350,13 +1350,13 @@ GridObject	isVirtualAdaptive	skip	@hidden
 GridObject	isVue	door	Property<bool>
 GridObject	isWidgetsDestroyed	skip	@hidden
 GridObject	islazyloadRequest	skip	@hidden
-GridObject	keyPressed	skip	an event of a nested object: only the component's own events are listened to
+GridObject	keyPressed	door	Event<KeyboardEventArgs>
 GridObject	keyboardModule	door	LiveObject<KeyboardEvents>
-GridObject	lazyLoadGroupCollapse	skip	an event of a nested object: only the component's own events are listened to
-GridObject	lazyLoadGroupExpand	skip	an event of a nested object: only the component's own events are listened to
+GridObject	lazyLoadGroupCollapse	door	Event<LazyLoadArgs>
+GridObject	lazyLoadGroupExpand	door	Event<LazyLoadArgs>
 GridObject	lazyLoadRender	skip	@hidden
 GridObject	leftrightColumnWidth	skip	@hidden
-GridObject	load	skip	an event of a nested object: only the component's own events are listened to
+GridObject	load	skip	its payload has no type and the probe saw none
 GridObject	loadingIndicator	door	LiveObject<LoadingIndicatorModel>
 GridObject	locale	door	Property<string>
 GridObject	localeObj	skip	@hidden
@@ -1375,14 +1375,14 @@ GridObject	pagerTemplate as a function	skip	a template the probe never saw calle
 GridObject	parentDetails	door	LiveObject<ParentDetails>
 GridObject	partialSelectedIndexes	skip	@hidden
 GridObject	partialSelectedRecords	skip	@hidden
-GridObject	pdfAggregateQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
+GridObject	pdfAggregateQueryCellInfo	door	Event<AggregateQueryCellInfoEventArgs>
 FusionPivotViewGridsPdfExportProperties	columns	skip	holds objects %40syncfusion%2Fej2-grids:Column@1
 FusionPivotViewGridsPdfExportProperties	query	skip	holds object %40syncfusion%2Fej2-data:Query@1
 GridObject	pdfExport	door	3 overloads
-GridObject	pdfExportComplete	skip	an event of a nested object: only the component's own events are listened to
+GridObject	pdfExportComplete	door	Event<PdfExportCompleteArgs>
 GridObject	pdfExportModule	skip	a live object of a type EJ2 marks @hidden
-GridObject	pdfHeaderQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
-GridObject	pdfQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
+GridObject	pdfHeaderQueryCellInfo	door	Event<PdfHeaderQueryCellInfoEventArgs>
+GridObject	pdfQueryCellInfo	door	Event<PdfQueryCellInfoEventArgs>
 GridObject	pinRows	door	1 overload
 GridObject	pinnedRowIndexes	skip	@hidden
 GridObject	pinnedTopRecords	skip	@hidden
@@ -1393,16 +1393,16 @@ GridObject	prevPageMoving	skip	@hidden
 GridObject	preventAdjustColumns	skip	@hidden
 GridObject	preventAutoFit	skip	@hidden
 GridObject	print	door	1 overload
-GridObject	printComplete	skip	an event of a nested object: only the component's own events are listened to
+GridObject	printComplete	door	Event<PrintEventArgs>
 GridObject	printGridParent	skip	@hidden
 GridObject	printMode	door	Property<FusionPivotViewExcelExportPropertiesExportType>
 GridObject	printModule	door	LiveObject<Print>
 GridObject	query	door	LiveObject<Query>
-GridObject	queryCellInfo	skip	an event of a nested object: only the component's own events are listened to
+GridObject	queryCellInfo	door	Event<QueryCellInfoEventArgs>
 GridObject	queryString	door	Property<string>
 GridObject	recalcIndentWidth	skip	@hidden
-GridObject	recordClick	skip	an event of a nested object: only the component's own events are listened to
-GridObject	recordDoubleClick	skip	an event of a nested object: only the component's own events are listened to
+GridObject	recordClick	door	Event<RecordClickEventArgs>
+GridObject	recordDoubleClick	door	Event<RecordDoubleClickEventArgs>
 GridObject	recordsCount	skip	@hidden
 GridObject	refresh	door	1 overload
 GridObject	refreshColumns	door	1 overload
@@ -1432,23 +1432,23 @@ GridObject	resetFilterDlgPosition	skip	@hidden
 GridObject	resetIndentWidth	skip	@hidden
 GridObject	resizeModule	skip	@hidden
 GridObject	resizeSettings	door	LiveObject<ResizeSettingsModel>
-GridObject	resizeStart	skip	an event of a nested object: only the component's own events are listened to
-GridObject	resizeStop	skip	an event of a nested object: only the component's own events are listened to
-GridObject	resizing	skip	an event of a nested object: only the component's own events are listened to
+GridObject	resizeStart	door	Event<ResizeArgs>
+GridObject	resizeStop	door	Event<ResizeArgs>
+GridObject	resizing	door	Event<ResizeArgs>
 GridObject	root	skip	untyped (any or Object), not observed by the probe
-GridObject	rowDataBound	skip	an event of a nested object: only the component's own events are listened to
-GridObject	rowDeselected	skip	an event of a nested object: only the component's own events are listened to
-GridObject	rowDeselecting	skip	an event of a nested object: only the component's own events are listened to
-GridObject	rowDrag	skip	an event of a nested object: only the component's own events are listened to
+GridObject	rowDataBound	door	Event<RowDataBoundEventArgs>
+GridObject	rowDeselected	door	Event<RowDeselectEventArgs>
+GridObject	rowDeselecting	door	Event<RowDeselectingEventArgs>
+GridObject	rowDrag	door	Event<RowDragEventArgs>
 GridObject	rowDragAndDropModule	skip	a live object of a type EJ2 marks @hidden
-GridObject	rowDragStart	skip	an event of a nested object: only the component's own events are listened to
-GridObject	rowDragStartHelper	skip	an event of a nested object: only the component's own events are listened to
-GridObject	rowDrop	skip	an event of a nested object: only the component's own events are listened to
+GridObject	rowDragStart	door	Event<RowDragEventArgs>
+GridObject	rowDragStartHelper	door	Event<RowDragEventArgs>
+GridObject	rowDrop	door	Event<RowDragEventArgs>
 GridObject	rowDropSettings	door	LiveObject<RowDropSettingsModel>
 GridObject	rowHeight	door	Property<double?>
 GridObject	rowRenderingMode	door	Property<FusionPivotViewRowRenderingDirection>
-GridObject	rowSelected	skip	an event of a nested object: only the component's own events are listened to
-GridObject	rowSelecting	skip	an event of a nested object: only the component's own events are listened to
+GridObject	rowSelected	door	Event<RowSelectEventArgs>
+GridObject	rowSelecting	door	Event<RowSelectingEventArgs>
 GridObject	rowTemplate	door	WriteOnly<string>
 GridObject	rowTemplate as a function	skip	a template the probe never saw called
 GridObject	sanitize	skip	@hidden
@@ -1508,7 +1508,7 @@ GridObject	tableIndex	skip	@hidden
 GridObject	tapEvent	skip	@hidden
 GridObject	textWrapSettings	door	LiveObject<TextWrapSettingsModel>
 GridObject	toolbar	skip	a union of objects %40syncfusion%2Fej2-navigations:ItemModel@1, values IReadOnlyList<FusionPivotViewToolbarItem>, values IReadOnlyList<string>
-GridObject	toolbarClick	skip	an event of a nested object: only the component's own events are listened to
+GridObject	toolbarClick	door	Event<ClickEventArgs>
 GridObject	toolbarModule	door	LiveObject<ToolbarObject>
 GridObject	toolbarTemplate	door	WriteOnly<string>
 GridObject	toolbarTemplate as a function	skip	a template the probe never saw called
@@ -2325,10 +2325,129 @@ PdfThemeStyle	fontSize	door	Property<double>
 PdfThemeStyle	italic	door	Property<bool>
 PdfThemeStyle	strikeout	door	Property<bool>
 PdfThemeStyle	underline	door	Property<bool>
+FailureEventArgs	error	skip	holds other Error
 AggregateRowModel	columns	door	LiveObjects<AggregateColumnModel>
-GridModel	actionBegin	skip	an event of a nested object: only the component's own events are listened to
-GridModel	actionComplete	skip	an event of a nested object: only the component's own events are listened to
-GridModel	actionFailure	skip	an event of a nested object: only the component's own events are listened to
+BatchAddArgs	cancel	door	Property<bool>
+BatchAddArgs	cell	skip	a union of element lib.dom:Element@1, elements lib.dom:Element@1, other HTMLCollection
+BatchAddArgs	columnIndex	door	Property<int>
+BatchAddArgs	columnObject	door	LiveObject<Column>
+BatchAddArgs	defaultData	skip	untyped (any or Object), not observed by the probe
+BatchAddArgs	primaryKey	door	Property<IReadOnlyList<string>>
+BatchAddArgs	row	door	LiveObject<ElementObject>
+BatchAddArgs	row	door	LiveObjects<ElementObject>
+BatchCancelArgs	requestType	door	Property<string>
+BatchCancelArgs	rows	skip	holds other Row<Column>
+BatchDeleteArgs	primaryKey	door	Property<IReadOnlyList<string>>
+BatchDeleteArgs	rowData	door	Property<TRow>
+BatchDeleteArgs	rowIndex	door	Property<int>
+BeforeAutoFillEventArgs	cancel	door	Property<bool>
+BeforeAutoFillEventArgs	column	door	LiveObject<Column>
+BeforeAutoFillEventArgs	value	door	Property<string>
+BeforeBatchAddArgs	cancel	door	Property<bool>
+BeforeBatchAddArgs	defaultData	skip	untyped (any or Object), not observed by the probe
+BeforeBatchAddArgs	primaryKey	door	Property<IReadOnlyList<string>>
+BeforeBatchDeleteArgs	cancel	door	Property<bool>
+BeforeBatchDeleteArgs	primaryKey	door	Property<IReadOnlyList<string>>
+BeforeBatchDeleteArgs	row	door	LiveObject<ElementObject>
+BeforeBatchDeleteArgs	row	door	LiveObjects<ElementObject>
+BeforeBatchDeleteArgs	rowData	door	Property<TRow>
+BeforeBatchDeleteArgs	rowIndex	door	Property<int>
+BeforeBatchSaveArgs	batchChanges	skip	untyped (any or Object), not observed by the probe
+BeforeBatchSaveArgs	cancel	door	Property<bool>
+BeforeCopyEventArgs	cancel	door	Property<bool>
+BeforeCopyEventArgs	data	door	Property<string>
+BeforeCustomFilterOpenEventArgs	cancel	door	Property<bool>
+BeforeCustomFilterOpenEventArgs	column	door	Property<string>
+BeforeCustomFilterOpenEventArgs	dialogInstance	skip	untyped (any or Object), not observed by the probe
+BeforeCustomFilterOpenEventArgs	target	door	LiveObject<ElementObject>
+BeforeDataBoundArgs	actionArgs	skip	untyped (any or Object), not observed by the probe
+BeforeDataBoundArgs	actual	skip	untyped (any or Object), not observed by the probe
+BeforeDataBoundArgs	aggregates	skip	untyped (any or Object), not observed by the probe
+BeforeDataBoundArgs	cancel	door	Property<bool>
+BeforeDataBoundArgs	count	door	Property<int>
+BeforeDataBoundArgs	name	door	Property<string>
+BeforeDataBoundArgs	query	door	LiveObject<Query>
+BeforeDataBoundArgs	request	door	Property<string>
+BeforeDataBoundArgs	result	door	Property<IReadOnlyList<TRow>>
+BeforeDataBoundArgs	virtualSelectRecords	door	LiveObject<VirtualInfo>
+AdaptiveDialogEventArgs	cancel	door	Property<bool>
+AdaptiveDialogEventArgs	dialogObj	door	LiveObject<Dialog>
+AdaptiveDialogEventArgs	requestType	door	Property<string>
+ColumnChooserEventArgs	columns	door	LiveObjects<Column>
+ColumnChooserEventArgs	dialogInstance	skip	untyped (any or Object), not observed by the probe
+ColumnChooserEventArgs	element	door	LiveObject<ElementObject>
+ColumnChooserEventArgs	searchOperator	door	Property<string>
+BeforePasteEventArgs	cancel	door	Property<bool>
+BeforePasteEventArgs	column	door	LiveObject<Column>
+BeforePasteEventArgs	data	door	WriteOnly<DateTime>
+BeforePasteEventArgs	data	door	WriteOnly<bool>
+BeforePasteEventArgs	data	door	WriteOnly<double>
+BeforePasteEventArgs	data	door	WriteOnly<string>
+BeforePasteEventArgs	rowIndex	door	Property<int>
+PrintEventArgs	cancel	door	Property<bool>
+PrintEventArgs	element	door	LiveObject<ElementObject>
+PrintEventArgs	hierarchyPrintMode	door	Property<FusionPivotViewHierarchyGridPrintMode>
+PrintEventArgs	requestType	door	Property<FusionPivotViewAction>
+PrintEventArgs	selectedRows	skip	holds other NodeListOf
+PrintEventArgs	type	door	Property<string>
+BeginEditArgs	cancel	door	Property<bool>
+BeginEditArgs	primaryKey	door	Property<IReadOnlyList<string>>
+BeginEditArgs	primaryKeyValue	door	Property<IReadOnlyList<string>>
+BeginEditArgs	row	door	LiveObject<ElementObject>
+BeginEditArgs	rowData	door	Property<TRow>
+BeginEditArgs	rowIndex	door	Property<int>
+BeginEditArgs	type	door	Property<string>
+CellDeselectEventArgs	cancel	door	Property<bool>
+CellDeselectEventArgs	cellIndexes	door	LiveObjects<ISelectedCell>
+CellDeselectEventArgs	cells	door	LiveObjects<ElementObject>
+CellDeselectEventArgs	data	door	Property<TRow>
+CellEditArgs	cancel	door	Property<bool>
+CellEditArgs	cell	door	LiveObject<ElementObject>
+CellEditArgs	column	door	LiveObject<Column>
+CellEditArgs	columnName	door	Property<string>
+CellEditArgs	columnObject	door	LiveObject<Column>
+CellEditArgs	foreignKeyData	skip	untyped (any or Object), not observed by the probe
+CellEditArgs	isForeignKey	door	Property<bool>
+CellEditArgs	primaryKey	door	Property<IReadOnlyList<string>>
+CellEditArgs	row	door	LiveObject<ElementObject>
+CellEditArgs	rowData	door	Property<TRow>
+CellEditArgs	type	door	Property<string>
+CellEditArgs	validationRules	skip	untyped (any or Object), not observed by the probe
+CellEditArgs	value	door	Property<string>
+CellSaveArgs	cancel	door	Property<bool>
+CellSaveArgs	cell	door	LiveObject<ElementObject>
+CellSaveArgs	column	door	LiveObject<Column>
+CellSaveArgs	columnName	door	Property<string>
+CellSaveArgs	columnObject	door	LiveObject<Column>
+CellSaveArgs	isForeignKey	door	Property<bool>
+CellSaveArgs	previousValue	door	Property<string>
+CellSaveArgs	rowData	door	Property<TRow>
+CellSaveArgs	value	door	Property<string>
+CellSelectEventArgs	cancel	door	Property<bool>
+CellSelectEventArgs	cellIndex	door	LiveObject<IIndex>
+CellSelectEventArgs	cellIndexes	door	LiveObjects<ISelectedCell>
+CellSelectEventArgs	cells	door	LiveObjects<ElementObject>
+CellSelectEventArgs	currentCell	door	LiveObject<ElementObject>
+CellSelectEventArgs	data	door	Property<TRow>
+CellSelectEventArgs	previousRowCell	door	LiveObject<ElementObject>
+CellSelectEventArgs	previousRowCellIndex	door	Property<int>
+CellSelectingEventArgs	cancel	door	Property<bool>
+CellSelectingEventArgs	cellIndex	door	LiveObject<IIndex>
+CellSelectingEventArgs	cellIndexes	door	LiveObjects<ISelectedCell>
+CellSelectingEventArgs	cells	door	LiveObjects<ElementObject>
+CellSelectingEventArgs	currentCell	door	LiveObject<ElementObject>
+CellSelectingEventArgs	data	door	Property<TRow>
+CellSelectingEventArgs	isCtrlPressed	door	Property<bool>
+CellSelectingEventArgs	isShiftPressed	door	Property<bool>
+CellSelectingEventArgs	previousRowCell	door	LiveObject<ElementObject>
+CellSelectingEventArgs	previousRowCellIndex	door	Property<int>
+CheckBoxChangeEventArgs	cancel	door	Property<bool>
+CheckBoxChangeEventArgs	checked	door	Property<bool>
+CheckBoxChangeEventArgs	selectedRowIndexes	door	Property<IReadOnlyList<int>>
+CheckBoxChangeEventArgs	target	door	LiveObject<ElementObject>
+GridModel	actionBegin	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	actionComplete	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	actionFailure	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridModel	adaptiveUIMode	door	Property<FusionPivotViewAdaptiveMode>
 GridModel	aggregates	door	LiveObjects<AggregateRowModel>
 GridModel	allowExcelExport	door	Property<bool>
@@ -2345,69 +2464,69 @@ GridModel	allowSelection	door	Property<bool>
 GridModel	allowSorting	door	Property<bool>
 GridModel	allowTextWrap	door	Property<bool>
 GridModel	autoFit	door	Property<bool>
-GridModel	batchAdd	skip	an event of a nested object: only the component's own events are listened to
-GridModel	batchCancel	skip	an event of a nested object: only the component's own events are listened to
-GridModel	batchDelete	skip	an event of a nested object: only the component's own events are listened to
-GridModel	beforeAutoFill	skip	an event of a nested object: only the component's own events are listened to
-GridModel	beforeBatchAdd	skip	an event of a nested object: only the component's own events are listened to
-GridModel	beforeBatchDelete	skip	an event of a nested object: only the component's own events are listened to
-GridModel	beforeBatchSave	skip	an event of a nested object: only the component's own events are listened to
-GridModel	beforeCopy	skip	an event of a nested object: only the component's own events are listened to
-GridModel	beforeCustomFilterOpen	skip	an event of a nested object: only the component's own events are listened to
-GridModel	beforeDataBound	skip	an event of a nested object: only the component's own events are listened to
-GridModel	beforeDetailTemplateDetach	skip	an event of a nested object: only the component's own events are listened to
-GridModel	beforeExcelExport	skip	an event of a nested object: only the component's own events are listened to
-GridModel	beforeOpenAdaptiveDialog	skip	an event of a nested object: only the component's own events are listened to
-GridModel	beforeOpenColumnChooser	skip	an event of a nested object: only the component's own events are listened to
-GridModel	beforePaste	skip	an event of a nested object: only the component's own events are listened to
-GridModel	beforePdfExport	skip	an event of a nested object: only the component's own events are listened to
-GridModel	beforePrint	skip	an event of a nested object: only the component's own events are listened to
-GridModel	beginEdit	skip	an event of a nested object: only the component's own events are listened to
-GridModel	cellDeselected	skip	an event of a nested object: only the component's own events are listened to
-GridModel	cellDeselecting	skip	an event of a nested object: only the component's own events are listened to
-GridModel	cellEdit	skip	an event of a nested object: only the component's own events are listened to
-GridModel	cellSave	skip	an event of a nested object: only the component's own events are listened to
-GridModel	cellSaved	skip	an event of a nested object: only the component's own events are listened to
-GridModel	cellSelected	skip	an event of a nested object: only the component's own events are listened to
-GridModel	cellSelecting	skip	an event of a nested object: only the component's own events are listened to
-GridModel	checkBoxChange	skip	an event of a nested object: only the component's own events are listened to
+GridModel	batchAdd	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	batchCancel	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	batchDelete	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	beforeAutoFill	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	beforeBatchAdd	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	beforeBatchDelete	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	beforeBatchSave	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	beforeCopy	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	beforeCustomFilterOpen	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	beforeDataBound	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	beforeDetailTemplateDetach	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	beforeExcelExport	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	beforeOpenAdaptiveDialog	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	beforeOpenColumnChooser	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	beforePaste	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	beforePdfExport	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	beforePrint	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	beginEdit	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	cellDeselected	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	cellDeselecting	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	cellEdit	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	cellSave	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	cellSaved	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	cellSelected	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	cellSelecting	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	checkBoxChange	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridModel	childGrid	door	LiveObject<GridModel>
 GridModel	clipMode	door	Property<FusionPivotViewClipMode>
 GridModel	columnChooserSettings	door	LiveObject<ColumnChooserSettingsModel>
-GridModel	columnDataStateChange	skip	an event of a nested object: only the component's own events are listened to
-GridModel	columnDeselected	skip	an event of a nested object: only the component's own events are listened to
-GridModel	columnDeselecting	skip	an event of a nested object: only the component's own events are listened to
-GridModel	columnDrag	skip	an event of a nested object: only the component's own events are listened to
-GridModel	columnDragStart	skip	an event of a nested object: only the component's own events are listened to
-GridModel	columnDrop	skip	an event of a nested object: only the component's own events are listened to
-GridModel	columnMenuClick	skip	an event of a nested object: only the component's own events are listened to
-GridModel	columnMenuClose	skip	an event of a nested object: only the component's own events are listened to
+GridModel	columnDataStateChange	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	columnDeselected	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	columnDeselecting	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	columnDrag	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	columnDragStart	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	columnDrop	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	columnMenuClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	columnMenuClose	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridModel	columnMenuItems	door	Property<IReadOnlyList<FusionPivotViewColumnMenuItems>?>
 GridModel	columnMenuItems	door	WriteOnly<IReadOnlyList<FusionPivotViewColumnMenuItemModel>?>
-GridModel	columnMenuOpen	skip	an event of a nested object: only the component's own events are listened to
+GridModel	columnMenuOpen	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridModel	columnQueryMode	door	Property<FusionPivotViewColumnQueryModeType>
-GridModel	columnSelected	skip	an event of a nested object: only the component's own events are listened to
-GridModel	columnSelecting	skip	an event of a nested object: only the component's own events are listened to
+GridModel	columnSelected	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	columnSelecting	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridModel	columns	skip	a union of objects %40syncfusion%2Fej2-grids:ColumnModel@1, objects %40syncfusion%2Fej2-grids:Column@1, values IReadOnlyList<string>
-GridModel	commandClick	skip	an event of a nested object: only the component's own events are listened to
-GridModel	contextMenuClick	skip	an event of a nested object: only the component's own events are listened to
-GridModel	contextMenuClose	skip	an event of a nested object: only the component's own events are listened to
+GridModel	commandClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	contextMenuClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	contextMenuClose	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridModel	contextMenuItems	door	Property<IReadOnlyList<FusionPivotViewGridContextMenuItems>?>
 GridModel	contextMenuItems	door	WriteOnly<IReadOnlyList<FusionPivotViewContextMenuItemModel>?>
-GridModel	contextMenuOpen	skip	an event of a nested object: only the component's own events are listened to
-GridModel	created	skip	an event of a nested object: only the component's own events are listened to
+GridModel	contextMenuOpen	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridModel	cssClass	door	Property<string>
 GridModel	currentAction	door	LiveObject<ActionArgs>
 GridModel	currentViewData	skip	untyped (any or Object), not observed by the probe
-GridModel	dataBound	skip	an event of a nested object: only the component's own events are listened to
+GridModel	dataBound	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridModel	dataSource	door	Property<IReadOnlyList<TRow>>
 GridModel	dataSource	door	WriteOnly<FusionPivotViewDataResult<TRow>>
-GridModel	dataSourceChanged	skip	an event of a nested object: only the component's own events are listened to
-GridModel	dataStateChange	skip	an event of a nested object: only the component's own events are listened to
-GridModel	destroyed	skip	an event of a nested object: only the component's own events are listened to
-GridModel	detailCollapse	skip	an event of a nested object: only the component's own events are listened to
-GridModel	detailDataBound	skip	an event of a nested object: only the component's own events are listened to
-GridModel	detailExpand	skip	an event of a nested object: only the component's own events are listened to
+GridModel	dataSourceChanged	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	dataStateChange	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	destroyed	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	detailCollapse	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	detailDataBound	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	detailExpand	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridModel	detailTemplate	door	WriteOnly<string>
 GridModel	detailTemplate as a function	skip	a template the probe never saw called
 GridModel	editSettings	door	LiveObject<EditSettingsModel>
@@ -2430,63 +2549,63 @@ GridModel	enableRtl	door	Property<bool>
 GridModel	enableStickyHeader	door	Property<bool>
 GridModel	enableVirtualMaskRow	door	Property<bool>
 GridModel	enableVirtualization	door	Property<bool>
-GridModel	excelAggregateQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
-GridModel	excelExportComplete	skip	an event of a nested object: only the component's own events are listened to
-GridModel	excelHeaderQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
-GridModel	excelQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
-GridModel	exportDetailDataBound	skip	an event of a nested object: only the component's own events are listened to
-GridModel	exportDetailTemplate	skip	an event of a nested object: only the component's own events are listened to
+GridModel	excelAggregateQueryCellInfo	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	excelExportComplete	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	excelHeaderQueryCellInfo	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	excelQueryCellInfo	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	exportDetailDataBound	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	exportDetailTemplate	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridModel	exportGrids	door	Property<IReadOnlyList<string>?>
-GridModel	exportGroupCaption	skip	an event of a nested object: only the component's own events are listened to
+GridModel	exportGroupCaption	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridModel	filterSettings	door	LiveObject<FilterSettingsModel>
 GridModel	frozenColumns	door	Property<double>
 GridModel	frozenRows	door	Property<double>
 GridModel	gridLines	door	Property<FusionPivotViewGridLine>
 GridModel	groupSettings	door	LiveObject<GroupSettingsModelObject>
-GridModel	headerCellInfo	skip	an event of a nested object: only the component's own events are listened to
+GridModel	headerCellInfo	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridModel	height	door	WriteOnly<double>
 GridModel	height	door	WriteOnly<string>
 GridModel	hierarchyPrintMode	door	Property<FusionPivotViewHierarchyGridPrintMode>
 GridModel	infiniteScrollSettings	door	LiveObject<InfiniteScrollSettingsModel>
 GridModel	isRowPinned	skip	a callback whose answer or argument has no single type
 GridModel	isRowSelectable	skip	a callback whose answer or argument has no single type
-GridModel	keyPressed	skip	an event of a nested object: only the component's own events are listened to
-GridModel	lazyLoadGroupCollapse	skip	an event of a nested object: only the component's own events are listened to
-GridModel	lazyLoadGroupExpand	skip	an event of a nested object: only the component's own events are listened to
-GridModel	load	skip	an event of a nested object: only the component's own events are listened to
+GridModel	keyPressed	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	lazyLoadGroupCollapse	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	lazyLoadGroupExpand	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	load	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridModel	loadingIndicator	door	LiveObject<LoadingIndicatorModel>
 GridModel	locale	door	Property<string>
 GridModel	pageSettings	door	LiveObject<PageSettingsModelObject>
 GridModel	pagerTemplate	door	WriteOnly<string>
 GridModel	pagerTemplate as a function	skip	a template the probe never saw called
 GridModel	parentDetails	door	LiveObject<ParentDetails>
-GridModel	pdfAggregateQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
-GridModel	pdfExportComplete	skip	an event of a nested object: only the component's own events are listened to
-GridModel	pdfHeaderQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
-GridModel	pdfQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
-GridModel	printComplete	skip	an event of a nested object: only the component's own events are listened to
+GridModel	pdfAggregateQueryCellInfo	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	pdfExportComplete	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	pdfHeaderQueryCellInfo	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	pdfQueryCellInfo	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	printComplete	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridModel	printMode	door	Property<FusionPivotViewExcelExportPropertiesExportType>
 GridModel	query	door	LiveObject<Query>
-GridModel	queryCellInfo	skip	an event of a nested object: only the component's own events are listened to
+GridModel	queryCellInfo	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridModel	queryString	door	Property<string>
-GridModel	recordClick	skip	an event of a nested object: only the component's own events are listened to
-GridModel	recordDoubleClick	skip	an event of a nested object: only the component's own events are listened to
+GridModel	recordClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	recordDoubleClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridModel	resizeSettings	door	LiveObject<ResizeSettingsModel>
-GridModel	resizeStart	skip	an event of a nested object: only the component's own events are listened to
-GridModel	resizeStop	skip	an event of a nested object: only the component's own events are listened to
-GridModel	resizing	skip	an event of a nested object: only the component's own events are listened to
-GridModel	rowDataBound	skip	an event of a nested object: only the component's own events are listened to
-GridModel	rowDeselected	skip	an event of a nested object: only the component's own events are listened to
-GridModel	rowDeselecting	skip	an event of a nested object: only the component's own events are listened to
-GridModel	rowDrag	skip	an event of a nested object: only the component's own events are listened to
-GridModel	rowDragStart	skip	an event of a nested object: only the component's own events are listened to
-GridModel	rowDragStartHelper	skip	an event of a nested object: only the component's own events are listened to
-GridModel	rowDrop	skip	an event of a nested object: only the component's own events are listened to
+GridModel	resizeStart	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	resizeStop	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	resizing	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	rowDataBound	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	rowDeselected	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	rowDeselecting	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	rowDrag	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	rowDragStart	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	rowDragStartHelper	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	rowDrop	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridModel	rowDropSettings	door	LiveObject<RowDropSettingsModel>
 GridModel	rowHeight	door	Property<double?>
 GridModel	rowRenderingMode	door	Property<FusionPivotViewRowRenderingDirection>
-GridModel	rowSelected	skip	an event of a nested object: only the component's own events are listened to
-GridModel	rowSelecting	skip	an event of a nested object: only the component's own events are listened to
+GridModel	rowSelected	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridModel	rowSelecting	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridModel	rowTemplate	door	WriteOnly<string>
 GridModel	rowTemplate as a function	skip	a template the probe never saw called
 GridModel	searchSettings	door	LiveObject<SearchSettingsModel>
@@ -2498,7 +2617,7 @@ GridModel	showHider	door	LiveObject<ShowHide>
 GridModel	sortSettings	door	LiveObject<SortSettingsModel>
 GridModel	textWrapSettings	door	LiveObject<TextWrapSettingsModel>
 GridModel	toolbar	skip	a union of objects %40syncfusion%2Fej2-navigations:ItemModel@1, values IReadOnlyList<FusionPivotViewToolbarItem>, values IReadOnlyList<string>
-GridModel	toolbarClick	skip	an event of a nested object: only the component's own events are listened to
+GridModel	toolbarClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridModel	toolbarTemplate	door	WriteOnly<string>
 GridModel	toolbarTemplate as a function	skip	a template the probe never saw called
 GridModel	width	door	WriteOnly<double>
@@ -2520,6 +2639,81 @@ ColumnChooserSettingsModel	renderCustomColumnChooser	door	WriteOnly<string>
 ColumnChooserSettingsModel	renderCustomColumnChooser as a function	skip	a template the probe never saw called
 ColumnChooserSettingsModel	template	door	WriteOnly<string>
 ColumnChooserSettingsModel	template as a function	skip	a template the probe never saw called
+ColumnDataStateChangeEventArgs	action	skip	a union of object %40syncfusion%2Fej2-grids:FilterEventArgs@1, object %40syncfusion%2Fej2-grids:GroupEventArgs@1, object %40syncfusion%2Fej2-grids:PageEventArgs@1, object %40syncfusion%2Fej2-grids:SearchEventArgs@1, object %40syncfusion%2Fej2-grids:SortEventArgs@1
+ColumnDataStateChangeEventArgs	search	door	LiveObjects<PredicateModel>
+ColumnDataStateChangeEventArgs	setColumnData	skip	a Function EJ2 gives no signature
+ColumnDataStateChangeEventArgs	where	door	LiveObjects<PredicateModel>
+ColumnDeselectEventArgs	cancel	door	Property<bool>
+ColumnDeselectEventArgs	column	door	LiveObject<Column>
+ColumnDeselectEventArgs	columnIndex	door	Property<int>
+ColumnDeselectEventArgs	columnIndexes	door	Property<IReadOnlyList<int>>
+ColumnDeselectEventArgs	headerCell	door	LiveObject<ElementObject>
+ColumnDeselectEventArgs	headerCell	door	LiveObjects<ElementObject>
+ColumnDeselectEventArgs	isInteracted	door	Property<bool>
+ColumnDeselectEventArgs	target	door	LiveObject<ElementObject>
+ColumnDragEventArgs	column	door	LiveObject<Column>
+ColumnDragEventArgs	draggableType	door	Property<string>
+ColumnDragEventArgs	target	door	LiveObject<ElementObject>
+MenuEventArgs	element	door	LiveObject<HTMLElement>
+MenuEventArgs	event	door	LiveObject<EventObject>
+MenuEventArgs	item	door	LiveObject<MenuItemModel>
+MenuEventArgs	name	door	Property<string>
+ColumnMenuOpenEventArgs	cancel	door	Property<bool>
+ColumnMenuOpenEventArgs	column	door	LiveObject<Column>
+ColumnMenuOpenEventArgs	element	door	LiveObject<HTMLElement>
+ColumnMenuOpenEventArgs	event	door	LiveObject<EventObject>
+ColumnMenuOpenEventArgs	isFocused	door	Property<bool>
+ColumnMenuOpenEventArgs	items	door	LiveObjects<MenuItemModel>
+ColumnMenuOpenEventArgs	left	door	Property<double>
+ColumnMenuOpenEventArgs	name	door	Property<string>
+ColumnMenuOpenEventArgs	parentItem	door	LiveObject<MenuItemModel>
+ColumnMenuOpenEventArgs	showSubMenuOn	door	Property<FusionPivotViewMenuOpenType>
+ColumnMenuOpenEventArgs	top	door	Property<double>
+ColumnSelectEventArgs	cancel	door	Property<bool>
+ColumnSelectEventArgs	column	door	LiveObject<Column>
+ColumnSelectEventArgs	columnIndex	door	Property<int>
+ColumnSelectEventArgs	columnIndexes	door	Property<IReadOnlyList<int>>
+ColumnSelectEventArgs	headerCell	door	LiveObject<ElementObject>
+ColumnSelectEventArgs	headerCell	door	LiveObjects<ElementObject>
+ColumnSelectEventArgs	isInteracted	door	Property<bool>
+ColumnSelectEventArgs	previousColumnIndex	door	Property<int>
+ColumnSelectEventArgs	target	door	LiveObject<ElementObject>
+ColumnSelectingEventArgs	cancel	door	Property<bool>
+ColumnSelectingEventArgs	column	door	LiveObject<Column>
+ColumnSelectingEventArgs	columnIndex	door	Property<int>
+ColumnSelectingEventArgs	columnIndexes	door	Property<IReadOnlyList<int>>
+ColumnSelectingEventArgs	headerCell	door	LiveObject<ElementObject>
+ColumnSelectingEventArgs	headerCell	door	LiveObjects<ElementObject>
+ColumnSelectingEventArgs	isCtrlPressed	door	Property<bool>
+ColumnSelectingEventArgs	isInteracted	door	Property<bool>
+ColumnSelectingEventArgs	isShiftPressed	door	Property<bool>
+ColumnSelectingEventArgs	previousColumnIndex	door	Property<int>
+ColumnSelectingEventArgs	target	door	LiveObject<ElementObject>
+CommandClickEventArgs	cancel	door	Property<bool>
+CommandClickEventArgs	commandColumn	door	LiveObject<CommandModel>
+CommandClickEventArgs	rowData	door	Property<TRow>
+CommandClickEventArgs	target	door	LiveObject<HTMLElement>
+ContextMenuClickEventArgs	chartType	door	Property<FusionPivotViewChartType>
+ContextMenuClickEventArgs	column	door	LiveObject<Column>
+ContextMenuClickEventArgs	element	door	LiveObject<HTMLElement>
+ContextMenuClickEventArgs	event	door	LiveObject<EventObject>
+ContextMenuClickEventArgs	gridInstance	skip	a live object of a type EJ2 marks @hidden
+ContextMenuClickEventArgs	item	door	LiveObject<MenuItemModel>
+ContextMenuClickEventArgs	name	door	Property<string>
+ContextMenuClickEventArgs	records	door	Property<IReadOnlyList<TRow>>
+ContextMenuClickEventArgs	rowInfo	door	LiveObject<RowInfo>
+ContextMenuOpenEventArgs	cancel	door	Property<bool>
+ContextMenuOpenEventArgs	column	door	LiveObject<Column>
+ContextMenuOpenEventArgs	element	door	LiveObject<HTMLElement>
+ContextMenuOpenEventArgs	event	door	LiveObject<EventObject>
+ContextMenuOpenEventArgs	isFocused	door	Property<bool>
+ContextMenuOpenEventArgs	items	door	LiveObjects<MenuItemModel>
+ContextMenuOpenEventArgs	left	door	Property<double>
+ContextMenuOpenEventArgs	name	door	Property<string>
+ContextMenuOpenEventArgs	parentItem	door	LiveObject<MenuItemModel>
+ContextMenuOpenEventArgs	rowInfo	door	LiveObject<RowInfo>
+ContextMenuOpenEventArgs	showSubMenuOn	door	Property<FusionPivotViewMenuOpenType>
+ContextMenuOpenEventArgs	top	door	Property<double>
 ContextMenu	addEventListener	skip	@hidden
 ContextMenu	cell	door	LiveObject<HTMLTableCellElement>
 ContextMenu	chartList	door	Property<IReadOnlyList<string>>
@@ -2538,7 +2732,7 @@ ActionArgs	fromColumnUid	door	Property<IReadOnlyList<string>>
 ActionArgs	fromIndex	door	Property<int>
 ActionArgs	isMultipleReorder	door	Property<bool>
 ActionArgs	rHeight	door	Property<double>
-ActionArgs	requestType	door	Property<FusionPivotViewRequestType>
+ActionArgs	requestType	door	Property<FusionPivotViewAction>
 ActionArgs	startColumnIndex	door	Property<int>
 ActionArgs	toColumnUid	door	Property<string>
 ActionArgs	toIndex	door	Property<int>
@@ -2547,6 +2741,33 @@ ActionArgs	type	door	Property<string>
 ActionArgs	vTableWidth	door	Property<double>
 ActionArgs	virtualEndIndex	door	Property<int>
 ActionArgs	virtualStartIndex	door	Property<int>
+DataSourceChangedEventArgs	action	door	Property<string>
+DataSourceChangedEventArgs	cancelEdit	skip	a Function EJ2 gives no signature
+DataSourceChangedEventArgs	changes	skip	untyped (any or Object), not observed by the probe
+DataSourceChangedEventArgs	data	door	Property<TRow>
+DataSourceChangedEventArgs	data	door	Property<IReadOnlyList<TRow>>
+DataSourceChangedEventArgs	endEdit	skip	a Function EJ2 gives no signature
+DataSourceChangedEventArgs	index	door	Property<int>
+DataSourceChangedEventArgs	key	door	Property<string>
+DataSourceChangedEventArgs	key	door	Property<IReadOnlyList<string>>
+DataSourceChangedEventArgs	primaryKeyValues	skip	untyped (any or Object), not observed by the probe
+DataSourceChangedEventArgs	query	door	LiveObject<Query>
+DataSourceChangedEventArgs	requestType	door	Property<string>
+DataSourceChangedEventArgs	state	door	LiveObject<DataStateChangeEventArgs>
+DataStateChangeEventArgs	action	skip	a union of object %40syncfusion%2Fej2-grids:FilterEventArgs@1, object %40syncfusion%2Fej2-grids:GroupEventArgs@1, object %40syncfusion%2Fej2-grids:LazyLoadGroupArgs@1, object %40syncfusion%2Fej2-grids:PageEventArgs@1, object %40syncfusion%2Fej2-grids:SearchEventArgs@1, object %40syncfusion%2Fej2-grids:SortEventArgs@1
+DataStateChangeEventArgs	aggregates	skip	untyped (any or Object), not observed by the probe
+DataStateChangeEventArgs	dataSource	skip	a Function EJ2 gives no signature
+DataStateChangeEventArgs	group	door	Property<IReadOnlyList<string>>
+DataStateChangeEventArgs	isLazyLoad	door	Property<bool>
+DataStateChangeEventArgs	onDemandGroupInfo	door	Property<bool>
+DataStateChangeEventArgs	requiresCounts	door	Property<bool>
+DataStateChangeEventArgs	search	door	LiveObjects<SearchSettingsModel>
+DataStateChangeEventArgs	select	door	Property<IReadOnlyList<string>>
+DataStateChangeEventArgs	skip	door	Property<int>
+DataStateChangeEventArgs	sorted	door	LiveObjects<Sorts>
+DataStateChangeEventArgs	table	door	Property<string>
+DataStateChangeEventArgs	take	door	Property<int>
+DataStateChangeEventArgs	where	door	LiveObjects<Predicate>
 HTMLTableRowElement	blur	door	1 overload
 HTMLTableRowElement	className	door	Property<string>
 HTMLTableRowElement	click	door	1 overload
@@ -2570,6 +2791,16 @@ HTMLTableRowElement	scrollWidth	door	ReadOnly<double>
 HTMLTableRowElement	tagName	door	ReadOnly<string>
 HTMLTableRowElement	textContent	door	Property<string>
 HTMLTableRowElement	title	door	Property<string>
+DetailExpandCollapseArgs	cancel	door	Property<bool>
+DetailExpandCollapseArgs	childGrid	door	LiveObject<GridModel>
+DetailExpandCollapseArgs	childGridInstance	skip	a live object of a type EJ2 marks @hidden
+DetailExpandCollapseArgs	detailRow	door	LiveObject<ElementObject>
+DetailExpandCollapseArgs	event	skip	a union of object %40syncfusion%2Fej2-grids:KeyboardEventArgs@1, object lib.dom:MouseEvent@1
+DetailExpandCollapseArgs	parentRow	door	LiveObject<ElementObject>
+DetailExpandCollapseArgs	rowData	door	Property<TRow>
+DetailDataBoundEventArgs	childGrid	skip	a live object of a type EJ2 marks @hidden
+DetailDataBoundEventArgs	data	door	Property<TRow>
+DetailDataBoundEventArgs	detailElement	door	LiveObject<ElementObject>
 Edit	addEventListener	skip	@hidden
 Edit	addRecord	door	3 overloads
 Edit	alertDObj	door	LiveObject<Dialog>
@@ -2625,6 +2856,42 @@ EditSettingsModel	showConfirmDialog	door	Property<bool>
 EditSettingsModel	showDeleteConfirmDialog	door	Property<bool>
 EditSettingsModel	template	door	WriteOnly<string>
 EditSettingsModel	template as a function	skip	a template the probe never saw called
+AggregateQueryCellInfoEventArgs	cell	skip	untyped (any or Object), not observed by the probe
+AggregateQueryCellInfoEventArgs	data	door	Property<TRow>
+AggregateQueryCellInfoEventArgs	row	skip	untyped (any or Object), not observed by the probe
+AggregateQueryCellInfoEventArgs	style	skip	untyped (any or Object), not observed by the probe
+AggregateQueryCellInfoEventArgs	type	door	Property<FusionPivotViewAggregateTemplateType>
+AggregateQueryCellInfoEventArgs	value	door	Property<string>
+ExcelExportCompleteArgs	promise	skip	holds a promise: a member that holds a promise is not supported
+ExcelHeaderQueryCellInfoEventArgs	cell	skip	untyped (any or Object), not observed by the probe
+ExcelHeaderQueryCellInfoEventArgs	gridCell	skip	a union of other Cell<Column>, object %40syncfusion%2Fej2-grids:ExcelCell@1
+ExcelHeaderQueryCellInfoEventArgs	hyperLink	door	LiveObject<Hyperlink>
+ExcelHeaderQueryCellInfoEventArgs	image	door	LiveObject<Image>
+ExcelHeaderQueryCellInfoEventArgs	style	door	LiveObject<ExcelStyle>
+ExcelQueryCellInfoEventArgs	cell	skip	a union of object %40syncfusion%2Fej2-grids:ExcelCell@1, object %40syncfusion%2Fej2-grids:ExcelStyle@1, value double, other an object type EJ2 does not name, which the vendor contract cannot hold
+ExcelQueryCellInfoEventArgs	colSpan	door	Property<double>
+ExcelQueryCellInfoEventArgs	column	door	LiveObject<Column>
+ExcelQueryCellInfoEventArgs	data	door	Property<TRow>
+ExcelQueryCellInfoEventArgs	hyperLink	door	LiveObject<Hyperlink>
+ExcelQueryCellInfoEventArgs	image	door	LiveObject<Image>
+ExcelQueryCellInfoEventArgs	style	door	LiveObject<ExcelStyle>
+ExcelQueryCellInfoEventArgs	value	door	WriteOnly<DateTime>
+ExcelQueryCellInfoEventArgs	value	door	WriteOnly<bool>
+ExcelQueryCellInfoEventArgs	value	door	WriteOnly<double>
+ExcelQueryCellInfoEventArgs	value	door	WriteOnly<string>
+ExportDetailDataBoundEventArgs	cell	door	LiveObject<PdfGridCell>
+ExportDetailDataBoundEventArgs	childGrid	skip	a live object of a type EJ2 marks @hidden
+ExportDetailDataBoundEventArgs	exportProperties	skip	a union of object %40syncfusion%2Fej2-grids:ExcelExportProperties@1, object %40syncfusion%2Fej2-grids:PdfExportProperties@1
+ExportDetailDataBoundEventArgs	row	skip	holds other Row<Column>
+ExportDetailTemplateEventArgs	action	door	Property<string>
+ExportDetailTemplateEventArgs	gridInstance	skip	a live object of a type EJ2 marks @hidden
+ExportDetailTemplateEventArgs	parentRow	skip	holds other Row<Column>
+ExportDetailTemplateEventArgs	row	skip	a union of object %40syncfusion%2Fej2-grids:ExcelRow@1, object %40syncfusion%2Fej2-pdf-export:PdfGridRow@1
+ExportDetailTemplateEventArgs	value	door	LiveObject<DetailTemplateProperties>
+ExportGroupCaptionEventArgs	captionText	door	Property<string>
+ExportGroupCaptionEventArgs	data	door	Property<TRow>
+ExportGroupCaptionEventArgs	style	door	LiveObject<PdfStyleObject>
+ExportGroupCaptionEventArgs	type	door	Property<string>
 Filter	actualData	door	Property<IReadOnlyList<string>>
 Filter	addEventListener	skip	@hidden
 Filter	checkboxFilterObject	skip	untyped (any or Object), not observed by the probe
@@ -2717,9 +2984,56 @@ GroupSettingsModelObject	showDropArea	door	Property<bool>
 GroupSettingsModelObject	showGroupedColumn	door	Property<bool>
 GroupSettingsModelObject	showToggleButton	door	Property<bool>
 GroupSettingsModelObject	showUngroupButton	door	Property<bool>
+HeaderCellInfoEventArgs	cell	skip	holds other Cell<Column>
+HeaderCellInfoEventArgs	node	door	LiveObject<ElementObject>
 InfiniteScrollSettingsModel	enableCache	door	Property<bool>
 InfiniteScrollSettingsModel	initialBlocks	door	Property<double>
 InfiniteScrollSettingsModel	maxBlocks	door	Property<double>
+KeyboardEventArgs	AT_TARGET	skip	not a C# identifier
+KeyboardEventArgs	BUBBLING_PHASE	skip	not a C# identifier
+KeyboardEventArgs	CAPTURING_PHASE	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_LEFT	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_NUMPAD	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_RIGHT	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_STANDARD	skip	not a C# identifier
+KeyboardEventArgs	NONE	door	ReadOnly<double>
+KeyboardEventArgs	action	door	Property<string>
+KeyboardEventArgs	altKey	door	ReadOnly<bool>
+KeyboardEventArgs	bubbles	door	ReadOnly<bool>
+KeyboardEventArgs	cancel	door	Property<bool>
+KeyboardEventArgs	cancelBubble	skip	@deprecated
+KeyboardEventArgs	cancelable	door	ReadOnly<bool>
+KeyboardEventArgs	charCode	skip	@deprecated
+KeyboardEventArgs	code	door	ReadOnly<string>
+KeyboardEventArgs	composed	door	ReadOnly<bool>
+KeyboardEventArgs	composedPath	door	1 overload
+KeyboardEventArgs	ctrlKey	door	ReadOnly<bool>
+KeyboardEventArgs	currentTarget	door	LiveObject<EventTarget>
+KeyboardEventArgs	defaultPrevented	door	ReadOnly<bool>
+KeyboardEventArgs	detail	door	ReadOnly<double>
+KeyboardEventArgs	eventPhase	door	ReadOnly<double>
+KeyboardEventArgs	getModifierState	door	1 overload
+KeyboardEventArgs	initEvent	skip	@deprecated
+KeyboardEventArgs	initKeyboardEvent	skip	@deprecated
+KeyboardEventArgs	initUIEvent	skip	@deprecated
+KeyboardEventArgs	isComposing	door	ReadOnly<bool>
+KeyboardEventArgs	isTrusted	door	ReadOnly<bool>
+KeyboardEventArgs	key	door	ReadOnly<string>
+KeyboardEventArgs	keyCode	skip	@deprecated
+KeyboardEventArgs	location	door	ReadOnly<double>
+KeyboardEventArgs	metaKey	door	ReadOnly<bool>
+KeyboardEventArgs	preventDefault	door	1 overload
+KeyboardEventArgs	repeat	door	ReadOnly<bool>
+KeyboardEventArgs	returnValue	skip	@deprecated
+KeyboardEventArgs	shiftKey	door	ReadOnly<bool>
+KeyboardEventArgs	srcElement	skip	@deprecated
+KeyboardEventArgs	stopImmediatePropagation	door	1 overload
+KeyboardEventArgs	stopPropagation	door	1 overload
+KeyboardEventArgs	target	door	LiveObject<EventTarget>
+KeyboardEventArgs	timeStamp	door	ReadOnly<double>
+KeyboardEventArgs	type	door	ReadOnly<string>
+KeyboardEventArgs	view	skip	holds other Window
+KeyboardEventArgs	which	skip	@deprecated
 KeyboardEvents	addEventListener	skip	parameter handler has no usable type
 KeyboardEvents	allowServerDataBinding	door	Property<bool>
 KeyboardEvents	dataBind	door	1 overload
@@ -2729,7 +3043,7 @@ KeyboardEvents	eventName	door	Property<string>
 KeyboardEvents	ignoreCollectionWatch	door	Property<bool>
 KeyboardEvents	isDestroyed	door	Property<bool>
 KeyboardEvents	isServerRendered	door	Property<bool>
-KeyboardEvents	keyAction	skip	an event of a nested object: only the component's own events are listened to
+KeyboardEvents	keyAction	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 KeyboardEvents	keyConfigs	door	Property<IReadOnlyDictionary<string, string>?>
 KeyboardEvents	removeEventListener	skip	parameter handler has no usable type
 KeyboardEvents	serverDataBind	door	1 overload
@@ -2737,6 +3051,10 @@ KeyboardEvents	getModuleName	skip	@private
 KeyboardEvents	onPropertyChanged	skip	@private
 KeyboardEvents	setProperties	skip	@private
 KeyboardEvents	trigger	skip	@private
+LazyLoadArgs	cancel	door	Property<bool>
+LazyLoadArgs	captionRowElement	door	LiveObject<HTMLTableRowElement>
+LazyLoadArgs	enableCaching	door	Property<bool>
+LazyLoadArgs	groupInfo	skip	holds other Row<Column>
 LoadingIndicatorModel	indicatorType	door	Property<FusionPivotViewIndicatorType>
 PageSettingsModelObject	currentPage	door	Property<int>
 PageSettingsModelObject	enableQueryString	door	Property<bool>
@@ -2766,9 +3084,50 @@ ParentDetails	parentKeyField	door	Property<string>
 ParentDetails	parentKeyFieldValue	door	Property<string>
 ParentDetails	parentPrimaryKeys	door	Property<IReadOnlyList<string>>
 ParentDetails	parentRowData	skip	untyped (any or Object), not observed by the probe
+PdfExportCompleteArgs	promise	skip	holds a promise: a member that holds a promise is not supported
+PdfHeaderQueryCellInfoEventArgs	cell	skip	untyped (any or Object), not observed by the probe
+PdfHeaderQueryCellInfoEventArgs	gridCell	skip	untyped (any or Object), not observed by the probe
+PdfHeaderQueryCellInfoEventArgs	hyperLink	door	LiveObject<Hyperlink>
+PdfHeaderQueryCellInfoEventArgs	image	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+PdfHeaderQueryCellInfoEventArgs	style	door	LiveObject<PdfStyleObject>
+PdfQueryCellInfoEventArgs	cell	door	LiveObject<PdfGridCell>
+PdfQueryCellInfoEventArgs	colSpan	door	Property<double>
+PdfQueryCellInfoEventArgs	column	door	LiveObject<Column>
+PdfQueryCellInfoEventArgs	data	door	Property<TRow>
+PdfQueryCellInfoEventArgs	hyperLink	door	LiveObject<Hyperlink>
+PdfQueryCellInfoEventArgs	image	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+PdfQueryCellInfoEventArgs	style	door	LiveObject<PdfStyleObject>
+PdfQueryCellInfoEventArgs	value	skip	a union of value DateTime, object %40syncfusion%2Fej2-pdf-export:PdfImage@1, object %40syncfusion%2Fej2-pdf-export:PdfTextWebLink@1, value bool, value double, value string
 Print	destroy	skip	@hidden
 Print	isPrintGrid	skip	@hidden
 Print	print	door	1 overload
+QueryCellInfoEventArgs	cell	door	LiveObject<ElementObject>
+QueryCellInfoEventArgs	colSpan	door	Property<double>
+QueryCellInfoEventArgs	column	door	LiveObject<Column>
+QueryCellInfoEventArgs	data	door	Property<TRow>
+QueryCellInfoEventArgs	foreignKeyData	skip	untyped (any or Object), not observed by the probe
+QueryCellInfoEventArgs	requestType	door	Property<string>
+QueryCellInfoEventArgs	rowSpan	door	Property<double>
+RecordClickEventArgs	cell	door	LiveObject<ElementObject>
+RecordClickEventArgs	cellIndex	door	Property<int>
+RecordClickEventArgs	column	door	LiveObject<Column>
+RecordClickEventArgs	event	door	LiveObject<EventObject>
+RecordClickEventArgs	foreignKeyData	skip	untyped (any or Object), not observed by the probe
+RecordClickEventArgs	name	door	Property<string>
+RecordClickEventArgs	row	door	LiveObject<ElementObject>
+RecordClickEventArgs	rowData	door	Property<TRow>
+RecordClickEventArgs	rowIndex	door	Property<int>
+RecordClickEventArgs	target	door	LiveObject<ElementObject>
+RecordDoubleClickEventArgs	cell	door	LiveObject<ElementObject>
+RecordDoubleClickEventArgs	cellIndex	door	Property<int>
+RecordDoubleClickEventArgs	column	door	LiveObject<Column>
+RecordDoubleClickEventArgs	event	door	LiveObject<EventObject>
+RecordDoubleClickEventArgs	foreignKeyData	skip	untyped (any or Object), not observed by the probe
+RecordDoubleClickEventArgs	name	door	Property<string>
+RecordDoubleClickEventArgs	row	door	LiveObject<ElementObject>
+RecordDoubleClickEventArgs	rowData	door	Property<TRow>
+RecordDoubleClickEventArgs	rowIndex	door	Property<int>
+RecordDoubleClickEventArgs	target	door	LiveObject<ElementObject>
 Reorder	destElement	skip	@hidden
 Reorder	destroy	skip	@hidden
 Reorder	element	skip	@hidden
@@ -2778,7 +3137,70 @@ Reorder	reorderColumnByModel	door	1 overload
 Reorder	reorderColumnByTargetIndex	door	1 overload
 Reorder	reorderColumns	door	1 overload
 ResizeSettingsModel	mode	door	Property<FusionPivotViewResizeMode>
+ResizeArgs	cancel	door	Property<bool>
+ResizeArgs	column	door	LiveObject<Column>
+ResizeArgs	e	skip	@hidden
+RowDataBoundEventArgs	data	door	Property<TRow>
+RowDataBoundEventArgs	isSelectable	door	Property<bool>
+RowDataBoundEventArgs	row	door	LiveObject<ElementObject>
+RowDataBoundEventArgs	rowHeight	door	Property<double>
+RowDeselectEventArgs	data	door	Property<TRow>
+RowDeselectEventArgs	data	door	Property<IReadOnlyList<TRow>>
+RowDeselectEventArgs	foreignKeyData	skip	untyped (any or Object), not observed by the probe
+RowDeselectEventArgs	isHeaderCheckboxClicked	door	Property<bool>
+RowDeselectEventArgs	isInteracted	door	Property<bool>
+RowDeselectEventArgs	row	door	LiveObject<ElementObject>
+RowDeselectEventArgs	row	door	LiveObjects<ElementObject>
+RowDeselectEventArgs	rowIndex	door	Property<int>
+RowDeselectEventArgs	rowIndexes	door	Property<IReadOnlyList<int>>
+RowDeselectEventArgs	target	door	LiveObject<ElementObject>
+RowDeselectingEventArgs	cancel	door	Property<bool>
+RowDeselectingEventArgs	data	door	Property<TRow>
+RowDeselectingEventArgs	data	door	Property<IReadOnlyList<TRow>>
+RowDeselectingEventArgs	foreignKeyData	skip	untyped (any or Object), not observed by the probe
+RowDeselectingEventArgs	isHeaderCheckboxClicked	door	Property<bool>
+RowDeselectingEventArgs	isInteracted	door	Property<bool>
+RowDeselectingEventArgs	row	door	LiveObject<ElementObject>
+RowDeselectingEventArgs	row	door	LiveObjects<ElementObject>
+RowDeselectingEventArgs	rowIndex	door	Property<int>
+RowDeselectingEventArgs	rowIndexes	door	Property<IReadOnlyList<int>>
+RowDeselectingEventArgs	target	door	LiveObject<ElementObject>
+RowDragEventArgs	cancel	door	Property<bool>
+RowDragEventArgs	data	door	Property<IReadOnlyList<TRow>>
+RowDragEventArgs	draggableType	skip	@hidden
+RowDragEventArgs	dropIndex	door	Property<int>
+RowDragEventArgs	fromIndex	door	Property<int>
+RowDragEventArgs	originalEvent	skip	untyped (any or Object), not observed by the probe
+RowDragEventArgs	rows	door	LiveObjects<ElementObject>
+RowDragEventArgs	target	door	LiveObject<ElementObject>
 RowDropSettingsModel	targetID	door	Property<string?>
+RowSelectEventArgs	data	door	Property<TRow>
+RowSelectEventArgs	data	door	Property<IReadOnlyList<TRow>>
+RowSelectEventArgs	foreignKeyData	skip	untyped (any or Object), not observed by the probe
+RowSelectEventArgs	isHeaderCheckboxClicked	door	Property<bool>
+RowSelectEventArgs	isInteracted	door	Property<bool>
+RowSelectEventArgs	previousRow	door	LiveObject<ElementObject>
+RowSelectEventArgs	previousRowIndex	door	Property<int>
+RowSelectEventArgs	row	door	LiveObject<ElementObject>
+RowSelectEventArgs	row	door	LiveObjects<ElementObject>
+RowSelectEventArgs	rowIndex	door	Property<int>
+RowSelectEventArgs	rowIndexes	door	Property<IReadOnlyList<int>>
+RowSelectEventArgs	target	door	LiveObject<ElementObject>
+RowSelectingEventArgs	cancel	door	Property<bool>
+RowSelectingEventArgs	data	door	Property<TRow>
+RowSelectingEventArgs	data	door	Property<IReadOnlyList<TRow>>
+RowSelectingEventArgs	foreignKeyData	skip	untyped (any or Object), not observed by the probe
+RowSelectingEventArgs	isCtrlPressed	door	Property<bool>
+RowSelectingEventArgs	isHeaderCheckboxClicked	door	Property<bool>
+RowSelectingEventArgs	isInteracted	door	Property<bool>
+RowSelectingEventArgs	isShiftPressed	door	Property<bool>
+RowSelectingEventArgs	previousRow	door	LiveObject<ElementObject>
+RowSelectingEventArgs	previousRowIndex	door	Property<int>
+RowSelectingEventArgs	row	door	LiveObject<ElementObject>
+RowSelectingEventArgs	row	door	LiveObjects<ElementObject>
+RowSelectingEventArgs	rowIndex	door	Property<int>
+RowSelectingEventArgs	rowIndexes	door	Property<IReadOnlyList<int>>
+RowSelectingEventArgs	target	door	LiveObject<ElementObject>
 Scroll	addEventListener	skip	@hidden
 Scroll	addStickyListener	skip	@hidden
 Scroll	destroy	skip	@hidden
@@ -3090,23 +3512,23 @@ PdfBorder	color	door	Property<string>
 PdfBorder	dashStyle	door	Property<FusionPivotViewPdfBorderStyle>
 PdfBorder	width	door	Property<double>
 ChartSettingsObject	accumulationSelectionMode	door	Property<FusionPivotViewAccumulationSelectionMode>
-ChartSettingsObject	animationComplete	skip	an event of a nested object: only the component's own events are listened to
-ChartSettingsObject	axisLabelRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsObject	animationComplete	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ChartSettingsObject	axisLabelRender	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ChartSettingsObject	background	door	Property<string?>
-ChartSettingsObject	beforePrint	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsObject	beforePrint	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ChartSettingsObject	border	door	LiveObject<BorderModel>
 ChartSettingsObject	chartArea	door	LiveObject<ChartAreaModel>
-ChartSettingsObject	chartMouseClick	skip	an event of a nested object: only the component's own events are listened to
-ChartSettingsObject	chartMouseDown	skip	an event of a nested object: only the component's own events are listened to
-ChartSettingsObject	chartMouseLeave	skip	an event of a nested object: only the component's own events are listened to
-ChartSettingsObject	chartMouseMove	skip	an event of a nested object: only the component's own events are listened to
-ChartSettingsObject	chartMouseUp	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsObject	chartMouseClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ChartSettingsObject	chartMouseDown	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ChartSettingsObject	chartMouseLeave	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ChartSettingsObject	chartMouseMove	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ChartSettingsObject	chartMouseUp	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ChartSettingsObject	chartSeries	door	LiveObject<PivotSeriesModel>
 ChartSettingsObject	columnDelimiter	door	Property<string>
 ChartSettingsObject	columnHeader	door	Property<string>
 ChartSettingsObject	crosshair	door	LiveObject<CrosshairSettingsModel>
 ChartSettingsObject	description	door	Property<string?>
-ChartSettingsObject	dragComplete	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsObject	dragComplete	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ChartSettingsObject	enableAnimation	door	Property<bool>
 ChartSettingsObject	enableBorderOnMouseMove	door	Property<bool>
 ChartSettingsObject	enableCanvas	door	Property<bool>
@@ -3119,44 +3541,44 @@ ChartSettingsObject	highlightMode	door	Property<FusionPivotViewAccumulationSelec
 ChartSettingsObject	highlightPattern	door	Property<FusionPivotViewSelectionPattern>
 ChartSettingsObject	isMultiSelect	door	Property<bool>
 ChartSettingsObject	isTransposed	door	Property<bool>
-ChartSettingsObject	legendClick	skip	an event of a nested object: only the component's own events are listened to
-ChartSettingsObject	legendRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsObject	legendClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ChartSettingsObject	legendRender	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ChartSettingsObject	legendSettings	door	LiveObject<LegendSettingsModel>
-ChartSettingsObject	load	skip	an event of a nested object: only the component's own events are listened to
-ChartSettingsObject	loaded	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsObject	load	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ChartSettingsObject	loaded	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ChartSettingsObject	margin	door	LiveObject<MarginModel>
-ChartSettingsObject	multiLevelLabelClick	skip	an event of a nested object: only the component's own events are listened to
-ChartSettingsObject	multiLevelLabelRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsObject	multiLevelLabelClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ChartSettingsObject	multiLevelLabelRender	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ChartSettingsObject	multipleAxisMode	door	Property<FusionPivotViewMultipleAxisMode>
 ChartSettingsObject	palettes	door	Property<IReadOnlyList<string>>
 ChartSettingsObject	pieCenter	door	LiveObject<PivotPieChartCenterModel>
-ChartSettingsObject	pointClick	skip	an event of a nested object: only the component's own events are listened to
-ChartSettingsObject	pointMove	skip	an event of a nested object: only the component's own events are listened to
-ChartSettingsObject	pointRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsObject	pointClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ChartSettingsObject	pointMove	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ChartSettingsObject	pointRender	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ChartSettingsObject	primaryXAxis	door	LiveObject<PivotAxisModel>
 ChartSettingsObject	primaryYAxis	door	LiveObject<PivotAxisModel>
-ChartSettingsObject	resized	skip	an event of a nested object: only the component's own events are listened to
-ChartSettingsObject	scrollChanged	skip	an event of a nested object: only the component's own events are listened to
-ChartSettingsObject	scrollEnd	skip	an event of a nested object: only the component's own events are listened to
-ChartSettingsObject	scrollStart	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsObject	resized	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ChartSettingsObject	scrollChanged	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ChartSettingsObject	scrollEnd	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ChartSettingsObject	scrollStart	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ChartSettingsObject	selectedDataIndexes	door	LiveObjects<IndexesModel>
 ChartSettingsObject	selectionMode	door	Property<FusionPivotViewChartSelectionMode>
-ChartSettingsObject	seriesRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsObject	seriesRender	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ChartSettingsObject	showMemberSeries	door	Property<bool>
 ChartSettingsObject	showMultiLevelLabels	door	Property<bool>
 ChartSettingsObject	showPointColorByMembers	door	Property<bool>
 ChartSettingsObject	subTitle	door	Property<string>
 ChartSettingsObject	subTitleStyle	door	LiveObject<TitleSettingsModel>
 ChartSettingsObject	tabIndex	door	Property<int>
-ChartSettingsObject	textRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsObject	textRender	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ChartSettingsObject	theme	door	Property<FusionPivotViewChartTheme>
 ChartSettingsObject	title	door	Property<string>
 ChartSettingsObject	titleStyle	door	LiveObject<TitleSettingsModel>
 ChartSettingsObject	tooltip	door	LiveObject<PivotTooltipSettingsModel>
-ChartSettingsObject	tooltipRender	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsObject	tooltipRender	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ChartSettingsObject	useGroupingSeparator	door	Property<bool>
 ChartSettingsObject	value	door	Property<string>
-ChartSettingsObject	zoomComplete	skip	an event of a nested object: only the component's own events are listened to
+ChartSettingsObject	zoomComplete	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ChartSettingsObject	zoomSettings	door	LiveObject<PivotZoomSettingsModel>
 DisplayOptionObject	primary	door	Property<FusionPivotViewExportView>
 DisplayOptionObject	view	door	Property<FusionPivotViewView>
@@ -3165,44 +3587,44 @@ GridSettingsObject	allowReordering	door	Property<bool>
 GridSettingsObject	allowResizing	door	Property<bool>
 GridSettingsObject	allowSelection	door	Property<bool>
 GridSettingsObject	allowTextWrap	door	Property<bool>
-GridSettingsObject	beforeCopy	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsObject	beforeExcelExport	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsObject	beforePdfExport	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsObject	beforePrint	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsObject	cellDeselected	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsObject	cellDeselecting	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsObject	cellSelected	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsObject	cellSelecting	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsObject	beforeCopy	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsObject	beforeExcelExport	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsObject	beforePdfExport	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsObject	beforePrint	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsObject	cellDeselected	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsObject	cellDeselecting	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsObject	cellSelected	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsObject	cellSelecting	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridSettingsObject	clipMode	door	Property<FusionPivotViewClipMode>
-GridSettingsObject	columnDrag	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsObject	columnDragStart	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsObject	columnDrop	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsObject	columnRender	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsObject	columnDrag	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsObject	columnDragStart	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsObject	columnDrop	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsObject	columnRender	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridSettingsObject	columnWidth	door	Property<double>
-GridSettingsObject	contextMenuClick	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsObject	contextMenuClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridSettingsObject	contextMenuItems	door	Property<IReadOnlyList<FusionPivotViewGridSettingsContextMenuItems>?>
 GridSettingsObject	contextMenuItems	door	WriteOnly<IReadOnlyList<FusionPivotViewContextMenuItemModel>?>
-GridSettingsObject	contextMenuOpen	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsObject	excelHeaderQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsObject	excelQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsObject	contextMenuOpen	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsObject	excelHeaderQueryCellInfo	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsObject	excelQueryCellInfo	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridSettingsObject	gridLines	door	Property<FusionPivotViewGridLine>
-GridSettingsObject	headerCellInfo	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsObject	headerCellInfo	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridSettingsObject	height	door	WriteOnly<double>
 GridSettingsObject	height	door	WriteOnly<string>
 GridSettingsObject	layout	door	Property<FusionPivotViewGridLayout>
-GridSettingsObject	pdfHeaderQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsObject	pdfQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsObject	printComplete	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsObject	pdfHeaderQueryCellInfo	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsObject	pdfQueryCellInfo	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsObject	printComplete	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridSettingsObject	printMode	door	Property<FusionPivotViewExcelExportPropertiesExportType>
-GridSettingsObject	queryCellInfo	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsObject	resizeStart	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsObject	resizeStop	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsObject	resizing	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsObject	rowDeselected	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsObject	rowDeselecting	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsObject	queryCellInfo	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsObject	resizeStart	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsObject	resizeStop	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsObject	resizing	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsObject	rowDeselected	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsObject	rowDeselecting	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridSettingsObject	rowHeight	door	Property<double?>
-GridSettingsObject	rowSelected	skip	an event of a nested object: only the component's own events are listened to
-GridSettingsObject	rowSelecting	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsObject	rowSelected	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+GridSettingsObject	rowSelecting	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 GridSettingsObject	selectedRowIndex	door	Property<int>
 GridSettingsObject	selectionSettings	skip	a union of object %40syncfusion%2Fej2-pivotview:SelectionSettings@1, object %40syncfusion%2Fej2-grids:SelectionSettingsModel@1
 GridSettingsObject	textWrapSettings	door	LiveObject<TextWrapSettings>
@@ -3264,6 +3686,134 @@ PdfThemeStyleObject	fontSize	door	Property<double>
 PdfThemeStyleObject	italic	door	Property<bool>
 PdfThemeStyleObject	strikeout	door	Property<bool>
 PdfThemeStyleObject	underline	door	Property<bool>
+VirtualInfo	block	door	Property<double>
+VirtualInfo	blockIndexes	door	Property<IReadOnlyList<int>>
+VirtualInfo	columnBlocks	door	Property<IReadOnlyList<double>>
+VirtualInfo	columnIndexes	door	Property<IReadOnlyList<int>>
+VirtualInfo	currentPage	door	Property<int>
+VirtualInfo	data	door	Property<bool>
+VirtualInfo	direction	door	Property<string>
+VirtualInfo	endIndex	door	Property<int>
+VirtualInfo	event	door	Property<string>
+VirtualInfo	loadNext	door	Property<bool>
+VirtualInfo	loadSelf	door	Property<bool>
+VirtualInfo	nextInfo	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+VirtualInfo	offsets	door	LiveObject<Offsets>
+VirtualInfo	page	door	Property<int>
+VirtualInfo	sentinelInfo	door	LiveObject<SentinelType>
+VirtualInfo	startIndex	door	Property<int>
+Dialog	addEventListener	skip	parameter handler has no usable type
+Dialog	allowDragging	door	Property<bool>
+Dialog	allowServerDataBinding	door	Property<bool>
+Dialog	animationSettings	door	LiveObject<AnimationSettingsModel>
+Dialog	appendTo	door	3 overloads
+Dialog	beforeClose	door	Event<BeforeCloseEventArgs>
+Dialog	beforeOpen	door	Event<BeforeOpenEventArgs>
+Dialog	beforeSanitizeHtml	door	Event<BeforeSanitizeHtmlArgs>
+Dialog	buttons	door	LiveObjects<ButtonPropsModel>
+Dialog	close	skip	its payload has no type and the probe saw none
+Dialog	closeOnEscape	door	Property<bool>
+Dialog	content	door	WriteOnly<string>
+Dialog	content as a function	skip	a template the probe never saw called
+Dialog	created	skip	EJ2 base plumbing
+Dialog	cssClass	door	Property<string>
+Dialog	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+Dialog	dataBind	door	1 overload
+Dialog	destroy	door	1 overload
+Dialog	destroyed	door	Event<EventObject>
+Dialog	drag	skip	its payload has no type and the probe saw none
+Dialog	dragStart	skip	its payload has no type and the probe saw none
+Dialog	dragStop	skip	its payload has no type and the probe saw none
+Dialog	ej2StatePersistenceVersion	door	Property<string>
+Dialog	element	door	LiveObject<HTMLElement>
+Dialog	enableHtmlSanitizer	door	Property<bool>
+Dialog	enablePersistence	door	Property<bool>
+Dialog	enableResize	door	Property<bool>
+Dialog	enableRtl	door	Property<bool>
+Dialog	footerTemplate	door	WriteOnly<string>
+Dialog	footerTemplate as a function	skip	a template the probe never saw called
+Dialog	getButtons	skip	a return that is a union
+Dialog	getDimension	door	1 overload
+Dialog	getRootElement	door	1 overload
+Dialog	header	door	WriteOnly<string>
+Dialog	header as a function	skip	a template the probe never saw called
+Dialog	height	door	WriteOnly<double>
+Dialog	height	door	WriteOnly<string>
+Dialog	hide	door	2 overloads
+Dialog	ignoreCollectionWatch	door	Property<bool>
+Dialog	isAngular	door	Property<bool>
+Dialog	isDestroyed	door	Property<bool>
+Dialog	isModal	door	Property<bool>
+Dialog	isReact	door	Property<bool>
+Dialog	isServerRendered	door	Property<bool>
+Dialog	isVue	door	Property<bool>
+Dialog	locale	door	Property<string>
+Dialog	minHeight	door	WriteOnly<double>
+Dialog	minHeight	door	WriteOnly<string>
+Dialog	open	skip	its payload has no type and the probe saw none
+Dialog	overlayClick	skip	its payload has no type and the probe saw none
+Dialog	portals	skip	untyped (any or Object), not observed by the probe
+Dialog	position	door	LiveObject<PositionDataModel>
+Dialog	refresh	door	1 overload
+Dialog	refreshPosition	door	1 overload
+Dialog	removeEventListener	skip	parameter handler has no usable type
+Dialog	resizeHandles	door	Property<IReadOnlyList<FusionPivotViewResizeHandles>>
+Dialog	resizeStart	skip	its payload has no type and the probe saw none
+Dialog	resizeStop	skip	its payload has no type and the probe saw none
+Dialog	resizing	skip	its payload has no type and the probe saw none
+Dialog	root	skip	untyped (any or Object), not observed by the probe
+Dialog	sanitizeHelper	door	1 overload
+Dialog	serverDataBind	door	1 overload
+Dialog	show	door	2 overloads
+Dialog	showCloseIcon	door	Property<bool>
+Dialog	target	door	Property<string?>
+Dialog	target	door	LiveObject<HTMLElement>
+Dialog	visible	door	Property<bool>
+Dialog	width	door	WriteOnly<double>
+Dialog	width	door	WriteOnly<string>
+Dialog	zIndex	door	Property<int>
+Dialog	attachUnloadEvent	skip	@private
+Dialog	createElement	skip	@private
+Dialog	detachUnloadEvent	skip	@private
+Dialog	getInjectedModules	skip	@private
+Dialog	getLocalData	skip	@private
+Dialog	getPersistData	skip	@private
+Dialog	handleUnload	skip	@private
+Dialog	isStringTemplate	skip	@private
+Dialog	notify	skip	@private
+Dialog	off	skip	@private
+Dialog	on	skip	@private
+Dialog	onPropertyChanged	skip	@private
+Dialog	render	skip	@private
+Dialog	setProperties	skip	@private
+Dialog	trigger	skip	@private
+Dialog	triggerStateChange	skip	@private
+PredicateModel	actualFilterValue	skip	@hidden
+PredicateModel	actualOperator	skip	@hidden
+PredicateModel	condition	door	Property<string>
+PredicateModel	ejpredicate	skip	@hidden
+PredicateModel	field	door	Property<string>
+PredicateModel	ignoreAccent	door	Property<bool>
+PredicateModel	isForeignKey	skip	@hidden
+PredicateModel	matchCase	door	Property<bool?>
+PredicateModel	operator	door	Property<string?>
+PredicateModel	predicate	door	Property<string?>
+PredicateModel	type	skip	@hidden
+PredicateModel	uid	door	Property<string>
+PredicateModel	value	skip	a union of values IReadOnlyList<DateTime>, values IReadOnlyList<bool>, values IReadOnlyList<double>, values IReadOnlyList<string>, value DateTime, value bool, value double, value string
+MenuItemModel	htmlAttributes	skip	untyped (any or Object), not observed by the probe
+MenuItemModel	iconCss	door	Property<string?>
+MenuItemModel	id	door	Property<string>
+MenuItemModel	items	door	LiveObjects<MenuItemModel>
+MenuItemModel	separator	door	Property<bool>
+MenuItemModel	text	door	Property<string>
+MenuItemModel	url	door	Property<string>
+RowInfo	cell	door	LiveObject<ElementObject>
+RowInfo	cellIndex	door	Property<int>
+RowInfo	column	skip	untyped (any or Object), not observed by the probe
+RowInfo	row	door	LiveObject<ElementObject>
+RowInfo	rowData	door	Property<TRow>
+RowInfo	rowIndex	door	Property<int>
 HTMLTableCellElement	blur	door	1 overload
 HTMLTableCellElement	className	door	Property<string>
 HTMLTableCellElement	click	door	1 overload
@@ -3291,11 +3841,11 @@ ContextMenuObject	addEventListener	skip	parameter handler has no usable type
 ContextMenuObject	allowServerDataBinding	door	Property<bool>
 ContextMenuObject	animationSettings	door	LiveObject<MenuAnimationSettingsModel>
 ContextMenuObject	appendTo	door	3 overloads
-ContextMenuObject	beforeClose	skip	an event of a nested object: only the component's own events are listened to
-ContextMenuObject	beforeItemRender	skip	an event of a nested object: only the component's own events are listened to
-ContextMenuObject	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
+ContextMenuObject	beforeClose	door	Event<BeforeOpenCloseMenuEventArgs>
+ContextMenuObject	beforeItemRender	door	Event<MenuEventArgs>
+ContextMenuObject	beforeOpen	door	Event<BeforeOpenCloseMenuEventArgs>
 ContextMenuObject	close	door	1 overload
-ContextMenuObject	created	skip	an event of a nested object: only the component's own events are listened to
+ContextMenuObject	created	skip	EJ2 base plumbing
 ContextMenuObject	cssClass	door	Property<string>
 ContextMenuObject	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 ContextMenuObject	dataBind	door	1 overload
@@ -3325,15 +3875,15 @@ ContextMenuObject	itemTemplate	door	WriteOnly<string>
 ContextMenuObject	itemTemplate as a function	skip	a template the probe never saw called
 ContextMenuObject	items	door	LiveObjects<MenuItemModel>
 ContextMenuObject	locale	door	Property<string>
-ContextMenuObject	onClose	skip	an event of a nested object: only the component's own events are listened to
-ContextMenuObject	onOpen	skip	an event of a nested object: only the component's own events are listened to
+ContextMenuObject	onClose	door	Event<OpenCloseMenuEventArgs>
+ContextMenuObject	onOpen	door	Event<OpenCloseMenuEventArgs>
 ContextMenuObject	open	door	2 overloads
 ContextMenuObject	portals	skip	untyped (any or Object), not observed by the probe
 ContextMenuObject	refresh	door	1 overload
 ContextMenuObject	removeEventListener	skip	parameter handler has no usable type
 ContextMenuObject	removeItems	door	2 overloads
 ContextMenuObject	root	skip	untyped (any or Object), not observed by the probe
-ContextMenuObject	select	skip	an event of a nested object: only the component's own events are listened to
+ContextMenuObject	select	door	Event<MenuEventArgs>
 ContextMenuObject	serverDataBind	door	1 overload
 ContextMenuObject	setItem	door	3 overloads
 ContextMenuObject	showItemOnClick	door	Property<bool>
@@ -3355,112 +3905,41 @@ ContextMenuObject	setProperties	skip	@private
 ContextMenuObject	template	skip	@private
 ContextMenuObject	trigger	skip	@private
 ContextMenuObject	triggerStateChange	skip	@private
-Dialog	addEventListener	skip	parameter handler has no usable type
-Dialog	allowDragging	door	Property<bool>
-Dialog	allowServerDataBinding	door	Property<bool>
-Dialog	animationSettings	door	LiveObject<AnimationSettingsModel>
-Dialog	appendTo	door	3 overloads
-Dialog	beforeClose	skip	an event of a nested object: only the component's own events are listened to
-Dialog	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
-Dialog	beforeSanitizeHtml	skip	an event of a nested object: only the component's own events are listened to
-Dialog	buttons	door	LiveObjects<ButtonPropsModel>
-Dialog	close	skip	an event of a nested object: only the component's own events are listened to
-Dialog	closeOnEscape	door	Property<bool>
-Dialog	content	door	WriteOnly<string>
-Dialog	content as a function	skip	a template the probe never saw called
-Dialog	created	skip	an event of a nested object: only the component's own events are listened to
-Dialog	cssClass	door	Property<string>
-Dialog	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
-Dialog	dataBind	door	1 overload
-Dialog	destroy	door	1 overload
-Dialog	destroyed	skip	an event of a nested object: only the component's own events are listened to
-Dialog	drag	skip	an event of a nested object: only the component's own events are listened to
-Dialog	dragStart	skip	an event of a nested object: only the component's own events are listened to
-Dialog	dragStop	skip	an event of a nested object: only the component's own events are listened to
-Dialog	ej2StatePersistenceVersion	door	Property<string>
-Dialog	element	door	LiveObject<HTMLElement>
-Dialog	enableHtmlSanitizer	door	Property<bool>
-Dialog	enablePersistence	door	Property<bool>
-Dialog	enableResize	door	Property<bool>
-Dialog	enableRtl	door	Property<bool>
-Dialog	footerTemplate	door	WriteOnly<string>
-Dialog	footerTemplate as a function	skip	a template the probe never saw called
-Dialog	getButtons	skip	a return that is a union
-Dialog	getDimension	door	1 overload
-Dialog	getRootElement	door	1 overload
-Dialog	header	door	WriteOnly<string>
-Dialog	header as a function	skip	a template the probe never saw called
-Dialog	height	door	WriteOnly<double>
-Dialog	height	door	WriteOnly<string>
-Dialog	hide	door	2 overloads
-Dialog	ignoreCollectionWatch	door	Property<bool>
-Dialog	isAngular	door	Property<bool>
-Dialog	isDestroyed	door	Property<bool>
-Dialog	isModal	door	Property<bool>
-Dialog	isReact	door	Property<bool>
-Dialog	isServerRendered	door	Property<bool>
-Dialog	isVue	door	Property<bool>
-Dialog	locale	door	Property<string>
-Dialog	minHeight	door	WriteOnly<double>
-Dialog	minHeight	door	WriteOnly<string>
-Dialog	open	skip	an event of a nested object: only the component's own events are listened to
-Dialog	overlayClick	skip	an event of a nested object: only the component's own events are listened to
-Dialog	portals	skip	untyped (any or Object), not observed by the probe
-Dialog	position	door	LiveObject<PositionDataModel>
-Dialog	refresh	door	1 overload
-Dialog	refreshPosition	door	1 overload
-Dialog	removeEventListener	skip	parameter handler has no usable type
-Dialog	resizeHandles	door	Property<IReadOnlyList<FusionPivotViewResizeHandles>>
-Dialog	resizeStart	skip	an event of a nested object: only the component's own events are listened to
-Dialog	resizeStop	skip	an event of a nested object: only the component's own events are listened to
-Dialog	resizing	skip	an event of a nested object: only the component's own events are listened to
-Dialog	root	skip	untyped (any or Object), not observed by the probe
-Dialog	sanitizeHelper	door	1 overload
-Dialog	serverDataBind	door	1 overload
-Dialog	show	door	2 overloads
-Dialog	showCloseIcon	door	Property<bool>
-Dialog	target	door	Property<string?>
-Dialog	target	door	LiveObject<HTMLElement>
-Dialog	visible	door	Property<bool>
-Dialog	width	door	WriteOnly<double>
-Dialog	width	door	WriteOnly<string>
-Dialog	zIndex	door	Property<int>
-Dialog	attachUnloadEvent	skip	@private
-Dialog	createElement	skip	@private
-Dialog	detachUnloadEvent	skip	@private
-Dialog	getInjectedModules	skip	@private
-Dialog	getLocalData	skip	@private
-Dialog	getPersistData	skip	@private
-Dialog	handleUnload	skip	@private
-Dialog	isStringTemplate	skip	@private
-Dialog	notify	skip	@private
-Dialog	off	skip	@private
-Dialog	on	skip	@private
-Dialog	onPropertyChanged	skip	@private
-Dialog	render	skip	@private
-Dialog	setProperties	skip	@private
-Dialog	trigger	skip	@private
-Dialog	triggerStateChange	skip	@private
+Sorts	direction	door	Property<string>
+Sorts	name	door	Property<string>
 IDialogUI	params	door	LiveObject<DialogModel>
+Hyperlink	displayText	door	Property<string>
+Hyperlink	target	door	Property<string>
+Image	base64	door	Property<string>
+Image	height	door	Property<double>
+Image	width	door	Property<double>
+DetailTemplateProperties	columnCount	door	Property<int>
+DetailTemplateProperties	columnHeader	door	LiveObjects<DetailTemplateRow>
+DetailTemplateProperties	hyperLink	door	LiveObject<Hyperlink>
+DetailTemplateProperties	image	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+DetailTemplateProperties	rows	door	LiveObjects<DetailTemplateRow>
+DetailTemplateProperties	text	door	Property<string>
+PdfStyleObject	backgroundColor	door	Property<string>
+PdfStyleObject	bold	door	Property<bool>
+PdfStyleObject	border	door	LiveObject<PdfBorderObject>
+PdfStyleObject	cellPadding	door	LiveObject<PdfPaddings>
+PdfStyleObject	fontFamily	door	Property<string>
+PdfStyleObject	fontSize	door	Property<double>
+PdfStyleObject	indent	door	Property<FusionPivotViewPdfHAlign>
+PdfStyleObject	italic	door	Property<bool>
+PdfStyleObject	paragraphIndent	door	Property<double>
+PdfStyleObject	strikeout	door	Property<bool>
+PdfStyleObject	textAlignment	door	Property<FusionPivotViewPdfHAlign>
+PdfStyleObject	textBrushColor	door	Property<string>
+PdfStyleObject	textPenColor	door	Property<string>
+PdfStyleObject	underline	door	Property<bool>
+PdfStyleObject	verticalAlignment	door	Property<FusionPivotViewPdfVAlign>
 CustomOperators	booleanOperator	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 CustomOperators	dateOperator	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 CustomOperators	dateonlyOperator	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 CustomOperators	datetimeOperator	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 CustomOperators	numberOperator	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 CustomOperators	stringOperator	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
-PredicateModel	actualFilterValue	skip	@hidden
-PredicateModel	actualOperator	skip	@hidden
-PredicateModel	condition	door	Property<string>
-PredicateModel	ejpredicate	skip	@hidden
-PredicateModel	field	door	Property<string>
-PredicateModel	ignoreAccent	door	Property<bool>
-PredicateModel	isForeignKey	skip	@hidden
-PredicateModel	matchCase	door	Property<bool?>
-PredicateModel	operator	door	Property<string?>
-PredicateModel	predicate	door	Property<string?>
-PredicateModel	type	skip	@hidden
-PredicateModel	uid	door	Property<string>
-PredicateModel	value	skip	a union of values IReadOnlyList<DateTime>, values IReadOnlyList<bool>, values IReadOnlyList<double>, values IReadOnlyList<string>, value DateTime, value bool, value double, value string
 ICustomOptr	booleanOperator	skip	untyped (any or Object), not observed by the probe
 ICustomOptr	dateOperator	skip	untyped (any or Object), not observed by the probe
 ICustomOptr	datetimeOperator	skip	untyped (any or Object), not observed by the probe
@@ -3474,15 +3953,15 @@ NavigationsToolbar	addItems	skip	parameter items has no usable type
 NavigationsToolbar	allowKeyboard	door	Property<bool>
 NavigationsToolbar	allowServerDataBinding	door	Property<bool>
 NavigationsToolbar	appendTo	door	3 overloads
-NavigationsToolbar	beforeCreate	skip	an event of a nested object: only the component's own events are listened to
+NavigationsToolbar	beforeCreate	door	Event<BeforeCreateArgs>
 NavigationsToolbar	changeOrientation	skip	@hidden
-NavigationsToolbar	clicked	skip	an event of a nested object: only the component's own events are listened to
-NavigationsToolbar	created	skip	an event of a nested object: only the component's own events are listened to
+NavigationsToolbar	clicked	door	Event<ClickEventArgs>
+NavigationsToolbar	created	skip	EJ2 base plumbing
 NavigationsToolbar	cssClass	door	Property<string>
 NavigationsToolbar	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 NavigationsToolbar	dataBind	door	1 overload
 NavigationsToolbar	destroy	door	1 overload
-NavigationsToolbar	destroyed	skip	an event of a nested object: only the component's own events are listened to
+NavigationsToolbar	destroyed	door	Event<EventObject>
 NavigationsToolbar	disable	door	1 overload
 NavigationsToolbar	ej2StatePersistenceVersion	door	Property<string>
 NavigationsToolbar	element	door	LiveObject<HTMLElement>
@@ -3502,7 +3981,7 @@ NavigationsToolbar	isReact	door	Property<bool>
 NavigationsToolbar	isServerRendered	door	Property<bool>
 NavigationsToolbar	isVue	door	Property<bool>
 NavigationsToolbar	items	door	LiveObjects<ItemModel>
-NavigationsToolbar	keyDown	skip	an event of a nested object: only the component's own events are listened to
+NavigationsToolbar	keyDown	door	Event<KeyDownEventArgs>
 NavigationsToolbar	locale	door	Property<string>
 NavigationsToolbar	overflowMode	door	Property<FusionPivotViewOverflowMode>
 NavigationsToolbar	portals	skip	untyped (any or Object), not observed by the probe
@@ -3563,9 +4042,9 @@ PivotChartConnectorStyleModel	dashArray	door	Property<string>
 PivotChartConnectorStyleModel	length	door	Property<string>
 PivotChartConnectorStyleModel	type	door	Property<FusionPivotViewConnectorType>
 PivotChartConnectorStyleModel	width	door	Property<double>
-CommandButtonOptions	click	skip	an event of a nested object: only the component's own events are listened to
+CommandButtonOptions	click	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 CommandButtonOptions	content	door	Property<string>
-CommandButtonOptions	created	skip	an event of a nested object: only the component's own events are listened to
+CommandButtonOptions	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 CommandButtonOptions	cssClass	door	Property<string>
 CommandButtonOptions	disabled	door	Property<bool>
 CommandButtonOptions	enableHtmlSanitizer	door	Property<bool>
@@ -3625,9 +4104,54 @@ PdfBorderObject	color	door	Property<string>
 PdfBorderObject	dashStyle	door	Property<FusionPivotViewPdfBorderStyle>
 PdfBorderObject	lineStyle	door	Property<FusionPivotViewBorderLineStyle>
 PdfBorderObject	width	door	Property<double>
+Offsets	left	door	Property<double>
+Offsets	top	door	Property<double>
+SentinelType	axis	door	Property<string>
+SentinelType	check	skip	a callback whose answer or argument has no single type
+SentinelType	entered	door	Property<bool>
+SentinelType	top	door	Property<double>
+AnimationSettingsModel	delay	door	Property<double>
+AnimationSettingsModel	duration	door	Property<double>
+AnimationSettingsModel	effect	door	Property<FusionPivotViewDialogEffect>
+BeforeCloseEventArgs	cancel	door	Property<bool>
+BeforeCloseEventArgs	closedBy	door	Property<string>
+BeforeCloseEventArgs	container	door	LiveObject<HTMLElement>
+BeforeCloseEventArgs	element	door	LiveObject<ElementObject>
+BeforeCloseEventArgs	event	door	LiveObject<EventObject>
+BeforeCloseEventArgs	isInteracted	door	Property<bool>
+BeforeCloseEventArgs	preventFocus	door	Property<bool>
+BeforeCloseEventArgs	target	door	Property<string>
+BeforeCloseEventArgs	target	door	LiveObject<HTMLElement>
+BeforeOpenEventArgs	cancel	door	Property<bool>
+BeforeOpenEventArgs	container	door	LiveObject<HTMLElement>
+BeforeOpenEventArgs	element	door	LiveObject<ElementObject>
+BeforeOpenEventArgs	maxHeight	door	Property<string>
+BeforeOpenEventArgs	target	door	Property<string>
+BeforeOpenEventArgs	target	door	LiveObject<HTMLElement>
+BeforeSanitizeHtmlArgs	cancel	door	Property<bool>
+BeforeSanitizeHtmlArgs	helper	skip	a Function EJ2 gives no signature
+BeforeSanitizeHtmlArgs	selectors	door	LiveObject<SanitizeSelectors>
+ButtonPropsModel	buttonModel	door	LiveObject<ButtonModel>
+ButtonPropsModel	click	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ButtonPropsModel	isFlat	door	Property<bool>
+ButtonPropsModel	type	door	Property<string>
+PositionDataModel	X	door	WriteOnly<double>
+PositionDataModel	X	door	WriteOnly<string>
+PositionDataModel	Y	door	WriteOnly<double>
+PositionDataModel	Y	door	WriteOnly<string>
 MenuAnimationSettingsModel	duration	door	Property<double>
 MenuAnimationSettingsModel	easing	door	Property<string>
 MenuAnimationSettingsModel	effect	door	Property<FusionPivotViewMenuEffect>
+BeforeOpenCloseMenuEventArgs	cancel	door	Property<bool>
+BeforeOpenCloseMenuEventArgs	element	door	LiveObject<HTMLElement>
+BeforeOpenCloseMenuEventArgs	event	door	LiveObject<EventObject>
+BeforeOpenCloseMenuEventArgs	isFocused	door	Property<bool>
+BeforeOpenCloseMenuEventArgs	items	door	LiveObjects<MenuItemModel>
+BeforeOpenCloseMenuEventArgs	left	door	Property<double>
+BeforeOpenCloseMenuEventArgs	name	door	Property<string>
+BeforeOpenCloseMenuEventArgs	parentItem	door	LiveObject<MenuItemModel>
+BeforeOpenCloseMenuEventArgs	showSubMenuOn	door	Property<FusionPivotViewMenuOpenType>
+BeforeOpenCloseMenuEventArgs	top	door	Property<double>
 HTMLUListElement	blur	door	1 overload
 HTMLUListElement	className	door	Property<string>
 HTMLUListElement	click	door	1 overload
@@ -3658,40 +4182,26 @@ MenuItem	items	door	LiveObjects<MenuItemModel>
 MenuItem	separator	door	Property<bool>
 MenuItem	text	door	Property<string>
 MenuItem	url	door	Property<string>
-MenuItemModel	htmlAttributes	skip	untyped (any or Object), not observed by the probe
-MenuItemModel	iconCss	door	Property<string?>
-MenuItemModel	id	door	Property<string>
-MenuItemModel	items	door	LiveObjects<MenuItemModel>
-MenuItemModel	separator	door	Property<bool>
-MenuItemModel	text	door	Property<string>
-MenuItemModel	url	door	Property<string>
-AnimationSettingsModel	delay	door	Property<double>
-AnimationSettingsModel	duration	door	Property<double>
-AnimationSettingsModel	effect	door	Property<FusionPivotViewDialogEffect>
-ButtonPropsModel	buttonModel	door	LiveObject<ButtonModel>
-ButtonPropsModel	click	skip	an event of a nested object: only the component's own events are listened to
-ButtonPropsModel	isFlat	door	Property<bool>
-ButtonPropsModel	type	door	Property<string>
-PositionDataModel	X	door	WriteOnly<double>
-PositionDataModel	X	door	WriteOnly<string>
-PositionDataModel	Y	door	WriteOnly<double>
-PositionDataModel	Y	door	WriteOnly<string>
+OpenCloseMenuEventArgs	element	door	LiveObject<HTMLElement>
+OpenCloseMenuEventArgs	items	door	Property<IReadOnlyList<TRow>>
+OpenCloseMenuEventArgs	name	door	Property<string>
+OpenCloseMenuEventArgs	parentItem	door	LiveObject<MenuItemModel>
 DialogModel	allowDragging	door	Property<bool>
 DialogModel	animationSettings	door	LiveObject<AnimationSettingsModel>
-DialogModel	beforeClose	skip	an event of a nested object: only the component's own events are listened to
-DialogModel	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
-DialogModel	beforeSanitizeHtml	skip	an event of a nested object: only the component's own events are listened to
+DialogModel	beforeClose	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DialogModel	beforeOpen	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DialogModel	beforeSanitizeHtml	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DialogModel	buttons	door	LiveObjects<ButtonPropsModel>
-DialogModel	close	skip	an event of a nested object: only the component's own events are listened to
+DialogModel	close	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DialogModel	closeOnEscape	door	Property<bool>
 DialogModel	content	door	WriteOnly<string>
 DialogModel	content as a function	skip	a template the probe never saw called
-DialogModel	created	skip	an event of a nested object: only the component's own events are listened to
+DialogModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DialogModel	cssClass	door	Property<string>
-DialogModel	destroyed	skip	an event of a nested object: only the component's own events are listened to
-DialogModel	drag	skip	an event of a nested object: only the component's own events are listened to
-DialogModel	dragStart	skip	an event of a nested object: only the component's own events are listened to
-DialogModel	dragStop	skip	an event of a nested object: only the component's own events are listened to
+DialogModel	destroyed	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DialogModel	drag	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DialogModel	dragStart	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DialogModel	dragStop	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DialogModel	enableHtmlSanitizer	door	Property<bool>
 DialogModel	enablePersistence	door	Property<bool>
 DialogModel	enableResize	door	Property<bool>
@@ -3706,13 +4216,13 @@ DialogModel	isModal	door	Property<bool>
 DialogModel	locale	door	Property<string>
 DialogModel	minHeight	door	WriteOnly<double>
 DialogModel	minHeight	door	WriteOnly<string>
-DialogModel	open	skip	an event of a nested object: only the component's own events are listened to
-DialogModel	overlayClick	skip	an event of a nested object: only the component's own events are listened to
+DialogModel	open	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DialogModel	overlayClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DialogModel	position	door	LiveObject<PositionDataModel>
 DialogModel	resizeHandles	door	Property<IReadOnlyList<FusionPivotViewResizeHandles>>
-DialogModel	resizeStart	skip	an event of a nested object: only the component's own events are listened to
-DialogModel	resizeStop	skip	an event of a nested object: only the component's own events are listened to
-DialogModel	resizing	skip	an event of a nested object: only the component's own events are listened to
+DialogModel	resizeStart	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DialogModel	resizeStop	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DialogModel	resizing	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DialogModel	showCloseIcon	door	Property<bool>
 DialogModel	target	door	Property<string?>
 DialogModel	target	door	LiveObject<HTMLElement>
@@ -3720,10 +4230,30 @@ DialogModel	visible	door	Property<bool>
 DialogModel	width	door	WriteOnly<double>
 DialogModel	width	door	WriteOnly<string>
 DialogModel	zIndex	door	Property<int>
-Hyperlink	displayText	door	Property<string>
-Hyperlink	target	door	Property<string>
+DetailTemplateRow	cells	door	LiveObjects<DetailTemplateCell>
+DetailTemplateRow	grouping	skip	untyped (any or Object), not observed by the probe
+DetailTemplateRow	index	door	Property<int>
+PdfPaddings	all	skip	@private
+PdfPaddings	bottom	skip	@private
+PdfPaddings	hasBottomPad	skip	@private
+PdfPaddings	hasLeftPad	skip	@private
+PdfPaddings	hasRightPad	skip	@private
+PdfPaddings	hasTopPad	skip	@private
+PdfPaddings	left	skip	@private
+PdfPaddings	right	skip	@private
+PdfPaddings	top	skip	@private
+BeforeCreateArgs	enableCollision	door	Property<bool>
+BeforeCreateArgs	name	door	Property<string>
+BeforeCreateArgs	scrollStep	door	Property<double>
+KeyDownEventArgs	cancel	door	Property<bool>
+KeyDownEventArgs	currentItem	door	LiveObject<HTMLElement>
+KeyDownEventArgs	name	door	Property<string>
+KeyDownEventArgs	nextItem	door	LiveObject<HTMLElement>
+KeyDownEventArgs	originalEvent	door	LiveObject<KeyboardEventArgsObject>
+SanitizeSelectors	attributes	door	LiveObjects<SanitizeRemoveAttrs>
+SanitizeSelectors	tags	door	Property<IReadOnlyList<string>>
 ButtonModel	content	door	Property<string>
-ButtonModel	created	skip	an event of a nested object: only the component's own events are listened to
+ButtonModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ButtonModel	cssClass	door	Property<string>
 ButtonModel	disabled	door	Property<bool>
 ButtonModel	enableHtmlSanitizer	door	Property<bool>
@@ -3734,6 +4264,83 @@ ButtonModel	iconPosition	door	Property<FusionPivotViewIconPosition>
 ButtonModel	isPrimary	door	Property<bool>
 ButtonModel	isToggle	door	Property<bool>
 ButtonModel	locale	skip	@private
+DetailTemplateCell	colSpan	door	Property<double>
+DetailTemplateCell	hyperLink	door	LiveObject<Hyperlink>
+DetailTemplateCell	image	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+DetailTemplateCell	index	door	Property<int>
+DetailTemplateCell	rowSpan	door	Property<double>
+DetailTemplateCell	style	door	LiveObject<DetailTemplateCellStyle>
+DetailTemplateCell	value	skip	a union of value DateTime, object %40syncfusion%2Fej2-pdf-export:PdfImage@1, object %40syncfusion%2Fej2-pdf-export:PdfTextWebLink@1, value bool, value double, value string
+KeyboardEventArgsObject	AT_TARGET	skip	not a C# identifier
+KeyboardEventArgsObject	BUBBLING_PHASE	skip	not a C# identifier
+KeyboardEventArgsObject	CAPTURING_PHASE	skip	not a C# identifier
+KeyboardEventArgsObject	DOM_KEY_LOCATION_LEFT	skip	not a C# identifier
+KeyboardEventArgsObject	DOM_KEY_LOCATION_NUMPAD	skip	not a C# identifier
+KeyboardEventArgsObject	DOM_KEY_LOCATION_RIGHT	skip	not a C# identifier
+KeyboardEventArgsObject	DOM_KEY_LOCATION_STANDARD	skip	not a C# identifier
+KeyboardEventArgsObject	NONE	door	ReadOnly<double>
+KeyboardEventArgsObject	action	door	Property<string>
+KeyboardEventArgsObject	altKey	door	ReadOnly<bool>
+KeyboardEventArgsObject	bubbles	door	ReadOnly<bool>
+KeyboardEventArgsObject	cancelBubble	skip	@deprecated
+KeyboardEventArgsObject	cancelable	door	ReadOnly<bool>
+KeyboardEventArgsObject	charCode	skip	@deprecated
+KeyboardEventArgsObject	code	door	ReadOnly<string>
+KeyboardEventArgsObject	composed	door	ReadOnly<bool>
+KeyboardEventArgsObject	composedPath	door	1 overload
+KeyboardEventArgsObject	ctrlKey	door	ReadOnly<bool>
+KeyboardEventArgsObject	currentTarget	door	LiveObject<EventTarget>
+KeyboardEventArgsObject	defaultPrevented	door	ReadOnly<bool>
+KeyboardEventArgsObject	detail	door	ReadOnly<double>
+KeyboardEventArgsObject	eventPhase	door	ReadOnly<double>
+KeyboardEventArgsObject	getModifierState	door	1 overload
+KeyboardEventArgsObject	initEvent	skip	@deprecated
+KeyboardEventArgsObject	initKeyboardEvent	skip	@deprecated
+KeyboardEventArgsObject	initUIEvent	skip	@deprecated
+KeyboardEventArgsObject	isComposing	door	ReadOnly<bool>
+KeyboardEventArgsObject	isTrusted	door	ReadOnly<bool>
+KeyboardEventArgsObject	key	door	ReadOnly<string>
+KeyboardEventArgsObject	keyCode	skip	@deprecated
+KeyboardEventArgsObject	location	door	ReadOnly<double>
+KeyboardEventArgsObject	metaKey	door	ReadOnly<bool>
+KeyboardEventArgsObject	preventDefault	door	1 overload
+KeyboardEventArgsObject	repeat	door	ReadOnly<bool>
+KeyboardEventArgsObject	returnValue	skip	@deprecated
+KeyboardEventArgsObject	shiftKey	door	ReadOnly<bool>
+KeyboardEventArgsObject	srcElement	skip	@deprecated
+KeyboardEventArgsObject	stopImmediatePropagation	door	1 overload
+KeyboardEventArgsObject	stopPropagation	door	1 overload
+KeyboardEventArgsObject	target	door	LiveObject<EventTarget>
+KeyboardEventArgsObject	timeStamp	door	ReadOnly<double>
+KeyboardEventArgsObject	type	door	ReadOnly<string>
+KeyboardEventArgsObject	view	skip	holds other Window
+KeyboardEventArgsObject	which	skip	@deprecated
+SanitizeRemoveAttrs	attribute	door	Property<string>
+SanitizeRemoveAttrs	selector	door	Property<string>
+DetailTemplateCellStyle	backColor	door	Property<string>
+DetailTemplateCellStyle	bold	door	Property<bool>
+DetailTemplateCellStyle	excelBorders	door	LiveObject<ExcelBorder>
+DetailTemplateCellStyle	excelHAlign	door	Property<FusionPivotViewExcelHAlign>
+DetailTemplateCellStyle	excelNumberFormat	door	Property<string>
+DetailTemplateCellStyle	excelRotation	door	Property<double>
+DetailTemplateCellStyle	excelType	door	Property<string>
+DetailTemplateCellStyle	excelVAlign	door	Property<FusionPivotViewExcelVAlign>
+DetailTemplateCellStyle	fontColor	door	Property<string>
+DetailTemplateCellStyle	fontName	door	Property<string>
+DetailTemplateCellStyle	fontSize	door	Property<double>
+DetailTemplateCellStyle	indent	door	Property<double>
+DetailTemplateCellStyle	italic	door	Property<bool>
+DetailTemplateCellStyle	pdfBorder	door	LiveObject<PdfBorderObject>
+DetailTemplateCellStyle	pdfCellPadding	door	LiveObject<PdfPaddings>
+DetailTemplateCellStyle	pdfFontFamily	door	Property<string>
+DetailTemplateCellStyle	pdfIndent	door	Property<FusionPivotViewPdfHAlign>
+DetailTemplateCellStyle	pdfParagraphIndent	door	Property<double>
+DetailTemplateCellStyle	pdfTextAlignment	door	Property<FusionPivotViewPdfHAlign>
+DetailTemplateCellStyle	pdfTextPenColor	door	Property<string>
+DetailTemplateCellStyle	pdfVerticalAlignment	door	Property<FusionPivotViewPdfVAlign>
+DetailTemplateCellStyle	strikeThrough	door	Property<bool>
+DetailTemplateCellStyle	underline	door	Property<bool>
+DetailTemplateCellStyle	wrapText	door	Property<bool>
 FusionPivotView	element	door	ReadOnly<HTMLElement>
 BeforeExportEventArgs	workbook	door	ReadOnly<Workbook?>
 CellClickEventArgs	currentCell	door	ReadOnly<ElementObject>
@@ -3747,9 +4354,103 @@ HyperCellClickEventArgs	currentCell	door	ReadOnly<ElementObject>
 ClickEventArgs	originalEvent	door	ReadOnly<EventObject>
 GridObject	adaptiveDlgTarget	door	ReadOnly<HTMLElement>
 GridObject	element	door	ReadOnly<HTMLElement>
+BatchAddArgs	columnObject	door	ReadOnly<Column?>
+BatchAddArgs	row	door	ReadOnly<ElementObject?>
+BeforeAutoFillEventArgs	column	door	ReadOnly<Column?>
+BeforeBatchDeleteArgs	row	door	ReadOnly<ElementObject?>
+BeforeCustomFilterOpenEventArgs	target	door	ReadOnly<ElementObject?>
+ColumnChooserEventArgs	element	door	ReadOnly<ElementObject?>
+BeforePasteEventArgs	column	door	ReadOnly<Column?>
+PrintEventArgs	element	door	ReadOnly<ElementObject?>
+BeginEditArgs	row	door	ReadOnly<ElementObject?>
+CellEditArgs	cell	door	ReadOnly<ElementObject?>
+CellEditArgs	column	door	ReadOnly<Column?>
+CellEditArgs	columnObject	door	ReadOnly<Column?>
+CellEditArgs	row	door	ReadOnly<ElementObject?>
+CellSaveArgs	cell	door	ReadOnly<ElementObject?>
+CellSaveArgs	column	door	ReadOnly<Column?>
+CellSaveArgs	columnObject	door	ReadOnly<Column?>
+CellSelectEventArgs	currentCell	door	ReadOnly<ElementObject>
+CellSelectEventArgs	previousRowCell	door	ReadOnly<ElementObject?>
+CellSelectingEventArgs	currentCell	door	ReadOnly<ElementObject>
+CellSelectingEventArgs	previousRowCell	door	ReadOnly<ElementObject?>
+CheckBoxChangeEventArgs	target	door	ReadOnly<ElementObject?>
+ColumnDeselectEventArgs	column	door	ReadOnly<Column?>
+ColumnDeselectEventArgs	headerCell	door	ReadOnly<ElementObject?>
+ColumnDeselectEventArgs	target	door	ReadOnly<ElementObject?>
+ColumnDragEventArgs	column	door	ReadOnly<Column?>
+ColumnDragEventArgs	target	door	ReadOnly<ElementObject?>
+MenuEventArgs	element	door	ReadOnly<HTMLElement>
+MenuEventArgs	event	door	ReadOnly<EventObject?>
+ColumnMenuOpenEventArgs	column	door	ReadOnly<Column?>
+ColumnMenuOpenEventArgs	element	door	ReadOnly<HTMLElement>
+ColumnMenuOpenEventArgs	event	door	ReadOnly<EventObject>
+ColumnSelectEventArgs	column	door	ReadOnly<Column?>
+ColumnSelectEventArgs	headerCell	door	ReadOnly<ElementObject?>
+ColumnSelectEventArgs	target	door	ReadOnly<ElementObject?>
+ColumnSelectingEventArgs	column	door	ReadOnly<Column?>
+ColumnSelectingEventArgs	headerCell	door	ReadOnly<ElementObject?>
+ColumnSelectingEventArgs	target	door	ReadOnly<ElementObject?>
+CommandClickEventArgs	target	door	ReadOnly<HTMLElement?>
+ContextMenuClickEventArgs	column	door	ReadOnly<Column?>
+ContextMenuClickEventArgs	element	door	ReadOnly<HTMLElement>
+ContextMenuClickEventArgs	event	door	ReadOnly<EventObject?>
+ContextMenuOpenEventArgs	column	door	ReadOnly<Column?>
+ContextMenuOpenEventArgs	element	door	ReadOnly<HTMLElement>
+ContextMenuOpenEventArgs	event	door	ReadOnly<EventObject>
 ContextMenu	row	door	ReadOnly<HTMLTableRowElement>
+DetailExpandCollapseArgs	detailRow	door	ReadOnly<ElementObject?>
+DetailExpandCollapseArgs	parentRow	door	ReadOnly<ElementObject?>
+DetailDataBoundEventArgs	detailElement	door	ReadOnly<ElementObject?>
+ExcelQueryCellInfoEventArgs	column	door	ReadOnly<Column>
+HeaderCellInfoEventArgs	node	door	ReadOnly<ElementObject?>
+KeyboardEventArgs	currentTarget	door	ReadOnly<EventTarget?>
+KeyboardEventArgs	target	door	ReadOnly<EventTarget?>
 KeyboardEvents	element	door	ReadOnly<HTMLElement>
+LazyLoadArgs	captionRowElement	door	ReadOnly<HTMLTableRowElement?>
+PdfQueryCellInfoEventArgs	column	door	ReadOnly<Column?>
+QueryCellInfoEventArgs	cell	door	ReadOnly<ElementObject?>
+QueryCellInfoEventArgs	column	door	ReadOnly<Column?>
+RecordClickEventArgs	cell	door	ReadOnly<ElementObject?>
+RecordClickEventArgs	column	door	ReadOnly<Column?>
+RecordClickEventArgs	event	door	ReadOnly<EventObject?>
+RecordClickEventArgs	row	door	ReadOnly<ElementObject?>
+RecordClickEventArgs	target	door	ReadOnly<ElementObject?>
+RecordDoubleClickEventArgs	cell	door	ReadOnly<ElementObject?>
+RecordDoubleClickEventArgs	column	door	ReadOnly<Column?>
+RecordDoubleClickEventArgs	event	door	ReadOnly<EventObject?>
+RecordDoubleClickEventArgs	row	door	ReadOnly<ElementObject?>
+RecordDoubleClickEventArgs	target	door	ReadOnly<ElementObject?>
+ResizeArgs	column	door	ReadOnly<Column?>
+RowDataBoundEventArgs	row	door	ReadOnly<ElementObject?>
+RowDeselectEventArgs	row	door	ReadOnly<ElementObject?>
+RowDeselectEventArgs	target	door	ReadOnly<ElementObject?>
+RowDeselectingEventArgs	row	door	ReadOnly<ElementObject?>
+RowDeselectingEventArgs	target	door	ReadOnly<ElementObject?>
+RowDragEventArgs	target	door	ReadOnly<ElementObject?>
+RowSelectEventArgs	previousRow	door	ReadOnly<ElementObject?>
+RowSelectEventArgs	row	door	ReadOnly<ElementObject?>
+RowSelectEventArgs	target	door	ReadOnly<ElementObject?>
+RowSelectingEventArgs	previousRow	door	ReadOnly<ElementObject?>
+RowSelectingEventArgs	row	door	ReadOnly<ElementObject?>
+RowSelectingEventArgs	target	door	ReadOnly<ElementObject?>
 Dialog	element	door	ReadOnly<HTMLElement>
 Dialog	target	door	ReadOnly<HTMLElement?>
+RowInfo	cell	door	ReadOnly<ElementObject?>
+RowInfo	row	door	ReadOnly<ElementObject?>
 NavigationsToolbar	element	door	ReadOnly<HTMLElement>
+BeforeCloseEventArgs	container	door	ReadOnly<HTMLElement>
+BeforeCloseEventArgs	element	door	ReadOnly<ElementObject>
+BeforeCloseEventArgs	event	door	ReadOnly<EventObject>
+BeforeCloseEventArgs	target	door	ReadOnly<HTMLElement?>
+BeforeOpenEventArgs	container	door	ReadOnly<HTMLElement>
+BeforeOpenEventArgs	element	door	ReadOnly<ElementObject>
+BeforeOpenEventArgs	target	door	ReadOnly<HTMLElement?>
+BeforeOpenCloseMenuEventArgs	element	door	ReadOnly<HTMLElement>
+BeforeOpenCloseMenuEventArgs	event	door	ReadOnly<EventObject>
+OpenCloseMenuEventArgs	element	door	ReadOnly<HTMLElement>
 DialogModel	target	door	ReadOnly<HTMLElement?>
+KeyDownEventArgs	currentItem	door	ReadOnly<HTMLElement?>
+KeyDownEventArgs	nextItem	door	ReadOnly<HTMLElement?>
+KeyboardEventArgsObject	currentTarget	door	ReadOnly<EventTarget?>
+KeyboardEventArgsObject	target	door	ReadOnly<EventTarget?>

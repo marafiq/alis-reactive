@@ -11496,6 +11496,11 @@
      "id": "M21.X55002",
      "rung": "behavior",
      "defect": "The generator kept the scalar EJ2 declares for a payload member the probe saw hold an object, as it let the record decide only for a union, an untyped member or a row (Alis.Reactive.Fusion/Onboarding/properties.ts:185-192 at d863075aa), so CellSelectEventArgs.PreviousRowCellIndex and CellSelectingEventArgs.PreviousRowCellIndex were ReadOnly<int?> (Alis.Reactive.Fusion/FusionComponents/FusionGrid/FusionGrid.cs:2360, :2407 at d863075aa), where EJ2 declares number and hands the previous cell's row and cell index as one object (@syncfusion/ej2-grids/src/grid/actions/selection.js:1050), and no view could read which cell was chosen before. What a member reads fits its C# type (D17.5), so a member EJ2 declares as one scalar and the probe saw hold an object or an element reads what the probe saw: the rewrite's FusionGrid in M21.N23 reads each as a live object of RowIndex and CellIndex."
+    },
+    {
+     "id": "M21.X76001",
+     "rung": "behavior",
+     "defect": "The onboarding tool wrote an event door on the component alone: an event of a nested object was a coverage line (Alis.Reactive.Fusion/Onboarding/events.ts:94 at f0844cf8c) and every nested class a JsObject (Alis.Reactive.Fusion/Onboarding/emit.ts:175), so FusionGrid.Dialog, the Dialog EJ2 holds as the grid's Edit.dialogObj (@syncfusion/ej2-grids/src/grid/actions/edit.d.ts:26), declared no BeforeOpen (FusionGrid.cs:5847), and Pipeline.Listen, which takes an EventedObject alone (Alis.Reactive/TriggersAndPipelines/Pipeline.cs:311), refused it at compile time: no page could hear the grid ask to confirm a removal (edit.js:256, dialog.js:1621). The tool now writes a nested object whose class extends EJ2's Component as an EventedObject that listens by its callback properties, as FusionComponent's vendor does, with an Event door for each event whose payload EJ2 names (@syncfusion/ej2-popups/src/dialog/dialog.d.ts:588), so FusionGrid.Dialog declares BeforeOpen."
     }
    ],
    "promises": [
@@ -11946,6 +11951,14 @@
      "outcome": "The visit to move shows row 0 and column 2, Mara Ellis's Courtyard walk.",
      "opposite": "Neither output shows row 2 or column 3, the cell of Speech practice, the visit chosen last.",
      "defect": "The door reads the cell chosen last, or reads no index of the cell chosen before."
+    },
+    {
+     "for": "M21.X76001",
+     "page": "A residents grid of Ann and Bo whose Delete toolbar item asks EJ2's delete confirmation, and a plan that at DOM ready listens to BeforeOpen of the grid's EditModule.DialogObj and writes Removing a resident also cancels their booked visits. into a removal notice that reads No removal asked until then.",
+     "gesture": "Click Delete with no row selected and close the alert with OK, then select Ann's row and click Delete.",
+     "outcome": "The confirm dialog asks Are you sure you want to Delete Record?, and the removal notice reads Removing a resident also cancels their booked visits.",
+     "opposite": "While the alert No records selected for delete operation shows, a dialog the page does not listen to, the notice reads No removal asked.",
+     "defect": "The page never hears the confirm dialog open, so its notice keeps reading No removal asked while the dialog asks."
     }
    ],
    "verdicts": [

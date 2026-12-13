@@ -2640,8 +2640,14 @@ public sealed class FusionPivotView : FusionComponent
 
     /// <summary>Represents the Grid component.</summary>
     [Mirrors("@syncfusion/ej2-grids", "Grid")]
-    public sealed class GridObject : JsObject
+    public sealed class GridObject : EventedObject
     {
+        /// <inheritdoc />
+        protected override EventListening Listening => EventListening.CallbackProperties;
+
+        /// <summary>Triggers when any Grid action failed to achieve the desired results.</summary>
+        public Event<FailureEventArgs> ActionFailure => Event<FailureEventArgs>();
+
         /// <summary>Mirrors EJ2's adaptiveDlgTarget.</summary>
         public HTMLElement AdaptiveDlgTarget => LiveObject<HTMLElement>();
 
@@ -2738,17 +2744,83 @@ public sealed class FusionPivotView : FusionComponent
         /// <summary>Changes the column width to automatically fit its content to ensure that the width shows the content without wrapping/hiding.</summary>
         public void AutoFitColumns() => Method();
 
+        /// <summary>Triggers when records are added in batch mode.</summary>
+        public Event<BatchAddArgs> BatchAdd => Event<BatchAddArgs>();
+
         /// <summary>Apply the changes to the Grid in one batch after 50ms without refreshing the rows.</summary>
         public void BatchAsyncUpdate<TRow>(Arg<FusionPivotViewBatchChanges<TRow>> changes) => Method([changes]);
 
+        /// <summary>Triggers when cancel the batch edit changes batch mode.</summary>
+        public Event<BatchCancelArgs> BatchCancel => Event<BatchCancelArgs>();
+
+        /// <summary>Triggers when records are deleted in batch mode.</summary>
+        public Event<BatchDeleteArgs> BatchDelete => Event<BatchDeleteArgs>();
+
         /// <summary>Apply the changes to the Grid without refreshing the rows.</summary>
         public void BatchUpdate<TRow>(Arg<FusionPivotViewBatchChanges<TRow>> changes) => Method([changes]);
+
+        /// <summary>Triggers before Grid autoFill action.</summary>
+        public Event<BeforeAutoFillEventArgs> BeforeAutoFill => Event<BeforeAutoFillEventArgs>();
+
+        /// <summary>Triggers before records are added in batch mode.</summary>
+        public Event<BeforeBatchAddArgs> BeforeBatchAdd => Event<BeforeBatchAddArgs>();
+
+        /// <summary>Triggers before records are deleted in batch mode.</summary>
+        public Event<BeforeBatchDeleteArgs> BeforeBatchDelete => Event<BeforeBatchDeleteArgs>();
+
+        /// <summary>Triggers before records are saved in batch mode.</summary>
+        public Event<BeforeBatchSaveArgs> BeforeBatchSave => Event<BeforeBatchSaveArgs>();
+
+        /// <summary>Triggers before Grid copy action.</summary>
+        public Event<BeforeCopyEventArgs> BeforeCopy => Event<BeforeCopyEventArgs>();
+
+        /// <summary>Event triggered before the custom filter dialog is opened.</summary>
+        public Event<BeforeCustomFilterOpenEventArgs> BeforeCustomFilterOpen => Event<BeforeCustomFilterOpenEventArgs>();
+
+        /// <summary>Triggers before data is bound to Grid.</summary>
+        public Event<BeforeDataBoundArgs> BeforeDataBound => Event<BeforeDataBoundArgs>();
+
+        /// <summary>Triggers before adaptive filter and sort dialogs open.</summary>
+        public Event<AdaptiveDialogEventArgs> BeforeOpenAdaptiveDialog => Event<AdaptiveDialogEventArgs>();
+
+        /// <summary>Triggers before the columnChooser open.</summary>
+        public Event<ColumnChooserEventArgs> BeforeOpenColumnChooser => Event<ColumnChooserEventArgs>();
+
+        /// <summary>Triggers before Grid paste action.</summary>
+        public Event<BeforePasteEventArgs> BeforePaste => Event<BeforePasteEventArgs>();
+
+        /// <summary>Triggers before the print action starts.</summary>
+        public Event<PrintEventArgs> BeforePrint => Event<PrintEventArgs>();
+
+        /// <summary>Triggers before the record is to be edit.</summary>
+        public Event<BeginEditArgs> BeginEdit => Event<BeginEditArgs>();
 
         /// <summary>Calculates the page size by parent element height.</summary>
         public MethodResult<double> CalculatePageSizeByParentHeight(Arg<double> containerHeight) => Method<double>([containerHeight]);
 
         /// <summary>Calculates the page size by parent element height.</summary>
         public MethodResult<double> CalculatePageSizeByParentHeight(Arg<string> containerHeight) => Method<double>([containerHeight]);
+
+        /// <summary>Triggers when a particular selected cell is deselected.</summary>
+        public Event<CellDeselectEventArgs> CellDeselected => Event<CellDeselectEventArgs>();
+
+        /// <summary>Triggers before the selected cell is deselecting.</summary>
+        public Event<CellDeselectEventArgs> CellDeselecting => Event<CellDeselectEventArgs>();
+
+        /// <summary>Triggers when the cell is being edited.</summary>
+        public Event<CellEditArgs> CellEdit => Event<CellEditArgs>();
+
+        /// <summary>Triggers when the cell is being saved.</summary>
+        public Event<CellSaveArgs> CellSave => Event<CellSaveArgs>();
+
+        /// <summary>Triggers after the cell is saved.</summary>
+        public Event<CellSaveArgs> CellSaved => Event<CellSaveArgs>();
+
+        /// <summary>Triggers after a cell is selected.</summary>
+        public Event<CellSelectEventArgs> CellSelected => Event<CellSelectEventArgs>();
+
+        /// <summary>Triggers before any cell selection occurs.</summary>
+        public Event<CellSelectingEventArgs> CellSelecting => Event<CellSelectingEventArgs>();
 
         /// <summary>Remove the existing columns along with the grid actions like sorting, filtering, searching, grouping, aggregate, etc., and grid will refresh with new columns based on the updated new data source.</summary>
         public void ChangeDataSource<TRow>(Arg<FusionPivotViewDataResult<TRow>> dataSource, Arg<IReadOnlyList<string>> columns) => Method([dataSource, columns]);
@@ -2764,6 +2836,9 @@ public sealed class FusionPivotView : FusionComponent
 
         /// <summary>Remove the existing columns along with the grid actions like sorting, filtering, searching, grouping, aggregate, etc., and grid will refresh with new columns based on the updated new data source.</summary>
         public void ChangeDataSource() => Method();
+
+        /// <summary>Triggers when the check box state change in checkbox column.</summary>
+        public Event<CheckBoxChangeEventArgs> CheckBoxChange => Event<CheckBoxChangeEventArgs>();
 
         /// <summary>Defines Grid options to render child Grid.</summary>
         public GridModel ChildGrid => LiveObject<GridModel>();
@@ -2813,14 +2888,56 @@ public sealed class FusionPivotView : FusionComponent
         /// <summary>Configures the column chooser in the Grid.</summary>
         public ColumnChooserSettingsModel ColumnChooserSettings => LiveObject<ColumnChooserSettingsModel>();
 
+        /// <summary>Triggers when the grid actions such as Sorting, Paging, Grouping etc., are done to get column dataSource.</summary>
+        public Event<ColumnDataStateChangeEventArgs> ColumnDataStateChange => Event<ColumnDataStateChangeEventArgs>();
+
+        /// <summary>Triggers when a selected column is deselected.</summary>
+        public Event<ColumnDeselectEventArgs> ColumnDeselected => Event<ColumnDeselectEventArgs>();
+
+        /// <summary>Triggers before deselecting the selected column.</summary>
+        public Event<ColumnDeselectEventArgs> ColumnDeselecting => Event<ColumnDeselectEventArgs>();
+
+        /// <summary>Triggers when column header element is dragged (moved) continuously.</summary>
+        public Event<ColumnDragEventArgs> ColumnDrag => Event<ColumnDragEventArgs>();
+
+        /// <summary>Triggers when column header element drag (move) starts.</summary>
+        public Event<ColumnDragEventArgs> ColumnDragStart => Event<ColumnDragEventArgs>();
+
+        /// <summary>Triggers when a column header element is dropped on the target column.</summary>
+        public Event<ColumnDragEventArgs> ColumnDrop => Event<ColumnDragEventArgs>();
+
+        /// <summary>Triggers when click on column menu.</summary>
+        public Event<MenuEventArgs> ColumnMenuClick => Event<MenuEventArgs>();
+
+        /// <summary>Triggers before the column menu closes.</summary>
+        public Event<ColumnMenuOpenEventArgs> ColumnMenuClose => Event<ColumnMenuOpenEventArgs>();
+
         /// <summary>columnMenuItems defines both built-in and custom column menu items.</summary>
         public Property<IReadOnlyList<FusionPivotViewColumnMenuItems>?> ColumnMenuItems => Property<IReadOnlyList<FusionPivotViewColumnMenuItems>?>();
 
         /// <summary>columnMenuItems defines both built-in and custom column menu items.</summary>
         public WriteOnly<IReadOnlyList<FusionPivotViewColumnMenuItemModel>?> ColumnMenuItemsObjects => WriteOnly<IReadOnlyList<FusionPivotViewColumnMenuItemModel>?>(name: "columnMenuItems");
 
+        /// <summary>Triggers before column menu opens.</summary>
+        public Event<ColumnMenuOpenEventArgs> ColumnMenuOpen => Event<ColumnMenuOpenEventArgs>();
+
         /// <summary>columnQueryModeprovides options to retrive data from the datasource.Their types are All: It Retrives whole datasource.</summary>
         public Property<FusionPivotViewColumnQueryModeType> ColumnQueryMode => Property<FusionPivotViewColumnQueryModeType>();
+
+        /// <summary>Triggers after a column is selected.</summary>
+        public Event<ColumnSelectEventArgs> ColumnSelected => Event<ColumnSelectEventArgs>();
+
+        /// <summary>Triggers before column selection occurs.</summary>
+        public Event<ColumnSelectingEventArgs> ColumnSelecting => Event<ColumnSelectingEventArgs>();
+
+        /// <summary>Triggers when command button is clicked.</summary>
+        public Event<CommandClickEventArgs> CommandClick => Event<CommandClickEventArgs>();
+
+        /// <summary>Triggers when click on context menu.</summary>
+        public Event<ContextMenuClickEventArgs> ContextMenuClick => Event<ContextMenuClickEventArgs>();
+
+        /// <summary>Triggers before the context menu closes.</summary>
+        public Event<ContextMenuOpenEventArgs> ContextMenuClose => Event<ContextMenuOpenEventArgs>();
 
         /// <summary>contextMenuItems defines both built-in and custom context menu items.</summary>
         public Property<IReadOnlyList<FusionPivotViewGridContextMenuItems>?> ContextMenuItems => Property<IReadOnlyList<FusionPivotViewGridContextMenuItems>?>();
@@ -2830,6 +2947,9 @@ public sealed class FusionPivotView : FusionComponent
 
         /// <summary>The contextMenuModule is used to handle context menu items and its action in the Grid.</summary>
         public ContextMenu ContextMenuModule => LiveObject<ContextMenu>();
+
+        /// <summary>Triggers before context menu opens.</summary>
+        public Event<ContextMenuOpenEventArgs> ContextMenuOpen => Event<ContextMenuOpenEventArgs>();
 
         /// <summary>Copy the selected rows or cells data into clipboard.</summary>
         public void Copy(Arg<bool> withHeader) => Method([withHeader]);
@@ -2870,6 +2990,12 @@ public sealed class FusionPivotView : FusionComponent
         /// <summary>It is used to render grid table rows.</summary>
         public WriteOnly<FusionPivotViewDataResult<TRow>> DataSourceDataResult<TRow>() => WriteOnly<FusionPivotViewDataResult<TRow>>(name: "dataSource");
 
+        /// <summary>Triggers when the grid data is added, deleted and updated.</summary>
+        public Event<DataSourceChangedEventArgs> DataSourceChanged => Event<DataSourceChangedEventArgs>();
+
+        /// <summary>Triggers when the grid actions such as Sorting, Paging, Grouping etc., are done.</summary>
+        public Event<DataStateChangeEventArgs> DataStateChange => Event<DataStateChangeEventArgs>();
+
         /// <summary>Delete a record with Given options.</summary>
         public void DeleteRecord<TRow>(Arg<Field> fieldname, Arg<TRow> data) => Method([fieldname, data]);
 
@@ -2903,8 +3029,17 @@ public sealed class FusionPivotView : FusionComponent
         /// <summary>Destroys the given template reference.</summary>
         public void DestroyTemplate() => Method();
 
+        /// <summary>Triggers before collapsing the detail row.</summary>
+        public Event<DetailExpandCollapseArgs> DetailCollapse => Event<DetailExpandCollapseArgs>();
+
         /// <summary>Collapses all the detail rows of the Grid.</summary>
         public void DetailCollapseAll() => Method();
+
+        /// <summary>Triggers after detail row expands.</summary>
+        public Event<DetailDataBoundEventArgs> DetailDataBound => Event<DetailDataBoundEventArgs>();
+
+        /// <summary>Triggers before expanding the detail row.</summary>
+        public Event<DetailExpandCollapseArgs> DetailExpand => Event<DetailExpandCollapseArgs>();
 
         /// <summary>Expands all the detail rows of the Grid.</summary>
         public void DetailExpandAll() => Method();
@@ -2987,6 +3122,9 @@ public sealed class FusionPivotView : FusionComponent
         /// <summary>Saves the current edit (add or update) and resolves when saved.</summary>
         public void EndEditAsync() => MethodAsync();
 
+        /// <summary>Triggers before exporting aggregate cell to Excel document.</summary>
+        public Event<AggregateQueryCellInfoEventArgs> ExcelAggregateQueryCellInfo => Event<AggregateQueryCellInfoEventArgs>();
+
         /// <summary>Export Grid data to Excel file(.xlsx).</summary>
         public void ExcelExport<TRow>(Arg<FusionPivotViewGridsExcelExportProperties<TRow>> excelExportProperties, Arg<bool> isMultipleExport, TypedSource<Workbook?> workbook, Arg<bool> isBlob) => MethodAsync([excelExportProperties, isMultipleExport, (Arg<Workbook?>)workbook, isBlob]);
 
@@ -3002,8 +3140,26 @@ public sealed class FusionPivotView : FusionComponent
         /// <summary>Export Grid data to Excel file(.xlsx).</summary>
         public void ExcelExport() => MethodAsync();
 
+        /// <summary>Triggers after Grid data is exported to Excel file.</summary>
+        public Event<ExcelExportCompleteArgs> ExcelExportComplete => Event<ExcelExportCompleteArgs>();
+
+        /// <summary>Triggers before exporting each header cell to Excel file.</summary>
+        public Event<ExcelHeaderQueryCellInfoEventArgs> ExcelHeaderQueryCellInfo => Event<ExcelHeaderQueryCellInfoEventArgs>();
+
+        /// <summary>Triggers before exporting each cell to Excel file.</summary>
+        public Event<ExcelQueryCellInfoEventArgs> ExcelQueryCellInfo => Event<ExcelQueryCellInfoEventArgs>();
+
+        /// <summary>Triggers before exporting each detail Grid to PDF document.</summary>
+        public Event<ExportDetailDataBoundEventArgs> ExportDetailDataBound => Event<ExportDetailDataBoundEventArgs>();
+
+        /// <summary>Triggers before exporting each detail template.</summary>
+        public Event<ExportDetailTemplateEventArgs> ExportDetailTemplate => Event<ExportDetailTemplateEventArgs>();
+
         /// <summary>Defines the id of the grids that needs to be exported.</summary>
         public Property<IReadOnlyList<string>?> ExportGrids => Property<IReadOnlyList<string>?>();
+
+        /// <summary>Triggers before exporting each caption row to PDF/Excel/CSV document.</summary>
+        public Event<ExportGroupCaptionEventArgs> ExportGroupCaption => Event<ExportGroupCaptionEventArgs>();
 
         /// <summary>Filters grid row by column name with the given options.</summary>
         public void FilterByColumn(Arg<Field> fieldName, Arg<string> filterOperator, Arg<DateTime?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
@@ -3515,6 +3671,9 @@ public sealed class FusionPivotView : FusionComponent
         /// <summary>Configures the group settings.</summary>
         public GroupSettingsModelObject GroupSettings => LiveObject<GroupSettingsModelObject>();
 
+        /// <summary>Triggered for stacked header.</summary>
+        public Event<HeaderCellInfoEventArgs> HeaderCellInfo => Event<HeaderCellInfoEventArgs>();
+
         /// <summary>Defines the scrollable height of the grid content.</summary>
         public WriteOnly<double> HeightNumber => WriteOnly<double>(name: "height");
 
@@ -3566,8 +3725,17 @@ public sealed class FusionPivotView : FusionComponent
         /// <summary>Mirrors EJ2's isVue.</summary>
         public Property<bool> IsVue => Property<bool>();
 
+        /// <summary>Triggers when any keyboard keys are pressed inside the grid.</summary>
+        public Event<KeyboardEventArgs> KeyPressed => Event<KeyboardEventArgs>();
+
         /// <summary>The keyboardModule is used to manipulate keyboard interactions in the Grid.</summary>
         public KeyboardEvents KeyboardModule => LiveObject<KeyboardEvents>();
+
+        /// <summary>Triggers when collapse the caption row in lazy load grouping.</summary>
+        public Event<LazyLoadArgs> LazyLoadGroupCollapse => Event<LazyLoadArgs>();
+
+        /// <summary>Triggers when expand the caption row in lazy load grouping.</summary>
+        public Event<LazyLoadArgs> LazyLoadGroupExpand => Event<LazyLoadArgs>();
 
         /// <summary>Configures the Loading Indicator of the Grid.</summary>
         public LoadingIndicatorModel LoadingIndicator => LiveObject<LoadingIndicatorModel>();
@@ -3596,6 +3764,9 @@ public sealed class FusionPivotView : FusionComponent
         /// <summary>Gets the parent Grid details.</summary>
         public ParentDetails ParentDetails => LiveObject<ParentDetails>();
 
+        /// <summary>Triggers before exporting aggregate cell to PDF document.</summary>
+        public Event<AggregateQueryCellInfoEventArgs> PdfAggregateQueryCellInfo => Event<AggregateQueryCellInfoEventArgs>();
+
         /// <summary>Export Grid data to PDF document.</summary>
         public void PdfExport<TRow>(Arg<FusionPivotViewGridsPdfExportProperties<TRow>> pdfExportProperties, Arg<bool> isMultipleExport) => MethodAsync([pdfExportProperties, isMultipleExport]);
 
@@ -3605,11 +3776,23 @@ public sealed class FusionPivotView : FusionComponent
         /// <summary>Export Grid data to PDF document.</summary>
         public void PdfExport() => MethodAsync();
 
+        /// <summary>Triggers after Grid data is exported to PDF document.</summary>
+        public Event<PdfExportCompleteArgs> PdfExportComplete => Event<PdfExportCompleteArgs>();
+
+        /// <summary>Triggers before exporting each header cell to PDF document.</summary>
+        public Event<PdfHeaderQueryCellInfoEventArgs> PdfHeaderQueryCellInfo => Event<PdfHeaderQueryCellInfoEventArgs>();
+
+        /// <summary>Triggers before exporting each cell to PDF document.</summary>
+        public Event<PdfQueryCellInfoEventArgs> PdfQueryCellInfo => Event<PdfQueryCellInfoEventArgs>();
+
         /// <summary>Pin the rows using the data.</summary>
         public void PinRows<TRow>(Arg<IReadOnlyList<TRow>> data) => Method([data]);
 
         /// <summary>By default, prints all the pages of the Grid and hides the pager.</summary>
         public void Print() => Method();
+
+        /// <summary>Triggers after print action is completed.</summary>
+        public Event<PrintEventArgs> PrintComplete => Event<PrintEventArgs>();
 
         /// <summary>Defines the print modes.</summary>
         public Property<FusionPivotViewExcelExportPropertiesExportType> PrintMode => Property<FusionPivotViewExcelExportPropertiesExportType>();
@@ -3620,8 +3803,17 @@ public sealed class FusionPivotView : FusionComponent
         /// <summary>Defines the external [Query](https://ej2.syncfusion.com/documentation/api/data/query) that will be executed along with data processing.</summary>
         public Query Query => LiveObject<Query>(nullable: true);
 
+        /// <summary>Triggered every time a request is made to access cell information, element, or data.</summary>
+        public Event<QueryCellInfoEventArgs> QueryCellInfo => Event<QueryCellInfoEventArgs>();
+
         /// <summary>Defines the relationship between parent and child datasource.</summary>
         public Property<string> QueryString => Property<string>();
+
+        /// <summary>Triggers when record is clicked.</summary>
+        public Event<RecordClickEventArgs> RecordClick => Event<RecordClickEventArgs>();
+
+        /// <summary>Triggers when record is double clicked.</summary>
+        public Event<RecordDoubleClickEventArgs> RecordDoubleClick => Event<RecordDoubleClickEventArgs>();
 
         /// <summary>Refreshes the Grid header and content.</summary>
         public void Refresh() => Method();
@@ -3659,6 +3851,36 @@ public sealed class FusionPivotView : FusionComponent
         /// <summary>Defines the resizing behavior of the Grid.</summary>
         public ResizeSettingsModel ResizeSettings => LiveObject<ResizeSettingsModel>();
 
+        /// <summary>Triggers when column resize starts.</summary>
+        public Event<ResizeArgs> ResizeStart => Event<ResizeArgs>();
+
+        /// <summary>Triggers when column resize ends.</summary>
+        public Event<ResizeArgs> ResizeStop => Event<ResizeArgs>();
+
+        /// <summary>Triggers on column resizing.</summary>
+        public Event<ResizeArgs> Resizing => Event<ResizeArgs>();
+
+        /// <summary>Triggered every time a request is made to access row information, element, or data.</summary>
+        public Event<RowDataBoundEventArgs> RowDataBound => Event<RowDataBoundEventArgs>();
+
+        /// <summary>Triggers when a selected row is deselected.</summary>
+        public Event<RowDeselectEventArgs> RowDeselected => Event<RowDeselectEventArgs>();
+
+        /// <summary>Triggers before deselecting the selected row.</summary>
+        public Event<RowDeselectingEventArgs> RowDeselecting => Event<RowDeselectingEventArgs>();
+
+        /// <summary>Triggers when row elements are dragged (moved) continuously.</summary>
+        public Event<RowDragEventArgs> RowDrag => Event<RowDragEventArgs>();
+
+        /// <summary>Triggers when row element's drag(move) starts.</summary>
+        public Event<RowDragEventArgs> RowDragStart => Event<RowDragEventArgs>();
+
+        /// <summary>Triggers when row element's before drag(move).</summary>
+        public Event<RowDragEventArgs> RowDragStartHelper => Event<RowDragEventArgs>();
+
+        /// <summary>Triggers when row elements are dropped on the target row.</summary>
+        public Event<RowDragEventArgs> RowDrop => Event<RowDragEventArgs>();
+
         /// <summary>Configures the row drop settings.</summary>
         public RowDropSettingsModel RowDropSettings => LiveObject<RowDropSettingsModel>();
 
@@ -3667,6 +3889,12 @@ public sealed class FusionPivotView : FusionComponent
 
         /// <summary>Defines the grid row elements rendering direction.</summary>
         public Property<FusionPivotViewRowRenderingDirection> RowRenderingMode => Property<FusionPivotViewRowRenderingDirection>();
+
+        /// <summary>Triggers after a row is selected.</summary>
+        public Event<RowSelectEventArgs> RowSelected => Event<RowSelectEventArgs>();
+
+        /// <summary>Triggers before row selection occurs.</summary>
+        public Event<RowSelectingEventArgs> RowSelecting => Event<RowSelectingEventArgs>();
 
         /// <summary>The row template that renders customized rows from the given template.</summary>
         public WriteOnly<string> RowTemplate => WriteOnly<string>();
@@ -3898,6 +4126,9 @@ public sealed class FusionPivotView : FusionComponent
 
         /// <summary>Configures the text wrap in the Grid.</summary>
         public TextWrapSettingsModel TextWrapSettings => LiveObject<TextWrapSettingsModel>();
+
+        /// <summary>Triggers when toolbar item is clicked.</summary>
+        public Event<ClickEventArgs> ToolbarClick => Event<ClickEventArgs>();
 
         /// <summary>The toolbarModule is used to manipulate ToolBar items and its action in the Grid.</summary>
         public ToolbarObject ToolbarModule => LiveObject<ToolbarObject>();
@@ -6377,12 +6608,501 @@ public sealed class FusionPivotView : FusionComponent
     {
     }
 
+    /// <summary>What EJ2 passes or holds as FailureEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "FailureEventArgs")]
+    public sealed class FailureEventArgs : JsObject
+    {
+    }
+
     /// <summary>Interface for a class AggregateRow.</summary>
     [Mirrors("@syncfusion/ej2-grids", "AggregateRowModel")]
     public sealed class AggregateRowModel : JsObject
     {
         /// <summary>Configures the aggregate columns.</summary>
         public LiveObjects<AggregateColumnModel> Columns => LiveObjects<AggregateColumnModel>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as BatchAddArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "BatchAddArgs")]
+    public sealed class BatchAddArgs : JsObject
+    {
+        /// <summary>Defines the cancel option value.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the column index.</summary>
+        public Property<int> ColumnIndex => Property<int>(optional: true);
+
+        /// <summary>Defines the column object.</summary>
+        public Column ColumnObject => LiveObject<Column>(optional: true);
+
+        /// <summary>Defines the primaryKey.</summary>
+        public Property<IReadOnlyList<string>> PrimaryKey => Property<IReadOnlyList<string>>(optional: true);
+
+        /// <summary>Defines the row element.</summary>
+        public ElementObject Row => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the row element.</summary>
+        public LiveObjects<ElementObject> RowElements => LiveObjects<ElementObject>(name: "row", optional: true);
+
+        /// <summary>Defines the column object.</summary>
+        public ReadOnly<Column?> ColumnObjectSource => ReadOnly<Column?>(name: "columnObject", optional: true);
+
+        /// <summary>Defines the row element.</summary>
+        public ReadOnly<ElementObject?> RowSource => ReadOnly<ElementObject?>(name: "row", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as BatchCancelArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "BatchCancelArgs")]
+    public sealed class BatchCancelArgs : JsObject
+    {
+        /// <summary>Defines the request type.</summary>
+        public Property<string> RequestType => Property<string>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as BatchDeleteArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "BatchDeleteArgs")]
+    public sealed class BatchDeleteArgs : JsObject
+    {
+        /// <summary>Defines the primaryKey.</summary>
+        public Property<IReadOnlyList<string>> PrimaryKey => Property<IReadOnlyList<string>>(optional: true);
+
+        /// <summary>Defines the deleted data.</summary>
+        public Property<TRow> RowData<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the row index.</summary>
+        public Property<int> RowIndex => Property<int>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as BeforeAutoFillEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "BeforeAutoFillEventArgs")]
+    public sealed class BeforeAutoFillEventArgs : JsObject
+    {
+        /// <summary>Mirrors EJ2's cancel.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the grid autofill data.</summary>
+        public Column Column => LiveObject<Column>(optional: true);
+
+        /// <summary>Mirrors EJ2's value.</summary>
+        public Property<string> Value => Property<string>(optional: true);
+
+        /// <summary>Defines the grid autofill data.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as BeforeBatchAddArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "BeforeBatchAddArgs")]
+    public sealed class BeforeBatchAddArgs : JsObject
+    {
+        /// <summary>Defines the cancel option value.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the primaryKey.</summary>
+        public Property<IReadOnlyList<string>> PrimaryKey => Property<IReadOnlyList<string>>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as BeforeBatchDeleteArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "BeforeBatchDeleteArgs")]
+    public sealed class BeforeBatchDeleteArgs : JsObject
+    {
+        /// <summary>Defines the cancel option value.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the primaryKey.</summary>
+        public Property<IReadOnlyList<string>> PrimaryKey => Property<IReadOnlyList<string>>(optional: true);
+
+        /// <summary>Defines the row element.</summary>
+        public ElementObject Row => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the row element.</summary>
+        public LiveObjects<ElementObject> RowElements => LiveObjects<ElementObject>(name: "row", optional: true);
+
+        /// <summary>Defines the deleted data.</summary>
+        public Property<TRow> RowData<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the row index.</summary>
+        public Property<int> RowIndex => Property<int>(optional: true);
+
+        /// <summary>Defines the row element.</summary>
+        public ReadOnly<ElementObject?> RowSource => ReadOnly<ElementObject?>(name: "row", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as BeforeBatchSaveArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "BeforeBatchSaveArgs")]
+    public sealed class BeforeBatchSaveArgs : JsObject
+    {
+        /// <summary>Defines the cancel option value.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as BeforeCopyEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "BeforeCopyEventArgs")]
+    public sealed class BeforeCopyEventArgs : JsObject
+    {
+        /// <summary>Defines the cancel option value.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the grid copied data.</summary>
+        public Property<string> Data => Property<string>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as BeforeCustomFilterOpenEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "BeforeCustomFilterOpenEventArgs")]
+    public sealed class BeforeCustomFilterOpenEventArgs : JsObject
+    {
+        /// <summary>If cancel is set to true, the custom filter dialog will not be opened.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Specifies the field name of the column for which the custom filter is being opened.</summary>
+        public Property<string> Column => Property<string>(optional: true);
+
+        /// <summary>Specifies the target element for the custom filter menu items.</summary>
+        public ElementObject Target => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Specifies the target element for the custom filter menu items.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as BeforeDataBoundArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "BeforeDataBoundArgs")]
+    public sealed class BeforeDataBoundArgs : JsObject
+    {
+        /// <summary>Defines the cancel option value.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the data count.</summary>
+        public Property<int> Count => Property<int>(optional: true);
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Defines the query for data.</summary>
+        public Query Query => LiveObject<Query>(optional: true);
+
+        /// <summary>Defines the request type.</summary>
+        public Property<string> Request => Property<string>(optional: true);
+
+        /// <summary>Defines the data.</summary>
+        public Property<IReadOnlyList<TRow>> Result<TRow>() => Property<IReadOnlyList<TRow>>(optional: true);
+
+        /// <summary>Defines the selected records.</summary>
+        public VirtualInfo VirtualSelectRecords => LiveObject<VirtualInfo>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as AdaptiveDialogEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "AdaptiveDialogEventArgs")]
+    public sealed class AdaptiveDialogEventArgs : JsObject
+    {
+        /// <summary>Defines the cancel option value.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the instance of adaptive dialog.</summary>
+        public Dialog DialogObj => LiveObject<Dialog>(optional: true);
+
+        /// <summary>Defines the current action.</summary>
+        public Property<string> RequestType => Property<string>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as ColumnChooserEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "ColumnChooserEventArgs")]
+    public sealed class ColumnChooserEventArgs : JsObject
+    {
+        /// <summary>Defines the display columns of column chooser.</summary>
+        public LiveObjects<Column> Columns => LiveObjects<Column>(optional: true);
+
+        /// <summary>Defines the parent element.</summary>
+        public ElementObject Element => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the operator for column chooser search request.</summary>
+        public Property<string> SearchOperator => Property<string>(optional: true);
+
+        /// <summary>Defines the parent element.</summary>
+        public ReadOnly<ElementObject?> ElementSource => ReadOnly<ElementObject?>(name: "element", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as BeforePasteEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "BeforePasteEventArgs")]
+    public sealed class BeforePasteEventArgs : JsObject
+    {
+        /// <summary>Mirrors EJ2's cancel.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the grid pasted data.</summary>
+        public Column Column => LiveObject<Column>(optional: true);
+
+        /// <summary>Mirrors EJ2's data.</summary>
+        public WriteOnly<DateTime> DataDate => WriteOnly<DateTime>(name: "data", optional: true);
+
+        /// <summary>Mirrors EJ2's data.</summary>
+        public WriteOnly<bool> DataBoolean => WriteOnly<bool>(name: "data", optional: true);
+
+        /// <summary>Mirrors EJ2's data.</summary>
+        public WriteOnly<double> DataNumber => WriteOnly<double>(name: "data", optional: true);
+
+        /// <summary>Mirrors EJ2's data.</summary>
+        public WriteOnly<string> Data => WriteOnly<string>(optional: true);
+
+        /// <summary>Mirrors EJ2's rowIndex.</summary>
+        public Property<int> RowIndex => Property<int>(optional: true);
+
+        /// <summary>Defines the grid pasted data.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as PrintEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "PrintEventArgs")]
+    public sealed class PrintEventArgs : JsObject
+    {
+        /// <summary>Cancel the print action.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the Grid element.</summary>
+        public ElementObject Element => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Hierarchy Grid print mode.</summary>
+        public Property<FusionPivotViewHierarchyGridPrintMode> HierarchyPrintMode => Property<FusionPivotViewHierarchyGridPrintMode>(optional: true);
+
+        /// <summary>Defines the current action.</summary>
+        public Property<FusionPivotViewAction> RequestType => Property<FusionPivotViewAction>(optional: true);
+
+        /// <summary>Defines the type of event.</summary>
+        public Property<string> Type => Property<string>(optional: true);
+
+        /// <summary>Defines the Grid element.</summary>
+        public ReadOnly<ElementObject?> ElementSource => ReadOnly<ElementObject?>(name: "element", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as BeginEditArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "BeginEditArgs")]
+    public sealed class BeginEditArgs : JsObject
+    {
+        /// <summary>Defines the cancel option value.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the primaryKey.</summary>
+        public Property<IReadOnlyList<string>> PrimaryKey => Property<IReadOnlyList<string>>(optional: true);
+
+        /// <summary>Defines the primary key value.</summary>
+        public Property<IReadOnlyList<string>> PrimaryKeyValue => Property<IReadOnlyList<string>>(optional: true);
+
+        /// <summary>Defines the current edited row.</summary>
+        public ElementObject Row => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the edited data.</summary>
+        public Property<TRow> RowData<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the edited row index.</summary>
+        public Property<int> RowIndex => Property<int>(optional: true);
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Type => Property<string>(optional: true);
+
+        /// <summary>Defines the current edited row.</summary>
+        public ReadOnly<ElementObject?> RowSource => ReadOnly<ElementObject?>(name: "row", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as CellDeselectEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "CellDeselectEventArgs")]
+    public sealed class CellDeselectEventArgs : JsObject
+    {
+        /// <summary>Defines the cancel option value.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the indexes of the current selected/deselected cells.</summary>
+        public LiveObjects<ISelectedCell> CellIndexes => LiveObjects<ISelectedCell>(optional: true);
+
+        /// <summary>Defines the currently selected/deselected cells.</summary>
+        public LiveObjects<ElementObject> Cells => LiveObjects<ElementObject>(optional: true);
+
+        /// <summary>Defines the currently selected/deselected row data.</summary>
+        public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as CellEditArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "CellEditArgs")]
+    public sealed class CellEditArgs : JsObject
+    {
+        /// <summary>Defines the cancel option value.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the cell object.</summary>
+        public ElementObject Cell => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the Column Object.</summary>
+        public Column Column => LiveObject<Column>(optional: true);
+
+        /// <summary>Defines the column name.</summary>
+        public Property<string> ColumnName => Property<string>(optional: true);
+
+        /// <summary>Defines the column object.</summary>
+        public Column ColumnObject => LiveObject<Column>(optional: true);
+
+        /// <summary>Defines isForeignKey option value.</summary>
+        public Property<bool> IsForeignKey => Property<bool>(optional: true);
+
+        /// <summary>Defines the primaryKey.</summary>
+        public Property<IReadOnlyList<string>> PrimaryKey => Property<IReadOnlyList<string>>(optional: true);
+
+        /// <summary>Defines the current row.</summary>
+        public ElementObject Row => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the row data object.</summary>
+        public Property<TRow> RowData<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Type => Property<string>(optional: true);
+
+        /// <summary>Defines the cell value.</summary>
+        public Property<string> Value => Property<string>(optional: true);
+
+        /// <summary>Defines the cell object.</summary>
+        public ReadOnly<ElementObject?> CellSource => ReadOnly<ElementObject?>(name: "cell", optional: true);
+
+        /// <summary>Defines the Column Object.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
+
+        /// <summary>Defines the column object.</summary>
+        public ReadOnly<Column?> ColumnObjectSource => ReadOnly<Column?>(name: "columnObject", optional: true);
+
+        /// <summary>Defines the current row.</summary>
+        public ReadOnly<ElementObject?> RowSource => ReadOnly<ElementObject?>(name: "row", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as CellSaveArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "CellSaveArgs")]
+    public sealed class CellSaveArgs : JsObject
+    {
+        /// <summary>Defines the cancel option value.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the cell object.</summary>
+        public ElementObject Cell => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the Column Object.</summary>
+        public Column Column => LiveObject<Column>(optional: true);
+
+        /// <summary>Defines the column name.</summary>
+        public Property<string> ColumnName => Property<string>(optional: true);
+
+        /// <summary>Defines the column object.</summary>
+        public Column ColumnObject => LiveObject<Column>(optional: true);
+
+        /// <summary>Defines isForeignKey option value.</summary>
+        public Property<bool> IsForeignKey => Property<bool>(optional: true);
+
+        /// <summary>Defines the previous value of the cell.</summary>
+        public Property<string> PreviousValue => Property<string>(optional: true);
+
+        /// <summary>Defines the row data object.</summary>
+        public Property<TRow> RowData<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the cell value.</summary>
+        public Property<string> Value => Property<string>(optional: true);
+
+        /// <summary>Defines the cell object.</summary>
+        public ReadOnly<ElementObject?> CellSource => ReadOnly<ElementObject?>(name: "cell", optional: true);
+
+        /// <summary>Defines the Column Object.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
+
+        /// <summary>Defines the column object.</summary>
+        public ReadOnly<Column?> ColumnObjectSource => ReadOnly<Column?>(name: "columnObject", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as CellSelectEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "CellSelectEventArgs")]
+    public sealed class CellSelectEventArgs : JsObject
+    {
+        /// <summary>Defines the cancel option value.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the index of the current selected cell.</summary>
+        public IIndex CellIndex => LiveObject<IIndex>(optional: true);
+
+        /// <summary>Defines the indexes of the current selected/deselected cells.</summary>
+        public LiveObjects<ISelectedCell> CellIndexes => LiveObjects<ISelectedCell>(optional: true);
+
+        /// <summary>Defines the currently selected/deselected cells.</summary>
+        public LiveObjects<ElementObject> Cells => LiveObjects<ElementObject>(optional: true);
+
+        /// <summary>Defines the element.</summary>
+        public ElementObject CurrentCell => LiveObject<ElementObject>();
+
+        /// <summary>Defines the currently selected/deselected row data.</summary>
+        public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the previously selected cell element.</summary>
+        public ElementObject PreviousRowCell => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the previously selected cell index.</summary>
+        public Property<int> PreviousRowCellIndex => Property<int>(optional: true);
+
+        /// <summary>Defines the element.</summary>
+        public ReadOnly<ElementObject> CurrentCellSource => ReadOnly<ElementObject>(name: "currentCell");
+
+        /// <summary>Defines the previously selected cell element.</summary>
+        public ReadOnly<ElementObject?> PreviousRowCellSource => ReadOnly<ElementObject?>(name: "previousRowCell", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as CellSelectingEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "CellSelectingEventArgs")]
+    public sealed class CellSelectingEventArgs : JsObject
+    {
+        /// <summary>Defines the cancel option value.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the index of the current selected cell.</summary>
+        public IIndex CellIndex => LiveObject<IIndex>(optional: true);
+
+        /// <summary>Defines the indexes of the current selected/deselected cells.</summary>
+        public LiveObjects<ISelectedCell> CellIndexes => LiveObjects<ISelectedCell>(optional: true);
+
+        /// <summary>Defines the currently selected/deselected cells.</summary>
+        public LiveObjects<ElementObject> Cells => LiveObjects<ElementObject>(optional: true);
+
+        /// <summary>Defines the element.</summary>
+        public ElementObject CurrentCell => LiveObject<ElementObject>();
+
+        /// <summary>Defines the currently selected/deselected row data.</summary>
+        public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines whether the CTRL key is pressed or not.</summary>
+        public Property<bool> IsCtrlPressed => Property<bool>(optional: true);
+
+        /// <summary>Defines whether the SHIFT key is pressed or not.</summary>
+        public Property<bool> IsShiftPressed => Property<bool>(optional: true);
+
+        /// <summary>Defines the previously selected cell element.</summary>
+        public ElementObject PreviousRowCell => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the previously selected cell index.</summary>
+        public Property<int> PreviousRowCellIndex => Property<int>(optional: true);
+
+        /// <summary>Defines the element.</summary>
+        public ReadOnly<ElementObject> CurrentCellSource => ReadOnly<ElementObject>(name: "currentCell");
+
+        /// <summary>Defines the previously selected cell element.</summary>
+        public ReadOnly<ElementObject?> PreviousRowCellSource => ReadOnly<ElementObject?>(name: "previousRowCell", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as CheckBoxChangeEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "CheckBoxChangeEventArgs")]
+    public sealed class CheckBoxChangeEventArgs : JsObject
+    {
+        /// <summary>Defines the cancel option value.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the checked state.</summary>
+        public Property<bool> Checked => Property<bool>(optional: true);
+
+        /// <summary>Defines the selected row indexes.</summary>
+        public Property<IReadOnlyList<int>> SelectedRowIndexes => Property<IReadOnlyList<int>>(optional: true);
+
+        /// <summary>Defines the target element for selection.</summary>
+        public ElementObject Target => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the target element for selection.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
     }
 
     /// <summary>Interface for a class Grid.</summary>
@@ -6676,6 +7396,341 @@ public sealed class FusionPivotView : FusionComponent
         public WriteOnly<string> Template => WriteOnly<string>(optional: true);
     }
 
+    /// <summary>What EJ2 passes or holds as ColumnDataStateChangeEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "ColumnDataStateChangeEventArgs")]
+    public sealed class ColumnDataStateChangeEventArgs : JsObject
+    {
+        /// <summary>Defines the search query.</summary>
+        public LiveObjects<PredicateModel> Search => LiveObjects<PredicateModel>(optional: true);
+
+        /// <summary>Defines the filter query.</summary>
+        public LiveObjects<PredicateModel> Where => LiveObjects<PredicateModel>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as ColumnDeselectEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "ColumnDeselectEventArgs")]
+    public sealed class ColumnDeselectEventArgs : JsObject
+    {
+        /// <summary>Defines the cancel option value.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the selected/deselected column.</summary>
+        public Column Column => LiveObject<Column>(optional: true);
+
+        /// <summary>Defines the selected/deselected column index.</summary>
+        public Property<int> ColumnIndex => Property<int>(optional: true);
+
+        /// <summary>Defines the selected/deselected column indexes.</summary>
+        public Property<IReadOnlyList<int>> ColumnIndexes => Property<IReadOnlyList<int>>(optional: true);
+
+        /// <summary>Defines the selected/deselected column.</summary>
+        public ElementObject HeaderCell => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the selected/deselected column.</summary>
+        public LiveObjects<ElementObject> HeaderCellElements => LiveObjects<ElementObject>(name: "headerCell", optional: true);
+
+        /// <summary>Defines whether event is triggered by interaction or not.</summary>
+        public Property<bool> IsInteracted => Property<bool>(optional: true);
+
+        /// <summary>Defines the target element for column deselect.</summary>
+        public ElementObject Target => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the selected/deselected column.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
+
+        /// <summary>Defines the selected/deselected column.</summary>
+        public ReadOnly<ElementObject?> HeaderCellSource => ReadOnly<ElementObject?>(name: "headerCell", optional: true);
+
+        /// <summary>Defines the target element for column deselect.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as ColumnDragEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "ColumnDragEventArgs")]
+    public sealed class ColumnDragEventArgs : JsObject
+    {
+        /// <summary>Defines the column object that is dragged.</summary>
+        public Column Column => LiveObject<Column>(optional: true);
+
+        /// <summary>Defines the type of the element dragged.</summary>
+        public Property<string> DraggableType => Property<string>(optional: true);
+
+        /// <summary>Defines the target element from which the drag starts.</summary>
+        public ElementObject Target => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the column object that is dragged.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
+
+        /// <summary>Defines the target element from which the drag starts.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
+    }
+
+    /// <summary>Interface for before item render/select event.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "MenuEventArgs")]
+    public sealed class MenuEventArgs : JsObject
+    {
+        /// <summary>Mirrors EJ2's element.</summary>
+        public HTMLElement Element => LiveObject<HTMLElement>();
+
+        /// <summary>Mirrors EJ2's event.</summary>
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
+
+        /// <summary>Mirrors EJ2's item.</summary>
+        public MenuItemModel Item => LiveObject<MenuItemModel>();
+
+        /// <summary>Specifies name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
+
+        /// <summary>Mirrors EJ2's event.</summary>
+        public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as ColumnMenuOpenEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "ColumnMenuOpenEventArgs")]
+    public sealed class ColumnMenuOpenEventArgs : JsObject
+    {
+        /// <summary>Mirrors EJ2's cancel.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Mirrors EJ2's column.</summary>
+        public Column Column => LiveObject<Column>(optional: true);
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public HTMLElement Element => LiveObject<HTMLElement>();
+
+        /// <summary>Mirrors EJ2's event.</summary>
+        public EventObject EventValue => LiveObject<EventObject>(name: "event");
+
+        /// <summary>Mirrors EJ2's isFocused.</summary>
+        public Property<bool> IsFocused => Property<bool>(optional: true);
+
+        /// <summary>Mirrors EJ2's items.</summary>
+        public LiveObjects<MenuItemModel> Items => LiveObjects<MenuItemModel>();
+
+        /// <summary>Mirrors EJ2's left.</summary>
+        public Property<double> Left => Property<double>(optional: true);
+
+        /// <summary>Specifies name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Mirrors EJ2's parentItem.</summary>
+        public MenuItemModel ParentItem => LiveObject<MenuItemModel>();
+
+        /// <summary>Mirrors EJ2's showSubMenuOn.</summary>
+        public Property<FusionPivotViewMenuOpenType> ShowSubMenuOn => Property<FusionPivotViewMenuOpenType>(optional: true);
+
+        /// <summary>Mirrors EJ2's top.</summary>
+        public Property<double> Top => Property<double>(optional: true);
+
+        /// <summary>Mirrors EJ2's column.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
+
+        /// <summary>Mirrors EJ2's event.</summary>
+        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
+    }
+
+    /// <summary>What EJ2 passes or holds as ColumnSelectEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "ColumnSelectEventArgs")]
+    public sealed class ColumnSelectEventArgs : JsObject
+    {
+        /// <summary>Defines the cancel option value.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the selected/deselected column.</summary>
+        public Column Column => LiveObject<Column>(optional: true);
+
+        /// <summary>Defines the selected/deselected column index.</summary>
+        public Property<int> ColumnIndex => Property<int>(optional: true);
+
+        /// <summary>Defines the selected/deselected column indexes.</summary>
+        public Property<IReadOnlyList<int>> ColumnIndexes => Property<IReadOnlyList<int>>(optional: true);
+
+        /// <summary>Defines the selected/deselected column.</summary>
+        public ElementObject HeaderCell => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the selected/deselected column.</summary>
+        public LiveObjects<ElementObject> HeaderCellElements => LiveObjects<ElementObject>(name: "headerCell", optional: true);
+
+        /// <summary>Defines whether event is triggered by interaction or not.</summary>
+        public Property<bool> IsInteracted => Property<bool>(optional: true);
+
+        /// <summary>Defines the previously selected column index.</summary>
+        public Property<int> PreviousColumnIndex => Property<int>(optional: true);
+
+        /// <summary>Defines the target element for column selection.</summary>
+        public ElementObject Target => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the selected/deselected column.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
+
+        /// <summary>Defines the selected/deselected column.</summary>
+        public ReadOnly<ElementObject?> HeaderCellSource => ReadOnly<ElementObject?>(name: "headerCell", optional: true);
+
+        /// <summary>Defines the target element for column selection.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as ColumnSelectingEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "ColumnSelectingEventArgs")]
+    public sealed class ColumnSelectingEventArgs : JsObject
+    {
+        /// <summary>Defines the cancel option value.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the selected/deselected column.</summary>
+        public Column Column => LiveObject<Column>(optional: true);
+
+        /// <summary>Defines the selected/deselected column index.</summary>
+        public Property<int> ColumnIndex => Property<int>(optional: true);
+
+        /// <summary>Defines the selected/deselected column indexes.</summary>
+        public Property<IReadOnlyList<int>> ColumnIndexes => Property<IReadOnlyList<int>>(optional: true);
+
+        /// <summary>Defines the selected/deselected column.</summary>
+        public ElementObject HeaderCell => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the selected/deselected column.</summary>
+        public LiveObjects<ElementObject> HeaderCellElements => LiveObjects<ElementObject>(name: "headerCell", optional: true);
+
+        /// <summary>Defines whether CTRL key is pressed.</summary>
+        public Property<bool> IsCtrlPressed => Property<bool>(optional: true);
+
+        /// <summary>Defines whether event is triggered by interaction or not.</summary>
+        public Property<bool> IsInteracted => Property<bool>(optional: true);
+
+        /// <summary>Defines whether SHIFT key is pressed.</summary>
+        public Property<bool> IsShiftPressed => Property<bool>(optional: true);
+
+        /// <summary>Defines the previously selected column index.</summary>
+        public Property<int> PreviousColumnIndex => Property<int>(optional: true);
+
+        /// <summary>Defines the target element for column selection.</summary>
+        public ElementObject Target => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the selected/deselected column.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
+
+        /// <summary>Defines the selected/deselected column.</summary>
+        public ReadOnly<ElementObject?> HeaderCellSource => ReadOnly<ElementObject?>(name: "headerCell", optional: true);
+
+        /// <summary>Defines the target element for column selection.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as CommandClickEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "CommandClickEventArgs")]
+    public sealed class CommandClickEventArgs : JsObject
+    {
+        /// <summary>cancel the CRUD action.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the current command column .</summary>
+        public CommandModel CommandColumn => LiveObject<CommandModel>(optional: true);
+
+        /// <summary>returns particular row data.</summary>
+        public Property<TRow> RowData<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the current target element.</summary>
+        public HTMLElement Target => LiveObject<HTMLElement>(optional: true);
+
+        /// <summary>Defines the current target element.</summary>
+        public ReadOnly<HTMLElement?> TargetSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as ContextMenuClickEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "ContextMenuClickEventArgs")]
+    public sealed class ContextMenuClickEventArgs : JsObject
+    {
+        /// <summary>Defines the selected chart type from the context menu.</summary>
+        public Property<FusionPivotViewChartType> ChartType => Property<FusionPivotViewChartType>(optional: true);
+
+        /// <summary>Mirrors EJ2's column.</summary>
+        public Column Column => LiveObject<Column>(optional: true);
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public HTMLElement Element => LiveObject<HTMLElement>();
+
+        /// <summary>Mirrors EJ2's event.</summary>
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
+
+        /// <summary>Defines the Menu Items.</summary>
+        public MenuItemModel Item => LiveObject<MenuItemModel>();
+
+        /// <summary>Mirrors EJ2's name.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Defines the selected records from the Grid.</summary>
+        public Property<IReadOnlyList<TRow>> Records<TRow>() => Property<IReadOnlyList<TRow>>(optional: true);
+
+        /// <summary>Mirrors EJ2's rowInfo.</summary>
+        public RowInfo RowInfo => LiveObject<RowInfo>(optional: true);
+
+        /// <summary>Mirrors EJ2's column.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
+
+        /// <summary>Mirrors EJ2's event.</summary>
+        public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as ContextMenuOpenEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "ContextMenuOpenEventArgs")]
+    public sealed class ContextMenuOpenEventArgs : JsObject
+    {
+        /// <summary>Mirrors EJ2's cancel.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Mirrors EJ2's column.</summary>
+        public Column Column => LiveObject<Column>(optional: true);
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public HTMLElement Element => LiveObject<HTMLElement>();
+
+        /// <summary>Mirrors EJ2's event.</summary>
+        public EventObject EventValue => LiveObject<EventObject>(name: "event");
+
+        /// <summary>Mirrors EJ2's isFocused.</summary>
+        public Property<bool> IsFocused => Property<bool>(optional: true);
+
+        /// <summary>Mirrors EJ2's items.</summary>
+        public LiveObjects<MenuItemModel> Items => LiveObjects<MenuItemModel>();
+
+        /// <summary>Mirrors EJ2's left.</summary>
+        public Property<double> Left => Property<double>(optional: true);
+
+        /// <summary>Specifies name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Mirrors EJ2's parentItem.</summary>
+        public MenuItemModel ParentItem => LiveObject<MenuItemModel>();
+
+        /// <summary>Mirrors EJ2's rowInfo.</summary>
+        public RowInfo RowInfo => LiveObject<RowInfo>(optional: true);
+
+        /// <summary>Mirrors EJ2's showSubMenuOn.</summary>
+        public Property<FusionPivotViewMenuOpenType> ShowSubMenuOn => Property<FusionPivotViewMenuOpenType>(optional: true);
+
+        /// <summary>Mirrors EJ2's top.</summary>
+        public Property<double> Top => Property<double>(optional: true);
+
+        /// <summary>Mirrors EJ2's column.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
+
+        /// <summary>Mirrors EJ2's event.</summary>
+        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
+    }
+
     /// <summary>The ContextMenu module is used to handle context menu actions.</summary>
     [Mirrors("@syncfusion/ej2-grids", "ContextMenu")]
     public sealed class ContextMenu : JsObject
@@ -6725,7 +7780,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<double> RHeight => Property<double>(optional: true);
 
         /// <summary>Mirrors EJ2's requestType.</summary>
-        public Property<FusionPivotViewRequestType> RequestType => Property<FusionPivotViewRequestType>(optional: true);
+        public Property<FusionPivotViewAction> RequestType => Property<FusionPivotViewAction>(optional: true);
 
         /// <summary>Mirrors EJ2's startColumnIndex.</summary>
         public Property<int> StartColumnIndex => Property<int>(optional: true);
@@ -6750,6 +7805,76 @@ public sealed class FusionPivotView : FusionComponent
 
         /// <summary>Mirrors EJ2's virtualStartIndex.</summary>
         public Property<int> VirtualStartIndex => Property<int>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as DataSourceChangedEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "DataSourceChangedEventArgs")]
+    public sealed class DataSourceChangedEventArgs : JsObject
+    {
+        /// <summary>Defines the current action.</summary>
+        public Property<string> Action => Property<string>(optional: true);
+
+        /// <summary>Defines the selected row data.</summary>
+        public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the selected row data.</summary>
+        public Property<IReadOnlyList<TRow>> DataRows<TRow>() => Property<IReadOnlyList<TRow>>(name: "data", optional: true);
+
+        /// <summary>Defines the index value.</summary>
+        public Property<int> Index => Property<int>(optional: true);
+
+        /// <summary>Defines the primary column field.</summary>
+        public Property<string> Key => Property<string>(optional: true);
+
+        /// <summary>Defines the primary column field.</summary>
+        public Property<IReadOnlyList<string>> KeyList => Property<IReadOnlyList<string>>(name: "key", optional: true);
+
+        /// <summary>Defines the query.</summary>
+        public Query Query => LiveObject<Query>(optional: true);
+
+        /// <summary>Defines the current action type.</summary>
+        public Property<string> RequestType => Property<string>(optional: true);
+
+        /// <summary>Defines the state of the performed action.</summary>
+        public DataStateChangeEventArgs State => LiveObject<DataStateChangeEventArgs>(optional: true);
+    }
+
+    /// <summary>Custom data service event types.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "DataStateChangeEventArgs")]
+    public sealed class DataStateChangeEventArgs : JsObject
+    {
+        /// <summary>Defines the grouped field names.</summary>
+        public Property<IReadOnlyList<string>> Group => Property<IReadOnlyList<string>>(optional: true);
+
+        /// <summary>defines the lazy load group.</summary>
+        public Property<bool> IsLazyLoad => Property<bool>(optional: true);
+
+        /// <summary>defines the lazy load group expand action.</summary>
+        public Property<bool> OnDemandGroupInfo => Property<bool>(optional: true);
+
+        /// <summary>If count is set true, then the remote service needs to return records and count.</summary>
+        public Property<bool> RequiresCounts => Property<bool>(optional: true);
+
+        /// <summary>Defines the search criteria.</summary>
+        public LiveObjects<SearchSettingsModel> Search => LiveObjects<SearchSettingsModel>(optional: true);
+
+        /// <summary>Defines the selected field names.</summary>
+        public Property<IReadOnlyList<string>> Select => Property<IReadOnlyList<string>>(optional: true);
+
+        /// <summary>Defines the skip count in datasource record.</summary>
+        public Property<int> Skip => Property<int>(optional: true);
+
+        /// <summary>Defines the sorted field and direction.</summary>
+        public LiveObjects<Sorts> Sorted => LiveObjects<Sorts>(optional: true);
+
+        /// <summary>Defines the remote table name.</summary>
+        public Property<string> Table => Property<string>(optional: true);
+
+        /// <summary>Defines the page size.</summary>
+        public Property<int> Take => Property<int>(optional: true);
+
+        /// <summary>Defines the filter criteria.</summary>
+        public LiveObjects<Predicate> Where => LiveObjects<Predicate>(optional: true);
     }
 
     /// <summary>The HTMLTableRowElement interface provides special properties and methods (beyond the HTMLElement interface it also has available to it by inheritance) for manipulating the layout and presentation of rows in an HTML table.</summary>
@@ -6824,6 +7949,46 @@ public sealed class FusionPivotView : FusionComponent
 
         /// <summary>The HTMLElement.title property represents the title of the element: the text usually displayed in a 'tooltip' popup when the mouse is over the node.</summary>
         public Property<string> Title => Property<string>();
+    }
+
+    /// <summary>What EJ2 passes or holds as DetailExpandCollapseArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "DetailExpandCollapseArgs")]
+    public sealed class DetailExpandCollapseArgs : JsObject
+    {
+        /// <summary>Cancel the expand/collapse action.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the child grid of the current row.</summary>
+        public GridModel ChildGrid => LiveObject<GridModel>(optional: true);
+
+        /// <summary>Defines the detail row element.</summary>
+        public ElementObject DetailRow => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the parent row element.</summary>
+        public ElementObject ParentRow => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the parent row data.</summary>
+        public Property<TRow> RowData<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the detail row element.</summary>
+        public ReadOnly<ElementObject?> DetailRowSource => ReadOnly<ElementObject?>(name: "detailRow", optional: true);
+
+        /// <summary>Defines the parent row element.</summary>
+        public ReadOnly<ElementObject?> ParentRowSource => ReadOnly<ElementObject?>(name: "parentRow", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as DetailDataBoundEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "DetailDataBoundEventArgs")]
+    public sealed class DetailDataBoundEventArgs : JsObject
+    {
+        /// <summary>Defines the selected row data.</summary>
+        public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the details row element.</summary>
+        public ElementObject DetailElement => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the details row element.</summary>
+        public ReadOnly<ElementObject?> DetailElementSource => ReadOnly<ElementObject?>(name: "detailElement", optional: true);
     }
 
     /// <summary>The Edit module is used to handle editing actions.</summary>
@@ -6960,6 +8125,114 @@ public sealed class FusionPivotView : FusionComponent
 
         /// <summary>Defines the custom edit elements for the dialog template.</summary>
         public WriteOnly<string> Template => WriteOnly<string>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as AggregateQueryCellInfoEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "AggregateQueryCellInfoEventArgs")]
+    public sealed class AggregateQueryCellInfoEventArgs : JsObject
+    {
+        /// <summary>Defines the data of the current cell.</summary>
+        public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the type of the cell.</summary>
+        public Property<FusionPivotViewAggregateTemplateType> Type => Property<FusionPivotViewAggregateTemplateType>(optional: true);
+
+        /// <summary>Defines the cell value.</summary>
+        public Property<string> Value => Property<string>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as ExcelExportCompleteArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "ExcelExportCompleteArgs")]
+    public sealed class ExcelExportCompleteArgs : JsObject
+    {
+    }
+
+    /// <summary>What EJ2 passes or holds as ExcelHeaderQueryCellInfoEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "ExcelHeaderQueryCellInfoEventArgs")]
+    public sealed class ExcelHeaderQueryCellInfoEventArgs : JsObject
+    {
+        /// <summary>Defines the hyperlink.</summary>
+        public Hyperlink HyperLink => LiveObject<Hyperlink>(optional: true);
+
+        /// <summary>Defines the image details.</summary>
+        public Image Image => LiveObject<Image>(optional: true);
+
+        /// <summary>Defines the style of the current cell.</summary>
+        public ExcelStyle Style => LiveObject<ExcelStyle>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as ExcelQueryCellInfoEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "ExcelQueryCellInfoEventArgs")]
+    public sealed class ExcelQueryCellInfoEventArgs : JsObject
+    {
+        /// <summary>Defines the number of columns to be spanned.</summary>
+        public Property<double> ColSpan => Property<double>(optional: true);
+
+        /// <summary>Defines the column of the current cell.</summary>
+        public Column Column => LiveObject<Column>();
+
+        /// <summary>Defines the row data associated with this cell.</summary>
+        public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the hyperlink.</summary>
+        public Hyperlink HyperLink => LiveObject<Hyperlink>(optional: true);
+
+        /// <summary>Defines the image details.</summary>
+        public Image Image => LiveObject<Image>(optional: true);
+
+        /// <summary>Defines the style of the current cell.</summary>
+        public ExcelStyle Style => LiveObject<ExcelStyle>(optional: true);
+
+        /// <summary>Defines the value of the current cell.</summary>
+        public WriteOnly<DateTime> ValueDate => WriteOnly<DateTime>(name: "value", optional: true);
+
+        /// <summary>Defines the value of the current cell.</summary>
+        public WriteOnly<bool> ValueBoolean => WriteOnly<bool>(name: "value", optional: true);
+
+        /// <summary>Defines the value of the current cell.</summary>
+        public WriteOnly<double> ValueNumber => WriteOnly<double>(name: "value", optional: true);
+
+        /// <summary>Defines the value of the current cell.</summary>
+        public WriteOnly<string> Value => WriteOnly<string>(optional: true);
+
+        /// <summary>Defines the column of the current cell.</summary>
+        public ReadOnly<Column> ColumnSource => ReadOnly<Column>(name: "column");
+    }
+
+    /// <summary>What EJ2 passes or holds as ExportDetailDataBoundEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "ExportDetailDataBoundEventArgs")]
+    public sealed class ExportDetailDataBoundEventArgs : JsObject
+    {
+        /// <summary>Defines the PDF grid current cell.</summary>
+        public PdfGridCell Cell => LiveObject<PdfGridCell>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as ExportDetailTemplateEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "ExportDetailTemplateEventArgs")]
+    public sealed class ExportDetailTemplateEventArgs : JsObject
+    {
+        /// <summary>Defines the action.</summary>
+        public Property<string> Action => Property<string>(optional: true);
+
+        /// <summary>Define the detail template values.</summary>
+        public DetailTemplateProperties Value => LiveObject<DetailTemplateProperties>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as ExportGroupCaptionEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "ExportGroupCaptionEventArgs")]
+    public sealed class ExportGroupCaptionEventArgs : JsObject
+    {
+        /// <summary>Defines the group caption text.</summary>
+        public Property<string> CaptionText => Property<string>(optional: true);
+
+        /// <summary>Defines the grouped data items.</summary>
+        public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the style of the grouped cell.</summary>
+        public PdfStyleObject Style => LiveObject<PdfStyleObject>(optional: true);
+
+        /// <summary>Defines the export type.</summary>
+        public Property<string> Type => Property<string>(optional: true);
     }
 
     /// <summary>The Filter module is used to handle filtering action.</summary>
@@ -7215,6 +8488,17 @@ public sealed class FusionPivotView : FusionComponent
         public Property<bool> ShowUngroupButton => Property<bool>(optional: true);
     }
 
+    /// <summary>What EJ2 passes or holds as HeaderCellInfoEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "HeaderCellInfoEventArgs")]
+    public sealed class HeaderCellInfoEventArgs : JsObject
+    {
+        /// <summary>Defines the cell element.</summary>
+        public ElementObject Node => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the cell element.</summary>
+        public ReadOnly<ElementObject?> NodeSource => ReadOnly<ElementObject?>(name: "node", optional: true);
+    }
+
     /// <summary>Interface for a class InfiniteScrollSettings.</summary>
     [Mirrors("@syncfusion/ej2-grids", "InfiniteScrollSettingsModel")]
     public sealed class InfiniteScrollSettingsModel : JsObject
@@ -7227,6 +8511,101 @@ public sealed class FusionPivotView : FusionComponent
 
         /// <summary>Defines the number of blocks to be maintained in Grid while settings enableCache as true.</summary>
         public Property<double> MaxBlocks => Property<double>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as KeyboardEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "KeyboardEventArgs")]
+    public sealed class KeyboardEventArgs : JsObject
+    {
+        /// <summary>Mirrors EJ2's NONE.</summary>
+        public ReadOnly<double> NONE => ReadOnly<double>(name: "NONE");
+
+        /// <summary>Mirrors EJ2's action.</summary>
+        public Property<string> Action => Property<string>(optional: true);
+
+        /// <summary>The KeyboardEvent.altKey read-only property is a boolean value that indicates if the alt key (Option or ⌥ on macOS) was pressed (true) or not (false) when the event occurred.</summary>
+        public ReadOnly<bool> AltKey => ReadOnly<bool>();
+
+        /// <summary>The bubbles read-only property of the Event interface indicates whether the event bubbles up through the DOM tree or not.</summary>
+        public ReadOnly<bool> Bubbles => ReadOnly<bool>();
+
+        /// <summary>Mirrors EJ2's cancel.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>The cancelable read-only property of the Event interface indicates whether the event can be canceled, and therefore prevented as if the event never happened.</summary>
+        public ReadOnly<bool> Cancelable => ReadOnly<bool>();
+
+        /// <summary>The KeyboardEvent.code property represents a physical key on the keyboard (as opposed to the character generated by pressing the key).</summary>
+        public ReadOnly<string> Code => ReadOnly<string>();
+
+        /// <summary>The read-only composed property of the Event interface returns a boolean value which indicates whether or not the event will propagate across the shadow DOM boundary into the standard DOM.</summary>
+        public ReadOnly<bool> Composed => ReadOnly<bool>();
+
+        /// <summary>The composedPath() method of the Event interface returns the event's path which is an array of the objects on which listeners will be invoked.</summary>
+        public LiveObjects<EventTarget> ComposedPath() => ReturnedObjects<EventTarget>();
+
+        /// <summary>The KeyboardEvent.ctrlKey read-only property returns a boolean value that indicates if the control key was pressed (true) or not (false) when the event occurred.</summary>
+        public ReadOnly<bool> CtrlKey => ReadOnly<bool>();
+
+        /// <summary>The currentTarget read-only property of the Event interface identifies the element to which the event handler has been attached.</summary>
+        public EventTarget CurrentTarget => LiveObject<EventTarget>(nullable: true);
+
+        /// <summary>The defaultPrevented read-only property of the Event interface returns a boolean value indicating whether or not the call to Event.preventDefault() canceled the event.</summary>
+        public ReadOnly<bool> DefaultPrevented => ReadOnly<bool>();
+
+        /// <summary>The UIEvent.detail read-only property, when non-zero, provides the current (or next, depending on the event) click count.</summary>
+        public ReadOnly<double> Detail => ReadOnly<double>();
+
+        /// <summary>The eventPhase read-only property of the Event interface indicates which phase of the event flow is currently being evaluated.</summary>
+        public ReadOnly<double> EventPhase => ReadOnly<double>();
+
+        /// <summary>The KeyboardEvent.getModifierState() method returns the current state of the specified modifier key: true if the modifier is active (that is the modifier key is pressed or locked), otherwise, false.</summary>
+        public MethodResult<bool> GetModifierState(Arg<string> keyArg) => Method<bool>([keyArg]);
+
+        /// <summary>The KeyboardEvent.isComposing read-only property returns a boolean value indicating if the event is fired within a composition session, i.e., after compositionstart and before compositionend.</summary>
+        public ReadOnly<bool> IsComposing => ReadOnly<bool>();
+
+        /// <summary>The isTrusted read-only property of the Event interface is a boolean value that is true when the event was generated by the user agent (including via user actions and programmatic methods such as HTMLElement.focus()), and false when the event was dispatched via EventTarget.dispatchEvent().</summary>
+        public ReadOnly<bool> IsTrusted => ReadOnly<bool>();
+
+        /// <summary>The KeyboardEvent interface's key read-only property returns the value of the key pressed by the user, taking into consideration the state of modifier keys such as Shift as well as the keyboard locale and layout.</summary>
+        public ReadOnly<string> Key => ReadOnly<string>();
+
+        /// <summary>The KeyboardEvent.location read-only property returns an unsigned long representing the location of the key on the keyboard or other input device.</summary>
+        public ReadOnly<double> Location => ReadOnly<double>();
+
+        /// <summary>The KeyboardEvent.metaKey read-only property returning a boolean value that indicates if the Meta key was pressed (true) or not (false) when the event occurred.</summary>
+        public ReadOnly<bool> MetaKey => ReadOnly<bool>();
+
+        /// <summary>The preventDefault() method of the Event interface tells the user agent that the event is being explicitly handled, so its default action, such as page scrolling, link navigation, or pasting text, should not be taken.</summary>
+        public void PreventDefault() => Method();
+
+        /// <summary>The repeat read-only property of the KeyboardEvent interface returns a boolean value that is true if the given key is being held down such that it is automatically repeating.</summary>
+        public ReadOnly<bool> Repeat => ReadOnly<bool>();
+
+        /// <summary>The KeyboardEvent.shiftKey read-only property is a boolean value that indicates if the shift key was pressed (true) or not (false) when the event occurred.</summary>
+        public ReadOnly<bool> ShiftKey => ReadOnly<bool>();
+
+        /// <summary>The stopImmediatePropagation() method of the Event interface prevents other listeners of the same event from being called.</summary>
+        public void StopImmediatePropagation() => Method();
+
+        /// <summary>The stopPropagation() method of the Event interface prevents further propagation of the current event in the capturing and bubbling phases.</summary>
+        public void StopPropagation() => Method();
+
+        /// <summary>The read-only target property of the Event interface is a reference to the object onto which the event was dispatched.</summary>
+        public EventTarget Target => LiveObject<EventTarget>(nullable: true);
+
+        /// <summary>The timeStamp read-only property of the Event interface returns the time (in milliseconds) at which the event was created.</summary>
+        public ReadOnly<double> TimeStamp => ReadOnly<double>();
+
+        /// <summary>The type read-only property of the Event interface returns a string containing the event's type.</summary>
+        public ReadOnly<string> Type => ReadOnly<string>();
+
+        /// <summary>The currentTarget read-only property of the Event interface identifies the element to which the event handler has been attached.</summary>
+        public ReadOnly<EventTarget?> CurrentTargetSource => ReadOnly<EventTarget?>(name: "currentTarget");
+
+        /// <summary>The read-only target property of the Event interface is a reference to the object onto which the event was dispatched.</summary>
+        public ReadOnly<EventTarget?> TargetSource => ReadOnly<EventTarget?>(name: "target");
     }
 
     /// <summary>KeyboardEvents class enables you to bind key action desired key combinations for ex., Ctrl+A, Delete, Alt+Space etc.</summary>
@@ -7265,6 +8644,23 @@ public sealed class FusionPivotView : FusionComponent
 
         /// <summary>Mirrors EJ2's element.</summary>
         public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
+    }
+
+    /// <summary>What EJ2 passes or holds as LazyLoadArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "LazyLoadArgs")]
+    public sealed class LazyLoadArgs : JsObject
+    {
+        /// <summary>Cancel the expand/collapse action.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the caption row element.</summary>
+        public HTMLTableRowElement CaptionRowElement => LiveObject<HTMLTableRowElement>(optional: true);
+
+        /// <summary>Defines whether get rows from group cache or make a request.</summary>
+        public Property<bool> EnableCaching => Property<bool>(optional: true);
+
+        /// <summary>Defines the caption row element.</summary>
+        public ReadOnly<HTMLTableRowElement?> CaptionRowElementSource => ReadOnly<HTMLTableRowElement?>(name: "captionRowElement", optional: true);
     }
 
     /// <summary>Interface for a class LoadingIndicator.</summary>
@@ -7326,12 +8722,178 @@ public sealed class FusionPivotView : FusionComponent
         public Property<IReadOnlyList<string>> ParentPrimaryKeys => Property<IReadOnlyList<string>>(optional: true);
     }
 
+    /// <summary>What EJ2 passes or holds as PdfExportCompleteArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "PdfExportCompleteArgs")]
+    public sealed class PdfExportCompleteArgs : JsObject
+    {
+    }
+
+    /// <summary>What EJ2 passes or holds as PdfHeaderQueryCellInfoEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "PdfHeaderQueryCellInfoEventArgs")]
+    public sealed class PdfHeaderQueryCellInfoEventArgs : JsObject
+    {
+        /// <summary>Defines the hyperlink of the cell.</summary>
+        public Hyperlink HyperLink => LiveObject<Hyperlink>(optional: true);
+
+        /// <summary>Defines the style of the current cell.</summary>
+        public PdfStyleObject Style => LiveObject<PdfStyleObject>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as PdfQueryCellInfoEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "PdfQueryCellInfoEventArgs")]
+    public sealed class PdfQueryCellInfoEventArgs : JsObject
+    {
+        /// <summary>Defines the current PDF cell.</summary>
+        public PdfGridCell Cell => LiveObject<PdfGridCell>(optional: true);
+
+        /// <summary>Defines the no.</summary>
+        public Property<double> ColSpan => Property<double>(optional: true);
+
+        /// <summary>Defines the column of the current cell.</summary>
+        public Column Column => LiveObject<Column>(optional: true);
+
+        /// <summary>Defines the data of the cell.</summary>
+        public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the hyperlink of the cell.</summary>
+        public Hyperlink HyperLink => LiveObject<Hyperlink>(optional: true);
+
+        /// <summary>Defines the style of the current cell.</summary>
+        public PdfStyleObject Style => LiveObject<PdfStyleObject>(optional: true);
+
+        /// <summary>Defines the column of the current cell.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
+    }
+
     /// <summary>The Print module is used to handle print action.</summary>
     [Mirrors("@syncfusion/ej2-grids", "Print")]
     public sealed class Print : JsObject
     {
         /// <summary>By default, prints all the Grid pages and hides the pager.</summary>
         public void PrintValue() => Method(name: "print");
+    }
+
+    /// <summary>What EJ2 passes or holds as QueryCellInfoEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "QueryCellInfoEventArgs")]
+    public sealed class QueryCellInfoEventArgs : JsObject
+    {
+        /// <summary>Defines the cell element.</summary>
+        public ElementObject Cell => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the no.</summary>
+        public Property<double> ColSpan => Property<double>(optional: true);
+
+        /// <summary>Defines the column object associated with this cell.</summary>
+        public Column Column => LiveObject<Column>(optional: true);
+
+        /// <summary>Defines the row data associated with this cell.</summary>
+        public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the current action.</summary>
+        public Property<string> RequestType => Property<string>(optional: true);
+
+        /// <summary>Defines the no.</summary>
+        public Property<double> RowSpan => Property<double>(optional: true);
+
+        /// <summary>Defines the cell element.</summary>
+        public ReadOnly<ElementObject?> CellSource => ReadOnly<ElementObject?>(name: "cell", optional: true);
+
+        /// <summary>Defines the column object associated with this cell.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as RecordClickEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "RecordClickEventArgs")]
+    public sealed class RecordClickEventArgs : JsObject
+    {
+        /// <summary>Defines the cell element.</summary>
+        public ElementObject Cell => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the cell index.</summary>
+        public Property<int> CellIndex => Property<int>(optional: true);
+
+        /// <summary>Defines the column object.</summary>
+        public Column Column => LiveObject<Column>(optional: true);
+
+        /// <summary>Specifies mouse or touch event.</summary>
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Defines the row element.</summary>
+        public ElementObject Row => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the current row data.</summary>
+        public Property<TRow> RowData<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the row index.</summary>
+        public Property<int> RowIndex => Property<int>(optional: true);
+
+        /// <summary>Defines the target element.</summary>
+        public ElementObject Target => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the cell element.</summary>
+        public ReadOnly<ElementObject?> CellSource => ReadOnly<ElementObject?>(name: "cell", optional: true);
+
+        /// <summary>Defines the column object.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
+
+        /// <summary>Specifies mouse or touch event.</summary>
+        public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
+
+        /// <summary>Defines the row element.</summary>
+        public ReadOnly<ElementObject?> RowSource => ReadOnly<ElementObject?>(name: "row", optional: true);
+
+        /// <summary>Defines the target element.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as RecordDoubleClickEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "RecordDoubleClickEventArgs")]
+    public sealed class RecordDoubleClickEventArgs : JsObject
+    {
+        /// <summary>Defines the cell element.</summary>
+        public ElementObject Cell => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the cell index.</summary>
+        public Property<int> CellIndex => Property<int>(optional: true);
+
+        /// <summary>Defines the column object.</summary>
+        public Column Column => LiveObject<Column>(optional: true);
+
+        /// <summary>Specifies mouse or touch event.</summary>
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Defines the row element.</summary>
+        public ElementObject Row => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the current row data.</summary>
+        public Property<TRow> RowData<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the row index.</summary>
+        public Property<int> RowIndex => Property<int>(optional: true);
+
+        /// <summary>Defines the target element.</summary>
+        public ElementObject Target => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the cell element.</summary>
+        public ReadOnly<ElementObject?> CellSource => ReadOnly<ElementObject?>(name: "cell", optional: true);
+
+        /// <summary>Defines the column object.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
+
+        /// <summary>Specifies mouse or touch event.</summary>
+        public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
+
+        /// <summary>Defines the row element.</summary>
+        public ReadOnly<ElementObject?> RowSource => ReadOnly<ElementObject?>(name: "row", optional: true);
+
+        /// <summary>Defines the target element.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
     }
 
     /// <summary>The Reorder module is used for reordering columns.</summary>
@@ -7359,12 +8921,254 @@ public sealed class FusionPivotView : FusionComponent
         public Property<FusionPivotViewResizeMode> Mode => Property<FusionPivotViewResizeMode>(optional: true);
     }
 
+    /// <summary>What EJ2 passes or holds as ResizeArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "ResizeArgs")]
+    public sealed class ResizeArgs : JsObject
+    {
+        /// <summary>Defines the cancel option value.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the resizing column details.</summary>
+        public Column Column => LiveObject<Column>(optional: true);
+
+        /// <summary>Defines the resizing column details.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as RowDataBoundEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "RowDataBoundEventArgs")]
+    public sealed class RowDataBoundEventArgs : JsObject
+    {
+        /// <summary>Defines the current row data.</summary>
+        public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines whether the row should be select or not.</summary>
+        public Property<bool> IsSelectable => Property<bool>(optional: true);
+
+        /// <summary>Defines the row element.</summary>
+        public ElementObject Row => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the row height.</summary>
+        public Property<double> RowHeight => Property<double>(optional: true);
+
+        /// <summary>Defines the row element.</summary>
+        public ReadOnly<ElementObject?> RowSource => ReadOnly<ElementObject?>(name: "row", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as RowDeselectEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "RowDeselectEventArgs")]
+    public sealed class RowDeselectEventArgs : JsObject
+    {
+        /// <summary>Defines the current selected/deselected row data.</summary>
+        public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the current selected/deselected row data.</summary>
+        public Property<IReadOnlyList<TRow>> DataRows<TRow>() => Property<IReadOnlyList<TRow>>(name: "data", optional: true);
+
+        /// <summary>Defines whether header checkbox is clicked or not.</summary>
+        public Property<bool> IsHeaderCheckboxClicked => Property<bool>(optional: true);
+
+        /// <summary>Defines whether event is triggered by interaction or not.</summary>
+        public Property<bool> IsInteracted => Property<bool>(optional: true);
+
+        /// <summary>Defines the selected/deselected row.</summary>
+        public ElementObject Row => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the selected/deselected row.</summary>
+        public LiveObjects<ElementObject> RowElements => LiveObjects<ElementObject>(name: "row", optional: true);
+
+        /// <summary>Defines the selected/deselected row index.</summary>
+        public Property<int> RowIndex => Property<int>(optional: true);
+
+        /// <summary>Defines the selected/deselected row indexes.</summary>
+        public Property<IReadOnlyList<int>> RowIndexes => Property<IReadOnlyList<int>>(optional: true);
+
+        /// <summary>Defines the target element for row deselect.</summary>
+        public ElementObject Target => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the selected/deselected row.</summary>
+        public ReadOnly<ElementObject?> RowSource => ReadOnly<ElementObject?>(name: "row", optional: true);
+
+        /// <summary>Defines the target element for row deselect.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as RowDeselectingEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "RowDeselectingEventArgs")]
+    public sealed class RowDeselectingEventArgs : JsObject
+    {
+        /// <summary>Defines the cancel option value.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the current selected/deselected row data.</summary>
+        public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the current selected/deselected row data.</summary>
+        public Property<IReadOnlyList<TRow>> DataRows<TRow>() => Property<IReadOnlyList<TRow>>(name: "data", optional: true);
+
+        /// <summary>Defines whether header checkbox is clicked or not.</summary>
+        public Property<bool> IsHeaderCheckboxClicked => Property<bool>(optional: true);
+
+        /// <summary>Defines whether event is triggered by interaction or not.</summary>
+        public Property<bool> IsInteracted => Property<bool>(optional: true);
+
+        /// <summary>Defines the selected/deselected row.</summary>
+        public ElementObject Row => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the selected/deselected row.</summary>
+        public LiveObjects<ElementObject> RowElements => LiveObjects<ElementObject>(name: "row", optional: true);
+
+        /// <summary>Defines the selected/deselected row index.</summary>
+        public Property<int> RowIndex => Property<int>(optional: true);
+
+        /// <summary>Defines the selected/deselected row indexes.</summary>
+        public Property<IReadOnlyList<int>> RowIndexes => Property<IReadOnlyList<int>>(optional: true);
+
+        /// <summary>Defines the target element for row deselect.</summary>
+        public ElementObject Target => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the selected/deselected row.</summary>
+        public ReadOnly<ElementObject?> RowSource => ReadOnly<ElementObject?>(name: "row", optional: true);
+
+        /// <summary>Defines the target element for row deselect.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as RowDragEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "RowDragEventArgs")]
+    public sealed class RowDragEventArgs : JsObject
+    {
+        /// <summary>Mirrors EJ2's cancel.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the selected row data.</summary>
+        public Property<IReadOnlyList<TRow>> Data<TRow>() => Property<IReadOnlyList<TRow>>(optional: true);
+
+        /// <summary>Defines the target element from index.</summary>
+        public Property<int> DropIndex => Property<int>(optional: true);
+
+        /// <summary>Defines the drag element from index.</summary>
+        public Property<int> FromIndex => Property<int>(optional: true);
+
+        /// <summary>Defines the selected row's element.</summary>
+        public LiveObjects<ElementObject> Rows => LiveObjects<ElementObject>(optional: true);
+
+        /// <summary>Defines the target element from which drag starts.</summary>
+        public ElementObject Target => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the target element from which drag starts.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
+    }
+
     /// <summary>Interface for a class RowDropSettings.</summary>
     [Mirrors("@syncfusion/ej2-grids", "RowDropSettingsModel")]
     public sealed class RowDropSettingsModel : JsObject
     {
         /// <summary>Defines the ID of droppable component on which row drop should occur.</summary>
         public Property<string?> TargetID => Property<string?>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as RowSelectEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "RowSelectEventArgs")]
+    public sealed class RowSelectEventArgs : JsObject
+    {
+        /// <summary>Defines the current selected/deselected row data.</summary>
+        public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the current selected/deselected row data.</summary>
+        public Property<IReadOnlyList<TRow>> DataRows<TRow>() => Property<IReadOnlyList<TRow>>(name: "data", optional: true);
+
+        /// <summary>Defines whether header checkbox is clicked or not.</summary>
+        public Property<bool> IsHeaderCheckboxClicked => Property<bool>(optional: true);
+
+        /// <summary>Defines whether event is triggered by interaction or not.</summary>
+        public Property<bool> IsInteracted => Property<bool>(optional: true);
+
+        /// <summary>Defines the previously selected row.</summary>
+        public ElementObject PreviousRow => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the previously selected row index.</summary>
+        public Property<int> PreviousRowIndex => Property<int>(optional: true);
+
+        /// <summary>Defines the selected/deselected row.</summary>
+        public ElementObject Row => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the selected/deselected row.</summary>
+        public LiveObjects<ElementObject> RowElements => LiveObjects<ElementObject>(name: "row", optional: true);
+
+        /// <summary>Defines the selected/deselected row index.</summary>
+        public Property<int> RowIndex => Property<int>(optional: true);
+
+        /// <summary>Defines the selected/deselected row indexes.</summary>
+        public Property<IReadOnlyList<int>> RowIndexes => Property<IReadOnlyList<int>>(optional: true);
+
+        /// <summary>Defines the target element for selection.</summary>
+        public ElementObject Target => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the previously selected row.</summary>
+        public ReadOnly<ElementObject?> PreviousRowSource => ReadOnly<ElementObject?>(name: "previousRow", optional: true);
+
+        /// <summary>Defines the selected/deselected row.</summary>
+        public ReadOnly<ElementObject?> RowSource => ReadOnly<ElementObject?>(name: "row", optional: true);
+
+        /// <summary>Defines the target element for selection.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as RowSelectingEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "RowSelectingEventArgs")]
+    public sealed class RowSelectingEventArgs : JsObject
+    {
+        /// <summary>Defines the cancel option value.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the current selected/deselected row data.</summary>
+        public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the current selected/deselected row data.</summary>
+        public Property<IReadOnlyList<TRow>> DataRows<TRow>() => Property<IReadOnlyList<TRow>>(name: "data", optional: true);
+
+        /// <summary>Defines whether CTRL key is pressed.</summary>
+        public Property<bool> IsCtrlPressed => Property<bool>(optional: true);
+
+        /// <summary>Defines whether header checkbox is clicked or not.</summary>
+        public Property<bool> IsHeaderCheckboxClicked => Property<bool>(optional: true);
+
+        /// <summary>Defines whether event is triggered by interaction or not.</summary>
+        public Property<bool> IsInteracted => Property<bool>(optional: true);
+
+        /// <summary>Defines whether SHIFT key is pressed.</summary>
+        public Property<bool> IsShiftPressed => Property<bool>(optional: true);
+
+        /// <summary>Defines the previously selected row.</summary>
+        public ElementObject PreviousRow => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the previously selected row index.</summary>
+        public Property<int> PreviousRowIndex => Property<int>(optional: true);
+
+        /// <summary>Defines the selected/deselected row.</summary>
+        public ElementObject Row => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the selected/deselected row.</summary>
+        public LiveObjects<ElementObject> RowElements => LiveObjects<ElementObject>(name: "row", optional: true);
+
+        /// <summary>Defines the selected/deselected row index.</summary>
+        public Property<int> RowIndex => Property<int>(optional: true);
+
+        /// <summary>Defines the selected/deselected row indexes.</summary>
+        public Property<IReadOnlyList<int>> RowIndexes => Property<IReadOnlyList<int>>(optional: true);
+
+        /// <summary>Defines the target element for selection.</summary>
+        public ElementObject Target => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the previously selected row.</summary>
+        public ReadOnly<ElementObject?> PreviousRowSource => ReadOnly<ElementObject?>(name: "previousRow", optional: true);
+
+        /// <summary>Defines the selected/deselected row.</summary>
+        public ReadOnly<ElementObject?> RowSource => ReadOnly<ElementObject?>(name: "row", optional: true);
+
+        /// <summary>Defines the target element for selection.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
     }
 
     /// <summary>The Scroll module is used to handle scrolling behaviour.</summary>
@@ -9032,251 +10836,63 @@ public sealed class FusionPivotView : FusionComponent
         public Property<bool> Underline => Property<bool>(optional: true);
     }
 
-    /// <summary>The HTMLTableCellElement interface provides special properties and methods (beyond the regular HTMLElement interface it also has available to it by inheritance) for manipulating the layout and presentation of table cells, either header cells ( ) or data cells ( ), in an HTML document.</summary>
-    [Mirrors("lib.dom", "HTMLTableCellElement")]
-    public sealed class HTMLTableCellElement : JsObject
+    /// <summary>What EJ2 passes or holds as VirtualInfo.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "VirtualInfo")]
+    public sealed class VirtualInfo : JsObject
     {
-        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
-        public void Blur() => Method();
+        /// <summary>Mirrors EJ2's block.</summary>
+        public Property<double> Block => Property<double>(optional: true);
 
-        /// <summary>The className property of the Element interface gets and sets the value of the class attribute of the specified element.</summary>
-        public Property<string> ClassName => Property<string>();
+        /// <summary>Mirrors EJ2's blockIndexes.</summary>
+        public Property<IReadOnlyList<int>> BlockIndexes => Property<IReadOnlyList<int>>(optional: true);
 
-        /// <summary>The HTMLElement.click() method simulates a mouse click on an element.</summary>
-        public void Click() => Method();
+        /// <summary>Mirrors EJ2's columnBlocks.</summary>
+        public Property<IReadOnlyList<double>> ColumnBlocks => Property<IReadOnlyList<double>>(optional: true);
 
-        /// <summary>The clientHeight read-only property of the Element interface is zero for elements with no CSS or inline layout boxes; otherwise, it's the inner height of an element in pixels.</summary>
-        public ReadOnly<double> ClientHeight => ReadOnly<double>();
+        /// <summary>Mirrors EJ2's columnIndexes.</summary>
+        public Property<IReadOnlyList<int>> ColumnIndexes => Property<IReadOnlyList<int>>(optional: true);
 
-        /// <summary>The clientWidth read-only property of the Element interface is zero for inline elements and elements with no CSS; otherwise, it's the inner width of an element in pixels.</summary>
-        public ReadOnly<double> ClientWidth => ReadOnly<double>();
+        /// <summary>Mirrors EJ2's currentPage.</summary>
+        public Property<int> CurrentPage => Property<int>(optional: true);
 
-        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/focus).</summary>
-        public void Focus() => Method();
+        /// <summary>Mirrors EJ2's data.</summary>
+        public Property<bool> Data => Property<bool>(optional: true);
 
-        /// <summary>The getAttribute() method of the Element interface returns the value of a specified attribute on the element.</summary>
-        public MethodResult<string?> GetAttribute(Arg<string> qualifiedName) => Method<string?>([qualifiedName]);
+        /// <summary>Mirrors EJ2's direction.</summary>
+        public Property<string> Direction => Property<string>(optional: true);
 
-        /// <summary>The Element.hasAttribute() method returns a Boolean value indicating whether the specified element has the specified attribute or not.</summary>
-        public MethodResult<bool> HasAttribute(Arg<string> qualifiedName) => Method<bool>([qualifiedName]);
+        /// <summary>Mirrors EJ2's endIndex.</summary>
+        public Property<int> EndIndex => Property<int>(optional: true);
 
-        /// <summary>The id property of the Element interface represents the element's identifier, reflecting the id global attribute.</summary>
-        public Property<string> Id => Property<string>();
+        /// <summary>Mirrors EJ2's event.</summary>
+        public Property<string> EventValue => Property<string>(name: "event", optional: true);
 
-        /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
-        public Property<string> InnerText => Property<string>();
+        /// <summary>Mirrors EJ2's loadNext.</summary>
+        public Property<bool> LoadNext => Property<bool>(optional: true);
 
-        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
-        public ReadOnly<string> NodeName => ReadOnly<string>();
+        /// <summary>Mirrors EJ2's loadSelf.</summary>
+        public Property<bool> LoadSelf => Property<bool>(optional: true);
 
-        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
-        public ReadOnly<double> NodeType => ReadOnly<double>();
+        /// <summary>Mirrors EJ2's offsets.</summary>
+        public Offsets Offsets => LiveObject<Offsets>(optional: true);
 
-        /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
-        public ReadOnly<double> OffsetHeight => ReadOnly<double>();
+        /// <summary>Mirrors EJ2's page.</summary>
+        public Property<int> Page => Property<int>(optional: true);
 
-        /// <summary>The offsetLeft read-only property of the HTMLElement interface returns the number of pixels that the upper left corner of the current element is offset to the left within the HTMLElement.offsetParent node.</summary>
-        public ReadOnly<double> OffsetLeft => ReadOnly<double>();
+        /// <summary>Mirrors EJ2's sentinelInfo.</summary>
+        public SentinelType SentinelInfo => LiveObject<SentinelType>(optional: true);
 
-        /// <summary>The offsetTop read-only property of the HTMLElement interface returns the distance from the outer border of the current element (including its margin) to the top padding edge of the offsetParent, the closest positioned ancestor element.</summary>
-        public ReadOnly<double> OffsetTop => ReadOnly<double>();
-
-        /// <summary>The offsetWidth read-only property of the HTMLElement interface returns the layout width of an element as an integer.</summary>
-        public ReadOnly<double> OffsetWidth => ReadOnly<double>();
-
-        /// <summary>The scrollHeight read-only property of the Element interface is a measurement of the height of an element's content, including content not visible on the screen due to overflow.</summary>
-        public ReadOnly<double> ScrollHeight => ReadOnly<double>();
-
-        /// <summary>The scrollLeft property of the Element interface gets or sets the number of pixels by which an element's content is scrolled from its left edge.</summary>
-        public Property<double> ScrollLeft => Property<double>();
-
-        /// <summary>The scrollTop property of the Element interface gets or sets the number of pixels by which an element's content is scrolled from its top edge.</summary>
-        public Property<double> ScrollTop => Property<double>();
-
-        /// <summary>The scrollWidth read-only property of the Element interface is a measurement of the width of an element's content, including content not visible on the screen due to overflow.</summary>
-        public ReadOnly<double> ScrollWidth => ReadOnly<double>();
-
-        /// <summary>The tagName read-only property of the Element interface returns the tag name of the element on which it's called.</summary>
-        public ReadOnly<string> TagName => ReadOnly<string>();
-
-        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent).</summary>
-        public Property<string> TextContent => Property<string>();
-
-        /// <summary>The HTMLElement.title property represents the title of the element: the text usually displayed in a 'tooltip' popup when the mouse is over the node.</summary>
-        public Property<string> Title => Property<string>();
-    }
-
-    /// <summary>The ContextMenu is a graphical user interface that appears on the user right click/touch hold operation.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "ContextMenu")]
-    public sealed class ContextMenuObject : JsObject
-    {
-        /// <summary>Mirrors EJ2's allowServerDataBinding.</summary>
-        public Property<bool> AllowServerDataBinding => Property<bool>();
-
-        /// <summary>Specifies the animation settings for the sub menu open.</summary>
-        public MenuAnimationSettingsModel AnimationSettings => LiveObject<MenuAnimationSettingsModel>();
-
-        /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTMLElement?> selector) => Method([(Arg<HTMLElement?>)selector]);
-
-        /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(Arg<string> selector) => Method([selector]);
-
-        /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo() => Method();
-
-        /// <summary>Closes the ContextMenu if it is opened.</summary>
-        public void Close() => Method();
-
-        /// <summary>Defines class/multiple classes separated by a space in the Menu wrapper.</summary>
-        public Property<string> CssClass => Property<string>();
-
-        /// <summary>When invoked, applies the pending property changes immediately to the component.</summary>
-        public void DataBind() => Method();
-
-        /// <summary>Destroys the widget.</summary>
-        public void Destroy() => Method();
-
-        /// <summary>Mirrors EJ2's ej2StatePersistenceVersion.</summary>
-        public Property<string> Ej2StatePersistenceVersion => Property<string>();
-
-        /// <summary>Mirrors EJ2's element.</summary>
-        public HTMLUListElement Element => LiveObject<HTMLUListElement>();
-
-        /// <summary>Specifies whether to enable the rendering of untrusted HTML values in the Context Menu component.</summary>
-        public Property<bool> EnableHtmlSanitizer => Property<bool>();
-
-        /// <summary>This method is used to enable or disable the menu items in the Menu based on the items and enable argument.</summary>
-        public void EnableItems(Arg<IReadOnlyList<string>> items, Arg<bool> enable, Arg<bool> isUniqueId) => Method([items, enable, isUniqueId]);
-
-        /// <summary>This method is used to enable or disable the menu items in the Menu based on the items and enable argument.</summary>
-        public void EnableItems(Arg<IReadOnlyList<string>> items, Arg<bool> enable) => Method([items, enable]);
-
-        /// <summary>This method is used to enable or disable the menu items in the Menu based on the items and enable argument.</summary>
-        public void EnableItems(Arg<IReadOnlyList<string>> items) => Method([items]);
-
-        /// <summary>Enable or disable persisting component's state between page reloads.</summary>
-        public Property<bool> EnablePersistence => Property<bool>();
-
-        /// <summary>Enable or disable rendering component in right to left direction.</summary>
-        public Property<bool> EnableRtl => Property<bool>();
-
-        /// <summary>Specifies whether to enable / disable the scrollable option in ContextMenu.</summary>
-        public Property<bool> EnableScrolling => Property<bool>();
-
-        /// <summary>Specifies the filter selector for elements inside the target in that the context menu will be opened.</summary>
-        public Property<string> Filter => Property<string>();
-
-        /// <summary>This method is used to get the index of the menu item in the Menu based on the argument.</summary>
-        public MethodResult<IReadOnlyList<int>> GetItemIndex(TypedSource<MenuItem> item, Arg<bool> isUniqueId) => Method<IReadOnlyList<int>>([(Arg<MenuItem>)item, isUniqueId]);
-
-        /// <summary>This method is used to get the index of the menu item in the Menu based on the argument.</summary>
-        public MethodResult<IReadOnlyList<int>> GetItemIndex(Arg<string> item, Arg<bool> isUniqueId) => Method<IReadOnlyList<int>>([item, isUniqueId]);
-
-        /// <summary>This method is used to get the index of the menu item in the Menu based on the argument.</summary>
-        public MethodResult<IReadOnlyList<int>> GetItemIndex(TypedSource<MenuItem> item) => Method<IReadOnlyList<int>>([(Arg<MenuItem>)item]);
-
-        /// <summary>This method is used to get the index of the menu item in the Menu based on the argument.</summary>
-        public MethodResult<IReadOnlyList<int>> GetItemIndex(Arg<string> item) => Method<IReadOnlyList<int>>([item]);
-
-        /// <summary>Mirrors EJ2's getMenuWidth.</summary>
-        public MethodResult<double> GetMenuWidth(TypedSource<ElementObject> menuElement, Arg<double> width, Arg<bool> isRtl) => Method<double>([(Arg<ElementObject>)menuElement, width, isRtl]);
-
-        /// <summary>Returns the route element of the component.</summary>
-        public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
-
-        /// <summary>This method is used to hide the menu items in the Menu based on the items text.</summary>
-        public void HideItems(Arg<IReadOnlyList<string>> items, Arg<bool> isUniqueId) => Method([items, isUniqueId]);
-
-        /// <summary>This method is used to hide the menu items in the Menu based on the items text.</summary>
-        public void HideItems(Arg<IReadOnlyList<string>> items) => Method([items]);
-
-        /// <summary>If hoverDelay is set by particular number, the menu will open after that period.</summary>
-        public Property<double> HoverDelay => Property<double>();
-
-        /// <summary>Mirrors EJ2's ignoreCollectionWatch.</summary>
-        public Property<bool> IgnoreCollectionWatch => Property<bool>();
-
-        /// <summary>It is used to insert the menu items after the specified menu item text.</summary>
-        public void InsertAfter(Arg<IReadOnlyList<FusionPivotViewMenuItemModel>> items, Arg<string> text, Arg<bool> isUniqueId) => Method([items, text, isUniqueId]);
-
-        /// <summary>It is used to insert the menu items after the specified menu item text.</summary>
-        public void InsertAfter(Arg<IReadOnlyList<FusionPivotViewMenuItemModel>> items, Arg<string> text) => Method([items, text]);
-
-        /// <summary>It is used to insert the menu items before the specified menu item text.</summary>
-        public void InsertBefore(Arg<IReadOnlyList<FusionPivotViewMenuItemModel>> items, Arg<string> text, Arg<bool> isUniqueId) => Method([items, text, isUniqueId]);
-
-        /// <summary>It is used to insert the menu items before the specified menu item text.</summary>
-        public void InsertBefore(Arg<IReadOnlyList<FusionPivotViewMenuItemModel>> items, Arg<string> text) => Method([items, text]);
-
-        /// <summary>Mirrors EJ2's isAngular.</summary>
-        public Property<bool> IsAngular => Property<bool>();
-
-        /// <summary>Mirrors EJ2's isDestroyed.</summary>
-        public Property<bool> IsDestroyed => Property<bool>();
-
-        /// <summary>Mirrors EJ2's isReact.</summary>
-        public Property<bool> IsReact => Property<bool>();
-
-        /// <summary>Mirrors EJ2's isServerRendered.</summary>
-        public Property<bool> IsServerRendered => Property<bool>();
-
-        /// <summary>Mirrors EJ2's isVue.</summary>
-        public Property<bool> IsVue => Property<bool>();
-
-        /// <summary>This property allows you to define custom templates for items in the ContextMenu.</summary>
-        public WriteOnly<string> ItemTemplate => WriteOnly<string>();
-
-        /// <summary>Specifies menu items with its properties which will be rendered as ContextMenu.</summary>
-        public LiveObjects<MenuItemModel> Items => LiveObjects<MenuItemModel>();
-
-        /// <summary>Overrides the global culture and localization value for this component.</summary>
-        public Property<string> Locale => Property<string>();
-
-        /// <summary>This method is used to open the ContextMenu in specified position.</summary>
-        public void Open(Arg<double> top, Arg<double> left, TypedSource<HTMLElement?> target) => Method([top, left, (Arg<HTMLElement?>)target]);
-
-        /// <summary>This method is used to open the ContextMenu in specified position.</summary>
-        public void Open(Arg<double> top, Arg<double> left) => Method([top, left]);
-
-        /// <summary>Applies all the pending property changes and render the component again.</summary>
-        public void Refresh() => Method();
-
-        /// <summary>It is used to remove the menu items from the Menu based on the items text.</summary>
-        public void RemoveItems(Arg<IReadOnlyList<string>> items, Arg<bool> isUniqueId) => Method([items, isUniqueId]);
-
-        /// <summary>It is used to remove the menu items from the Menu based on the items text.</summary>
-        public void RemoveItems(Arg<IReadOnlyList<string>> items) => Method([items]);
-
-        /// <summary>Mirrors EJ2's serverDataBind.</summary>
-        public void ServerDataBind() => Method();
-
-        /// <summary>This method is used to set the menu item in the Menu based on the argument.</summary>
-        public void SetItem(TypedSource<MenuItem> item, Arg<string> id, Arg<bool> isUniqueId) => Method([(Arg<MenuItem>)item, id, isUniqueId]);
-
-        /// <summary>This method is used to set the menu item in the Menu based on the argument.</summary>
-        public void SetItem(TypedSource<MenuItem> item, Arg<string> id) => Method([(Arg<MenuItem>)item, id]);
-
-        /// <summary>This method is used to set the menu item in the Menu based on the argument.</summary>
-        public void SetItem(TypedSource<MenuItem> item) => Method([(Arg<MenuItem>)item]);
-
-        /// <summary>Specifies whether to show the sub menu or not on click.</summary>
-        public Property<bool> ShowItemOnClick => Property<bool>();
-
-        /// <summary>This method is used to show the menu items in the Menu based on the items text.</summary>
-        public void ShowItems(Arg<IReadOnlyList<string>> items, Arg<bool> isUniqueId) => Method([items, isUniqueId]);
-
-        /// <summary>This method is used to show the menu items in the Menu based on the items text.</summary>
-        public void ShowItems(Arg<IReadOnlyList<string>> items) => Method([items]);
-
-        /// <summary>Specifies target element selector in which the ContextMenu should be opened.</summary>
-        public Property<string> Target => Property<string>();
+        /// <summary>Mirrors EJ2's startIndex.</summary>
+        public Property<int> StartIndex => Property<int>(optional: true);
     }
 
     /// <summary>Represents the dialog component that displays the information and get input from the user.</summary>
     [Mirrors("@syncfusion/ej2-popups", "Dialog")]
-    public sealed class Dialog : JsObject
+    public sealed class Dialog : EventedObject
     {
+        /// <inheritdoc />
+        protected override EventListening Listening => EventListening.CallbackProperties;
+
         /// <summary>Specifies the value whether the dialog component can be dragged by the end-user.</summary>
         public Property<bool> AllowDragging => Property<bool>();
 
@@ -9295,6 +10911,15 @@ public sealed class FusionPivotView : FusionComponent
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo() => Method();
 
+        /// <summary>Event triggers before the dialog is closed.</summary>
+        public Event<BeforeCloseEventArgs> BeforeClose => Event<BeforeCloseEventArgs>();
+
+        /// <summary>Event triggers when the dialog is being opened.</summary>
+        public Event<BeforeOpenEventArgs> BeforeOpen => Event<BeforeOpenEventArgs>();
+
+        /// <summary>Event triggers before sanitize the value.</summary>
+        public Event<BeforeSanitizeHtmlArgs> BeforeSanitizeHtml => Event<BeforeSanitizeHtmlArgs>();
+
         /// <summary>Configures the action buttons that contains button properties with primary attributes and click events.</summary>
         public LiveObjects<ButtonPropsModel> Buttons => LiveObjects<ButtonPropsModel>();
 
@@ -9312,6 +10937,9 @@ public sealed class FusionPivotView : FusionComponent
 
         /// <summary>To destroy the widget.</summary>
         public void Destroy() => Method();
+
+        /// <summary>Event triggers when the dialog is destroyed.</summary>
+        public Event<EventObject> Destroyed => Event<EventObject>();
 
         /// <summary>Mirrors EJ2's ej2StatePersistenceVersion.</summary>
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
@@ -9437,20 +11065,6 @@ public sealed class FusionPivotView : FusionComponent
         public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target");
     }
 
-    /// <summary>What EJ2 passes or holds as IDialogUI.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "IDialogUI")]
-    public sealed class IDialogUI : JsObject
-    {
-        /// <summary>Mirrors EJ2's params.</summary>
-        public DialogModel Params => LiveObject<DialogModel>(optional: true);
-    }
-
-    /// <summary>What EJ2 passes or holds as CustomOperators.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "CustomOperators")]
-    public sealed class CustomOperators : JsObject
-    {
-    }
-
     /// <summary>Interface for a class Predicate.</summary>
     [Mirrors("@syncfusion/ej2-grids", "PredicateModel")]
     public sealed class PredicateModel : JsObject
@@ -9477,6 +11091,437 @@ public sealed class FusionPivotView : FusionComponent
         public Property<string> Uid => Property<string>(optional: true);
     }
 
+    /// <summary>Interface for a class MenuItem.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "MenuItemModel")]
+    public sealed class MenuItemModel : JsObject
+    {
+        /// <summary>Defines class/multiple classes separated by a space for the menu Item that is used to include an icon.</summary>
+        public Property<string?> IconCss => Property<string?>(optional: true);
+
+        /// <summary>Specifies the id for menu item.</summary>
+        public Property<string> Id => Property<string>(optional: true);
+
+        /// <summary>Specifies the sub menu items that is the array of MenuItem model.</summary>
+        public LiveObjects<MenuItemModel> Items => LiveObjects<MenuItemModel>(optional: true);
+
+        /// <summary>Specifies separator between the menu items.</summary>
+        public Property<bool> Separator => Property<bool>(optional: true);
+
+        /// <summary>Specifies text for menu item.</summary>
+        public Property<string> Text => Property<string>(optional: true);
+
+        /// <summary>Specifies url for menu item that creates the anchor link to navigate to the url provided.</summary>
+        public Property<string> Url => Property<string>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as RowInfo.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "RowInfo")]
+    public sealed class RowInfo : JsObject
+    {
+        /// <summary>returns particular cell element.</summary>
+        public ElementObject Cell => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>returns particular cell index.</summary>
+        public Property<int> CellIndex => Property<int>(optional: true);
+
+        /// <summary>returns particular row element.</summary>
+        public ElementObject Row => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>returns particular row data.</summary>
+        public Property<TRow> RowData<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>returns particular rowIndex.</summary>
+        public Property<int> RowIndex => Property<int>(optional: true);
+
+        /// <summary>returns particular cell element.</summary>
+        public ReadOnly<ElementObject?> CellSource => ReadOnly<ElementObject?>(name: "cell", optional: true);
+
+        /// <summary>returns particular row element.</summary>
+        public ReadOnly<ElementObject?> RowSource => ReadOnly<ElementObject?>(name: "row", optional: true);
+    }
+
+    /// <summary>The HTMLTableCellElement interface provides special properties and methods (beyond the regular HTMLElement interface it also has available to it by inheritance) for manipulating the layout and presentation of table cells, either header cells ( ) or data cells ( ), in an HTML document.</summary>
+    [Mirrors("lib.dom", "HTMLTableCellElement")]
+    public sealed class HTMLTableCellElement : JsObject
+    {
+        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
+        public void Blur() => Method();
+
+        /// <summary>The className property of the Element interface gets and sets the value of the class attribute of the specified element.</summary>
+        public Property<string> ClassName => Property<string>();
+
+        /// <summary>The HTMLElement.click() method simulates a mouse click on an element.</summary>
+        public void Click() => Method();
+
+        /// <summary>The clientHeight read-only property of the Element interface is zero for elements with no CSS or inline layout boxes; otherwise, it's the inner height of an element in pixels.</summary>
+        public ReadOnly<double> ClientHeight => ReadOnly<double>();
+
+        /// <summary>The clientWidth read-only property of the Element interface is zero for inline elements and elements with no CSS; otherwise, it's the inner width of an element in pixels.</summary>
+        public ReadOnly<double> ClientWidth => ReadOnly<double>();
+
+        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/focus).</summary>
+        public void Focus() => Method();
+
+        /// <summary>The getAttribute() method of the Element interface returns the value of a specified attribute on the element.</summary>
+        public MethodResult<string?> GetAttribute(Arg<string> qualifiedName) => Method<string?>([qualifiedName]);
+
+        /// <summary>The Element.hasAttribute() method returns a Boolean value indicating whether the specified element has the specified attribute or not.</summary>
+        public MethodResult<bool> HasAttribute(Arg<string> qualifiedName) => Method<bool>([qualifiedName]);
+
+        /// <summary>The id property of the Element interface represents the element's identifier, reflecting the id global attribute.</summary>
+        public Property<string> Id => Property<string>();
+
+        /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
+        public Property<string> InnerText => Property<string>();
+
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
+
+        /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
+        public ReadOnly<double> OffsetHeight => ReadOnly<double>();
+
+        /// <summary>The offsetLeft read-only property of the HTMLElement interface returns the number of pixels that the upper left corner of the current element is offset to the left within the HTMLElement.offsetParent node.</summary>
+        public ReadOnly<double> OffsetLeft => ReadOnly<double>();
+
+        /// <summary>The offsetTop read-only property of the HTMLElement interface returns the distance from the outer border of the current element (including its margin) to the top padding edge of the offsetParent, the closest positioned ancestor element.</summary>
+        public ReadOnly<double> OffsetTop => ReadOnly<double>();
+
+        /// <summary>The offsetWidth read-only property of the HTMLElement interface returns the layout width of an element as an integer.</summary>
+        public ReadOnly<double> OffsetWidth => ReadOnly<double>();
+
+        /// <summary>The scrollHeight read-only property of the Element interface is a measurement of the height of an element's content, including content not visible on the screen due to overflow.</summary>
+        public ReadOnly<double> ScrollHeight => ReadOnly<double>();
+
+        /// <summary>The scrollLeft property of the Element interface gets or sets the number of pixels by which an element's content is scrolled from its left edge.</summary>
+        public Property<double> ScrollLeft => Property<double>();
+
+        /// <summary>The scrollTop property of the Element interface gets or sets the number of pixels by which an element's content is scrolled from its top edge.</summary>
+        public Property<double> ScrollTop => Property<double>();
+
+        /// <summary>The scrollWidth read-only property of the Element interface is a measurement of the width of an element's content, including content not visible on the screen due to overflow.</summary>
+        public ReadOnly<double> ScrollWidth => ReadOnly<double>();
+
+        /// <summary>The tagName read-only property of the Element interface returns the tag name of the element on which it's called.</summary>
+        public ReadOnly<string> TagName => ReadOnly<string>();
+
+        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent).</summary>
+        public Property<string> TextContent => Property<string>();
+
+        /// <summary>The HTMLElement.title property represents the title of the element: the text usually displayed in a 'tooltip' popup when the mouse is over the node.</summary>
+        public Property<string> Title => Property<string>();
+    }
+
+    /// <summary>The ContextMenu is a graphical user interface that appears on the user right click/touch hold operation.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "ContextMenu")]
+    public sealed class ContextMenuObject : EventedObject
+    {
+        /// <inheritdoc />
+        protected override EventListening Listening => EventListening.CallbackProperties;
+
+        /// <summary>Mirrors EJ2's allowServerDataBinding.</summary>
+        public Property<bool> AllowServerDataBinding => Property<bool>();
+
+        /// <summary>Specifies the animation settings for the sub menu open.</summary>
+        public MenuAnimationSettingsModel AnimationSettings => LiveObject<MenuAnimationSettingsModel>();
+
+        /// <summary>Appends the control within the given HTML element.</summary>
+        public void AppendTo(TypedSource<HTMLElement?> selector) => Method([(Arg<HTMLElement?>)selector]);
+
+        /// <summary>Appends the control within the given HTML element.</summary>
+        public void AppendTo(Arg<string> selector) => Method([selector]);
+
+        /// <summary>Appends the control within the given HTML element.</summary>
+        public void AppendTo() => Method();
+
+        /// <summary>Triggers before closing the menu.</summary>
+        public Event<BeforeOpenCloseMenuEventArgs> BeforeClose => Event<BeforeOpenCloseMenuEventArgs>();
+
+        /// <summary>Triggers while rendering each menu item.</summary>
+        public Event<MenuEventArgs> BeforeItemRender => Event<MenuEventArgs>();
+
+        /// <summary>Triggers before opening the menu item.</summary>
+        public Event<BeforeOpenCloseMenuEventArgs> BeforeOpen => Event<BeforeOpenCloseMenuEventArgs>();
+
+        /// <summary>Closes the ContextMenu if it is opened.</summary>
+        public void Close() => Method();
+
+        /// <summary>Defines class/multiple classes separated by a space in the Menu wrapper.</summary>
+        public Property<string> CssClass => Property<string>();
+
+        /// <summary>When invoked, applies the pending property changes immediately to the component.</summary>
+        public void DataBind() => Method();
+
+        /// <summary>Destroys the widget.</summary>
+        public void Destroy() => Method();
+
+        /// <summary>Mirrors EJ2's ej2StatePersistenceVersion.</summary>
+        public Property<string> Ej2StatePersistenceVersion => Property<string>();
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public HTMLUListElement Element => LiveObject<HTMLUListElement>();
+
+        /// <summary>Specifies whether to enable the rendering of untrusted HTML values in the Context Menu component.</summary>
+        public Property<bool> EnableHtmlSanitizer => Property<bool>();
+
+        /// <summary>This method is used to enable or disable the menu items in the Menu based on the items and enable argument.</summary>
+        public void EnableItems(Arg<IReadOnlyList<string>> items, Arg<bool> enable, Arg<bool> isUniqueId) => Method([items, enable, isUniqueId]);
+
+        /// <summary>This method is used to enable or disable the menu items in the Menu based on the items and enable argument.</summary>
+        public void EnableItems(Arg<IReadOnlyList<string>> items, Arg<bool> enable) => Method([items, enable]);
+
+        /// <summary>This method is used to enable or disable the menu items in the Menu based on the items and enable argument.</summary>
+        public void EnableItems(Arg<IReadOnlyList<string>> items) => Method([items]);
+
+        /// <summary>Enable or disable persisting component's state between page reloads.</summary>
+        public Property<bool> EnablePersistence => Property<bool>();
+
+        /// <summary>Enable or disable rendering component in right to left direction.</summary>
+        public Property<bool> EnableRtl => Property<bool>();
+
+        /// <summary>Specifies whether to enable / disable the scrollable option in ContextMenu.</summary>
+        public Property<bool> EnableScrolling => Property<bool>();
+
+        /// <summary>Specifies the filter selector for elements inside the target in that the context menu will be opened.</summary>
+        public Property<string> Filter => Property<string>();
+
+        /// <summary>This method is used to get the index of the menu item in the Menu based on the argument.</summary>
+        public MethodResult<IReadOnlyList<int>> GetItemIndex(TypedSource<MenuItem> item, Arg<bool> isUniqueId) => Method<IReadOnlyList<int>>([(Arg<MenuItem>)item, isUniqueId]);
+
+        /// <summary>This method is used to get the index of the menu item in the Menu based on the argument.</summary>
+        public MethodResult<IReadOnlyList<int>> GetItemIndex(Arg<string> item, Arg<bool> isUniqueId) => Method<IReadOnlyList<int>>([item, isUniqueId]);
+
+        /// <summary>This method is used to get the index of the menu item in the Menu based on the argument.</summary>
+        public MethodResult<IReadOnlyList<int>> GetItemIndex(TypedSource<MenuItem> item) => Method<IReadOnlyList<int>>([(Arg<MenuItem>)item]);
+
+        /// <summary>This method is used to get the index of the menu item in the Menu based on the argument.</summary>
+        public MethodResult<IReadOnlyList<int>> GetItemIndex(Arg<string> item) => Method<IReadOnlyList<int>>([item]);
+
+        /// <summary>Mirrors EJ2's getMenuWidth.</summary>
+        public MethodResult<double> GetMenuWidth(TypedSource<ElementObject> menuElement, Arg<double> width, Arg<bool> isRtl) => Method<double>([(Arg<ElementObject>)menuElement, width, isRtl]);
+
+        /// <summary>Returns the route element of the component.</summary>
+        public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
+
+        /// <summary>This method is used to hide the menu items in the Menu based on the items text.</summary>
+        public void HideItems(Arg<IReadOnlyList<string>> items, Arg<bool> isUniqueId) => Method([items, isUniqueId]);
+
+        /// <summary>This method is used to hide the menu items in the Menu based on the items text.</summary>
+        public void HideItems(Arg<IReadOnlyList<string>> items) => Method([items]);
+
+        /// <summary>If hoverDelay is set by particular number, the menu will open after that period.</summary>
+        public Property<double> HoverDelay => Property<double>();
+
+        /// <summary>Mirrors EJ2's ignoreCollectionWatch.</summary>
+        public Property<bool> IgnoreCollectionWatch => Property<bool>();
+
+        /// <summary>It is used to insert the menu items after the specified menu item text.</summary>
+        public void InsertAfter(Arg<IReadOnlyList<FusionPivotViewMenuItemModel>> items, Arg<string> text, Arg<bool> isUniqueId) => Method([items, text, isUniqueId]);
+
+        /// <summary>It is used to insert the menu items after the specified menu item text.</summary>
+        public void InsertAfter(Arg<IReadOnlyList<FusionPivotViewMenuItemModel>> items, Arg<string> text) => Method([items, text]);
+
+        /// <summary>It is used to insert the menu items before the specified menu item text.</summary>
+        public void InsertBefore(Arg<IReadOnlyList<FusionPivotViewMenuItemModel>> items, Arg<string> text, Arg<bool> isUniqueId) => Method([items, text, isUniqueId]);
+
+        /// <summary>It is used to insert the menu items before the specified menu item text.</summary>
+        public void InsertBefore(Arg<IReadOnlyList<FusionPivotViewMenuItemModel>> items, Arg<string> text) => Method([items, text]);
+
+        /// <summary>Mirrors EJ2's isAngular.</summary>
+        public Property<bool> IsAngular => Property<bool>();
+
+        /// <summary>Mirrors EJ2's isDestroyed.</summary>
+        public Property<bool> IsDestroyed => Property<bool>();
+
+        /// <summary>Mirrors EJ2's isReact.</summary>
+        public Property<bool> IsReact => Property<bool>();
+
+        /// <summary>Mirrors EJ2's isServerRendered.</summary>
+        public Property<bool> IsServerRendered => Property<bool>();
+
+        /// <summary>Mirrors EJ2's isVue.</summary>
+        public Property<bool> IsVue => Property<bool>();
+
+        /// <summary>This property allows you to define custom templates for items in the ContextMenu.</summary>
+        public WriteOnly<string> ItemTemplate => WriteOnly<string>();
+
+        /// <summary>Specifies menu items with its properties which will be rendered as ContextMenu.</summary>
+        public LiveObjects<MenuItemModel> Items => LiveObjects<MenuItemModel>();
+
+        /// <summary>Overrides the global culture and localization value for this component.</summary>
+        public Property<string> Locale => Property<string>();
+
+        /// <summary>Triggers while closing the menu.</summary>
+        public Event<OpenCloseMenuEventArgs> OnClose => Event<OpenCloseMenuEventArgs>();
+
+        /// <summary>Triggers while opening the menu item.</summary>
+        public Event<OpenCloseMenuEventArgs> OnOpen => Event<OpenCloseMenuEventArgs>();
+
+        /// <summary>This method is used to open the ContextMenu in specified position.</summary>
+        public void Open(Arg<double> top, Arg<double> left, TypedSource<HTMLElement?> target) => Method([top, left, (Arg<HTMLElement?>)target]);
+
+        /// <summary>This method is used to open the ContextMenu in specified position.</summary>
+        public void Open(Arg<double> top, Arg<double> left) => Method([top, left]);
+
+        /// <summary>Applies all the pending property changes and render the component again.</summary>
+        public void Refresh() => Method();
+
+        /// <summary>It is used to remove the menu items from the Menu based on the items text.</summary>
+        public void RemoveItems(Arg<IReadOnlyList<string>> items, Arg<bool> isUniqueId) => Method([items, isUniqueId]);
+
+        /// <summary>It is used to remove the menu items from the Menu based on the items text.</summary>
+        public void RemoveItems(Arg<IReadOnlyList<string>> items) => Method([items]);
+
+        /// <summary>Triggers while selecting menu item.</summary>
+        public Event<MenuEventArgs> Select => Event<MenuEventArgs>();
+
+        /// <summary>Mirrors EJ2's serverDataBind.</summary>
+        public void ServerDataBind() => Method();
+
+        /// <summary>This method is used to set the menu item in the Menu based on the argument.</summary>
+        public void SetItem(TypedSource<MenuItem> item, Arg<string> id, Arg<bool> isUniqueId) => Method([(Arg<MenuItem>)item, id, isUniqueId]);
+
+        /// <summary>This method is used to set the menu item in the Menu based on the argument.</summary>
+        public void SetItem(TypedSource<MenuItem> item, Arg<string> id) => Method([(Arg<MenuItem>)item, id]);
+
+        /// <summary>This method is used to set the menu item in the Menu based on the argument.</summary>
+        public void SetItem(TypedSource<MenuItem> item) => Method([(Arg<MenuItem>)item]);
+
+        /// <summary>Specifies whether to show the sub menu or not on click.</summary>
+        public Property<bool> ShowItemOnClick => Property<bool>();
+
+        /// <summary>This method is used to show the menu items in the Menu based on the items text.</summary>
+        public void ShowItems(Arg<IReadOnlyList<string>> items, Arg<bool> isUniqueId) => Method([items, isUniqueId]);
+
+        /// <summary>This method is used to show the menu items in the Menu based on the items text.</summary>
+        public void ShowItems(Arg<IReadOnlyList<string>> items) => Method([items]);
+
+        /// <summary>Specifies target element selector in which the ContextMenu should be opened.</summary>
+        public Property<string> Target => Property<string>();
+    }
+
+    /// <summary>Sorting property for Custom data Service.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Sorts")]
+    public sealed class Sorts : JsObject
+    {
+        /// <summary>Defines the direction of sorting.</summary>
+        public Property<string> Direction => Property<string>(optional: true);
+
+        /// <summary>Defines the field to be sorted.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as IDialogUI.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "IDialogUI")]
+    public sealed class IDialogUI : JsObject
+    {
+        /// <summary>Mirrors EJ2's params.</summary>
+        public DialogModel Params => LiveObject<DialogModel>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as Hyperlink.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Hyperlink")]
+    public sealed class Hyperlink : JsObject
+    {
+        /// <summary>Defines the display text for hyperlink.</summary>
+        public Property<string> DisplayText => Property<string>(optional: true);
+
+        /// <summary>Defines the Url for hyperlink.</summary>
+        public Property<string> Target => Property<string>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as Image.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Image")]
+    public sealed class Image : JsObject
+    {
+        /// <summary>Defines the base 64 string for image.</summary>
+        public Property<string> Base64 => Property<string>();
+
+        /// <summary>Defines the height for the image.</summary>
+        public Property<double> Height => Property<double>();
+
+        /// <summary>Defines the height for the image.</summary>
+        public Property<double> Width => Property<double>();
+    }
+
+    /// <summary>What EJ2 passes or holds as DetailTemplateProperties.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "DetailTemplateProperties")]
+    public sealed class DetailTemplateProperties : JsObject
+    {
+        /// <summary>Defines the total columns length of the detail pdf grid.</summary>
+        public Property<int> ColumnCount => Property<int>(optional: true);
+
+        /// <summary>Defines the header content for detail row.</summary>
+        public LiveObjects<DetailTemplateRow> ColumnHeader => LiveObjects<DetailTemplateRow>(optional: true);
+
+        /// <summary>Defines the hyperlink of the cell.</summary>
+        public Hyperlink HyperLink => LiveObject<Hyperlink>(optional: true);
+
+        /// <summary>Defines the content content for detail row.</summary>
+        public LiveObjects<DetailTemplateRow> Rows => LiveObjects<DetailTemplateRow>(optional: true);
+
+        /// <summary>Defines the text for the cell.</summary>
+        public Property<string> Text => Property<string>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as PdfStyle.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "PdfStyle")]
+    public sealed class PdfStyleObject : JsObject
+    {
+        /// <summary>Defines the background color.</summary>
+        public Property<string> BackgroundColor => Property<string>(optional: true);
+
+        /// <summary>Defines the font bold.</summary>
+        public Property<bool> Bold => Property<bool>(optional: true);
+
+        /// <summary>Defines the grid border.</summary>
+        public PdfBorderObject Border => LiveObject<PdfBorderObject>(optional: true);
+
+        /// <summary>Mirrors EJ2's cellPadding.</summary>
+        public PdfPaddings CellPadding => LiveObject<PdfPaddings>(optional: true);
+
+        /// <summary>Defines the font family.</summary>
+        public Property<string> FontFamily => Property<string>(optional: true);
+
+        /// <summary>Defines the font size.</summary>
+        public Property<double> FontSize => Property<double>(optional: true);
+
+        /// <summary>Defines the indent alignment.</summary>
+        public Property<FusionPivotViewPdfHAlign> Indent => Property<FusionPivotViewPdfHAlign>(optional: true);
+
+        /// <summary>Defines the italic font.</summary>
+        public Property<bool> Italic => Property<bool>(optional: true);
+
+        /// <summary>Defines the cell indent.</summary>
+        public Property<double> ParagraphIndent => Property<double>(optional: true);
+
+        /// <summary>Defines the strike-out font.</summary>
+        public Property<bool> Strikeout => Property<bool>(optional: true);
+
+        /// <summary>Defines the horizontal alignment.</summary>
+        public Property<FusionPivotViewPdfHAlign> TextAlignment => Property<FusionPivotViewPdfHAlign>(optional: true);
+
+        /// <summary>Defines the brush color of font.</summary>
+        public Property<string> TextBrushColor => Property<string>(optional: true);
+
+        /// <summary>Defines the pen color of font.</summary>
+        public Property<string> TextPenColor => Property<string>(optional: true);
+
+        /// <summary>Defines the underlined font.</summary>
+        public Property<bool> Underline => Property<bool>(optional: true);
+
+        /// <summary>Defines the horizontal alignment.</summary>
+        public Property<FusionPivotViewPdfVAlign> VerticalAlignment => Property<FusionPivotViewPdfVAlign>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as CustomOperators.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "CustomOperators")]
+    public sealed class CustomOperators : JsObject
+    {
+    }
+
     /// <summary>What EJ2 passes or holds as ICustomOptr.</summary>
     [Mirrors("@syncfusion/ej2-grids", "ICustomOptr")]
     public sealed class ICustomOptr : JsObject
@@ -9496,8 +11541,11 @@ public sealed class FusionPivotView : FusionComponent
 
     /// <summary>The Toolbar control contains a group of commands that are aligned horizontally.</summary>
     [Mirrors("@syncfusion/ej2-navigations", "Toolbar")]
-    public sealed class NavigationsToolbar : JsObject
+    public sealed class NavigationsToolbar : EventedObject
     {
+        /// <inheritdoc />
+        protected override EventListening Listening => EventListening.CallbackProperties;
+
         /// <summary>When this property is set to true, it allows the keyboard interaction in toolbar.</summary>
         public Property<bool> AllowKeyboard => Property<bool>();
 
@@ -9513,6 +11561,12 @@ public sealed class FusionPivotView : FusionComponent
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo() => Method();
 
+        /// <summary>The event will be fired before the control is rendered on a page.</summary>
+        public Event<BeforeCreateArgs> BeforeCreate => Event<BeforeCreateArgs>();
+
+        /// <summary>The event will be fired on clicking the Toolbar elements.</summary>
+        public Event<ClickEventArgs> Clicked => Event<ClickEventArgs>();
+
         /// <summary>Sets the CSS classes to root element of the Tab that helps to customize component styles.</summary>
         public Property<string> CssClass => Property<string>();
 
@@ -9521,6 +11575,9 @@ public sealed class FusionPivotView : FusionComponent
 
         /// <summary>Removes the control from the DOM and also removes all its related events.</summary>
         public void Destroy() => Method();
+
+        /// <summary>The event will be fired when the control gets destroyed.</summary>
+        public Event<EventObject> Destroyed => Event<EventObject>();
 
         /// <summary>Specifies the value to disable/enable the Toolbar component.</summary>
         public void Disable(Arg<bool> value) => Method([value]);
@@ -9602,6 +11659,9 @@ public sealed class FusionPivotView : FusionComponent
 
         /// <summary>An array of items that is used to configure Toolbar commands.</summary>
         public LiveObjects<ItemModel> Items => LiveObjects<ItemModel>();
+
+        /// <summary>The event will be fired when the keyboard interaction occurs on the Toolbar.</summary>
+        public Event<KeyDownEventArgs> KeyDown => Event<KeyDownEventArgs>();
 
         /// <summary>Overrides the global culture and localization value for this component.</summary>
         public Property<string> Locale => Property<string>();
@@ -9950,6 +12010,163 @@ public sealed class FusionPivotView : FusionComponent
         public Property<double> Width => Property<double>(optional: true);
     }
 
+    /// <summary>What EJ2 passes or holds as Offsets.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Offsets")]
+    public sealed class Offsets : JsObject
+    {
+        /// <summary>Mirrors EJ2's left.</summary>
+        public Property<double> Left => Property<double>(optional: true);
+
+        /// <summary>Mirrors EJ2's top.</summary>
+        public Property<double> Top => Property<double>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as SentinelType.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "SentinelType")]
+    public sealed class SentinelType : JsObject
+    {
+        /// <summary>Mirrors EJ2's axis.</summary>
+        public Property<string> Axis => Property<string>(optional: true);
+
+        /// <summary>Mirrors EJ2's entered.</summary>
+        public Property<bool> Entered => Property<bool>(optional: true);
+
+        /// <summary>Mirrors EJ2's top.</summary>
+        public Property<double> Top => Property<double>(optional: true);
+    }
+
+    /// <summary>Interface for a class AnimationSettings.</summary>
+    [Mirrors("@syncfusion/ej2-popups", "AnimationSettingsModel")]
+    public sealed class AnimationSettingsModel : JsObject
+    {
+        /// <summary>Specifies the delay in milliseconds to start animation.</summary>
+        public Property<double> Delay => Property<double>(optional: true);
+
+        /// <summary>Specifies the duration in milliseconds that the animation takes to open or close the dialog.</summary>
+        public Property<double> Duration => Property<double>(optional: true);
+
+        /// <summary>Specifies the animation name that should be applied on open and close the dialog.</summary>
+        public Property<FusionPivotViewDialogEffect> Effect => Property<FusionPivotViewDialogEffect>(optional: true);
+    }
+
+    /// <summary>Provides information about a BeforeClose event.</summary>
+    [Mirrors("@syncfusion/ej2-popups", "BeforeCloseEventArgs")]
+    public sealed class BeforeCloseEventArgs : JsObject
+    {
+        /// <summary>Defines whether the current action can be prevented.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Returns whether the dialog, is closed by "close icon", "overlayClick", "escape" and "user action".</summary>
+        public Property<string> ClosedBy => Property<string>(optional: true);
+
+        /// <summary>Returns the root container element of the dialog.</summary>
+        public HTMLElement Container => LiveObject<HTMLElement>();
+
+        /// <summary>Returns the element of the dialog.</summary>
+        public ElementObject Element => LiveObject<ElementObject>();
+
+        /// <summary>Returns the original event arguments.</summary>
+        public EventObject EventValue => LiveObject<EventObject>(name: "event");
+
+        /// <summary>Determines whether the event is triggered by interaction.</summary>
+        public Property<bool> IsInteracted => Property<bool>();
+
+        /// <summary>Gets or sets a value indicating Whether to prevent focus from returning to the previously active element after dialog closure.</summary>
+        public Property<bool> PreventFocus => Property<bool>(optional: true);
+
+        /// <summary>Returns the target element of the dialog.</summary>
+        public Property<string> Target => Property<string>(optional: true);
+
+        /// <summary>Returns the target element of the dialog.</summary>
+        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true);
+
+        /// <summary>Returns the root container element of the dialog.</summary>
+        public ReadOnly<HTMLElement> ContainerSource => ReadOnly<HTMLElement>(name: "container");
+
+        /// <summary>Returns the element of the dialog.</summary>
+        public ReadOnly<ElementObject> ElementSource => ReadOnly<ElementObject>(name: "element");
+
+        /// <summary>Returns the original event arguments.</summary>
+        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
+
+        /// <summary>Returns the target element of the dialog.</summary>
+        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
+    }
+
+    /// <summary>Provides information about a BeforeOpen event.</summary>
+    [Mirrors("@syncfusion/ej2-popups", "BeforeOpenEventArgs")]
+    public sealed class BeforeOpenEventArgs : JsObject
+    {
+        /// <summary>Defines whether the current action can be prevented.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Returns the root container element of the dialog.</summary>
+        public HTMLElement Container => LiveObject<HTMLElement>();
+
+        /// <summary>Returns the element of the dialog.</summary>
+        public ElementObject Element => LiveObject<ElementObject>();
+
+        /// <summary>Specify the value to override max-height value of dialog.</summary>
+        public Property<string> MaxHeight => Property<string>();
+
+        /// <summary>Returns the target element of the dialog.</summary>
+        public Property<string> Target => Property<string>(optional: true);
+
+        /// <summary>Returns the target element of the dialog.</summary>
+        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true);
+
+        /// <summary>Returns the root container element of the dialog.</summary>
+        public ReadOnly<HTMLElement> ContainerSource => ReadOnly<HTMLElement>(name: "container");
+
+        /// <summary>Returns the element of the dialog.</summary>
+        public ReadOnly<ElementObject> ElementSource => ReadOnly<ElementObject>(name: "element");
+
+        /// <summary>Returns the target element of the dialog.</summary>
+        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
+    }
+
+    /// <summary>Provides information about a BeforeSanitizeHtml event.</summary>
+    [Mirrors("@syncfusion/ej2-popups", "BeforeSanitizeHtmlArgs")]
+    public sealed class BeforeSanitizeHtmlArgs : JsObject
+    {
+        /// <summary>Illustrates whether the current action needs to be prevented or not.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Returns the selectors object which carrying both tags and attributes selectors to block list of cross-site scripting attack.</summary>
+        public SanitizeSelectors Selectors => LiveObject<SanitizeSelectors>(optional: true);
+    }
+
+    /// <summary>Interface for a class ButtonProps.</summary>
+    [Mirrors("@syncfusion/ej2-popups", "ButtonPropsModel")]
+    public sealed class ButtonPropsModel : JsObject
+    {
+        /// <summary>Specifies the button component properties to render the dialog buttons.</summary>
+        public ButtonModel ButtonModel => LiveObject<ButtonModel>(optional: true);
+
+        /// <summary>Specifies the flat appearance of the dialog buttons.</summary>
+        public Property<bool> IsFlat => Property<bool>(optional: true);
+
+        /// <summary>Specify the type of the button.</summary>
+        public Property<string> Type => Property<string>(optional: true);
+    }
+
+    /// <summary>Interface for a class PositionData.</summary>
+    [Mirrors("@syncfusion/ej2-popups", "PositionDataModel")]
+    public sealed class PositionDataModel : JsObject
+    {
+        /// <summary>specify the offset left value.</summary>
+        public WriteOnly<double> XNumber => WriteOnly<double>(name: "X", optional: true);
+
+        /// <summary>specify the offset left value.</summary>
+        public WriteOnly<string> X => WriteOnly<string>(name: "X", optional: true);
+
+        /// <summary>specify the offset top value.</summary>
+        public WriteOnly<double> YNumber => WriteOnly<double>(name: "Y", optional: true);
+
+        /// <summary>specify the offset top value.</summary>
+        public WriteOnly<string> Y => WriteOnly<string>(name: "Y", optional: true);
+    }
+
     /// <summary>Interface for a class MenuAnimationSettings.</summary>
     [Mirrors("@syncfusion/ej2-navigations", "MenuAnimationSettingsModel")]
     public sealed class MenuAnimationSettingsModel : JsObject
@@ -9962,6 +12179,47 @@ public sealed class FusionPivotView : FusionComponent
 
         /// <summary>Specifies the effect that shown in the sub menu transform.</summary>
         public Property<FusionPivotViewMenuEffect> Effect => Property<FusionPivotViewMenuEffect>(optional: true);
+    }
+
+    /// <summary>Interface for before open/close event.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "BeforeOpenCloseMenuEventArgs")]
+    public sealed class BeforeOpenCloseMenuEventArgs : JsObject
+    {
+        /// <summary>Mirrors EJ2's cancel.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public HTMLElement Element => LiveObject<HTMLElement>();
+
+        /// <summary>Mirrors EJ2's event.</summary>
+        public EventObject EventValue => LiveObject<EventObject>(name: "event");
+
+        /// <summary>Mirrors EJ2's isFocused.</summary>
+        public Property<bool> IsFocused => Property<bool>(optional: true);
+
+        /// <summary>Mirrors EJ2's items.</summary>
+        public LiveObjects<MenuItemModel> Items => LiveObjects<MenuItemModel>();
+
+        /// <summary>Mirrors EJ2's left.</summary>
+        public Property<double> Left => Property<double>(optional: true);
+
+        /// <summary>Specifies name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Mirrors EJ2's parentItem.</summary>
+        public MenuItemModel ParentItem => LiveObject<MenuItemModel>();
+
+        /// <summary>Mirrors EJ2's showSubMenuOn.</summary>
+        public Property<FusionPivotViewMenuOpenType> ShowSubMenuOn => Property<FusionPivotViewMenuOpenType>(optional: true);
+
+        /// <summary>Mirrors EJ2's top.</summary>
+        public Property<double> Top => Property<double>(optional: true);
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
+
+        /// <summary>Mirrors EJ2's event.</summary>
+        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
     }
 
     /// <summary>The HTMLUListElement interface provides special properties (beyond those defined on the regular HTMLElement interface it also has available to it by inheritance) for manipulating unordered list ( ) elements.</summary>
@@ -10061,72 +12319,24 @@ public sealed class FusionPivotView : FusionComponent
         public Property<string> Url => Property<string>();
     }
 
-    /// <summary>Interface for a class MenuItem.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "MenuItemModel")]
-    public sealed class MenuItemModel : JsObject
+    /// <summary>Interface for open/close event.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "OpenCloseMenuEventArgs")]
+    public sealed class OpenCloseMenuEventArgs : JsObject
     {
-        /// <summary>Defines class/multiple classes separated by a space for the menu Item that is used to include an icon.</summary>
-        public Property<string?> IconCss => Property<string?>(optional: true);
+        /// <summary>Mirrors EJ2's element.</summary>
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
-        /// <summary>Specifies the id for menu item.</summary>
-        public Property<string> Id => Property<string>(optional: true);
+        /// <summary>Mirrors EJ2's items.</summary>
+        public Property<IReadOnlyList<TRow>> Items<TRow>() => Property<IReadOnlyList<TRow>>();
 
-        /// <summary>Specifies the sub menu items that is the array of MenuItem model.</summary>
-        public LiveObjects<MenuItemModel> Items => LiveObjects<MenuItemModel>(optional: true);
+        /// <summary>Specifies name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
 
-        /// <summary>Specifies separator between the menu items.</summary>
-        public Property<bool> Separator => Property<bool>(optional: true);
+        /// <summary>Mirrors EJ2's parentItem.</summary>
+        public MenuItemModel ParentItem => LiveObject<MenuItemModel>();
 
-        /// <summary>Specifies text for menu item.</summary>
-        public Property<string> Text => Property<string>(optional: true);
-
-        /// <summary>Specifies url for menu item that creates the anchor link to navigate to the url provided.</summary>
-        public Property<string> Url => Property<string>(optional: true);
-    }
-
-    /// <summary>Interface for a class AnimationSettings.</summary>
-    [Mirrors("@syncfusion/ej2-popups", "AnimationSettingsModel")]
-    public sealed class AnimationSettingsModel : JsObject
-    {
-        /// <summary>Specifies the delay in milliseconds to start animation.</summary>
-        public Property<double> Delay => Property<double>(optional: true);
-
-        /// <summary>Specifies the duration in milliseconds that the animation takes to open or close the dialog.</summary>
-        public Property<double> Duration => Property<double>(optional: true);
-
-        /// <summary>Specifies the animation name that should be applied on open and close the dialog.</summary>
-        public Property<FusionPivotViewDialogEffect> Effect => Property<FusionPivotViewDialogEffect>(optional: true);
-    }
-
-    /// <summary>Interface for a class ButtonProps.</summary>
-    [Mirrors("@syncfusion/ej2-popups", "ButtonPropsModel")]
-    public sealed class ButtonPropsModel : JsObject
-    {
-        /// <summary>Specifies the button component properties to render the dialog buttons.</summary>
-        public ButtonModel ButtonModel => LiveObject<ButtonModel>(optional: true);
-
-        /// <summary>Specifies the flat appearance of the dialog buttons.</summary>
-        public Property<bool> IsFlat => Property<bool>(optional: true);
-
-        /// <summary>Specify the type of the button.</summary>
-        public Property<string> Type => Property<string>(optional: true);
-    }
-
-    /// <summary>Interface for a class PositionData.</summary>
-    [Mirrors("@syncfusion/ej2-popups", "PositionDataModel")]
-    public sealed class PositionDataModel : JsObject
-    {
-        /// <summary>specify the offset left value.</summary>
-        public WriteOnly<double> XNumber => WriteOnly<double>(name: "X", optional: true);
-
-        /// <summary>specify the offset left value.</summary>
-        public WriteOnly<string> X => WriteOnly<string>(name: "X", optional: true);
-
-        /// <summary>specify the offset top value.</summary>
-        public WriteOnly<double> YNumber => WriteOnly<double>(name: "Y", optional: true);
-
-        /// <summary>specify the offset top value.</summary>
-        public WriteOnly<string> Y => WriteOnly<string>(name: "Y", optional: true);
+        /// <summary>Mirrors EJ2's element.</summary>
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>Interface for a class Dialog.</summary>
@@ -10218,15 +12428,72 @@ public sealed class FusionPivotView : FusionComponent
         public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
     }
 
-    /// <summary>What EJ2 passes or holds as Hyperlink.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Hyperlink")]
-    public sealed class Hyperlink : JsObject
+    /// <summary>What EJ2 passes or holds as DetailTemplateRow.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "DetailTemplateRow")]
+    public sealed class DetailTemplateRow : JsObject
     {
-        /// <summary>Defines the display text for hyperlink.</summary>
-        public Property<string> DisplayText => Property<string>(optional: true);
+        /// <summary>Defines the cells in a row.</summary>
+        public LiveObjects<DetailTemplateCell> Cells => LiveObjects<DetailTemplateCell>(optional: true);
 
-        /// <summary>Defines the Url for hyperlink.</summary>
-        public Property<string> Target => Property<string>(optional: true);
+        /// <summary>Defines the index of the row.</summary>
+        public Property<int> Index => Property<int>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as PdfPaddings.</summary>
+    [Mirrors("@syncfusion/ej2-pdf-export", "PdfPaddings")]
+    public sealed class PdfPaddings : JsObject
+    {
+    }
+
+    /// <summary>An interface that holds options to control before the toolbar create.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "BeforeCreateArgs")]
+    public sealed class BeforeCreateArgs : JsObject
+    {
+        /// <summary>Enable or disable the popup collision.</summary>
+        public Property<bool> EnableCollision => Property<bool>();
+
+        /// <summary>Specifies name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Specifies the scrolling distance in scroller.</summary>
+        public Property<double> ScrollStep => Property<double>();
+    }
+
+    /// <summary>An interface that holds options to control keyDown event in the toolbar.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "KeyDownEventArgs")]
+    public sealed class KeyDownEventArgs : JsObject
+    {
+        /// <summary>Defines the prevent action.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the current Toolbar item.</summary>
+        public HTMLElement CurrentItem => LiveObject<HTMLElement>(optional: true);
+
+        /// <summary>Specifies name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Defines the next Toolbar item.</summary>
+        public HTMLElement NextItem => LiveObject<HTMLElement>(optional: true);
+
+        /// <summary>Defines the keyboard event arguments.</summary>
+        public KeyboardEventArgsObject OriginalEvent => LiveObject<KeyboardEventArgsObject>();
+
+        /// <summary>Defines the current Toolbar item.</summary>
+        public ReadOnly<HTMLElement?> CurrentItemSource => ReadOnly<HTMLElement?>(name: "currentItem", optional: true);
+
+        /// <summary>Defines the next Toolbar item.</summary>
+        public ReadOnly<HTMLElement?> NextItemSource => ReadOnly<HTMLElement?>(name: "nextItem", optional: true);
+    }
+
+    /// <summary>Provides information about a SanitizeSelectors.</summary>
+    [Mirrors("@syncfusion/ej2-popups", "SanitizeSelectors")]
+    public sealed class SanitizeSelectors : JsObject
+    {
+        /// <summary>Returns the attributes.</summary>
+        public LiveObjects<SanitizeRemoveAttrs> Attributes => LiveObjects<SanitizeRemoveAttrs>(optional: true);
+
+        /// <summary>Returns the tags.</summary>
+        public Property<IReadOnlyList<string>> Tags => Property<IReadOnlyList<string>>(optional: true);
     }
 
     /// <summary>Interface for a class Button.</summary>
@@ -10262,6 +12529,206 @@ public sealed class FusionPivotView : FusionComponent
 
         /// <summary>Makes the Button toggle, when set to true.</summary>
         public Property<bool> IsToggle => Property<bool>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as DetailTemplateCell.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "DetailTemplateCell")]
+    public sealed class DetailTemplateCell : JsObject
+    {
+        /// <summary>Defines the column span for the cell.</summary>
+        public Property<double> ColSpan => Property<double>(optional: true);
+
+        /// <summary>Defines the hyperlink of the cell.</summary>
+        public Hyperlink HyperLink => LiveObject<Hyperlink>(optional: true);
+
+        /// <summary>Defines the index for the cell.</summary>
+        public Property<int> Index => Property<int>(optional: true);
+
+        /// <summary>Defines the row span for the cell.</summary>
+        public Property<double> RowSpan => Property<double>(optional: true);
+
+        /// <summary>Defines the style of the cell.</summary>
+        public DetailTemplateCellStyle Style => LiveObject<DetailTemplateCellStyle>(optional: true);
+    }
+
+    /// <summary>KeyboardEvents.</summary>
+    [Mirrors("@syncfusion/ej2-base", "KeyboardEventArgs")]
+    public sealed class KeyboardEventArgsObject : JsObject
+    {
+        /// <summary>Mirrors EJ2's NONE.</summary>
+        public ReadOnly<double> NONE => ReadOnly<double>(name: "NONE");
+
+        /// <summary>action of the KeyboardEvent.</summary>
+        public Property<string> Action => Property<string>();
+
+        /// <summary>The KeyboardEvent.altKey read-only property is a boolean value that indicates if the alt key (Option or ⌥ on macOS) was pressed (true) or not (false) when the event occurred.</summary>
+        public ReadOnly<bool> AltKey => ReadOnly<bool>();
+
+        /// <summary>The bubbles read-only property of the Event interface indicates whether the event bubbles up through the DOM tree or not.</summary>
+        public ReadOnly<bool> Bubbles => ReadOnly<bool>();
+
+        /// <summary>The cancelable read-only property of the Event interface indicates whether the event can be canceled, and therefore prevented as if the event never happened.</summary>
+        public ReadOnly<bool> Cancelable => ReadOnly<bool>();
+
+        /// <summary>The KeyboardEvent.code property represents a physical key on the keyboard (as opposed to the character generated by pressing the key).</summary>
+        public ReadOnly<string> Code => ReadOnly<string>();
+
+        /// <summary>The read-only composed property of the Event interface returns a boolean value which indicates whether or not the event will propagate across the shadow DOM boundary into the standard DOM.</summary>
+        public ReadOnly<bool> Composed => ReadOnly<bool>();
+
+        /// <summary>The composedPath() method of the Event interface returns the event's path which is an array of the objects on which listeners will be invoked.</summary>
+        public LiveObjects<EventTarget> ComposedPath() => ReturnedObjects<EventTarget>();
+
+        /// <summary>The KeyboardEvent.ctrlKey read-only property returns a boolean value that indicates if the control key was pressed (true) or not (false) when the event occurred.</summary>
+        public ReadOnly<bool> CtrlKey => ReadOnly<bool>();
+
+        /// <summary>The currentTarget read-only property of the Event interface identifies the element to which the event handler has been attached.</summary>
+        public EventTarget CurrentTarget => LiveObject<EventTarget>(nullable: true);
+
+        /// <summary>The defaultPrevented read-only property of the Event interface returns a boolean value indicating whether or not the call to Event.preventDefault() canceled the event.</summary>
+        public ReadOnly<bool> DefaultPrevented => ReadOnly<bool>();
+
+        /// <summary>The UIEvent.detail read-only property, when non-zero, provides the current (or next, depending on the event) click count.</summary>
+        public ReadOnly<double> Detail => ReadOnly<double>();
+
+        /// <summary>The eventPhase read-only property of the Event interface indicates which phase of the event flow is currently being evaluated.</summary>
+        public ReadOnly<double> EventPhase => ReadOnly<double>();
+
+        /// <summary>The KeyboardEvent.getModifierState() method returns the current state of the specified modifier key: true if the modifier is active (that is the modifier key is pressed or locked), otherwise, false.</summary>
+        public MethodResult<bool> GetModifierState(Arg<string> keyArg) => Method<bool>([keyArg]);
+
+        /// <summary>The KeyboardEvent.isComposing read-only property returns a boolean value indicating if the event is fired within a composition session, i.e., after compositionstart and before compositionend.</summary>
+        public ReadOnly<bool> IsComposing => ReadOnly<bool>();
+
+        /// <summary>The isTrusted read-only property of the Event interface is a boolean value that is true when the event was generated by the user agent (including via user actions and programmatic methods such as HTMLElement.focus()), and false when the event was dispatched via EventTarget.dispatchEvent().</summary>
+        public ReadOnly<bool> IsTrusted => ReadOnly<bool>();
+
+        /// <summary>The KeyboardEvent interface's key read-only property returns the value of the key pressed by the user, taking into consideration the state of modifier keys such as Shift as well as the keyboard locale and layout.</summary>
+        public ReadOnly<string> Key => ReadOnly<string>();
+
+        /// <summary>The KeyboardEvent.location read-only property returns an unsigned long representing the location of the key on the keyboard or other input device.</summary>
+        public ReadOnly<double> Location => ReadOnly<double>();
+
+        /// <summary>The KeyboardEvent.metaKey read-only property returning a boolean value that indicates if the Meta key was pressed (true) or not (false) when the event occurred.</summary>
+        public ReadOnly<bool> MetaKey => ReadOnly<bool>();
+
+        /// <summary>The preventDefault() method of the Event interface tells the user agent that the event is being explicitly handled, so its default action, such as page scrolling, link navigation, or pasting text, should not be taken.</summary>
+        public void PreventDefault() => Method();
+
+        /// <summary>The repeat read-only property of the KeyboardEvent interface returns a boolean value that is true if the given key is being held down such that it is automatically repeating.</summary>
+        public ReadOnly<bool> Repeat => ReadOnly<bool>();
+
+        /// <summary>The KeyboardEvent.shiftKey read-only property is a boolean value that indicates if the shift key was pressed (true) or not (false) when the event occurred.</summary>
+        public ReadOnly<bool> ShiftKey => ReadOnly<bool>();
+
+        /// <summary>The stopImmediatePropagation() method of the Event interface prevents other listeners of the same event from being called.</summary>
+        public void StopImmediatePropagation() => Method();
+
+        /// <summary>The stopPropagation() method of the Event interface prevents further propagation of the current event in the capturing and bubbling phases.</summary>
+        public void StopPropagation() => Method();
+
+        /// <summary>The read-only target property of the Event interface is a reference to the object onto which the event was dispatched.</summary>
+        public EventTarget Target => LiveObject<EventTarget>(nullable: true);
+
+        /// <summary>The timeStamp read-only property of the Event interface returns the time (in milliseconds) at which the event was created.</summary>
+        public ReadOnly<double> TimeStamp => ReadOnly<double>();
+
+        /// <summary>The type read-only property of the Event interface returns a string containing the event's type.</summary>
+        public ReadOnly<string> Type => ReadOnly<string>();
+
+        /// <summary>The currentTarget read-only property of the Event interface identifies the element to which the event handler has been attached.</summary>
+        public ReadOnly<EventTarget?> CurrentTargetSource => ReadOnly<EventTarget?>(name: "currentTarget");
+
+        /// <summary>The read-only target property of the Event interface is a reference to the object onto which the event was dispatched.</summary>
+        public ReadOnly<EventTarget?> TargetSource => ReadOnly<EventTarget?>(name: "target");
+    }
+
+    /// <summary>Provides information about a SanitizeRemoveAttributes.</summary>
+    [Mirrors("@syncfusion/ej2-popups", "SanitizeRemoveAttrs")]
+    public sealed class SanitizeRemoveAttrs : JsObject
+    {
+        /// <summary>Defines the attribute name to sanitize.</summary>
+        public Property<string> Attribute => Property<string>(optional: true);
+
+        /// <summary>Defines the selector that sanitize the specified attributes within the selector.</summary>
+        public Property<string> Selector => Property<string>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as DetailTemplateCellStyle.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "DetailTemplateCellStyle")]
+    public sealed class DetailTemplateCellStyle : JsObject
+    {
+        /// <summary>Defines the background color for cell style.</summary>
+        public Property<string> BackColor => Property<string>(optional: true);
+
+        /// <summary>Defines the bold style for fonts.</summary>
+        public Property<bool> Bold => Property<bool>(optional: true);
+
+        /// <summary>Defines the borders for excel cell style.</summary>
+        public ExcelBorder ExcelBorders => LiveObject<ExcelBorder>(optional: true);
+
+        /// <summary>Defines the horizontal alignment for excel cell style.</summary>
+        public Property<FusionPivotViewExcelHAlign> ExcelHAlign => Property<FusionPivotViewExcelHAlign>(optional: true);
+
+        /// <summary>Defines the format of the excel cell.</summary>
+        public Property<string> ExcelNumberFormat => Property<string>(optional: true);
+
+        /// <summary>Defines the rotation degree for excel cell style.</summary>
+        public Property<double> ExcelRotation => Property<double>(optional: true);
+
+        /// <summary>Defines the type of the excel cell.</summary>
+        public Property<string> ExcelType => Property<string>(optional: true);
+
+        /// <summary>Defines the vertical alignment for excel cell style.</summary>
+        public Property<FusionPivotViewExcelVAlign> ExcelVAlign => Property<FusionPivotViewExcelVAlign>(optional: true);
+
+        /// <summary>Defines the color of font.</summary>
+        public Property<string> FontColor => Property<string>(optional: true);
+
+        /// <summary>Defines the name of font.</summary>
+        public Property<string> FontName => Property<string>(optional: true);
+
+        /// <summary>Defines the size of font.</summary>
+        public Property<double> FontSize => Property<double>(optional: true);
+
+        /// <summary>Defines the indent for cell style.</summary>
+        public Property<double> Indent => Property<double>(optional: true);
+
+        /// <summary>Defines the italic style for fonts.</summary>
+        public Property<bool> Italic => Property<bool>(optional: true);
+
+        /// <summary>Defines the grid border for the pdf cell.</summary>
+        public PdfBorderObject PdfBorder => LiveObject<PdfBorderObject>(optional: true);
+
+        /// <summary>Mirrors EJ2's pdfCellPadding.</summary>
+        public PdfPaddings PdfCellPadding => LiveObject<PdfPaddings>(optional: true);
+
+        /// <summary>Defines the font family for the pdf cell.</summary>
+        public Property<string> PdfFontFamily => Property<string>(optional: true);
+
+        /// <summary>Defines the indent alignment for the pdf cell.</summary>
+        public Property<FusionPivotViewPdfHAlign> PdfIndent => Property<FusionPivotViewPdfHAlign>(optional: true);
+
+        /// <summary>Defines the indent for the pdf cell.</summary>
+        public Property<double> PdfParagraphIndent => Property<double>(optional: true);
+
+        /// <summary>Defines the horizontal alignment for the pdf cell.</summary>
+        public Property<FusionPivotViewPdfHAlign> PdfTextAlignment => Property<FusionPivotViewPdfHAlign>(optional: true);
+
+        /// <summary>Defines the text pen color for the pdf cell.</summary>
+        public Property<string> PdfTextPenColor => Property<string>(optional: true);
+
+        /// <summary>Defines the vertical alignment for the pdf cell.</summary>
+        public Property<FusionPivotViewPdfVAlign> PdfVerticalAlignment => Property<FusionPivotViewPdfVAlign>(optional: true);
+
+        /// <summary>Defines the strike through of the cell.</summary>
+        public Property<bool> StrikeThrough => Property<bool>(optional: true);
+
+        /// <summary>Defines the underline style for fonts.</summary>
+        public Property<bool> Underline => Property<bool>(optional: true);
+
+        /// <summary>Defines the wrapText for cell style.</summary>
+        public Property<bool> WrapText => Property<bool>(optional: true);
     }
 }
 
@@ -11424,6 +13891,135 @@ public enum FusionPivotViewAccumulationSelectionMode
 }
 
 /// <summary>The values EJ2 takes here, written by name.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<FusionPivotViewAction>))]
+public enum FusionPivotViewAction
+{
+    /// <summary>EJ2's add.</summary>
+    [JsonStringEnumMemberName("add")]
+    Add,
+
+    /// <summary>EJ2's batchCancel.</summary>
+    [JsonStringEnumMemberName("batchCancel")]
+    BatchCancel,
+
+    /// <summary>EJ2's batchDelete.</summary>
+    [JsonStringEnumMemberName("batchDelete")]
+    BatchDelete,
+
+    /// <summary>EJ2's batchsave.</summary>
+    [JsonStringEnumMemberName("batchsave")]
+    Batchsave,
+
+    /// <summary>EJ2's beginEdit.</summary>
+    [JsonStringEnumMemberName("beginEdit")]
+    BeginEdit,
+
+    /// <summary>EJ2's booleanfilterrequest.</summary>
+    [JsonStringEnumMemberName("booleanfilterrequest")]
+    Booleanfilterrequest,
+
+    /// <summary>EJ2's cancel.</summary>
+    [JsonStringEnumMemberName("cancel")]
+    Cancel,
+
+    /// <summary>EJ2's columnstate.</summary>
+    [JsonStringEnumMemberName("columnstate")]
+    Columnstate,
+
+    /// <summary>EJ2's delete.</summary>
+    [JsonStringEnumMemberName("delete")]
+    Delete,
+
+    /// <summary>EJ2's filterAfterOpen.</summary>
+    [JsonStringEnumMemberName("filterAfterOpen")]
+    FilterAfterOpen,
+
+    /// <summary>EJ2's filterBeforeOpen.</summary>
+    [JsonStringEnumMemberName("filterBeforeOpen")]
+    FilterBeforeOpen,
+
+    /// <summary>EJ2's filterSearchBegin.</summary>
+    [JsonStringEnumMemberName("filterSearchBegin")]
+    FilterSearchBegin,
+
+    /// <summary>EJ2's filterchoicerequest.</summary>
+    [JsonStringEnumMemberName("filterchoicerequest")]
+    Filterchoicerequest,
+
+    /// <summary>EJ2's filtering.</summary>
+    [JsonStringEnumMemberName("filtering")]
+    Filtering,
+
+    /// <summary>EJ2's grouping.</summary>
+    [JsonStringEnumMemberName("grouping")]
+    Grouping,
+
+    /// <summary>EJ2's infiniteScroll.</summary>
+    [JsonStringEnumMemberName("infiniteScroll")]
+    InfiniteScroll,
+
+    /// <summary>EJ2's paging.</summary>
+    [JsonStringEnumMemberName("paging")]
+    Paging,
+
+    /// <summary>EJ2's pin-row.</summary>
+    [JsonStringEnumMemberName("pin-row")]
+    PinRow,
+
+    /// <summary>EJ2's print.</summary>
+    [JsonStringEnumMemberName("print")]
+    Print,
+
+    /// <summary>EJ2's refresh.</summary>
+    [JsonStringEnumMemberName("refresh")]
+    Refresh,
+
+    /// <summary>EJ2's refresh-aggregate-on-save.</summary>
+    [JsonStringEnumMemberName("refresh-aggregate-on-save")]
+    RefreshAggregateOnSave,
+
+    /// <summary>EJ2's reorder.</summary>
+    [JsonStringEnumMemberName("reorder")]
+    Reorder,
+
+    /// <summary>EJ2's rowdraganddrop.</summary>
+    [JsonStringEnumMemberName("rowdraganddrop")]
+    Rowdraganddrop,
+
+    /// <summary>EJ2's save.</summary>
+    [JsonStringEnumMemberName("save")]
+    Save,
+
+    /// <summary>EJ2's searching.</summary>
+    [JsonStringEnumMemberName("searching")]
+    Searching,
+
+    /// <summary>EJ2's selection.</summary>
+    [JsonStringEnumMemberName("selection")]
+    Selection,
+
+    /// <summary>EJ2's sorting.</summary>
+    [JsonStringEnumMemberName("sorting")]
+    Sorting,
+
+    /// <summary>EJ2's stringfilterrequest.</summary>
+    [JsonStringEnumMemberName("stringfilterrequest")]
+    Stringfilterrequest,
+
+    /// <summary>EJ2's ungrouping.</summary>
+    [JsonStringEnumMemberName("ungrouping")]
+    Ungrouping,
+
+    /// <summary>EJ2's unpin-row.</summary>
+    [JsonStringEnumMemberName("unpin-row")]
+    UnpinRow,
+
+    /// <summary>EJ2's virtualscroll.</summary>
+    [JsonStringEnumMemberName("virtualscroll")]
+    Virtualscroll,
+}
+
+/// <summary>The values EJ2 takes here, written by name.</summary>
 [JsonConverter(typeof(JsonStringEnumConverter<FusionPivotViewAdaptiveMode>))]
 public enum FusionPivotViewAdaptiveMode
 {
@@ -11438,6 +14034,23 @@ public enum FusionPivotViewAdaptiveMode
     /// <summary>EJ2's Mobile.</summary>
     [JsonStringEnumMemberName("Mobile")]
     Mobile,
+}
+
+/// <summary>The values EJ2 takes here, written by name.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<FusionPivotViewAggregateTemplateType>))]
+public enum FusionPivotViewAggregateTemplateType
+{
+    /// <summary>EJ2's Footer.</summary>
+    [JsonStringEnumMemberName("Footer")]
+    Footer,
+
+    /// <summary>EJ2's GroupCaption.</summary>
+    [JsonStringEnumMemberName("GroupCaption")]
+    GroupCaption,
+
+    /// <summary>EJ2's GroupFooter.</summary>
+    [JsonStringEnumMemberName("GroupFooter")]
+    GroupFooter,
 }
 
 /// <summary>The values EJ2 takes here, written by name.</summary>
@@ -11915,6 +14528,67 @@ public enum FusionPivotViewChartTheme
     /// <summary>EJ2's TailwindDark.</summary>
     [JsonStringEnumMemberName("TailwindDark")]
     TailwindDark,
+}
+
+/// <summary>The values EJ2 takes here, written by name.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<FusionPivotViewChartType>))]
+public enum FusionPivotViewChartType
+{
+    /// <summary>EJ2's Area.</summary>
+    [JsonStringEnumMemberName("Area")]
+    Area,
+
+    /// <summary>EJ2's Bar.</summary>
+    [JsonStringEnumMemberName("Bar")]
+    Bar,
+
+    /// <summary>EJ2's Column.</summary>
+    [JsonStringEnumMemberName("Column")]
+    Column,
+
+    /// <summary>EJ2's Line.</summary>
+    [JsonStringEnumMemberName("Line")]
+    Line,
+
+    /// <summary>EJ2's Pie.</summary>
+    [JsonStringEnumMemberName("Pie")]
+    Pie,
+
+    /// <summary>EJ2's Scatter.</summary>
+    [JsonStringEnumMemberName("Scatter")]
+    Scatter,
+
+    /// <summary>EJ2's StackingArea.</summary>
+    [JsonStringEnumMemberName("StackingArea")]
+    StackingArea,
+
+    /// <summary>EJ2's StackingArea100.</summary>
+    [JsonStringEnumMemberName("StackingArea100")]
+    StackingArea100,
+
+    /// <summary>EJ2's StackingBar.</summary>
+    [JsonStringEnumMemberName("StackingBar")]
+    StackingBar,
+
+    /// <summary>EJ2's StackingBar100.</summary>
+    [JsonStringEnumMemberName("StackingBar100")]
+    StackingBar100,
+
+    /// <summary>EJ2's StackingColumn.</summary>
+    [JsonStringEnumMemberName("StackingColumn")]
+    StackingColumn,
+
+    /// <summary>EJ2's StackingColumn100.</summary>
+    [JsonStringEnumMemberName("StackingColumn100")]
+    StackingColumn100,
+
+    /// <summary>EJ2's StackingLine.</summary>
+    [JsonStringEnumMemberName("StackingLine")]
+    StackingLine,
+
+    /// <summary>EJ2's StackingLine100.</summary>
+    [JsonStringEnumMemberName("StackingLine100")]
+    StackingLine100,
 }
 
 /// <summary>The values EJ2 takes here, written by name.</summary>
@@ -13187,6 +15861,23 @@ public enum FusionPivotViewMenuEffect
 }
 
 /// <summary>The values EJ2 takes here, written by name.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<FusionPivotViewMenuOpenType>))]
+public enum FusionPivotViewMenuOpenType
+{
+    /// <summary>EJ2's Auto.</summary>
+    [JsonStringEnumMemberName("Auto")]
+    Auto,
+
+    /// <summary>EJ2's Click.</summary>
+    [JsonStringEnumMemberName("Click")]
+    Click,
+
+    /// <summary>EJ2's Hover.</summary>
+    [JsonStringEnumMemberName("Hover")]
+    Hover,
+}
+
+/// <summary>The values EJ2 takes here, written by name.</summary>
 [JsonConverter(typeof(JsonStringEnumConverter<FusionPivotViewMultipleAxisMode>))]
 public enum FusionPivotViewMultipleAxisMode
 {
@@ -13773,135 +16464,6 @@ public enum FusionPivotViewRenderMode
     /// <summary>EJ2's Server.</summary>
     [JsonStringEnumMemberName("Server")]
     Server,
-}
-
-/// <summary>The values EJ2 takes here, written by name.</summary>
-[JsonConverter(typeof(JsonStringEnumConverter<FusionPivotViewRequestType>))]
-public enum FusionPivotViewRequestType
-{
-    /// <summary>EJ2's add.</summary>
-    [JsonStringEnumMemberName("add")]
-    Add,
-
-    /// <summary>EJ2's batchCancel.</summary>
-    [JsonStringEnumMemberName("batchCancel")]
-    BatchCancel,
-
-    /// <summary>EJ2's batchDelete.</summary>
-    [JsonStringEnumMemberName("batchDelete")]
-    BatchDelete,
-
-    /// <summary>EJ2's batchsave.</summary>
-    [JsonStringEnumMemberName("batchsave")]
-    Batchsave,
-
-    /// <summary>EJ2's beginEdit.</summary>
-    [JsonStringEnumMemberName("beginEdit")]
-    BeginEdit,
-
-    /// <summary>EJ2's booleanfilterrequest.</summary>
-    [JsonStringEnumMemberName("booleanfilterrequest")]
-    Booleanfilterrequest,
-
-    /// <summary>EJ2's cancel.</summary>
-    [JsonStringEnumMemberName("cancel")]
-    Cancel,
-
-    /// <summary>EJ2's columnstate.</summary>
-    [JsonStringEnumMemberName("columnstate")]
-    Columnstate,
-
-    /// <summary>EJ2's delete.</summary>
-    [JsonStringEnumMemberName("delete")]
-    Delete,
-
-    /// <summary>EJ2's filterAfterOpen.</summary>
-    [JsonStringEnumMemberName("filterAfterOpen")]
-    FilterAfterOpen,
-
-    /// <summary>EJ2's filterBeforeOpen.</summary>
-    [JsonStringEnumMemberName("filterBeforeOpen")]
-    FilterBeforeOpen,
-
-    /// <summary>EJ2's filterSearchBegin.</summary>
-    [JsonStringEnumMemberName("filterSearchBegin")]
-    FilterSearchBegin,
-
-    /// <summary>EJ2's filterchoicerequest.</summary>
-    [JsonStringEnumMemberName("filterchoicerequest")]
-    Filterchoicerequest,
-
-    /// <summary>EJ2's filtering.</summary>
-    [JsonStringEnumMemberName("filtering")]
-    Filtering,
-
-    /// <summary>EJ2's grouping.</summary>
-    [JsonStringEnumMemberName("grouping")]
-    Grouping,
-
-    /// <summary>EJ2's infiniteScroll.</summary>
-    [JsonStringEnumMemberName("infiniteScroll")]
-    InfiniteScroll,
-
-    /// <summary>EJ2's paging.</summary>
-    [JsonStringEnumMemberName("paging")]
-    Paging,
-
-    /// <summary>EJ2's pin-row.</summary>
-    [JsonStringEnumMemberName("pin-row")]
-    PinRow,
-
-    /// <summary>EJ2's print.</summary>
-    [JsonStringEnumMemberName("print")]
-    Print,
-
-    /// <summary>EJ2's refresh.</summary>
-    [JsonStringEnumMemberName("refresh")]
-    Refresh,
-
-    /// <summary>EJ2's refresh-aggregate-on-save.</summary>
-    [JsonStringEnumMemberName("refresh-aggregate-on-save")]
-    RefreshAggregateOnSave,
-
-    /// <summary>EJ2's reorder.</summary>
-    [JsonStringEnumMemberName("reorder")]
-    Reorder,
-
-    /// <summary>EJ2's rowdraganddrop.</summary>
-    [JsonStringEnumMemberName("rowdraganddrop")]
-    Rowdraganddrop,
-
-    /// <summary>EJ2's save.</summary>
-    [JsonStringEnumMemberName("save")]
-    Save,
-
-    /// <summary>EJ2's searching.</summary>
-    [JsonStringEnumMemberName("searching")]
-    Searching,
-
-    /// <summary>EJ2's selection.</summary>
-    [JsonStringEnumMemberName("selection")]
-    Selection,
-
-    /// <summary>EJ2's sorting.</summary>
-    [JsonStringEnumMemberName("sorting")]
-    Sorting,
-
-    /// <summary>EJ2's stringfilterrequest.</summary>
-    [JsonStringEnumMemberName("stringfilterrequest")]
-    Stringfilterrequest,
-
-    /// <summary>EJ2's ungrouping.</summary>
-    [JsonStringEnumMemberName("ungrouping")]
-    Ungrouping,
-
-    /// <summary>EJ2's unpin-row.</summary>
-    [JsonStringEnumMemberName("unpin-row")]
-    UnpinRow,
-
-    /// <summary>EJ2's virtualscroll.</summary>
-    [JsonStringEnumMemberName("virtualscroll")]
-    Virtualscroll,
 }
 
 /// <summary>The values EJ2 takes here, written by name.</summary>

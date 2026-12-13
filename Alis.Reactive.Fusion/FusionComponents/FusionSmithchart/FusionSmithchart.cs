@@ -1070,8 +1070,11 @@ public sealed class FusionSmithchart : FusionComponent
 
     /// <summary>Represents the Tooltip control.</summary>
     [Mirrors("@syncfusion/ej2-svg-base", "Tooltip")]
-    public sealed class Tooltip : JsObject
+    public sealed class Tooltip : EventedObject
     {
+        /// <inheritdoc />
+        protected override EventListening Listening => EventListening.CallbackProperties;
+
         /// <summary>Mirrors EJ2's allowServerDataBinding.</summary>
         public Property<bool> AllowServerDataBinding => Property<bool>();
 

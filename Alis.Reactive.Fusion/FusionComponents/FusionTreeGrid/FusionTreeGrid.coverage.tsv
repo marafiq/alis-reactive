@@ -884,7 +884,7 @@ KeyboardEvents	eventName	door	Property<string>
 KeyboardEvents	ignoreCollectionWatch	door	Property<bool>
 KeyboardEvents	isDestroyed	door	Property<bool>
 KeyboardEvents	isServerRendered	door	Property<bool>
-KeyboardEvents	keyAction	skip	an event of a nested object: only the component's own events are listened to
+KeyboardEvents	keyAction	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 KeyboardEvents	keyConfigs	door	Property<IReadOnlyDictionary<string, string>?>
 KeyboardEvents	removeEventListener	skip	parameter handler has no usable type
 KeyboardEvents	serverDataBind	door	1 overload
@@ -1765,7 +1765,7 @@ RowTemplateArgsTaskData	name	door	Property<string>
 SortDescriptorModel	direction	door	Property<FusionTreeGridSortDirection>
 SortDescriptorModel	field	door	Property<string>
 ItemModel	align	door	Property<FusionTreeGridItemAlign>
-ItemModel	click	skip	an event of a nested object: only the component's own events are listened to
+ItemModel	click	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ItemModel	cssClass	door	Property<string>
 ItemModel	disabled	door	Property<bool>
 ItemModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>?>
@@ -1793,20 +1793,20 @@ SentinelType	entered	door	Property<bool>
 SentinelType	top	door	Property<double>
 DialogModel	allowDragging	door	Property<bool>
 DialogModel	animationSettings	door	LiveObject<AnimationSettingsModel>
-DialogModel	beforeClose	skip	an event of a nested object: only the component's own events are listened to
-DialogModel	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
-DialogModel	beforeSanitizeHtml	skip	an event of a nested object: only the component's own events are listened to
+DialogModel	beforeClose	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DialogModel	beforeOpen	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DialogModel	beforeSanitizeHtml	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DialogModel	buttons	door	LiveObjects<ButtonPropsModel>
-DialogModel	close	skip	an event of a nested object: only the component's own events are listened to
+DialogModel	close	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DialogModel	closeOnEscape	door	Property<bool>
 DialogModel	content	door	WriteOnly<string>
 DialogModel	content as a function	skip	a template the probe never saw called
-DialogModel	created	skip	an event of a nested object: only the component's own events are listened to
+DialogModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DialogModel	cssClass	door	Property<string>
-DialogModel	destroyed	skip	an event of a nested object: only the component's own events are listened to
-DialogModel	drag	skip	an event of a nested object: only the component's own events are listened to
-DialogModel	dragStart	skip	an event of a nested object: only the component's own events are listened to
-DialogModel	dragStop	skip	an event of a nested object: only the component's own events are listened to
+DialogModel	destroyed	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DialogModel	drag	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DialogModel	dragStart	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DialogModel	dragStop	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DialogModel	enableHtmlSanitizer	door	Property<bool>
 DialogModel	enablePersistence	door	Property<bool>
 DialogModel	enableResize	door	Property<bool>
@@ -1821,13 +1821,13 @@ DialogModel	isModal	door	Property<bool>
 DialogModel	locale	door	Property<string>
 DialogModel	minHeight	door	WriteOnly<double>
 DialogModel	minHeight	door	WriteOnly<string>
-DialogModel	open	skip	an event of a nested object: only the component's own events are listened to
-DialogModel	overlayClick	skip	an event of a nested object: only the component's own events are listened to
+DialogModel	open	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DialogModel	overlayClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DialogModel	position	door	LiveObject<PositionDataModel>
 DialogModel	resizeHandles	door	Property<IReadOnlyList<FusionTreeGridResizeHandles>>
-DialogModel	resizeStart	skip	an event of a nested object: only the component's own events are listened to
-DialogModel	resizeStop	skip	an event of a nested object: only the component's own events are listened to
-DialogModel	resizing	skip	an event of a nested object: only the component's own events are listened to
+DialogModel	resizeStart	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DialogModel	resizeStop	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DialogModel	resizing	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DialogModel	showCloseIcon	door	Property<bool>
 DialogModel	target	door	Property<string?>
 DialogModel	target	door	LiveObject<HTMLElement>
@@ -1837,9 +1837,9 @@ DialogModel	width	door	WriteOnly<string>
 DialogModel	zIndex	door	Property<int>
 ExcelBorder	color	door	Property<string>
 ExcelBorder	lineStyle	door	Property<FusionTreeGridExcelBorderLineStyle>
-CommandButtonOptions	click	skip	an event of a nested object: only the component's own events are listened to
+CommandButtonOptions	click	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 CommandButtonOptions	content	door	Property<string>
-CommandButtonOptions	created	skip	an event of a nested object: only the component's own events are listened to
+CommandButtonOptions	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 CommandButtonOptions	cssClass	door	Property<string>
 CommandButtonOptions	disabled	door	Property<bool>
 CommandButtonOptions	enableHtmlSanitizer	door	Property<bool>
@@ -1880,7 +1880,7 @@ AnimationSettingsModel	delay	door	Property<double>
 AnimationSettingsModel	duration	door	Property<double>
 AnimationSettingsModel	effect	door	Property<FusionTreeGridDialogEffect>
 ButtonPropsModel	buttonModel	door	LiveObject<ButtonModel>
-ButtonPropsModel	click	skip	an event of a nested object: only the component's own events are listened to
+ButtonPropsModel	click	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ButtonPropsModel	isFlat	door	Property<bool>
 ButtonPropsModel	type	door	Property<string>
 PositionDataModel	X	door	WriteOnly<double>
@@ -1888,7 +1888,7 @@ PositionDataModel	X	door	WriteOnly<string>
 PositionDataModel	Y	door	WriteOnly<double>
 PositionDataModel	Y	door	WriteOnly<string>
 ButtonModel	content	door	Property<string>
-ButtonModel	created	skip	an event of a nested object: only the component's own events are listened to
+ButtonModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ButtonModel	cssClass	door	Property<string>
 ButtonModel	disabled	door	Property<bool>
 ButtonModel	enableHtmlSanitizer	door	Property<bool>

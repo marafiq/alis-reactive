@@ -787,8 +787,17 @@ public sealed class FusionSymbolPalette : FusionComponent
 
     /// <summary>Represents the Tooltip component that displays a piece of information about the target element on mouse hover.</summary>
     [Mirrors("@syncfusion/ej2-popups", "Tooltip")]
-    public sealed class Tooltip : JsObject
+    public sealed class Tooltip : EventedObject
     {
+        /// <inheritdoc />
+        protected override EventListening Listening => EventListening.CallbackProperties;
+
+        /// <summary>We can trigger afterClose event when the Tooltip Component gets closed.</summary>
+        public Event<TooltipEventArgs> AfterClose => Event<TooltipEventArgs>();
+
+        /// <summary>We can trigger afterOpen event after the Tooltip Component gets opened.</summary>
+        public Event<TooltipEventArgs> AfterOpen => Event<TooltipEventArgs>();
+
         /// <summary>Mirrors EJ2's allowServerDataBinding.</summary>
         public Property<bool> AllowServerDataBinding => Property<bool>();
 
@@ -803,6 +812,18 @@ public sealed class FusionSymbolPalette : FusionComponent
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo() => Method();
+
+        /// <summary>We can trigger beforeClose event before the Tooltip hides from the screen.</summary>
+        public Event<TooltipEventArgs> BeforeClose => Event<TooltipEventArgs>();
+
+        /// <summary>We can trigger beforeCollision event for every collision fit calculation.</summary>
+        public Event<TooltipEventArgs> BeforeCollision => Event<TooltipEventArgs>();
+
+        /// <summary>We can trigger beforeOpen event before the Tooltip is displayed over the target element.</summary>
+        public Event<TooltipEventArgs> BeforeOpen => Event<TooltipEventArgs>();
+
+        /// <summary>We can trigger beforeRender event before the Tooltip and its contents are added to the DOM.</summary>
+        public Event<TooltipEventArgs> BeforeRender => Event<TooltipEventArgs>();
 
         /// <summary>It is used to hide the Tooltip with specific animation effect.</summary>
         public void Close(Arg<FusionSymbolPaletteTooltipAnimationSettings> animation) => Method([animation]);
@@ -1893,6 +1914,41 @@ public sealed class FusionSymbolPalette : FusionComponent
         public ReadOnly<Size> DesiredSizeSource => ReadOnly<Size>(name: "desiredSize");
     }
 
+    /// <summary>Interface for Tooltip event arguments.</summary>
+    [Mirrors("@syncfusion/ej2-popups", "TooltipEventArgs")]
+    public sealed class TooltipEventArgs : JsObject
+    {
+        /// <summary>It illustrates whether the current action needs to be prevented or not.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>It is used to denote the Collided Tooltip position.</summary>
+        public Property<string> CollidedPosition => Property<string>(optional: true);
+
+        /// <summary>It is used to denote the Tooltip element.</summary>
+        public HTMLElement Element => LiveObject<HTMLElement>();
+
+        /// <summary>It is used to specify the current event object.</summary>
+        public EventObject EventValue => LiveObject<EventObject>(name: "event");
+
+        /// <summary>If the event is triggered by interaction, it returns true.</summary>
+        public Property<bool> IsInteracted => Property<bool>(optional: true);
+
+        /// <summary>Specifies name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>It is used to denote the current target element where the Tooltip is to be displayed.</summary>
+        public HTMLElement Target => LiveObject<HTMLElement>();
+
+        /// <summary>It is used to denote the type of the triggered event.</summary>
+        public Property<string> Type => Property<string>();
+
+        /// <summary>It is used to denote the Tooltip element.</summary>
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
+
+        /// <summary>It is used to denote the current target element where the Tooltip is to be displayed.</summary>
+        public ReadOnly<HTMLElement> TargetSource => ReadOnly<HTMLElement>(name: "target");
+    }
+
     /// <summary>Interface for a class Animation.</summary>
     [Mirrors("@syncfusion/ej2-popups", "AnimationModel")]
     public sealed class AnimationModel : JsObject
@@ -2093,6 +2149,23 @@ public sealed class FusionSymbolPalette : FusionComponent
     [Mirrors("@syncfusion/ej2-diagrams", "SymbolPalette.nodeTemplate.wrapper.actualSize")]
     public sealed class NodeTemplateArgsWrapperActualSize : JsObject
     {
+    }
+
+    /// <summary>The Event interface represents an event which takes place on an EventTarget.</summary>
+    [Mirrors("lib.dom", "Event")]
+    public sealed class EventObject : JsObject
+    {
+        /// <summary>The isTrusted read-only property of the Event interface is a boolean value that is true when the event was generated by the user agent (including via user actions and programmatic methods such as HTMLElement.focus()), and false when the event was dispatched via EventTarget.dispatchEvent().</summary>
+        public ReadOnly<bool> IsTrusted => ReadOnly<bool>();
+
+        /// <summary>The preventDefault() method of the Event interface tells the user agent that the event is being explicitly handled, so its default action, such as page scrolling, link navigation, or pasting text, should not be taken.</summary>
+        public void PreventDefault() => Method();
+
+        /// <summary>The stopPropagation() method of the Event interface prevents further propagation of the current event in the capturing and bubbling phases.</summary>
+        public void StopPropagation() => Method();
+
+        /// <summary>The type read-only property of the Event interface returns a string containing the event's type.</summary>
+        public ReadOnly<string> Type => ReadOnly<string>();
     }
 
     /// <summary>Animation options that are common for both open and close actions of the Tooltip.</summary>

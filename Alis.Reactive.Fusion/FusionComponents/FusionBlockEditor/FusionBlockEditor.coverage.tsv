@@ -147,11 +147,11 @@ BeforeUploadEventArgs	customFormData	skip	the probe saw array
 BeforeUploadEventArgs	name	door	Property<string>
 BeforePasteCleanupEventArgs	cancel	door	Property<bool>
 BeforePasteCleanupEventArgs	content	door	Property<string>
-BlockActionMenuSettingsModel	beforeClose	skip	an event of a nested object: only the component's own events are listened to
-BlockActionMenuSettingsModel	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
+BlockActionMenuSettingsModel	beforeClose	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+BlockActionMenuSettingsModel	beforeOpen	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 BlockActionMenuSettingsModel	enable	door	Property<bool>
 BlockActionMenuSettingsModel	enableTooltip	door	Property<bool>
-BlockActionMenuSettingsModel	itemSelect	skip	an event of a nested object: only the component's own events are listened to
+BlockActionMenuSettingsModel	itemSelect	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 BlockActionMenuSettingsModel	items	door	LiveObjects<BlockActionItemModel>
 BlockActionMenuSettingsModel	popupHeight	door	Property<string>
 BlockActionMenuSettingsModel	popupWidth	door	Property<string>
@@ -249,14 +249,14 @@ BlurEventArgs	name	door	Property<string>
 CodeBlockSettingsModel	defaultLanguage	door	Property<string>
 CodeBlockSettingsModel	languages	door	LiveObjects<CodeLanguageModel>
 CommandMenuSettingsModel	commands	door	LiveObjects<CommandItemModel>
-CommandMenuSettingsModel	filtering	skip	an event of a nested object: only the component's own events are listened to
-CommandMenuSettingsModel	itemSelect	skip	an event of a nested object: only the component's own events are listened to
+CommandMenuSettingsModel	filtering	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+CommandMenuSettingsModel	itemSelect	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 CommandMenuSettingsModel	popupHeight	door	Property<string>
 CommandMenuSettingsModel	popupWidth	door	Property<string>
-ContextMenuSettingsModel	beforeClose	skip	an event of a nested object: only the component's own events are listened to
-ContextMenuSettingsModel	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
+ContextMenuSettingsModel	beforeClose	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ContextMenuSettingsModel	beforeOpen	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ContextMenuSettingsModel	enable	door	Property<bool>
-ContextMenuSettingsModel	itemSelect	skip	an event of a nested object: only the component's own events are listened to
+ContextMenuSettingsModel	itemSelect	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ContextMenuSettingsModel	itemTemplate	door	WriteOnly<string>
 ContextMenuSettingsModel	itemTemplate as a function	skip	a template the probe never saw called
 ContextMenuSettingsModel	items	door	LiveObjects<ContextMenuItemModel>
@@ -340,7 +340,7 @@ ImageBlockSettingsModel	saveUrl	door	Property<string>
 ImageBlockSettingsModel	width	door	WriteOnly<double>
 ImageBlockSettingsModel	width	door	WriteOnly<string>
 InlineToolbarSettingsModel	enable	door	Property<bool>
-InlineToolbarSettingsModel	itemClick	skip	an event of a nested object: only the component's own events are listened to
+InlineToolbarSettingsModel	itemClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 InlineToolbarSettingsModel	items	door	Property<IReadOnlyList<string>>
 InlineToolbarSettingsModel	items	door	LiveObjects<IToolbarItemModel>
 InlineToolbarSettingsModel	popupWidth	door	WriteOnly<double>
@@ -361,7 +361,7 @@ SelectionChangedEventArgs	name	door	Property<string>
 Node	nodeName	door	ReadOnly<string>
 Node	nodeType	door	ReadOnly<double>
 Node	textContent	door	Property<string?>
-TransformSettingsModel	itemSelect	skip	an event of a nested object: only the component's own events are listened to
+TransformSettingsModel	itemSelect	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 TransformSettingsModel	items	door	Property<IReadOnlyList<string>>
 TransformSettingsModel	items	door	WriteOnly<IReadOnlyList<FusionBlockEditorTransformItemModel>>
 TransformSettingsModel	popupHeight	door	Property<string>
@@ -652,7 +652,7 @@ ResponseEventArgs	statusCode	skip	untyped (any or Object), not observed by the p
 ResponseEventArgs	statusText	door	Property<string>
 ResponseEventArgs	withCredentials	door	Property<bool>
 IToolbarItemModel	align	door	Property<FusionBlockEditorItemAlign>
-IToolbarItemModel	click	skip	an event of a nested object: only the component's own events are listened to
+IToolbarItemModel	click	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 IToolbarItemModel	command	door	Property<FusionBlockEditorCommandName>
 IToolbarItemModel	cssClass	door	Property<string>
 IToolbarItemModel	disabled	door	Property<bool>

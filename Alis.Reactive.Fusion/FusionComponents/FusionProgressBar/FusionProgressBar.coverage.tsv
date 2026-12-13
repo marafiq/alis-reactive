@@ -196,7 +196,7 @@ MarginModel	top	door	Property<double>
 IMouseEventArgs	target	door	Property<string>
 IMouseEventArgs	name	door	Property<string>
 ProgressBarModel	animation	door	LiveObject<AnimationModel>
-ProgressBarModel	animationComplete	skip	an event of a nested object: only the component's own events are listened to
+ProgressBarModel	animationComplete	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ProgressBarModel	annotations	door	LiveObjects<ProgressAnnotationSettingsModel>
 ProgressBarModel	cornerRadius	door	Property<FusionProgressBarCornerType>
 ProgressBarModel	enablePersistence	door	Property<bool>
@@ -213,19 +213,19 @@ ProgressBarModel	isIndeterminate	door	Property<bool>
 ProgressBarModel	isStriped	door	Property<bool>
 ProgressBarModel	labelOnTrack	door	Property<bool>
 ProgressBarModel	labelStyle	door	LiveObject<FontModel>
-ProgressBarModel	load	skip	an event of a nested object: only the component's own events are listened to
-ProgressBarModel	loaded	skip	an event of a nested object: only the component's own events are listened to
+ProgressBarModel	load	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ProgressBarModel	loaded	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ProgressBarModel	locale	door	Property<string>
 ProgressBarModel	margin	door	LiveObject<MarginModel>
 ProgressBarModel	maximum	door	Property<double>
 ProgressBarModel	minimum	door	Property<double>
-ProgressBarModel	mouseClick	skip	an event of a nested object: only the component's own events are listened to
-ProgressBarModel	mouseDown	skip	an event of a nested object: only the component's own events are listened to
-ProgressBarModel	mouseLeave	skip	an event of a nested object: only the component's own events are listened to
-ProgressBarModel	mouseMove	skip	an event of a nested object: only the component's own events are listened to
-ProgressBarModel	mouseUp	skip	an event of a nested object: only the component's own events are listened to
+ProgressBarModel	mouseClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ProgressBarModel	mouseDown	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ProgressBarModel	mouseLeave	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ProgressBarModel	mouseMove	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ProgressBarModel	mouseUp	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ProgressBarModel	progressColor	door	Property<string?>
-ProgressBarModel	progressCompleted	skip	an event of a nested object: only the component's own events are listened to
+ProgressBarModel	progressCompleted	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ProgressBarModel	progressThickness	door	Property<double>
 ProgressBarModel	radius	door	Property<string>
 ProgressBarModel	rangeColors	door	LiveObjects<RangeColorModel>
@@ -237,15 +237,15 @@ ProgressBarModel	segmentColor	door	Property<IReadOnlyList<string>?>
 ProgressBarModel	segmentCount	door	Property<int>
 ProgressBarModel	showProgressValue	door	Property<bool>
 ProgressBarModel	startAngle	door	Property<double>
-ProgressBarModel	textRender	skip	an event of a nested object: only the component's own events are listened to
+ProgressBarModel	textRender	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ProgressBarModel	theme	door	Property<FusionProgressBarProgressTheme>
 ProgressBarModel	tooltip	door	LiveObject<TooltipSettingsModel>
-ProgressBarModel	tooltipRender	skip	an event of a nested object: only the component's own events are listened to
+ProgressBarModel	tooltipRender	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ProgressBarModel	trackColor	door	Property<string?>
 ProgressBarModel	trackThickness	door	Property<double>
 ProgressBarModel	type	door	Property<FusionProgressBarProgressType>
 ProgressBarModel	value	door	Property<double?>
-ProgressBarModel	valueChanged	skip	an event of a nested object: only the component's own events are listened to
+ProgressBarModel	valueChanged	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ProgressBarModel	width	door	Property<string?>
 ProgressAnnotation	parentElement	door	LiveObject<HTMLElement>
 ProgressAnnotation	processAnnotation	door	1 overload

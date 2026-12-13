@@ -176,23 +176,23 @@ NavigatedEventArgs	event	door	LiveObject<EventObject>
 NavigatedEventArgs	name	door	Property<string>
 NavigatedEventArgs	view	door	Property<string>
 DateTimePickerModel	allowEdit	door	Property<bool>
-DateTimePickerModel	blur	skip	an event of a nested object: only the component's own events are listened to
+DateTimePickerModel	blur	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DateTimePickerModel	calendarMode	door	Property<FusionDateTimePickerCalendarType>
-DateTimePickerModel	change	skip	an event of a nested object: only the component's own events are listened to
-DateTimePickerModel	cleared	skip	an event of a nested object: only the component's own events are listened to
-DateTimePickerModel	close	skip	an event of a nested object: only the component's own events are listened to
-DateTimePickerModel	created	skip	an event of a nested object: only the component's own events are listened to
+DateTimePickerModel	change	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DateTimePickerModel	cleared	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DateTimePickerModel	close	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DateTimePickerModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DateTimePickerModel	cssClass	door	Property<string?>
 DateTimePickerModel	dayHeaderFormat	door	Property<FusionDateTimePickerDayHeaderFormats>
 DateTimePickerModel	depth	door	Property<FusionDateTimePickerCalendarView>
-DateTimePickerModel	destroyed	skip	an event of a nested object: only the component's own events are listened to
+DateTimePickerModel	destroyed	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DateTimePickerModel	enableMask	door	Property<bool>
 DateTimePickerModel	enablePersistence	door	Property<bool>
 DateTimePickerModel	enableRtl	door	Property<bool>
 DateTimePickerModel	enabled	door	Property<bool>
 DateTimePickerModel	firstDayOfWeek	door	Property<double>
 DateTimePickerModel	floatLabelType	door	Property<FusionDateTimePickerFloatLabelType>
-DateTimePickerModel	focus	skip	an event of a nested object: only the component's own events are listened to
+DateTimePickerModel	focus	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DateTimePickerModel	format	door	Property<string?>
 DateTimePickerModel	format	door	WriteOnly<FusionDateTimePickerFormatObject?>
 DateTimePickerModel	fullScreenMode	door	Property<bool>
@@ -206,12 +206,12 @@ DateTimePickerModel	max	door	Property<DateTime>
 DateTimePickerModel	maxTime	door	Property<DateTime?>
 DateTimePickerModel	min	door	Property<DateTime>
 DateTimePickerModel	minTime	door	Property<DateTime?>
-DateTimePickerModel	navigated	skip	an event of a nested object: only the component's own events are listened to
-DateTimePickerModel	open	skip	an event of a nested object: only the component's own events are listened to
+DateTimePickerModel	navigated	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DateTimePickerModel	open	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DateTimePickerModel	openOnFocus	door	Property<bool>
 DateTimePickerModel	placeholder	door	Property<string?>
 DateTimePickerModel	readonly	door	Property<bool>
-DateTimePickerModel	renderDayCell	skip	an event of a nested object: only the component's own events are listened to
+DateTimePickerModel	renderDayCell	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DateTimePickerModel	scrollTo	door	Property<DateTime?>
 DateTimePickerModel	serverTimezoneOffset	door	Property<double?>
 DateTimePickerModel	showClearButton	door	Property<bool>

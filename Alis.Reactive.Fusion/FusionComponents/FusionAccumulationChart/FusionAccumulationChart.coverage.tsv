@@ -607,30 +607,30 @@ Chart	accumulationDistributionIndicatorModule	door	LiveObject<AccumulationDistri
 Chart	addAxes	skip	parameter axisCollection has no usable type
 Chart	addEventListener	skip	parameter handler has no usable type
 Chart	addSeries	skip	parameter seriesCollection has no usable type
-Chart	afterExport	skip	an event of a nested object: only the component's own events are listened to
+Chart	afterExport	door	Event<IAfterExportEventArgs>
 Chart	allowExport	door	Property<bool>
 Chart	allowMultiSelection	door	Property<bool>
 Chart	allowServerDataBinding	door	Property<bool>
 Chart	animated	door	Property<bool>
-Chart	animationComplete	skip	an event of a nested object: only the component's own events are listened to
+Chart	animationComplete	door	Event<IAnimationCompleteEventArgs>
 Chart	annotationModule	door	LiveObject<ChartAnnotation>
-Chart	annotationRender	skip	an event of a nested object: only the component's own events are listened to
+Chart	annotationRender	door	Event<IAnnotationRenderEventArgs>
 Chart	annotations	door	LiveObjects<ChartAnnotationSettingsModel>
 Chart	appendTo	door	3 overloads
 Chart	areaSeriesModule	door	LiveObject<AreaSeries>
 Chart	atrIndicatorModule	door	LiveObject<AtrIndicator>
 Chart	axes	door	LiveObjects<AxisModel>
 Chart	axisCollections	skip	@hidden
-Chart	axisLabelClick	skip	an event of a nested object: only the component's own events are listened to
-Chart	axisLabelRender	skip	an event of a nested object: only the component's own events are listened to
-Chart	axisMultiLabelRender	skip	an event of a nested object: only the component's own events are listened to
-Chart	axisRangeCalculated	skip	an event of a nested object: only the component's own events are listened to
+Chart	axisLabelClick	door	Event<IAxisLabelClickEventArgs>
+Chart	axisLabelRender	door	Event<IAxisLabelRenderEventArgs>
+Chart	axisMultiLabelRender	door	Event<IAxisMultiLabelRenderEventArgs>
+Chart	axisRangeCalculated	door	Event<IAxisRangeCalculatedEventArgs>
 Chart	background	door	Property<string?>
 Chart	backgroundImage	door	Property<string?>
 Chart	barSeriesModule	door	LiveObject<BarSeries>
-Chart	beforeExport	skip	an event of a nested object: only the component's own events are listened to
-Chart	beforePrint	skip	an event of a nested object: only the component's own events are listened to
-Chart	beforeResize	skip	an event of a nested object: only the component's own events are listened to
+Chart	beforeExport	door	Event<IExportEventArgs>
+Chart	beforePrint	door	Event<IPrintEventArgs>
+Chart	beforeResize	door	Event<IBeforeResizeEventArgs>
 Chart	bollingerBandsModule	door	LiveObject<BollingerBands>
 Chart	border	door	LiveObject<BorderModel>
 Chart	boxAndWhiskerSeriesModule	door	LiveObject<BoxAndWhiskerSeries>
@@ -639,17 +639,17 @@ Chart	candleSeriesModule	door	LiveObject<CandleSeries>
 Chart	categoryModule	door	LiveObject<Category>
 Chart	chartArea	door	LiveObject<ChartAreaModel>
 Chart	chartAxisLayoutPanel	skip	@hidden
-Chart	chartDoubleClick	skip	an event of a nested object: only the component's own events are listened to
-Chart	chartMouseClick	skip	an event of a nested object: only the component's own events are listened to
-Chart	chartMouseDown	skip	an event of a nested object: only the component's own events are listened to
-Chart	chartMouseLeave	skip	an event of a nested object: only the component's own events are listened to
-Chart	chartMouseMove	skip	an event of a nested object: only the component's own events are listened to
-Chart	chartMouseUp	skip	an event of a nested object: only the component's own events are listened to
+Chart	chartDoubleClick	door	Event<IMouseEventArgs>
+Chart	chartMouseClick	door	Event<IMouseEventArgs>
+Chart	chartMouseDown	door	Event<IMouseEventArgs>
+Chart	chartMouseLeave	door	Event<IMouseEventArgs>
+Chart	chartMouseMove	door	Event<IMouseEventArgs>
+Chart	chartMouseUp	door	Event<IMouseEventArgs>
 Chart	clearSeries	door	1 overload
 Chart	columnSeriesModule	door	LiveObject<ColumnSeries>
 Chart	columns	door	LiveObjects<ColumnModel>
 Chart	crosshair	door	LiveObject<CrosshairSettingsModel>
-Chart	crosshairLabelRender	skip	an event of a nested object: only the component's own events are listened to
+Chart	crosshairLabelRender	door	Event<ICrosshairLabelRenderEventArgs>
 Chart	crosshairModule	door	LiveObject<Crosshair>
 Chart	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 Chart	dataBind	door	1 overload
@@ -660,10 +660,10 @@ Chart	dateTimeCategoryModule	door	LiveObject<DateTimeCategory>
 Chart	dateTimeModule	door	LiveObject<DateTimeObject>
 Chart	description	door	Property<string?>
 Chart	destroy	door	1 overload
-Chart	drag	skip	an event of a nested object: only the component's own events are listened to
-Chart	dragComplete	skip	an event of a nested object: only the component's own events are listened to
-Chart	dragEnd	skip	an event of a nested object: only the component's own events are listened to
-Chart	dragStart	skip	an event of a nested object: only the component's own events are listened to
+Chart	drag	door	Event<IDataEditingEventArgs>
+Chart	dragComplete	door	Event<IDragCompleteEventArgs>
+Chart	dragEnd	door	Event<IDataEditingEventArgs>
+Chart	dragStart	door	Event<IDataEditingEventArgs>
 Chart	duration	door	Property<double>
 Chart	eMAIndicatorModule	door	LiveObject<EmaIndicator>
 Chart	ej2StatePersistenceVersion	door	Property<string>
@@ -710,13 +710,13 @@ Chart	isVue	door	Property<bool>
 Chart	isZoomed	door	Property<bool>
 Chart	lastValueLabelElements	door	LiveObject<ElementObject>
 Chart	lastValueLabelModule	door	LiveObject<LastValueLabel>
-Chart	legendClick	skip	an event of a nested object: only the component's own events are listened to
+Chart	legendClick	door	Event<ILegendClickEventArgs>
 Chart	legendModule	door	LiveObject<Legend>
-Chart	legendRender	skip	an event of a nested object: only the component's own events are listened to
+Chart	legendRender	door	Event<ILegendRenderEventArgs>
 Chart	legendSettings	door	LiveObject<LegendSettingsModel>
 Chart	lineSeriesModule	door	LiveObject<LineSeries>
-Chart	load	skip	an event of a nested object: only the component's own events are listened to
-Chart	loaded	skip	an event of a nested object: only the component's own events are listened to
+Chart	load	door	Event<ILoadedEventArgs>
+Chart	loaded	door	Event<ILoadedEventArgs>
 Chart	locale	door	Property<string>
 Chart	logarithmicModule	door	LiveObject<Logarithmic>
 Chart	macdIndicatorModule	door	LiveObject<MacdIndicator>
@@ -725,17 +725,17 @@ Chart	markerIndex	door	Property<int>
 Chart	momentumIndicatorModule	door	LiveObject<MomentumIndicator>
 Chart	multiColoredAreaSeriesModule	door	LiveObject<MultiColoredAreaSeries>
 Chart	multiColoredLineSeriesModule	door	LiveObject<MultiColoredLineSeries>
-Chart	multiLevelLabelClick	skip	an event of a nested object: only the component's own events are listened to
+Chart	multiLevelLabelClick	door	Event<IMultiLevelLabelClickEventArgs>
 Chart	multiLevelLabelModule	door	LiveObject<MultiLevelLabel>
 Chart	noDataTemplate	door	WriteOnly<string>
 Chart	noDataTemplate as a function	skip	a template the probe never saw called
-Chart	onZooming	skip	an event of a nested object: only the component's own events are listened to
+Chart	onZooming	door	Event<IZoomingEventArgs>
 Chart	palettes	door	Property<IReadOnlyList<string>>
 Chart	paretoSeriesModule	door	LiveObject<ParetoSeries>
-Chart	pointClick	skip	an event of a nested object: only the component's own events are listened to
-Chart	pointDoubleClick	skip	an event of a nested object: only the component's own events are listened to
-Chart	pointMove	skip	an event of a nested object: only the component's own events are listened to
-Chart	pointRender	skip	an event of a nested object: only the component's own events are listened to
+Chart	pointClick	door	Event<IPointEventArgs>
+Chart	pointDoubleClick	door	Event<IPointEventArgs>
+Chart	pointMove	door	Event<IPointEventArgs>
+Chart	pointRender	door	Event<IPointRenderEventArgs>
 Chart	polarSeriesModule	door	LiveObject<PolarSeries>
 Chart	portals	skip	untyped (any or Object), not observed by the probe
 Chart	primaryXAxis	door	LiveObject<AxisModel>
@@ -752,27 +752,27 @@ Chart	refreshLiveData	door	1 overload
 Chart	removeEventListener	skip	parameter handler has no usable type
 Chart	removeSeries	door	1 overload
 Chart	requireInvertedAxis	skip	@hidden
-Chart	resized	skip	an event of a nested object: only the component's own events are listened to
+Chart	resized	door	Event<IResizeEventArgs>
 Chart	root	skip	untyped (any or Object), not observed by the probe
 Chart	rows	door	LiveObjects<RowModel>
 Chart	rsiIndicatorModule	door	LiveObject<RsiIndicator>
 Chart	sMAIndicatorModule	door	LiveObject<SmaIndicator>
 Chart	scatterSeriesModule	door	LiveObject<ScatterSeries>
 Chart	scrollBarModule	door	LiveObject<ScrollBar>
-Chart	scrollChanged	skip	an event of a nested object: only the component's own events are listened to
-Chart	scrollEnd	skip	an event of a nested object: only the component's own events are listened to
-Chart	scrollStart	skip	an event of a nested object: only the component's own events are listened to
+Chart	scrollChanged	door	Event<IScrollEventArgs>
+Chart	scrollEnd	door	Event<IScrollEventArgs>
+Chart	scrollStart	door	Event<IScrollEventArgs>
 Chart	selectedDataIndexes	door	LiveObjects<IndexesModel>
-Chart	selectionComplete	skip	an event of a nested object: only the component's own events are listened to
+Chart	selectionComplete	door	Event<ISelectionCompleteEventArgs>
 Chart	selectionMode	door	Property<FusionAccumulationChartSelectionMode>
 Chart	selectionModule	door	LiveObject<Selection>
 Chart	selectionPattern	door	Property<FusionAccumulationChartSelectionPattern>
 Chart	series	door	LiveObjects<SeriesModel>
 Chart	seriesLabelModule	door	LiveObject<SeriesLabel>
-Chart	seriesRender	skip	an event of a nested object: only the component's own events are listened to
+Chart	seriesRender	door	Event<ISeriesRenderEventArgs>
 Chart	serverDataBind	door	1 overload
 Chart	setAnnotationValue	door	1 overload
-Chart	sharedTooltipRender	skip	an event of a nested object: only the component's own events are listened to
+Chart	sharedTooltipRender	door	Event<ISharedTooltipRenderEventArgs>
 Chart	showCrosshair	door	1 overload
 Chart	showTooltip	door	6 overloads
 Chart	splineAreaSeriesModule	door	LiveObject<SplineAreaSeries>
@@ -792,20 +792,20 @@ Chart	subTitle	door	Property<string>
 Chart	subTitleStyle	door	LiveObject<TitleSettingsModel>
 Chart	tMAIndicatorModule	door	LiveObject<TmaIndicator>
 Chart	tabIndex	door	Property<int>
-Chart	textRender	skip	an event of a nested object: only the component's own events are listened to
+Chart	textRender	door	Event<ITextRenderEventArgs>
 Chart	theme	door	Property<FusionAccumulationChartAccumulationTheme>
 Chart	title	door	Property<string>
 Chart	titleStyle	door	LiveObject<TitleSettingsModel>
 Chart	tooltip	door	LiveObject<TooltipSettingsModel>
 Chart	tooltipModule	door	LiveObject<ChartsTooltip>
-Chart	tooltipRender	skip	an event of a nested object: only the component's own events are listened to
+Chart	tooltipRender	door	Event<ITooltipRenderEventArgs>
 Chart	trendLineModule	door	LiveObject<Trendlines>
 Chart	useGroupingSeparator	door	Property<bool>
 Chart	verticalAxes	skip	@hidden
 Chart	visibleSeries	skip	@hidden
 Chart	waterfallSeriesModule	door	LiveObject<WaterfallSeries>
 Chart	width	door	Property<string?>
-Chart	zoomComplete	skip	an event of a nested object: only the component's own events are listened to
+Chart	zoomComplete	door	Event<IZoomCompleteEventArgs>
 Chart	zoomModule	door	LiveObject<Zoom>
 Chart	zoomSettings	door	LiveObject<ZoomSettingsModel>
 Chart	animate	skip	@private
@@ -922,24 +922,24 @@ Chart3D	addEventListener	skip	parameter handler has no usable type
 FusionAccumulationChartChart3DSeriesModel	dataLabel	skip	holds object %40syncfusion%2Fej2-charts:Chart3DDataLabelSettingsModel@1
 FusionAccumulationChartChart3DSeriesModel	query	skip	holds object %40syncfusion%2Fej2-data:Query@1
 Chart3D	addSeries	door	1 overload
-Chart3D	afterExport	skip	an event of a nested object: only the component's own events are listened to
+Chart3D	afterExport	door	Event<IAfterExportEventArgs>
 Chart3D	allowServerDataBinding	door	Property<bool>
 Chart3D	animated	door	Property<bool>
 Chart3D	appendTo	door	3 overloads
 Chart3D	axes	door	LiveObjects<Chart3DAxisModel>
 Chart3D	axisCollections	skip	@hidden
-Chart3D	axisLabelRender	skip	an event of a nested object: only the component's own events are listened to
+Chart3D	axisLabelRender	door	Event<Chart3DAxisLabelRenderEventArgs>
 Chart3D	background	door	Property<string?>
 Chart3D	backgroundImage	door	Property<string?>
-Chart3D	beforeExport	skip	an event of a nested object: only the component's own events are listened to
-Chart3D	beforePrint	skip	an event of a nested object: only the component's own events are listened to
-Chart3D	beforeResize	skip	an event of a nested object: only the component's own events are listened to
+Chart3D	beforeExport	door	Event<Chart3DExportEventArgs>
+Chart3D	beforePrint	door	Event<Chart3DPrintEventArgs>
+Chart3D	beforeResize	door	Event<Chart3DBeforeResizeEventArgs>
 Chart3D	border	door	LiveObject<BorderModel>
-Chart3D	chart3DMouseClick	skip	an event of a nested object: only the component's own events are listened to
-Chart3D	chart3DMouseDown	skip	an event of a nested object: only the component's own events are listened to
-Chart3D	chart3DMouseLeave	skip	an event of a nested object: only the component's own events are listened to
-Chart3D	chart3DMouseMove	skip	an event of a nested object: only the component's own events are listened to
-Chart3D	chart3DMouseUp	skip	an event of a nested object: only the component's own events are listened to
+Chart3D	chart3DMouseClick	door	Event<Chart3DMouseEventArgs>
+Chart3D	chart3DMouseDown	door	Event<Chart3DMouseEventArgs>
+Chart3D	chart3DMouseLeave	door	Event<Chart3DMouseEventArgs>
+Chart3D	chart3DMouseMove	door	Event<Chart3DMouseEventArgs>
+Chart3D	chart3DMouseUp	door	Event<Chart3DMouseEventArgs>
 Chart3D	chartAxisLayoutPanel	skip	@hidden
 Chart3D	columns	door	LiveObjects<Chart3DColumnModel>
 Chart3D	createChartSvg	door	1 overload
@@ -976,18 +976,18 @@ Chart3D	isReact	door	Property<bool>
 Chart3D	isServerRendered	door	Property<bool>
 Chart3D	isTransposed	door	Property<bool>
 Chart3D	isVue	door	Property<bool>
-Chart3D	legendClick	skip	an event of a nested object: only the component's own events are listened to
-Chart3D	legendRender	skip	an event of a nested object: only the component's own events are listened to
+Chart3D	legendClick	door	Event<Chart3DLegendClickEventArgs>
+Chart3D	legendRender	door	Event<Chart3DLegendRenderEventArgs>
 Chart3D	legendSettings	door	LiveObject<Chart3DLegendSettingsModel>
-Chart3D	load	skip	an event of a nested object: only the component's own events are listened to
-Chart3D	loaded	skip	an event of a nested object: only the component's own events are listened to
+Chart3D	load	door	Event<Chart3DLoadedEventArgs>
+Chart3D	loaded	door	Event<Chart3DLoadedEventArgs>
 Chart3D	locale	door	Property<string>
 Chart3D	margin	door	LiveObject<MarginModel>
 Chart3D	palettes	door	Property<IReadOnlyList<string>>
 Chart3D	perspectiveAngle	door	Property<double>
-Chart3D	pointClick	skip	an event of a nested object: only the component's own events are listened to
-Chart3D	pointMove	skip	an event of a nested object: only the component's own events are listened to
-Chart3D	pointRender	skip	an event of a nested object: only the component's own events are listened to
+Chart3D	pointClick	door	Event<Chart3DPointEventArgs>
+Chart3D	pointMove	door	Event<Chart3DPointEventArgs>
+Chart3D	pointRender	door	Event<Chart3DPointRenderEventArgs>
 Chart3D	portals	skip	untyped (any or Object), not observed by the probe
 Chart3D	primaryXAxis	door	LiveObject<Chart3DAxisModel>
 Chart3D	primaryYAxis	door	LiveObject<Chart3DAxisModel>
@@ -996,29 +996,29 @@ Chart3D	refresh	door	1 overload
 Chart3D	removeEventListener	skip	parameter handler has no usable type
 Chart3D	removeSeries	door	1 overload
 Chart3D	requireInvertedAxis	door	Property<bool>
-Chart3D	resized	skip	an event of a nested object: only the component's own events are listened to
+Chart3D	resized	door	Event<Chart3DResizeEventArgs>
 Chart3D	root	skip	untyped (any or Object), not observed by the probe
 Chart3D	rotation	door	Property<double>
 Chart3D	rows	door	LiveObjects<Chart3DRowModel>
 Chart3D	selectedDataIndexes	door	LiveObjects<IndexesModel>
 Chart3D	selection3DModule	door	LiveObject<Selection3D>
-Chart3D	selectionComplete	skip	an event of a nested object: only the component's own events are listened to
+Chart3D	selectionComplete	door	Event<Chart3DSelectionCompleteEventArgs>
 Chart3D	selectionMode	door	Property<FusionAccumulationChartChart3DSelectionMode>
 Chart3D	selectionPattern	door	Property<FusionAccumulationChartSelectionPattern>
 Chart3D	series	door	LiveObjects<Chart3DSeriesModel>
-Chart3D	seriesRender	skip	an event of a nested object: only the component's own events are listened to
+Chart3D	seriesRender	door	Event<Chart3DSeriesRenderEventArgs>
 Chart3D	serverDataBind	door	1 overload
 Chart3D	stopElementAnimation	door	1 overload
 Chart3D	subTitle	door	Property<string>
 Chart3D	subTitleStyle	door	LiveObject<TitleSettingsModelObject>
-Chart3D	textRender	skip	an event of a nested object: only the component's own events are listened to
+Chart3D	textRender	door	Event<Chart3DTextRenderEventArgs>
 Chart3D	theme	door	Property<FusionAccumulationChartAccumulationTheme>
 Chart3D	tilt	door	Property<double>
 Chart3D	title	door	Property<string>
 Chart3D	titleStyle	door	LiveObject<TitleSettingsModelObject>
 Chart3D	tooltip	door	LiveObject<Chart3DTooltipSettingsModel>
 Chart3D	tooltip3DModule	door	LiveObject<Tooltip3D>
-Chart3D	tooltipRender	skip	an event of a nested object: only the component's own events are listened to
+Chart3D	tooltipRender	door	Event<Chart3DTooltipRenderEventArgs>
 Chart3D	useGroupingSeparator	door	Property<bool>
 Chart3D	verticalAxes	skip	@hidden
 Chart3D	visibleSeries	skip	@hidden
@@ -1117,20 +1117,20 @@ Chart3D	visible	skip	@private
 Chart3D	visibleSeriesCount	skip	@private
 Chart3D	wallRender	skip	@private
 CircularChart3D	addEventListener	skip	parameter handler has no usable type
-CircularChart3D	afterExport	skip	an event of a nested object: only the component's own events are listened to
+CircularChart3D	afterExport	door	Event<CircularChart3DAfterExportEventArgs>
 CircularChart3D	allowServerDataBinding	door	Property<bool>
 CircularChart3D	appendTo	door	3 overloads
 CircularChart3D	background	door	Property<string?>
 CircularChart3D	backgroundImage	door	Property<string?>
-CircularChart3D	beforeExport	skip	an event of a nested object: only the component's own events are listened to
-CircularChart3D	beforePrint	skip	an event of a nested object: only the component's own events are listened to
-CircularChart3D	beforeResize	skip	an event of a nested object: only the component's own events are listened to
+CircularChart3D	beforeExport	door	Event<CircularChart3DExportEventArgs>
+CircularChart3D	beforePrint	door	Event<CircularChart3DPrintEventArgs>
+CircularChart3D	beforeResize	door	Event<CircularChart3DBeforeResizeEventArgs>
 CircularChart3D	border	door	LiveObject<BorderModel>
-CircularChart3D	circularChart3DMouseClick	skip	an event of a nested object: only the component's own events are listened to
-CircularChart3D	circularChart3DMouseDown	skip	an event of a nested object: only the component's own events are listened to
-CircularChart3D	circularChart3DMouseLeave	skip	an event of a nested object: only the component's own events are listened to
-CircularChart3D	circularChart3DMouseMove	skip	an event of a nested object: only the component's own events are listened to
-CircularChart3D	circularChart3DMouseUp	skip	an event of a nested object: only the component's own events are listened to
+CircularChart3D	circularChart3DMouseClick	door	Event<CircularChart3DMouseEventArgs>
+CircularChart3D	circularChart3DMouseDown	door	Event<CircularChart3DMouseEventArgs>
+CircularChart3D	circularChart3DMouseLeave	door	Event<CircularChart3DMouseEventArgs>
+CircularChart3D	circularChart3DMouseMove	door	Event<CircularChart3DMouseEventArgs>
+CircularChart3D	circularChart3DMouseUp	door	Event<CircularChart3DMouseEventArgs>
 CircularChart3D	circularChartDataLabel3DModule	door	LiveObject<CircularChartDataLabel3D>
 CircularChart3D	circularChartExport3DModule	door	LiveObject<CircularChartExport3D>
 CircularChart3D	circularChartHighlight3DModule	door	LiveObject<CircularChartHighlight3D>
@@ -1161,40 +1161,40 @@ CircularChart3D	isMultiSelect	door	Property<bool>
 CircularChart3D	isReact	door	Property<bool>
 CircularChart3D	isServerRendered	door	Property<bool>
 CircularChart3D	isVue	door	Property<bool>
-CircularChart3D	legendClick	skip	an event of a nested object: only the component's own events are listened to
-CircularChart3D	legendRender	skip	an event of a nested object: only the component's own events are listened to
+CircularChart3D	legendClick	door	Event<CircularChart3DLegendClickEventArgs>
+CircularChart3D	legendRender	door	Event<CircularChart3DLegendRenderEventArgs>
 CircularChart3D	legendSettings	door	LiveObject<CircularChart3DLegendSettingsModel>
-CircularChart3D	load	skip	an event of a nested object: only the component's own events are listened to
-CircularChart3D	loaded	skip	an event of a nested object: only the component's own events are listened to
+CircularChart3D	load	door	Event<CircularChart3DLoadedEventArgs>
+CircularChart3D	loaded	door	Event<CircularChart3DLoadedEventArgs>
 CircularChart3D	locale	door	Property<string>
 CircularChart3D	margin	door	LiveObject<MarginModel>
 CircularChart3D	pdfExport	door	2 overloads
-CircularChart3D	pointClick	skip	an event of a nested object: only the component's own events are listened to
-CircularChart3D	pointMove	skip	an event of a nested object: only the component's own events are listened to
-CircularChart3D	pointRender	skip	an event of a nested object: only the component's own events are listened to
+CircularChart3D	pointClick	door	Event<CircularChart3DPointEventArgs>
+CircularChart3D	pointMove	door	Event<CircularChart3DPointEventArgs>
+CircularChart3D	pointRender	door	Event<CircularChart3DPointRenderEventArgs>
 CircularChart3D	portals	skip	untyped (any or Object), not observed by the probe
 CircularChart3D	print	door	4 overloads
 CircularChart3D	refresh	door	1 overload
 CircularChart3D	removeEventListener	skip	parameter handler has no usable type
-CircularChart3D	resized	skip	an event of a nested object: only the component's own events are listened to
+CircularChart3D	resized	door	Event<CircularChart3DResizeEventArgs>
 CircularChart3D	root	skip	untyped (any or Object), not observed by the probe
 CircularChart3D	rotation	door	Property<double>
 CircularChart3D	selectedDataIndexes	door	LiveObjects<IndexesModel>
-CircularChart3D	selectionComplete	skip	an event of a nested object: only the component's own events are listened to
+CircularChart3D	selectionComplete	door	Event<CircularChart3DSelectionCompleteEventArgs>
 CircularChart3D	selectionMode	door	Property<FusionAccumulationChartAccumulationHighlightMode>
 CircularChart3D	selectionPattern	door	Property<FusionAccumulationChartSelectionPattern>
 CircularChart3D	series	door	LiveObjects<CircularChart3DSeriesModel>
-CircularChart3D	seriesRender	skip	an event of a nested object: only the component's own events are listened to
+CircularChart3D	seriesRender	door	Event<CircularChart3DSeriesRenderEventArgs>
 CircularChart3D	serverDataBind	door	1 overload
 CircularChart3D	subTitle	door	Property<string?>
 CircularChart3D	subTitleStyle	door	LiveObject<FontModel>
-CircularChart3D	textRender	skip	an event of a nested object: only the component's own events are listened to
+CircularChart3D	textRender	door	Event<CircularChart3DTextRenderEventArgs>
 CircularChart3D	theme	door	Property<FusionAccumulationChartAccumulationTheme>
 CircularChart3D	tilt	door	Property<double>
 CircularChart3D	title	door	Property<string?>
 CircularChart3D	titleStyle	door	LiveObject<FontModel>
 CircularChart3D	tooltip	door	LiveObject<CircularChart3DTooltipSettingsModel>
-CircularChart3D	tooltipRender	skip	an event of a nested object: only the component's own events are listened to
+CircularChart3D	tooltipRender	door	Event<CircularChart3DTooltipRenderEventArgs>
 CircularChart3D	type	door	ReadOnly<string>
 CircularChart3D	useGroupingSeparator	door	Property<bool>
 CircularChart3D	width	door	Property<string?>
@@ -2070,6 +2070,9 @@ AccumulationDistributionIndicator	removeEmptyPointsBorder	skip	@private
 AccumulationDistributionIndicator	renderMarker	skip	@private
 AccumulationDistributionIndicator	storePointLocation	skip	@private
 AccumulationDistributionIndicator	withinYRange	skip	@private
+IAnimationCompleteEventArgs	cancel	door	Property<bool>
+IAnimationCompleteEventArgs	name	door	Property<string>
+IAnimationCompleteEventArgs	series	door	LiveObject<SeriesObject>
 ChartAnnotation	destroy	skip	@private
 ChartAnnotation	processAnnotation	skip	@private
 ChartAnnotation	render	skip	@private
@@ -2207,6 +2210,34 @@ AxisModel	valueType	door	Property<FusionAccumulationChartValueType>
 AxisModel	visible	door	Property<bool>
 AxisModel	zoomFactor	door	Property<double>
 AxisModel	zoomPosition	door	Property<double>
+IAxisLabelClickEventArgs	axis	door	LiveObject<Axis>
+IAxisLabelClickEventArgs	cancel	door	Property<bool>
+IAxisLabelClickEventArgs	chart	door	LiveObject<Chart>
+IAxisLabelClickEventArgs	index	door	Property<int>
+IAxisLabelClickEventArgs	labelID	door	Property<string>
+IAxisLabelClickEventArgs	location	door	LiveObject<ChartLocation>
+IAxisLabelClickEventArgs	name	door	Property<string>
+IAxisLabelClickEventArgs	text	door	Property<string>
+IAxisLabelClickEventArgs	value	door	Property<double>
+IAxisLabelRenderEventArgs	axis	door	LiveObject<Axis>
+IAxisLabelRenderEventArgs	cancel	door	Property<bool>
+IAxisLabelRenderEventArgs	labelStyle	door	LiveObject<FontModel>
+IAxisLabelRenderEventArgs	name	door	Property<string>
+IAxisLabelRenderEventArgs	text	door	Property<string>
+IAxisLabelRenderEventArgs	value	door	Property<double>
+IAxisMultiLabelRenderEventArgs	alignment	door	Property<FusionAccumulationChartAlignment>
+IAxisMultiLabelRenderEventArgs	axis	door	LiveObject<Axis>
+IAxisMultiLabelRenderEventArgs	cancel	door	Property<bool>
+IAxisMultiLabelRenderEventArgs	customAttributes	skip	untyped (any or Object), not observed by the probe
+IAxisMultiLabelRenderEventArgs	name	door	Property<string>
+IAxisMultiLabelRenderEventArgs	text	door	Property<string>
+IAxisMultiLabelRenderEventArgs	textStyle	door	LiveObject<FontModel>
+IAxisRangeCalculatedEventArgs	axis	door	LiveObject<Axis>
+IAxisRangeCalculatedEventArgs	cancel	door	Property<bool>
+IAxisRangeCalculatedEventArgs	interval	door	Property<double>
+IAxisRangeCalculatedEventArgs	maximum	door	Property<double>
+IAxisRangeCalculatedEventArgs	minimum	door	Property<double>
+IAxisRangeCalculatedEventArgs	name	door	Property<string>
 BarSeries	element	door	LiveObject<HTMLElement>
 BarSeries	rect	door	LiveObject<Rect>
 BarSeries	renderPoint	skip	parameter sideBySideInfo has no usable type
@@ -2217,6 +2248,8 @@ BarSeries	doAnimation	skip	@private
 BarSeries	options	skip	@private
 BarSeries	render	skip	@private
 BarSeries	renderMarker	skip	@private
+IBeforeResizeEventArgs	cancelResizedEvent	door	Property<bool>
+IBeforeResizeEventArgs	name	door	Property<string>
 BollingerBands	GetStepLineDirection	door	2 overloads
 BollingerBands	appendPathElement	door	2 overloads
 BollingerBands	chart	door	LiveObject<Chart>
@@ -2308,6 +2341,13 @@ CrosshairSettingsModel	lineType	door	Property<FusionAccumulationChartLineType>
 CrosshairSettingsModel	opacity	door	Property<double>
 CrosshairSettingsModel	snapToData	door	Property<bool>
 CrosshairSettingsModel	verticalLineColor	door	Property<string>
+ICrosshairLabelRenderEventArgs	axisName	door	Property<string>
+ICrosshairLabelRenderEventArgs	axisOrientation	door	Property<FusionAccumulationChartAxisOrientation>
+ICrosshairLabelRenderEventArgs	cancel	door	Property<bool>
+ICrosshairLabelRenderEventArgs	fill	door	Property<string>
+ICrosshairLabelRenderEventArgs	text	door	Property<string>
+ICrosshairLabelRenderEventArgs	textStyle	door	LiveObject<FontModel>
+ICrosshairLabelRenderEventArgs	value	skip	a union of value DateTime, value double
 Crosshair	crosshairLightenColor	door	1 overload
 Crosshair	mouseMoveHandler	door	1 overload
 Crosshair	crosshair	skip	@private
@@ -2364,6 +2404,15 @@ DateTimeObject	getSkeleton	skip	@private
 DateTimeObject	increaseDateTimeInterval	skip	@private
 DateTimeObject	initializeDoubleRange	skip	@private
 DateTimeObject	isAutoIntervalOnBothAxis	skip	@private
+IDataEditingEventArgs	newValue	door	Property<double>
+IDataEditingEventArgs	oldValue	door	Property<double>
+IDataEditingEventArgs	point	door	LiveObject<Points>
+IDataEditingEventArgs	pointIndex	door	Property<int>
+IDataEditingEventArgs	series	door	LiveObject<SeriesObject>
+IDataEditingEventArgs	seriesIndex	door	Property<int>
+IDragCompleteEventArgs	cancel	door	Property<bool>
+IDragCompleteEventArgs	name	door	Property<string>
+IDragCompleteEventArgs	selectedDataValues	skip	holds other { x: string | number | Date; y: number; }[]
 EmaIndicator	GetStepLineDirection	door	2 overloads
 EmaIndicator	appendPathElement	door	2 overloads
 EmaIndicator	chart	door	LiveObject<Chart>
@@ -2649,6 +2698,13 @@ LastValueLabel	locationX	door	Property<double>
 LastValueLabel	locationY	door	Property<double>
 LastValueLabel	render	door	2 overloads
 LastValueLabel	destroy	skip	@private
+ILegendClickEventArgs	cancel	door	Property<bool>
+ILegendClickEventArgs	chart	door	LiveObject<Chart>
+ILegendClickEventArgs	legendShape	door	Property<FusionAccumulationChartLegendShape>
+ILegendClickEventArgs	legendText	door	Property<string>
+ILegendClickEventArgs	name	door	Property<string>
+ILegendClickEventArgs	points	door	LiveObjects<Points>
+ILegendClickEventArgs	series	door	LiveObject<SeriesObject>
 Legend	chartRowCount	door	Property<int>
 Legend	maxWidth	door	Property<double>
 Legend	totalPages	door	Property<double>
@@ -2688,6 +2744,10 @@ LineSeries	renderMarker	skip	@private
 LineSeries	storePointLocation	skip	@private
 LineSeries	updateDirection	skip	@private
 LineSeries	withinYRange	skip	@private
+ILoadedEventArgs	cancel	door	Property<bool>
+ILoadedEventArgs	chart	door	LiveObject<Chart>
+ILoadedEventArgs	name	door	Property<string>
+ILoadedEventArgs	theme	door	Property<FusionAccumulationChartAccumulationTheme>
 Logarithmic	updateActualRange	door	1 overload
 Logarithmic	applyRangePadding	skip	@private
 Logarithmic	calculateRangeAndInterval	skip	@private
@@ -2794,6 +2854,18 @@ MultiColoredLineSeries	setPointColor	skip	@private
 MultiColoredLineSeries	storePointLocation	skip	@private
 MultiColoredLineSeries	updateDirection	skip	@private
 MultiColoredLineSeries	withinYRange	skip	@private
+IMultiLevelLabelClickEventArgs	axis	door	LiveObject<Axis>
+IMultiLevelLabelClickEventArgs	cancel	door	Property<bool>
+IMultiLevelLabelClickEventArgs	customAttributes	skip	untyped (any or Object), not observed by the probe
+IMultiLevelLabelClickEventArgs	end	door	WriteOnly<DateTime>
+IMultiLevelLabelClickEventArgs	end	door	WriteOnly<double>
+IMultiLevelLabelClickEventArgs	end	door	WriteOnly<string>
+IMultiLevelLabelClickEventArgs	level	door	Property<double>
+IMultiLevelLabelClickEventArgs	name	door	Property<string>
+IMultiLevelLabelClickEventArgs	start	door	WriteOnly<DateTime>
+IMultiLevelLabelClickEventArgs	start	door	WriteOnly<double>
+IMultiLevelLabelClickEventArgs	start	door	WriteOnly<string>
+IMultiLevelLabelClickEventArgs	text	door	Property<string>
 MultiLevelLabel	MultiLevelLabelClick	skip	@private
 MultiLevelLabel	chart	skip	@private
 MultiLevelLabel	click	skip	@private
@@ -2813,6 +2885,9 @@ MultiLevelLabel	xAxisPrevHeight	skip	@private
 MultiLevelLabel	xLabelCollection	skip	@private
 MultiLevelLabel	yAxisMultiLabelHeight	skip	@private
 MultiLevelLabel	yAxisPrevHeight	skip	@private
+IZoomingEventArgs	axisCollection	door	LiveObjects<IAxisData>
+IZoomingEventArgs	cancel	door	Property<bool>
+IZoomingEventArgs	name	door	Property<string>
 ParetoSeries	element	door	LiveObject<HTMLElement>
 ParetoSeries	paretoAxes	door	LiveObjects<Axis>
 ParetoSeries	animate	skip	@private
@@ -2824,6 +2899,16 @@ ParetoSeries	options	skip	@private
 ParetoSeries	performCumulativeCalculation	skip	@private
 ParetoSeries	render	skip	@private
 ParetoSeries	renderMarker	skip	@private
+IPointRenderEventArgs	border	door	LiveObject<BorderModel>
+IPointRenderEventArgs	cancel	door	Property<bool>
+IPointRenderEventArgs	cornerRadius	door	LiveObject<CornerRadiusModel>
+IPointRenderEventArgs	fill	door	Property<string>
+IPointRenderEventArgs	height	door	Property<double>
+IPointRenderEventArgs	name	door	Property<string>
+IPointRenderEventArgs	point	door	LiveObject<Points>
+IPointRenderEventArgs	series	door	LiveObject<SeriesObject>
+IPointRenderEventArgs	shape	door	Property<FusionAccumulationChartChartShape>
+IPointRenderEventArgs	width	door	Property<double>
 PolarSeries	GetStepLineDirection	door	2 overloads
 PolarSeries	appendPathElement	door	2 overloads
 PolarSeries	centerX	door	Property<double>
@@ -2950,6 +3035,10 @@ RangeStepAreaSeries	renderMarker	skip	@private
 RangeStepAreaSeries	storePointLocation	skip	@private
 RangeStepAreaSeries	updateDirection	skip	@private
 RangeStepAreaSeries	withinYRange	skip	@private
+IResizeEventArgs	chart	skip	a union of self, object %40syncfusion%2Fej2-charts:Chart@1, object %40syncfusion%2Fej2-charts:StockChart@1
+IResizeEventArgs	currentSize	door	LiveObject<Size>
+IResizeEventArgs	name	door	Property<string>
+IResizeEventArgs	previousSize	door	LiveObject<Size>
 RowModel	border	door	LiveObject<BorderModel>
 RowModel	height	door	Property<string>
 RsiIndicator	GetStepLineDirection	door	2 overloads
@@ -3045,6 +3134,21 @@ ScrollBar	scrollY	skip	@private
 ScrollBar	scrollbarThemeStyle	skip	@private
 ScrollBar	startX	skip	@private
 ScrollBar	topScrollBarCount	skip	@private
+IScrollEventArgs	axis	door	LiveObject<Axis>
+IScrollEventArgs	cancel	door	Property<bool>
+IScrollEventArgs	currentRange	door	LiveObject<ScrollbarSettingsRangeModel>
+IScrollEventArgs	name	door	Property<string>
+IScrollEventArgs	previousAxisRange	door	LiveObject<ScrollbarSettingsRangeModel>
+IScrollEventArgs	previousRange	door	LiveObject<VisibleRangeModel>
+IScrollEventArgs	previousZoomFactor	door	Property<double>
+IScrollEventArgs	previousZoomPosition	door	Property<double>
+IScrollEventArgs	range	door	LiveObject<VisibleRangeModel>
+IScrollEventArgs	zoomFactor	door	Property<double>
+IScrollEventArgs	zoomPosition	door	Property<double>
+ISelectionCompleteEventArgs	cancel	door	Property<bool>
+ISelectionCompleteEventArgs	chart	door	LiveObject<Chart>
+ISelectionCompleteEventArgs	name	door	Property<string>
+ISelectionCompleteEventArgs	selectedDataValues	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 Selection	addOrRemoveIndex	skip	parameter indexes has no usable type
 Selection	applyStyles	skip	parameter elements has no usable type
 Selection	blurEffect	skip	parameter visibleSeries has no usable type
@@ -3109,6 +3213,19 @@ SeriesLabel	clearLabels	skip	@private
 SeriesLabel	destroy	skip	@private
 SeriesLabel	render	skip	@private
 SeriesLabel	renderSeriesLabel	skip	@private
+ISeriesRenderEventArgs	data	door	Property<TRow>
+ISeriesRenderEventArgs	fill	door	Property<string>
+ISeriesRenderEventArgs	name	door	Property<string>
+ISeriesRenderEventArgs	series	door	LiveObject<SeriesObject>
+ISharedTooltipRenderEventArgs	cancel	door	Property<bool>
+ISharedTooltipRenderEventArgs	data	door	LiveObjects<IPointInformation>
+ISharedTooltipRenderEventArgs	headerText	door	Property<string>
+ISharedTooltipRenderEventArgs	name	door	Property<string>
+ISharedTooltipRenderEventArgs	point	door	LiveObjects<Points>
+ISharedTooltipRenderEventArgs	series	door	LiveObjects<SeriesObject>
+ISharedTooltipRenderEventArgs	template	door	Property<IReadOnlyList<string>>
+ISharedTooltipRenderEventArgs	text	door	Property<IReadOnlyList<string>>
+ISharedTooltipRenderEventArgs	textStyle	door	LiveObject<FontModel>
 SplineAreaSeries	GetStepLineDirection	door	2 overloads
 SplineAreaSeries	appendPathElement	door	2 overloads
 SplineAreaSeries	chart	door	LiveObject<Chart>
@@ -3376,6 +3493,18 @@ TmaIndicator	removeEmptyPointsBorder	skip	@private
 TmaIndicator	renderMarker	skip	@private
 TmaIndicator	storePointLocation	skip	@private
 TmaIndicator	withinYRange	skip	@private
+ITextRenderEventArgs	border	door	LiveObject<BorderModel>
+ITextRenderEventArgs	cancel	door	Property<bool>
+ITextRenderEventArgs	color	door	Property<string>
+ITextRenderEventArgs	font	door	LiveObject<FontModel>
+ITextRenderEventArgs	location	door	LiveObject<LabelLocation>
+ITextRenderEventArgs	name	door	Property<string>
+ITextRenderEventArgs	point	door	LiveObject<Points>
+ITextRenderEventArgs	series	door	LiveObject<SeriesModel>
+ITextRenderEventArgs	template	door	WriteOnly<string>
+ITextRenderEventArgs	template as a function	skip	a template the probe never saw called
+ITextRenderEventArgs	text	door	Property<string>
+ITextRenderEventArgs	textSize	door	LiveObject<Size>
 ChartsTooltip	commonXValue	skip	parameter visibleSeries has no usable type
 ChartsTooltip	commonXvalues	door	Property<IReadOnlyList<double>>
 ChartsTooltip	control	skip	a union of self, object %40syncfusion%2Fej2-charts:Chart@1, object %40syncfusion%2Fej2-charts:Chart3D@1
@@ -3436,6 +3565,15 @@ WaterfallSeries	processInternalData	skip	@private
 WaterfallSeries	render	skip	@private
 WaterfallSeries	renderMarker	skip	@private
 WaterfallSeries	updateDirection	skip	@private
+IZoomCompleteEventArgs	axis	door	LiveObject<AxisModel>
+IZoomCompleteEventArgs	cancel	door	Property<bool>
+IZoomCompleteEventArgs	currentVisibleRange	door	LiveObject<VisibleRangeModel>
+IZoomCompleteEventArgs	currentZoomFactor	door	Property<double>
+IZoomCompleteEventArgs	currentZoomPosition	door	Property<double>
+IZoomCompleteEventArgs	name	door	Property<string>
+IZoomCompleteEventArgs	previousVisibleRange	door	LiveObject<VisibleRangeModel>
+IZoomCompleteEventArgs	previousZoomFactor	door	Property<double>
+IZoomCompleteEventArgs	previousZoomPosition	door	Property<double>
 Zoom	doPan	skip	parameter axes has no usable type
 Zoom	addTouchPointer	skip	@private
 Zoom	applyZoomToolkit	skip	@private
@@ -3519,6 +3657,21 @@ Chart3DAxisModel	titleRotation	door	Property<double?>
 Chart3DAxisModel	titleStyle	door	LiveObject<Chart3DTextFontModel>
 Chart3DAxisModel	valueType	door	Property<FusionAccumulationChartValueType>
 Chart3DAxisModel	visible	door	Property<bool>
+Chart3DAxisLabelRenderEventArgs	axis	door	LiveObject<Chart3DAxis>
+Chart3DAxisLabelRenderEventArgs	cancel	door	Property<bool>
+Chart3DAxisLabelRenderEventArgs	labelStyle	door	LiveObject<FontModel>
+Chart3DAxisLabelRenderEventArgs	text	door	Property<string>
+Chart3DAxisLabelRenderEventArgs	value	door	Property<double>
+Chart3DExportEventArgs	cancel	door	Property<bool>
+Chart3DExportEventArgs	height	door	Property<double>
+Chart3DExportEventArgs	width	door	Property<double>
+Chart3DPrintEventArgs	cancel	door	Property<bool>
+Chart3DPrintEventArgs	htmlContent	door	LiveObject<ElementObject>
+Chart3DBeforeResizeEventArgs	cancel	door	Property<bool>
+Chart3DMouseEventArgs	cancel	door	Property<bool>
+Chart3DMouseEventArgs	target	door	Property<string>
+Chart3DMouseEventArgs	x	door	Property<double>
+Chart3DMouseEventArgs	y	door	Property<double>
 Chart3DColumnModel	width	door	Property<string>
 DataLabel3D	render	door	1 overload
 DataLabel3D	calculateTemplateLabelSize	skip	@private
@@ -3573,6 +3726,14 @@ Highlight3D	removeSvgClass	skip	@private
 Highlight3D	selectedDataIndexes	skip	@private
 Highlight3D	series	skip	@private
 Highlight3D	styleId	skip	@private
+Chart3DLegendClickEventArgs	cancel	door	Property<bool>
+Chart3DLegendClickEventArgs	legendShape	door	Property<FusionAccumulationChartLegendShape>
+Chart3DLegendClickEventArgs	legendText	door	Property<string>
+Chart3DLegendClickEventArgs	series	door	LiveObject<Chart3DSeries>
+Chart3DLegendRenderEventArgs	cancel	door	Property<bool>
+Chart3DLegendRenderEventArgs	fill	door	Property<string>
+Chart3DLegendRenderEventArgs	shape	door	Property<FusionAccumulationChartLegendShape>
+Chart3DLegendRenderEventArgs	text	door	Property<string>
 Chart3DLegendSettingsModel	alignment	door	Property<FusionAccumulationChartAlignment>
 Chart3DLegendSettingsModel	background	door	Property<string>
 Chart3DLegendSettingsModel	border	door	LiveObject<BorderModel>
@@ -3605,6 +3766,23 @@ Chart3DLegendSettingsModel	titleStyle	door	LiveObject<FontModel>
 Chart3DLegendSettingsModel	toggleVisibility	door	Property<bool>
 Chart3DLegendSettingsModel	visible	door	Property<bool>
 Chart3DLegendSettingsModel	width	door	Property<string?>
+Chart3DLoadedEventArgs	cancel	door	Property<bool>
+Chart3DLoadedEventArgs	chart	door	LiveObject<Chart3D>
+Chart3DLoadedEventArgs	theme	door	Property<FusionAccumulationChartAccumulationTheme>
+Chart3DPointEventArgs	cancel	door	Property<bool>
+Chart3DPointEventArgs	point	door	LiveObject<Chart3DPoint>
+Chart3DPointEventArgs	pointIndex	door	Property<int>
+Chart3DPointEventArgs	series	door	LiveObject<Chart3DSeriesModel>
+Chart3DPointEventArgs	seriesIndex	door	Property<int>
+Chart3DPointEventArgs	x	door	Property<double>
+Chart3DPointEventArgs	y	door	Property<double>
+Chart3DPointRenderEventArgs	cancel	door	Property<bool>
+Chart3DPointRenderEventArgs	fill	door	Property<string>
+Chart3DPointRenderEventArgs	point	door	LiveObject<Chart3DPoint>
+Chart3DPointRenderEventArgs	series	door	LiveObject<Chart3DSeries>
+Chart3DResizeEventArgs	chart	door	LiveObject<Chart3D>
+Chart3DResizeEventArgs	currentSize	door	LiveObject<Size>
+Chart3DResizeEventArgs	previousSize	door	LiveObject<Size>
 Chart3DRowModel	height	door	Property<string>
 Selection3D	applyStyles	skip	parameter elements has no usable type
 Selection3D	blurEffect	skip	parameter visibleSeries has no usable type
@@ -3650,6 +3828,9 @@ Selection3D	removeSvgClass	skip	@private
 Selection3D	selectedDataIndexes	skip	@private
 Selection3D	series	skip	@private
 Selection3D	styleId	skip	@private
+Chart3DSelectionCompleteEventArgs	cancel	door	Property<bool>
+Chart3DSelectionCompleteEventArgs	chart	door	LiveObject<Chart3D>
+Chart3DSelectionCompleteEventArgs	selectedDataValues	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 Chart3DSeriesModel	animation	door	LiveObject<AnimationModel>
 Chart3DSeriesModel	columnFacet	door	Property<FusionAccumulationChartShapeType>
 Chart3DSeriesModel	columnSpacing	door	Property<double>
@@ -3676,6 +3857,9 @@ Chart3DSeriesModel	xAxisName	door	Property<string?>
 Chart3DSeriesModel	xName	door	Property<string>
 Chart3DSeriesModel	yAxisName	door	Property<string?>
 Chart3DSeriesModel	yName	door	Property<string>
+Chart3DSeriesRenderEventArgs	data	door	Property<TRow>
+Chart3DSeriesRenderEventArgs	fill	door	Property<string>
+Chart3DSeriesRenderEventArgs	series	door	LiveObject<Chart3DSeries>
 TitleSettingsModelObject	background	door	Property<string>
 TitleSettingsModelObject	border	door	LiveObject<TitleBorderModelObject>
 TitleSettingsModelObject	color	door	Property<string>
@@ -3689,6 +3873,15 @@ TitleSettingsModelObject	textAlignment	door	Property<FusionAccumulationChartAlig
 TitleSettingsModelObject	textOverflow	door	Property<FusionAccumulationChartTextOverflow>
 TitleSettingsModelObject	x	door	Property<double>
 TitleSettingsModelObject	y	door	Property<double>
+Chart3DTextRenderEventArgs	border	door	LiveObject<BorderModel>
+Chart3DTextRenderEventArgs	cancel	door	Property<bool>
+Chart3DTextRenderEventArgs	color	door	Property<string>
+Chart3DTextRenderEventArgs	point	door	LiveObject<Chart3DPoint>
+Chart3DTextRenderEventArgs	series	door	LiveObject<Chart3DSeriesModel>
+Chart3DTextRenderEventArgs	template	door	WriteOnly<string>
+Chart3DTextRenderEventArgs	template as a function	skip	a template the probe never saw called
+Chart3DTextRenderEventArgs	text	door	Property<string>
+Chart3DTextRenderEventArgs	textStyle	door	LiveObject<Chart3DTextFontModel>
 Chart3DTooltipSettingsModel	border	door	LiveObject<BorderModel>
 Chart3DTooltipSettingsModel	duration	door	Property<double>
 Chart3DTooltipSettingsModel	enable	door	Property<bool>
@@ -3757,6 +3950,27 @@ Tooltip3D	template	skip	@private
 Tooltip3D	triggerTooltipRender	skip	@private
 Tooltip3D	valueX	skip	@private
 Tooltip3D	valueY	skip	@private
+Chart3DTooltipRenderEventArgs	cancel	door	Property<bool>
+Chart3DTooltipRenderEventArgs	data	door	LiveObject<Chart3DPointInformation>
+Chart3DTooltipRenderEventArgs	headerText	door	Property<string>
+Chart3DTooltipRenderEventArgs	template	door	Property<string>
+Chart3DTooltipRenderEventArgs	text	door	Property<string>
+Chart3DTooltipRenderEventArgs	textStyle	door	LiveObject<FontModel>
+CircularChart3DAfterExportEventArgs	cancel	door	Property<bool>
+CircularChart3DAfterExportEventArgs	dataUrl	door	Property<string>
+CircularChart3DExportEventArgs	cancel	door	Property<bool>
+CircularChart3DExportEventArgs	height	door	Property<double>
+CircularChart3DExportEventArgs	name	door	Property<string>
+CircularChart3DExportEventArgs	width	door	Property<double>
+CircularChart3DPrintEventArgs	cancel	door	Property<bool>
+CircularChart3DPrintEventArgs	htmlContent	door	LiveObject<ElementObject>
+CircularChart3DPrintEventArgs	name	door	Property<string>
+CircularChart3DBeforeResizeEventArgs	cancel	door	Property<bool>
+CircularChart3DMouseEventArgs	cancel	door	Property<bool>
+CircularChart3DMouseEventArgs	name	door	Property<string>
+CircularChart3DMouseEventArgs	target	door	Property<string>
+CircularChart3DMouseEventArgs	x	door	Property<double>
+CircularChart3DMouseEventArgs	y	door	Property<double>
 CircularChartDataLabel3D	createDataLabelTemplate	skip	@private
 CircularChartDataLabel3D	destroy	skip	@private
 CircularChartDataLabel3D	renderDataLabel	skip	@private
@@ -3860,6 +4074,18 @@ CircularChartTooltip3D	template	skip	@private
 CircularChartTooltip3D	text	skip	@private
 CircularChartTooltip3D	tooltipInterval	skip	@private
 CircularChartTooltip3D	tooltipRendered	skip	@private
+CircularChart3DLegendClickEventArgs	cancel	door	Property<bool>
+CircularChart3DLegendClickEventArgs	chart	door	LiveObject<CircularChart3D>
+CircularChart3DLegendClickEventArgs	legendShape	door	Property<FusionAccumulationChartLegendShape>
+CircularChart3DLegendClickEventArgs	legendText	door	Property<string>
+CircularChart3DLegendClickEventArgs	name	door	Property<string>
+CircularChart3DLegendClickEventArgs	point	door	LiveObject<CircularChart3DPoints>
+CircularChart3DLegendClickEventArgs	series	door	LiveObject<CircularChart3DSeries>
+CircularChart3DLegendRenderEventArgs	cancel	door	Property<bool>
+CircularChart3DLegendRenderEventArgs	fill	door	Property<string>
+CircularChart3DLegendRenderEventArgs	name	door	Property<string>
+CircularChart3DLegendRenderEventArgs	shape	door	Property<FusionAccumulationChartLegendShape>
+CircularChart3DLegendRenderEventArgs	text	door	Property<string>
 CircularChart3DLegendSettingsModel	alignment	door	Property<FusionAccumulationChartAlignment>
 CircularChart3DLegendSettingsModel	background	door	Property<string>
 CircularChart3DLegendSettingsModel	border	door	LiveObject<BorderModel>
@@ -3891,6 +4117,30 @@ CircularChart3DLegendSettingsModel	titleStyle	door	LiveObject<FontModel>
 CircularChart3DLegendSettingsModel	toggleVisibility	door	Property<bool>
 CircularChart3DLegendSettingsModel	visible	door	Property<bool>
 CircularChart3DLegendSettingsModel	width	door	Property<string?>
+CircularChart3DLoadedEventArgs	cancel	door	Property<bool>
+CircularChart3DLoadedEventArgs	chart	door	LiveObject<CircularChart3D>
+CircularChart3DLoadedEventArgs	name	door	Property<string>
+CircularChart3DLoadedEventArgs	theme	door	Property<FusionAccumulationChartAccumulationTheme>
+CircularChart3DPointEventArgs	chart	door	LiveObject<CircularChart3D>
+CircularChart3DPointEventArgs	pageX	door	Property<double>
+CircularChart3DPointEventArgs	pageY	door	Property<double>
+CircularChart3DPointEventArgs	point	door	LiveObject<CircularChart3DPoints>
+CircularChart3DPointEventArgs	pointIndex	door	Property<int>
+CircularChart3DPointEventArgs	series	door	LiveObject<CircularChart3DSeriesModel>
+CircularChart3DPointEventArgs	seriesIndex	door	Property<int>
+CircularChart3DPointEventArgs	x	door	Property<double>
+CircularChart3DPointEventArgs	y	door	Property<double>
+CircularChart3DPointRenderEventArgs	cancel	door	Property<bool>
+CircularChart3DPointRenderEventArgs	fill	door	Property<string>
+CircularChart3DPointRenderEventArgs	name	door	Property<string>
+CircularChart3DPointRenderEventArgs	point	door	LiveObject<CircularChart3DPoints>
+CircularChart3DPointRenderEventArgs	series	door	LiveObject<CircularChart3DSeries>
+CircularChart3DResizeEventArgs	chart	door	LiveObject<CircularChart3D>
+CircularChart3DResizeEventArgs	currentSize	door	LiveObject<Size>
+CircularChart3DResizeEventArgs	previousSize	door	LiveObject<Size>
+CircularChart3DSelectionCompleteEventArgs	cancel	door	Property<bool>
+CircularChart3DSelectionCompleteEventArgs	name	door	Property<string>
+CircularChart3DSelectionCompleteEventArgs	selectedDataValues	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 CircularChart3DSeriesModel	animation	door	LiveObject<AnimationModel>
 CircularChart3DSeriesModel	dataLabel	door	LiveObject<CircularChart3DDataLabelSettingsModel>
 CircularChart3DSeriesModel	dataSource	door	Property<IReadOnlyList<TRow>>
@@ -3913,6 +4163,19 @@ CircularChart3DSeriesModel	tooltipMappingName	door	Property<string>
 CircularChart3DSeriesModel	visible	door	Property<bool>
 CircularChart3DSeriesModel	xName	door	Property<string>
 CircularChart3DSeriesModel	yName	door	Property<string>
+CircularChart3DSeriesRenderEventArgs	data	door	Property<TRow>
+CircularChart3DSeriesRenderEventArgs	name	door	Property<string>
+CircularChart3DSeriesRenderEventArgs	series	door	LiveObject<CircularChart3DSeries>
+CircularChart3DTextRenderEventArgs	border	door	LiveObject<BorderModel>
+CircularChart3DTextRenderEventArgs	cancel	door	Property<bool>
+CircularChart3DTextRenderEventArgs	color	door	Property<string>
+CircularChart3DTextRenderEventArgs	font	door	LiveObject<FontModel>
+CircularChart3DTextRenderEventArgs	name	door	Property<string>
+CircularChart3DTextRenderEventArgs	point	door	LiveObject<CircularChart3DPoints>
+CircularChart3DTextRenderEventArgs	series	door	LiveObject<CircularChart3DSeriesModel>
+CircularChart3DTextRenderEventArgs	template	door	WriteOnly<string>
+CircularChart3DTextRenderEventArgs	template as a function	skip	a template the probe never saw called
+CircularChart3DTextRenderEventArgs	text	door	Property<string>
 CircularChart3DTooltipSettingsModel	border	door	LiveObject<BorderModel>
 CircularChart3DTooltipSettingsModel	duration	door	Property<double>
 CircularChart3DTooltipSettingsModel	enable	door	Property<bool>
@@ -3928,6 +4191,15 @@ CircularChart3DTooltipSettingsModel	opacity	door	Property<double?>
 CircularChart3DTooltipSettingsModel	template	door	WriteOnly<string>
 CircularChart3DTooltipSettingsModel	template as a function	skip	a template the probe never saw called
 CircularChart3DTooltipSettingsModel	textStyle	door	LiveObject<FontModel>
+CircularChart3DTooltipRenderEventArgs	cancel	door	Property<bool>
+CircularChart3DTooltipRenderEventArgs	data	door	LiveObject<CircularChart3DPointInformation>
+CircularChart3DTooltipRenderEventArgs	headerText	door	Property<string>
+CircularChart3DTooltipRenderEventArgs	point	door	LiveObject<CircularChart3DPoints>
+CircularChart3DTooltipRenderEventArgs	series	door	LiveObject<CircularChart3DSeries>
+CircularChart3DTooltipRenderEventArgs	template	door	WriteOnly<string>
+CircularChart3DTooltipRenderEventArgs	template as a function	skip	a template the probe never saw called
+CircularChart3DTooltipRenderEventArgs	text	door	Property<string>
+CircularChart3DTooltipRenderEventArgs	textStyle	door	LiveObject<FontModel>
 LinearGradient	gradientColorStop	door	LiveObjects<GradientColorStopModel>
 LinearGradient	x1	door	Property<double>
 LinearGradient	x2	door	Property<double>
@@ -4194,6 +4466,10 @@ Mean	verticalSquareRoot	door	Property<double>
 Mean	verticalStandardMean	door	Property<double>
 Index	point	door	Property<double>
 Index	series	door	Property<double>
+IAxisData	axisName	door	Property<string>
+IAxisData	axisRange	door	LiveObject<VisibleRangeModel>
+IAxisData	zoomFactor	door	Property<double>
+IAxisData	zoomPosition	door	Property<double>
 ScrollbarSettingsRangeModel	maximum	door	WriteOnly<DateTime>
 ScrollbarSettingsRangeModel	maximum	door	WriteOnly<double>
 ScrollbarSettingsRangeModel	maximum	door	WriteOnly<string>
@@ -4226,6 +4502,10 @@ WheelEvent	preventDefault	door	1 overload
 WheelEvent	shiftKey	door	ReadOnly<bool>
 WheelEvent	stopPropagation	door	1 overload
 WheelEvent	type	door	ReadOnly<string>
+VisibleRangeModel	delta	door	Property<double>
+VisibleRangeModel	interval	door	Property<double>
+VisibleRangeModel	max	door	Property<double>
+VisibleRangeModel	min	door	Property<double>
 StackLabelsFontModel	color	door	Property<string>
 StackLabelsFontModel	fontFamily	door	Property<string>
 StackLabelsFontModel	fontStyle	door	Property<string>
@@ -4238,6 +4518,8 @@ StackValues	startValues	door	Property<IReadOnlyList<double>>
 TitleBorderModel	color	door	Property<string>
 TitleBorderModel	cornerRadius	door	Property<double>
 TitleBorderModel	width	door	Property<double>
+LabelLocation	x	door	Property<double>
+LabelLocation	y	door	Property<double>
 ToolbarPositionModel	draggable	door	Property<bool>
 ToolbarPositionModel	horizontalAlignment	door	Property<FusionAccumulationChartAlignment>
 ToolbarPositionModel	verticalAlignment	door	Property<FusionAccumulationChartChart3DDataLabelPosition>
@@ -4259,29 +4541,6 @@ Chart3DMinorGridLinesModel	width	door	Property<double>
 Chart3DMinorTickLinesModel	color	door	Property<string?>
 Chart3DMinorTickLinesModel	height	door	Property<double>
 Chart3DMinorTickLinesModel	width	door	Property<double>
-TitleBorderModelObject	color	door	Property<string>
-TitleBorderModelObject	cornerRadius	door	Property<double>
-TitleBorderModelObject	width	door	Property<double>
-CircularChart3DDataLabelSettingsModel	angle	door	Property<double>
-CircularChart3DDataLabelSettingsModel	border	door	LiveObject<BorderModel>
-CircularChart3DDataLabelSettingsModel	connectorStyle	door	LiveObject<CircularChart3DConnectorModel>
-CircularChart3DDataLabelSettingsModel	enableRotation	door	Property<bool>
-CircularChart3DDataLabelSettingsModel	fill	door	Property<string>
-CircularChart3DDataLabelSettingsModel	font	door	LiveObject<CircularChart3DDataLabelFontModel>
-CircularChart3DDataLabelSettingsModel	format	door	Property<string>
-CircularChart3DDataLabelSettingsModel	name	door	Property<string?>
-CircularChart3DDataLabelSettingsModel	position	door	Property<FusionAccumulationChartAccumulationLabelPosition>
-CircularChart3DDataLabelSettingsModel	template	door	WriteOnly<string>
-CircularChart3DDataLabelSettingsModel	template as a function	skip	a template the probe never saw called
-CircularChart3DDataLabelSettingsModel	visible	door	Property<bool>
-CircularChart3DEmptyPointSettingsModel	fill	door	Property<string?>
-CircularChart3DEmptyPointSettingsModel	mode	door	Property<FusionAccumulationChartEmptyPointMode>
-OffsetModel	x	door	Property<double>
-OffsetModel	y	door	Property<double>
-ErrorBarCapSettingsModel	color	door	Property<string?>
-ErrorBarCapSettingsModel	length	door	Property<int>
-ErrorBarCapSettingsModel	opacity	door	Property<double>
-ErrorBarCapSettingsModel	width	door	Property<double>
 Chart3DAxis	columnIndex	door	Property<int>
 Chart3DAxis	desiredIntervals	door	Property<double?>
 Chart3DAxis	edgeLabelPlacement	door	Property<FusionAccumulationChartEdgeLabelPlacement>
@@ -4360,6 +4619,105 @@ Chart3DAxis	titleSize	skip	@private
 Chart3DAxis	updatedRect	skip	@private
 Chart3DAxis	visibleLabels	skip	@private
 Chart3DAxis	visibleRange	skip	@private
+TitleBorderModelObject	color	door	Property<string>
+TitleBorderModelObject	cornerRadius	door	Property<double>
+TitleBorderModelObject	width	door	Property<double>
+Chart3DPointInformation	pointIndex	door	Property<int>
+Chart3DPointInformation	pointText	door	Property<string>
+Chart3DPointInformation	pointX	skip	untyped (any or Object), not observed by the probe
+Chart3DPointInformation	pointY	skip	untyped (any or Object), not observed by the probe
+Chart3DPointInformation	seriesIndex	door	Property<int>
+Chart3DPointInformation	seriesName	door	Property<string>
+CircularChart3DPoints	color	door	Property<string>
+CircularChart3DPoints	index	door	Property<int>
+CircularChart3DPoints	percentage	door	Property<double>
+CircularChart3DPoints	radius	door	Property<double>
+CircularChart3DPoints	sliceRadius	door	Property<string>
+CircularChart3DPoints	text	door	Property<string>
+CircularChart3DPoints	tooltip	door	Property<string>
+CircularChart3DPoints	visible	door	Property<bool>
+CircularChart3DPoints	x	skip	untyped (any or Object), not observed by the probe
+CircularChart3DPoints	y	door	Property<double>
+CircularChart3DPoints	argsData	skip	@private
+CircularChart3DPoints	isExplode	skip	@private
+CircularChart3DPoints	legendImageUrl	skip	@private
+CircularChart3DPoints	originalText	skip	@private
+CircularChart3DPoints	separatorY	skip	@private
+CircularChart3DPoints	start	skip	@private
+CircularChart3DPoints	startDepth	skip	@private
+CircularChart3DPoints	symbolLocation	skip	@private
+CircularChart3DPoints	textSize	skip	@private
+CircularChart3DSeries	animation	door	LiveObject<AnimationModel>
+CircularChart3DSeries	dataLabel	door	LiveObject<CircularChart3DDataLabelSettingsModel>
+CircularChart3DSeries	dataSource	door	Property<IReadOnlyList<TRow>>
+CircularChart3DSeries	emptyPointSettings	door	LiveObject<CircularChart3DEmptyPointSettingsModel>
+CircularChart3DSeries	enableTooltip	door	Property<bool>
+CircularChart3DSeries	explode	door	Property<bool>
+CircularChart3DSeries	explodeAll	door	Property<bool>
+CircularChart3DSeries	explodeIndex	door	Property<int?>
+CircularChart3DSeries	explodeOffset	door	Property<string>
+CircularChart3DSeries	innerRadius	door	Property<string>
+CircularChart3DSeries	legendImageUrl	door	Property<string>
+CircularChart3DSeries	legendShape	door	Property<FusionAccumulationChartLegendShape>
+CircularChart3DSeries	name	door	Property<string>
+CircularChart3DSeries	opacity	door	Property<double>
+CircularChart3DSeries	palettes	door	Property<IReadOnlyList<string>>
+CircularChart3DSeries	pointColorMapping	door	Property<string>
+CircularChart3DSeries	query	door	LiveObject<Query>
+CircularChart3DSeries	radius	door	Property<string?>
+CircularChart3DSeries	tooltipMappingName	door	Property<string>
+CircularChart3DSeries	visible	door	Property<bool>
+CircularChart3DSeries	xName	door	Property<string>
+CircularChart3DSeries	yName	door	Property<string>
+CircularChart3DSeries	actualHeight	skip	@private
+CircularChart3DSeries	actualWidth	skip	@private
+CircularChart3DSeries	category	skip	@private
+CircularChart3DSeries	clipRect	skip	@private
+CircularChart3DSeries	coefficient	skip	@private
+CircularChart3DSeries	dataLabelElement	skip	@private
+CircularChart3DSeries	dataManagerSuccess	skip	@private
+CircularChart3DSeries	dataModule	skip	@private
+CircularChart3DSeries	draw	skip	@private
+CircularChart3DSeries	findMaxBounds	skip	@private
+CircularChart3DSeries	index	skip	@private
+CircularChart3DSeries	isExploded	skip	@private
+CircularChart3DSeries	isRadiusMapped	skip	@private
+CircularChart3DSeries	isRectSeries	skip	@private
+CircularChart3DSeries	labelBound	skip	@private
+CircularChart3DSeries	leftSidePoints	skip	@private
+CircularChart3DSeries	points	skip	@private
+CircularChart3DSeries	refreshDataManager	skip	@private
+CircularChart3DSeries	resultData	skip	@private
+CircularChart3DSeries	rightSidePoints	skip	@private
+CircularChart3DSeries	segments	skip	@private
+CircularChart3DSeries	size	skip	@private
+CircularChart3DSeries	sumOfPoints	skip	@private
+CircularChart3DDataLabelSettingsModel	angle	door	Property<double>
+CircularChart3DDataLabelSettingsModel	border	door	LiveObject<BorderModel>
+CircularChart3DDataLabelSettingsModel	connectorStyle	door	LiveObject<CircularChart3DConnectorModel>
+CircularChart3DDataLabelSettingsModel	enableRotation	door	Property<bool>
+CircularChart3DDataLabelSettingsModel	fill	door	Property<string>
+CircularChart3DDataLabelSettingsModel	font	door	LiveObject<CircularChart3DDataLabelFontModel>
+CircularChart3DDataLabelSettingsModel	format	door	Property<string>
+CircularChart3DDataLabelSettingsModel	name	door	Property<string?>
+CircularChart3DDataLabelSettingsModel	position	door	Property<FusionAccumulationChartAccumulationLabelPosition>
+CircularChart3DDataLabelSettingsModel	template	door	WriteOnly<string>
+CircularChart3DDataLabelSettingsModel	template as a function	skip	a template the probe never saw called
+CircularChart3DDataLabelSettingsModel	visible	door	Property<bool>
+CircularChart3DEmptyPointSettingsModel	fill	door	Property<string?>
+CircularChart3DEmptyPointSettingsModel	mode	door	Property<FusionAccumulationChartEmptyPointMode>
+CircularChart3DPointInformation	pointIndex	door	Property<int>
+CircularChart3DPointInformation	pointText	door	Property<string>
+CircularChart3DPointInformation	pointX	skip	untyped (any or Object), not observed by the probe
+CircularChart3DPointInformation	pointY	skip	untyped (any or Object), not observed by the probe
+CircularChart3DPointInformation	seriesIndex	door	Property<int>
+CircularChart3DPointInformation	seriesName	door	Property<string>
+OffsetModel	x	door	Property<double>
+OffsetModel	y	door	Property<double>
+ErrorBarCapSettingsModel	color	door	Property<string?>
+ErrorBarCapSettingsModel	length	door	Property<int>
+ErrorBarCapSettingsModel	opacity	door	Property<double>
+ErrorBarCapSettingsModel	width	door	Property<double>
 MultiLevelCategoriesModel	customAttributes	skip	untyped (any or Object), not observed by the probe
 MultiLevelCategoriesModel	end	door	WriteOnly<DateTime>
 MultiLevelCategoriesModel	end	door	WriteOnly<double>
@@ -4413,34 +4771,54 @@ Point3D	point	door	ReadOnly<Chart3DPoint>
 Point3D	series	door	ReadOnly<Chart3DSeries>
 TooltipObject	element	door	ReadOnly<HTMLElement>
 AccumulationDistributionIndicator	chart	door	ReadOnly<Chart>
+IAnimationCompleteEventArgs	series	door	ReadOnly<SeriesObject>
 AreaSeries	chart	door	ReadOnly<Chart>
 AtrIndicator	chart	door	ReadOnly<Chart>
+IAxisLabelClickEventArgs	axis	door	ReadOnly<Axis>
+IAxisLabelClickEventArgs	chart	door	ReadOnly<Chart>
+IAxisLabelClickEventArgs	location	door	ReadOnly<ChartLocation>
+IAxisLabelRenderEventArgs	axis	door	ReadOnly<Axis>
+IAxisMultiLabelRenderEventArgs	axis	door	ReadOnly<Axis>
+IAxisRangeCalculatedEventArgs	axis	door	ReadOnly<Axis>
 BarSeries	element	door	ReadOnly<HTMLElement>
 BarSeries	rect	door	ReadOnly<Rect>
 BollingerBands	chart	door	ReadOnly<Chart>
 BoxAndWhiskerSeries	element	door	ReadOnly<HTMLElement>
 CandleSeries	element	door	ReadOnly<HTMLElement>
 ColumnSeries	element	door	ReadOnly<HTMLElement>
+IDataEditingEventArgs	point	door	ReadOnly<Points>
+IDataEditingEventArgs	series	door	ReadOnly<SeriesObject>
 EmaIndicator	chart	door	ReadOnly<Chart>
 HiloOpenCloseSeries	element	door	ReadOnly<HTMLElement>
 HiloSeries	element	door	ReadOnly<HTMLElement>
 HistogramSeries	element	door	ReadOnly<HTMLElement>
+ILegendClickEventArgs	chart	door	ReadOnly<Chart>
+ILegendClickEventArgs	series	door	ReadOnly<SeriesObject>
 LineSeries	chart	door	ReadOnly<Chart>
+ILoadedEventArgs	chart	door	ReadOnly<Chart>
 MacdIndicator	chart	door	ReadOnly<Chart>
 MomentumIndicator	chart	door	ReadOnly<Chart>
 MultiColoredAreaSeries	chart	door	ReadOnly<Chart>
 MultiColoredLineSeries	chart	door	ReadOnly<Chart>
+IMultiLevelLabelClickEventArgs	axis	door	ReadOnly<Axis>
 ParetoSeries	element	door	ReadOnly<HTMLElement>
+IPointRenderEventArgs	point	door	ReadOnly<Points>
+IPointRenderEventArgs	series	door	ReadOnly<SeriesObject>
 PolarSeries	chart	door	ReadOnly<Chart>
 RadarSeries	chart	door	ReadOnly<Chart>
 RangeAreaSeries	chart	door	ReadOnly<Chart>
 RangeColumnSeries	element	door	ReadOnly<HTMLElement>
 RangeStepAreaSeries	chart	door	ReadOnly<Chart>
+IResizeEventArgs	currentSize	door	ReadOnly<Size>
+IResizeEventArgs	previousSize	door	ReadOnly<Size>
 RsiIndicator	chart	door	ReadOnly<Chart>
 SmaIndicator	chart	door	ReadOnly<Chart>
 ScrollBar	axis	door	ReadOnly<Axis>
 ScrollBar	component	door	ReadOnly<Chart>
 ScrollBar	svgObject	door	ReadOnly<ElementObject>
+IScrollEventArgs	axis	door	ReadOnly<Axis?>
+ISelectionCompleteEventArgs	chart	door	ReadOnly<Chart>
+ISeriesRenderEventArgs	series	door	ReadOnly<SeriesObject>
 SplineAreaSeries	chart	door	ReadOnly<Chart>
 SplineRangeAreaSeries	chart	door	ReadOnly<Chart>
 SplineSeries	chart	door	ReadOnly<Chart>
@@ -4453,11 +4831,34 @@ StepAreaSeries	chart	door	ReadOnly<Chart>
 StepLineSeries	chart	door	ReadOnly<Chart>
 StochasticIndicator	chart	door	ReadOnly<Chart>
 TmaIndicator	chart	door	ReadOnly<Chart>
+ITextRenderEventArgs	point	door	ReadOnly<Points>
+ITextRenderEventArgs	series	door	ReadOnly<SeriesModel>
+ITextRenderEventArgs	textSize	door	ReadOnly<Size>
 ChartsTooltip	element	door	ReadOnly<HTMLElement>
 ChartsTooltip	elementSize	door	ReadOnly<Size>
 WaterfallSeries	element	door	ReadOnly<HTMLElement>
+Chart3DAxisLabelRenderEventArgs	axis	door	ReadOnly<Chart3DAxis>
+Chart3DPrintEventArgs	htmlContent	door	ReadOnly<ElementObject>
+Chart3DLegendClickEventArgs	series	door	ReadOnly<Chart3DSeries>
+Chart3DLoadedEventArgs	chart	door	ReadOnly<Chart3D>
+Chart3DPointEventArgs	point	door	ReadOnly<Chart3DPoint>
+Chart3DPointRenderEventArgs	point	door	ReadOnly<Chart3DPoint>
+Chart3DPointRenderEventArgs	series	door	ReadOnly<Chart3DSeries>
+Chart3DResizeEventArgs	chart	door	ReadOnly<Chart3D>
+Chart3DResizeEventArgs	currentSize	door	ReadOnly<Size>
+Chart3DResizeEventArgs	previousSize	door	ReadOnly<Size>
+Chart3DSelectionCompleteEventArgs	chart	door	ReadOnly<Chart3D>
 Chart3DSeriesModel	dataLabel	door	ReadOnly<Chart3DDataLabelSettingsModel?>
+Chart3DSeriesRenderEventArgs	series	door	ReadOnly<Chart3DSeries>
+Chart3DTextRenderEventArgs	point	door	ReadOnly<Chart3DPoint>
 Tooltip3D	chart3D	door	ReadOnly<Chart3D>
 Tooltip3D	element	door	ReadOnly<HTMLElement>
 Tooltip3D	elementSize	door	ReadOnly<Size>
+CircularChart3DPrintEventArgs	htmlContent	door	ReadOnly<ElementObject>
+CircularChart3DLegendClickEventArgs	chart	door	ReadOnly<CircularChart3D>
+CircularChart3DLoadedEventArgs	chart	door	ReadOnly<CircularChart3D>
+CircularChart3DPointEventArgs	chart	door	ReadOnly<CircularChart3D>
+CircularChart3DResizeEventArgs	chart	door	ReadOnly<CircularChart3D>
+CircularChart3DResizeEventArgs	currentSize	door	ReadOnly<Size>
+CircularChart3DResizeEventArgs	previousSize	door	ReadOnly<Size>
 MarkerSettingsModel	dataLabel	door	ReadOnly<DataLabelSettingsModel?>

@@ -425,10 +425,19 @@ public sealed class FusionDocumentEditorContainer : FusionComponent
 
     /// <summary>The Document editor component is used to draft, save or print rich text contents as page by page.</summary>
     [Mirrors("@syncfusion/ej2-documenteditor", "DocumentEditor")]
-    public sealed class DocumentEditorObject : JsObject
+    public sealed class DocumentEditorObject : EventedObject
     {
+        /// <inheritdoc />
+        protected override EventListening Listening => EventListening.CallbackProperties;
+
         /// <summary>Gets or sets a value indicating whether tab key can be accepted as input or not.</summary>
         public Property<bool> AcceptTab => Property<bool>();
+
+        /// <summary>Triggers when the document editor collaborative actions (such as LockContent, SaveContent, UnlockContent) gets completed.</summary>
+        public Event<CollaborativeEditingEventArgs> ActionComplete => Event<CollaborativeEditingEventArgs>();
+
+        /// <summary>Triggers after the form field fill.</summary>
+        public Event<FormFieldFillEventArgs> AfterFormFieldFill => Event<FormFieldFillEventArgs>();
 
         /// <summary>Mirrors EJ2's allowServerDataBinding.</summary>
         public Property<bool> AllowServerDataBinding => Property<bool>();
@@ -445,17 +454,50 @@ public sealed class FusionDocumentEditorContainer : FusionComponent
         /// <summary>Gets or sets a value indicating whether to start automatic resize with the specified time interval and iteration count.</summary>
         public Property<bool> AutoResizeOnVisibilityChange => Property<bool>();
 
+        /// <summary>Triggers before accepting or rejecting changes.</summary>
+        public Event<RevisionActionEventArgs> BeforeAcceptRejectChanges => Event<RevisionActionEventArgs>();
+
+        /// <summary>Triggers on comment actions(Post, edit, reply, resolve, reopen).</summary>
+        public Event<CommentActionEventArgs> BeforeCommentAction => Event<CommentActionEventArgs>();
+
+        /// <summary>Triggers before a file is opened.</summary>
+        public Event<BeforeFileOpenArgs> BeforeFileOpen => Event<BeforeFileOpenArgs>();
+
+        /// <summary>Triggers before the form field fill.</summary>
+        public Event<FormFieldFillEventArgs> BeforeFormFieldFill => Event<FormFieldFillEventArgs>();
+
+        /// <summary>Triggers before opening the comment pane.</summary>
+        public Event<BeforePaneSwitchEventArgs> BeforePaneSwitch => Event<BeforePaneSwitchEventArgs>();
+
+        /// <summary>This event is triggered before content is pasted in Document Editor.</summary>
+        public Event<BeforePasteEventArgs> BeforePaste => Event<BeforePasteEventArgs>();
+
+        /// <summary>Triggers before a server request is started, allows you to modify the XMLHttpRequest object (setting additional headers, if needed).</summary>
+        public Event<XmlHttpRequestEventArgs> BeforeXmlHttpRequestSend => Event<XmlHttpRequestEventArgs>();
+
         /// <summary>Gets or sets the Collaborative editing module.</summary>
         public CollaborativeEditingHandler CollaborativeEditingHandlerModule => LiveObject<CollaborativeEditingHandler>();
 
         /// <summary>Gets or sets the Collaborative editing module.</summary>
         public CollaborativeEditing CollaborativeEditingModule => LiveObject<CollaborativeEditing>();
 
+        /// <summary>Triggers after deleting the comment.</summary>
+        public Event<CommentDeleteEventArgs> CommentDelete => Event<CommentDeleteEventArgs>();
+
+        /// <summary>Triggers whenever the content changes in the document editor.</summary>
+        public Event<ContentChangeEventArgs> ContentChange => Event<ContentChangeEventArgs>();
+
         /// <summary>Gets the context menu object of the document editor.</summary>
         public ContextMenu ContextMenu => LiveObject<ContextMenu>();
 
         /// <summary>Gets or sets the current user.</summary>
         public Property<string> CurrentUser => Property<string>();
+
+        /// <summary>Triggers before opening the custom context-menu option.</summary>
+        public Event<BeforeOpenCloseCustomContentMenuEventArgs> CustomContextMenuBeforeOpen => Event<BeforeOpenCloseCustomContentMenuEventArgs>();
+
+        /// <summary>Triggers while selecting the custom context-menu option.</summary>
+        public Event<CustomContentMenuEventArgs> CustomContextMenuSelect => Event<CustomContentMenuEventArgs>();
 
         /// <summary>When invoked, applies the pending property changes immediately to the component.</summary>
         public void DataBind() => Method();
@@ -466,8 +508,14 @@ public sealed class FusionDocumentEditorContainer : FusionComponent
         /// <summary>Destroys all managed resources used by this object.</summary>
         public void Destroy() => Method();
 
+        /// <summary>Triggers whenever the document changes in the document editor.</summary>
+        public Event<DocumentChangeEventArgs> DocumentChange => Event<DocumentChangeEventArgs>();
+
         /// <summary>Defines the settings for DocumentEditor customization.</summary>
         public DocumentEditorSettingsModel DocumentEditorSettings => LiveObject<DocumentEditorSettingsModel>();
+
+        /// <summary>Triggers when SFDT is failed to load in the document editor.</summary>
+        public Event<DocumentLoadFailedEventArgs> DocumentLoadFailed => Event<DocumentLoadFailedEventArgs>();
 
         /// <summary>Gets or sets the name of the document.</summary>
         public Property<string> DocumentName => Property<string>();
@@ -691,6 +739,9 @@ public sealed class FusionDocumentEditorContainer : FusionComponent
         /// <summary>Mirrors EJ2's isVue.</summary>
         public Property<bool> IsVue => Property<bool>();
 
+        /// <summary>Triggers whenever the key is pressed in the document editor.</summary>
+        public Event<DocumentEditorKeyDownEventArgs> KeyDown => Event<DocumentEditorKeyDownEventArgs>();
+
         /// <summary>Gets or sets the Layout Type.</summary>
         public Property<FusionDocumentEditorContainerLayoutType> LayoutType => Property<FusionDocumentEditorContainerLayoutType>();
 
@@ -720,6 +771,9 @@ public sealed class FusionDocumentEditorContainer : FusionComponent
 
         /// <summary>Applies all the pending property changes and render the component again.</summary>
         public void Refresh() => Method();
+
+        /// <summary>Triggers whenever the hyperlink is clicked or tapped in the document editor.</summary>
+        public Event<RequestNavigateEventArgs> RequestNavigate => Event<RequestNavigateEventArgs>();
 
         /// <summary>Resets the content control data.</summary>
         public void ResetContentControlData(Arg<IReadOnlyList<FusionDocumentEditorContainerContentControlInfo>> contentControInfo) => Method([contentControInfo]);
@@ -760,8 +814,14 @@ public sealed class FusionDocumentEditorContainer : FusionComponent
         /// <summary>Gets the search object of the document editor.</summary>
         public Search Search => LiveObject<Search>();
 
+        /// <summary>Triggers whenever search results changes in the document editor.</summary>
+        public Event<SearchResultsChangeEventArgs> SearchResultsChange => Event<SearchResultsChangeEventArgs>();
+
         /// <summary>Gets the selection object of the document editor.</summary>
         public Selection Selection => LiveObject<Selection>();
+
+        /// <summary>Triggers whenever the selection changes in the document editor.</summary>
+        public Event<SelectionChangeEventArgs> SelectionChange => Event<SelectionChangeEventArgs>();
 
         /// <summary>Serializes the data to JSON string.</summary>
         public MethodResult<string> Serialize() => Method<string>();
@@ -771,6 +831,9 @@ public sealed class FusionDocumentEditorContainer : FusionComponent
 
         /// <summary>Mirrors EJ2's serverDataBind.</summary>
         public void ServerDataBind() => Method();
+
+        /// <summary>Triggers when the server side action fails.</summary>
+        public Event<ServiceFailureArgs> ServiceFailure => Event<ServiceFailureArgs>();
 
         /// <summary>Gets or sets the Sfdt Service URL.</summary>
         public Property<string> ServiceUrl => Property<string>();
@@ -829,6 +892,12 @@ public sealed class FusionDocumentEditorContainer : FusionComponent
         /// <summary>Gets the spell check object of the document editor.</summary>
         public SpellChecker SpellChecker => LiveObject<SpellChecker>();
 
+        /// <summary>Triggers when the trackChanges enabled / disabled.</summary>
+        public Event<TrackChangeEventArgs> TrackChange => Event<TrackChangeEventArgs>();
+
+        /// <summary>This event is triggered when the border style other than solid type is clicked.</summary>
+        public Event<UnsupportedBorderStyleClickEventArgs> UnsupportedBorderStyleClick => Event<UnsupportedBorderStyleClickEventArgs>();
+
         /// <summary>Updates the fields in the current document.</summary>
         public void UpdateFields() => Method();
 
@@ -841,6 +910,9 @@ public sealed class FusionDocumentEditorContainer : FusionComponent
         /// <summary>Triggers the screen reader to verbalize content starting from the current cursor position.</summary>
         public void VerbalizeFromCursorLocation() => Method();
 
+        /// <summary>Triggers whenever the container view changes in the document editor.</summary>
+        public Event<ViewChangeEventArgs> ViewChange => Event<ViewChangeEventArgs>();
+
         /// <summary>Defines the width of the DocumentEditor component.</summary>
         public Property<string> Width => Property<string>();
 
@@ -849,6 +921,9 @@ public sealed class FusionDocumentEditorContainer : FusionComponent
 
         /// <summary>Gets or sets the zoom factor in document editor.</summary>
         public Property<double> ZoomFactor => Property<double>();
+
+        /// <summary>Triggers whenever the zoom factor changes in the document editor.</summary>
+        public Event<ZoomFactorChangeEventArgs> ZoomFactorChange => Event<ZoomFactorChangeEventArgs>();
 
         /// <summary>Gets the editor history object of the document editor.</summary>
         public ReadOnly<EditorHistory> EditorHistorySource => ReadOnly<EditorHistory>(name: "editorHistory");
@@ -1303,6 +1378,60 @@ public sealed class FusionDocumentEditorContainer : FusionComponent
         public Property<string> Type => Property<string>();
     }
 
+    /// <summary>Document Editor data.</summary>
+    [Mirrors("@syncfusion/ej2-documenteditor", "CollaborativeEditingEventArgs")]
+    public sealed class CollaborativeEditingEventArgs : JsObject
+    {
+        /// <summary>Specifies current action in collaborative session.</summary>
+        public Property<FusionDocumentEditorContainerCollaborativeEditingAction> Action => Property<FusionDocumentEditorContainerCollaborativeEditingAction>();
+
+        /// <summary>Specifies author of the edit action.</summary>
+        public Property<string> Author => Property<string>(optional: true);
+
+        /// <summary>Specifies modified data in SFDT format.</summary>
+        public Property<string> Data => Property<string>(optional: true);
+
+        /// <summary>Specifies collaborative editing room name.</summary>
+        public Property<string> RoomName => Property<string>(optional: true);
+
+        /// <summary>Specifies selection info.</summary>
+        public LockSelectionInfo SelectionInfo => LiveObject<LockSelectionInfo>(optional: true);
+
+        /// <summary>Collaborative session version.</summary>
+        public Property<double> Version => Property<double>(optional: true);
+    }
+
+    /// <summary>This event arguments provides the necessary information about form field fill event.</summary>
+    [Mirrors("@syncfusion/ej2-documenteditor", "FormFieldFillEventArgs")]
+    public sealed class FormFieldFillEventArgs : JsObject
+    {
+        /// <summary>Specifies form field name.</summary>
+        public Property<string> FieldName => Property<string>(optional: true);
+
+        /// <summary>Specifies whether form fill action is canceled or not.</summary>
+        public Property<bool> IsCanceled => Property<bool>(optional: true);
+
+        /// <summary>Specifies form field value.</summary>
+        public WriteOnly<bool> ValueBoolean => WriteOnly<bool>(name: "value", optional: true);
+
+        /// <summary>Specifies form field value.</summary>
+        public WriteOnly<double> ValueNumber => WriteOnly<double>(name: "value", optional: true);
+
+        /// <summary>Specifies form field value.</summary>
+        public WriteOnly<string> Value => WriteOnly<string>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as BeforeFileOpenArgs.</summary>
+    [Mirrors("@syncfusion/ej2-documenteditor", "BeforeFileOpenArgs")]
+    public sealed class BeforeFileOpenArgs : JsObject
+    {
+        /// <summary>The size of opened file in bytes.</summary>
+        public Property<double> FileSize => Property<double>();
+
+        /// <summary>Specifies file open is canceled.</summary>
+        public Property<bool> IsCanceled => Property<bool>(optional: true);
+    }
+
     /// <summary>Module to handle collaborative editing.</summary>
     [Mirrors("@syncfusion/ej2-documenteditor", "CollaborativeEditingHandler")]
     public sealed class CollaborativeEditingHandler : JsObject
@@ -1346,6 +1475,14 @@ public sealed class FusionDocumentEditorContainer : FusionComponent
         public void UpdateRegion(Arg<string> user, Arg<string> content) => Method([user, content]);
     }
 
+    /// <summary>This event arguments provides the necessary information about contentChange event.</summary>
+    [Mirrors("@syncfusion/ej2-documenteditor", "ContentChangeEventArgs")]
+    public sealed class ContentChangeEventArgs : JsObject
+    {
+        /// <summary>Specifies the source DocumentEditor instance which triggers this contentChange event.</summary>
+        public DocumentEditorObject Source => LiveObject<DocumentEditorObject>();
+    }
+
     /// <summary>Context Menu class.</summary>
     [Mirrors("@syncfusion/ej2-documenteditor", "ContextMenu")]
     public sealed class ContextMenu : JsObject
@@ -1361,6 +1498,25 @@ public sealed class FusionDocumentEditorContainer : FusionComponent
 
         /// <summary>Method to hide spell context items.</summary>
         public void HideSpellContextItems() => Method();
+    }
+
+    /// <summary>This event arguments provides the necessary information about documentChange event.</summary>
+    [Mirrors("@syncfusion/ej2-documenteditor", "DocumentChangeEventArgs")]
+    public sealed class DocumentChangeEventArgs : JsObject
+    {
+        /// <summary>Specifies the source DocumentEditor instance which triggers this documentChange event.</summary>
+        public DocumentEditorObject Source => LiveObject<DocumentEditorObject>();
+    }
+
+    /// <summary>This event args provides the necessary information about document load failed event.</summary>
+    [Mirrors("@syncfusion/ej2-documenteditor", "DocumentLoadFailedEventArgs")]
+    public sealed class DocumentLoadFailedEventArgs : JsObject
+    {
+        /// <summary>Specifies whether to hide the pop-up that appears when opening fails.</summary>
+        public Property<bool> HideOpenFailedPopup => Property<bool>(optional: true);
+
+        /// <summary>Specifies the reason for the document load failure.</summary>
+        public Property<string> Status => Property<string>(optional: true);
     }
 
     /// <summary>Editor module.</summary>
@@ -1830,6 +1986,40 @@ public sealed class FusionDocumentEditorContainer : FusionComponent
         public WriteOnly<string> Value => WriteOnly<string>();
     }
 
+    /// <summary>This event arguments provides the necessary information about key down event.</summary>
+    [Mirrors("@syncfusion/ej2-documenteditor", "DocumentEditorKeyDownEventArgs")]
+    public sealed class DocumentEditorKeyDownEventArgs : JsObject
+    {
+        /// <summary>Key down event argument.</summary>
+        public KeyboardEvent EventValue => LiveObject<KeyboardEvent>(name: "event");
+
+        /// <summary>Specifies whether the event is handled or not.</summary>
+        public Property<bool> IsHandled => Property<bool>();
+
+        /// <summary>Specifies the source DocumentEditor instance which triggers this key down event.</summary>
+        public DocumentEditorObject Source => LiveObject<DocumentEditorObject>();
+    }
+
+    /// <summary>This event arguments provides the necessary information about requestNavigate event.</summary>
+    [Mirrors("@syncfusion/ej2-documenteditor", "RequestNavigateEventArgs")]
+    public sealed class RequestNavigateEventArgs : JsObject
+    {
+        /// <summary>Specifies whether the event is handled or not.</summary>
+        public Property<bool> IsHandled => Property<bool>();
+
+        /// <summary>Specifies the link type.</summary>
+        public Property<FusionDocumentEditorContainerHyperlinkType> LinkType => Property<FusionDocumentEditorContainerHyperlinkType>();
+
+        /// <summary>Specifies the local reference if any.</summary>
+        public Property<string> LocalReference => Property<string>();
+
+        /// <summary>Specifies the navigation link.</summary>
+        public Property<string> NavigationLink => Property<string>();
+
+        /// <summary>Specifies the source DocumentEditor instance which triggers this requestNavigate event.</summary>
+        public DocumentEditorObject Source => LiveObject<DocumentEditorObject>();
+    }
+
     /// <summary>Represents the revision collections in the document.</summary>
     [Mirrors("@syncfusion/ej2-documenteditor", "RevisionCollection")]
     public sealed class RevisionCollection : JsObject
@@ -1877,6 +2067,14 @@ public sealed class FusionDocumentEditorContainer : FusionComponent
 
         /// <summary>Mirrors EJ2's viewer.</summary>
         public ReadOnly<LayoutViewer> ViewerSource => ReadOnly<LayoutViewer>(name: "viewer");
+    }
+
+    /// <summary>This event arguments provides the necessary information about searchResultsChange event.</summary>
+    [Mirrors("@syncfusion/ej2-documenteditor", "SearchResultsChangeEventArgs")]
+    public sealed class SearchResultsChangeEventArgs : JsObject
+    {
+        /// <summary>Specifies the source DocumentEditor instance which triggers this searchResultsChange event.</summary>
+        public DocumentEditorObject Source => LiveObject<DocumentEditorObject>();
     }
 
     /// <summary>Selection.</summary>
@@ -2169,6 +2367,17 @@ public sealed class FusionDocumentEditorContainer : FusionComponent
         public void ToggleEditingRegionHighlight() => Method();
     }
 
+    /// <summary>This event arguments provides the necessary information about selectionChange event.</summary>
+    [Mirrors("@syncfusion/ej2-documenteditor", "SelectionChangeEventArgs")]
+    public sealed class SelectionChangeEventArgs : JsObject
+    {
+        /// <summary>Indicates whether the selection has been completed or not.</summary>
+        public Property<bool> IsCompleted => Property<bool>();
+
+        /// <summary>Specifies the source DocumentEditor instance which triggers this selectionChange event.</summary>
+        public DocumentEditorObject Source => LiveObject<DocumentEditorObject>();
+    }
+
     /// <summary>Interface for a class ServerActionSettings.</summary>
     [Mirrors("@syncfusion/ej2-documenteditor", "ServerActionSettingsModel")]
     public sealed class ServerActionSettingsModel : JsObject
@@ -2230,6 +2439,39 @@ public sealed class FusionDocumentEditorContainer : FusionComponent
 
         /// <summary>Sets the spell checked Unique words.</summary>
         public Property<int> UniqueWordsCount => Property<int>();
+    }
+
+    /// <summary>Defines the Unsupported border style click event args.</summary>
+    [Mirrors("@syncfusion/ej2-documenteditor", "UnsupportedBorderStyleClickEventArgs")]
+    public sealed class UnsupportedBorderStyleClickEventArgs : JsObject
+    {
+        /// <summary>Gets or sets the display text shown in the built-in alert dialog.</summary>
+        public Property<string> AlertMessage => Property<string>();
+
+        /// <summary>Gets or sets a value indicating whether to cancel the built-in alert dialog.</summary>
+        public Property<bool> Cancel => Property<bool>();
+    }
+
+    /// <summary>This event arguments provides the necessary information about viewChange event.</summary>
+    [Mirrors("@syncfusion/ej2-documenteditor", "ViewChangeEventArgs")]
+    public sealed class ViewChangeEventArgs : JsObject
+    {
+        /// <summary>Specifies the page number that ends in the view port.</summary>
+        public Property<double> EndPage => Property<double>();
+
+        /// <summary>Specifies the source DocumentEditor instance which triggers this viewChange event.</summary>
+        public DocumentEditorObject Source => LiveObject<DocumentEditorObject>();
+
+        /// <summary>Specifies the page number that starts in the view port.</summary>
+        public Property<double> StartPage => Property<double>();
+    }
+
+    /// <summary>This event arguments provides the necessary information about zoomFactorChange event.</summary>
+    [Mirrors("@syncfusion/ej2-documenteditor", "ZoomFactorChangeEventArgs")]
+    public sealed class ZoomFactorChangeEventArgs : JsObject
+    {
+        /// <summary>Specifies the source DocumentEditor instance which triggers this zoomFactorChange event.</summary>
+        public DocumentEditorObject Source => LiveObject<DocumentEditorObject>();
     }
 
     /// <summary>Interface for a class AutoResizeSettings.</summary>
@@ -2623,6 +2865,26 @@ public sealed class FusionDocumentEditorContainer : FusionComponent
         public Property<FusionDocumentEditorContainerRibbonItemType> Type => Property<FusionDocumentEditorContainerRibbonItemType>(optional: true);
     }
 
+    /// <summary>Locked region selection info.</summary>
+    [Mirrors("@syncfusion/ej2-documenteditor", "LockSelectionInfo")]
+    public sealed class LockSelectionInfo : JsObject
+    {
+        /// <summary>Specifies author of the locked region.</summary>
+        public Property<string> Author => Property<string>();
+
+        /// <summary>Selection end of the locked region.</summary>
+        public Property<string> End => Property<string>();
+
+        /// <summary>Specifies collaborative editing room name.</summary>
+        public Property<string> RoomName => Property<string>();
+
+        /// <summary>Selection start of the locked region.</summary>
+        public Property<string> Start => Property<string>();
+
+        /// <summary>Version of the collaborative editing session.</summary>
+        public Property<double> Version => Property<double>();
+    }
+
     /// <summary>What EJ2 passes or holds as FieldElementBox.</summary>
     [Mirrors("@syncfusion/ej2-documenteditor", "FieldElementBox")]
     public sealed class FieldElementBox : JsObject
@@ -2783,6 +3045,41 @@ public sealed class FusionDocumentEditorContainer : FusionComponent
 
         /// <summary>Mirrors EJ2's updateUniqueSectionFormat.</summary>
         public void UpdateUniqueSectionFormat(TypedSource<WSectionFormat> format) => Method([(Arg<WSectionFormat>)format]);
+    }
+
+    /// <summary>KeyboardEvent objects describe a user interaction with the keyboard; each event describes a single interaction between the user and a key (or combination of a key with modifier keys) on the keyboard.</summary>
+    [Mirrors("lib.dom", "KeyboardEvent")]
+    public sealed class KeyboardEvent : JsObject
+    {
+        /// <summary>The KeyboardEvent.altKey read-only property is a boolean value that indicates if the alt key (Option or ⌥ on macOS) was pressed (true) or not (false) when the event occurred.</summary>
+        public ReadOnly<bool> AltKey => ReadOnly<bool>();
+
+        /// <summary>The KeyboardEvent.code property represents a physical key on the keyboard (as opposed to the character generated by pressing the key).</summary>
+        public ReadOnly<string> Code => ReadOnly<string>();
+
+        /// <summary>The KeyboardEvent.ctrlKey read-only property returns a boolean value that indicates if the control key was pressed (true) or not (false) when the event occurred.</summary>
+        public ReadOnly<bool> CtrlKey => ReadOnly<bool>();
+
+        /// <summary>The isTrusted read-only property of the Event interface is a boolean value that is true when the event was generated by the user agent (including via user actions and programmatic methods such as HTMLElement.focus()), and false when the event was dispatched via EventTarget.dispatchEvent().</summary>
+        public ReadOnly<bool> IsTrusted => ReadOnly<bool>();
+
+        /// <summary>The KeyboardEvent interface's key read-only property returns the value of the key pressed by the user, taking into consideration the state of modifier keys such as Shift as well as the keyboard locale and layout.</summary>
+        public ReadOnly<string> Key => ReadOnly<string>();
+
+        /// <summary>The KeyboardEvent.metaKey read-only property returning a boolean value that indicates if the Meta key was pressed (true) or not (false) when the event occurred.</summary>
+        public ReadOnly<bool> MetaKey => ReadOnly<bool>();
+
+        /// <summary>The preventDefault() method of the Event interface tells the user agent that the event is being explicitly handled, so its default action, such as page scrolling, link navigation, or pasting text, should not be taken.</summary>
+        public void PreventDefault() => Method();
+
+        /// <summary>The KeyboardEvent.shiftKey read-only property is a boolean value that indicates if the shift key was pressed (true) or not (false) when the event occurred.</summary>
+        public ReadOnly<bool> ShiftKey => ReadOnly<bool>();
+
+        /// <summary>The stopPropagation() method of the Event interface prevents further propagation of the current event in the capturing and bubbling phases.</summary>
+        public void StopPropagation() => Method();
+
+        /// <summary>The type read-only property of the Event interface returns a string containing the event's type.</summary>
+        public ReadOnly<string> Type => ReadOnly<string>();
     }
 
     /// <summary>What EJ2 passes or holds as DocumentHelper.</summary>
@@ -7694,6 +7991,27 @@ public enum FusionDocumentEditorContainerHighlightColor
     /// <summary>EJ2's Yellow.</summary>
     [JsonStringEnumMemberName("Yellow")]
     Yellow,
+}
+
+/// <summary>The values EJ2 takes here, written by name.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<FusionDocumentEditorContainerHyperlinkType>))]
+public enum FusionDocumentEditorContainerHyperlinkType
+{
+    /// <summary>EJ2's Bookmark.</summary>
+    [JsonStringEnumMemberName("Bookmark")]
+    Bookmark,
+
+    /// <summary>EJ2's Email.</summary>
+    [JsonStringEnumMemberName("Email")]
+    Email,
+
+    /// <summary>EJ2's File.</summary>
+    [JsonStringEnumMemberName("File")]
+    File,
+
+    /// <summary>EJ2's WebPage.</summary>
+    [JsonStringEnumMemberName("WebPage")]
+    WebPage,
 }
 
 /// <summary>The values EJ2 takes here, written by name.</summary>

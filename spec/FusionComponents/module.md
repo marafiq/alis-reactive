@@ -326,7 +326,8 @@ Each name is gate 2's; each door is the capability it carries.
   `SetRowData`, `SetCellValue`, `EditCell`, `UpdateCell`, `SaveCell`, `GetBatchChanges<TRow>()` returning a
   `FusionGridBatchChanges<TRow>`, `StartEdit`, `EndEdit`, `CloseEdit`, `DeleteRecord`), `ExcelExport`, `CsvExport` and
   `PdfExport` as `MethodAsync`, and `Print`; every event EJ2 declares on it, with the payload EJ2 types or the probe saw,
-  nested in `FusionGrid` under EJ2's names, and `FusionGrid.coverage.tsv` names each member left without a door and why;
+  and every event whose payload EJ2 types on an EJ2 component it holds, as `Edit.DialogObj`'s `Dialog`, which is an
+  `EventedObject` listened to by its callback properties (M21.X76001), nested in `FusionGrid` under EJ2's names, and `FusionGrid.coverage.tsv` names each member left without a door and why;
   `FusionGridSortDirection` and `FusionGridFilterOperator` with System.Text.Json's string enum converter; the render
   helper `Html.FusionGrid(plan, id, build => ..)` and `Html.FusionGrid(plan, id, rows, build => ..)`, which hands EJ2
   the rows by M21.D1; `FusionGridColumns.Of<TRow>().Field(..)`, named in a column's field and in the group, search
@@ -1183,3 +1184,7 @@ features they give.
   at 65fdf118d), keyed on that class's default (`Alis.Reactive/Inputs/ReactiveClassNames.cs:30` at 65fdf118d), so an app
   that names its own invalid class (M7.N4) loses it. An app links EJ2's theme and styles the dialog form's class and
   its own invalid class in its stylesheet, as it styles its fields.
+- A nested EJ2 component's events have doors (M21.X76001). The onboarding tool wrote an event door on the component
+  alone, so a page could not listen to the Dialog a grid holds as its confirm dialog. A nested object whose class
+  extends EJ2's Component is an `EventedObject` listened to by its callback properties, as the component is, with a
+  door for each event whose payload EJ2 types; any other nested object's event stays a coverage line that names why.

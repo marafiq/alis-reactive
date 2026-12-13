@@ -1611,14 +1611,14 @@ CollaborativeEditingSettingsModel	editableRegionColor	door	Property<string>
 CollaborativeEditingSettingsModel	lockedRegionColor	door	Property<string>
 CollaborativeEditingSettingsModel	roomName	door	Property<string>
 CollaborativeEditingSettingsModel	saveTimeout	door	Property<double>
-ColorPickerModel	beforeClose	skip	an event of a nested object: only the component's own events are listened to
-ColorPickerModel	beforeModeSwitch	skip	an event of a nested object: only the component's own events are listened to
-ColorPickerModel	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
-ColorPickerModel	beforeTileRender	skip	an event of a nested object: only the component's own events are listened to
-ColorPickerModel	change	skip	an event of a nested object: only the component's own events are listened to
+ColorPickerModel	beforeClose	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ColorPickerModel	beforeModeSwitch	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ColorPickerModel	beforeOpen	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ColorPickerModel	beforeTileRender	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ColorPickerModel	change	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ColorPickerModel	columns	door	Property<double>
 ColorPickerModel	createPopupOnClick	door	Property<bool>
-ColorPickerModel	created	skip	an event of a nested object: only the component's own events are listened to
+ColorPickerModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ColorPickerModel	cssClass	door	Property<string>
 ColorPickerModel	disabled	door	Property<bool>
 ColorPickerModel	enableOpacity	door	Property<bool>
@@ -1629,10 +1629,10 @@ ColorPickerModel	locale	door	Property<string>
 ColorPickerModel	mode	door	Property<FusionDocumentEditorColorPickerMode>
 ColorPickerModel	modeSwitcher	door	Property<bool>
 ColorPickerModel	noColor	door	Property<bool>
-ColorPickerModel	onModeSwitch	skip	an event of a nested object: only the component's own events are listened to
-ColorPickerModel	open	skip	an event of a nested object: only the component's own events are listened to
+ColorPickerModel	onModeSwitch	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ColorPickerModel	open	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ColorPickerModel	presetColors	skip	untyped (any or Object), not observed by the probe
-ColorPickerModel	select	skip	an event of a nested object: only the component's own events are listened to
+ColorPickerModel	select	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ColorPickerModel	showButtons	door	Property<bool>
 ColorPickerModel	showRecentColors	door	Property<bool>
 ColorPickerModel	value	door	Property<string>
@@ -1641,23 +1641,23 @@ FormFieldSettingsModel	formFillingMode	door	Property<FusionDocumentEditorFormFil
 FormFieldSettingsModel	formattingExceptions	door	Property<IReadOnlyList<FusionDocumentEditorFormattingExceptions>>
 FormFieldSettingsModel	selectionColor	door	Property<string>
 FormFieldSettingsModel	shadingColor	door	Property<string>
-MentionModel	actionBegin	skip	an event of a nested object: only the component's own events are listened to
-MentionModel	actionComplete	skip	an event of a nested object: only the component's own events are listened to
-MentionModel	actionFailure	skip	an event of a nested object: only the component's own events are listened to
+MentionModel	actionBegin	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+MentionModel	actionComplete	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+MentionModel	actionFailure	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 MentionModel	allowSpaces	door	Property<bool>
-MentionModel	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
-MentionModel	change	skip	an event of a nested object: only the component's own events are listened to
-MentionModel	closed	skip	an event of a nested object: only the component's own events are listened to
-MentionModel	created	skip	an event of a nested object: only the component's own events are listened to
+MentionModel	beforeOpen	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+MentionModel	change	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+MentionModel	closed	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+MentionModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 MentionModel	cssClass	door	Property<string?>
 MentionModel	dataSource	door	Property<IReadOnlyList<TRow>>
 MentionModel	debounceDelay	door	Property<double>
-MentionModel	destroyed	skip	an event of a nested object: only the component's own events are listened to
+MentionModel	destroyed	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 MentionModel	displayTemplate	door	WriteOnly<string>
 MentionModel	displayTemplate as a function	skip	a template the probe never saw called
 MentionModel	fields	door	LiveObject<FieldSettingsModel>
 MentionModel	filterType	door	Property<FusionDocumentEditorFilterType>
-MentionModel	filtering	skip	an event of a nested object: only the component's own events are listened to
+MentionModel	filtering	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 MentionModel	highlight	door	Property<bool>
 MentionModel	ignoreCase	door	Property<bool>
 MentionModel	itemTemplate	door	Property<string?>
@@ -1665,14 +1665,14 @@ MentionModel	locale	door	Property<string>
 MentionModel	mentionChar	door	Property<string>
 MentionModel	minLength	door	Property<double>
 MentionModel	noRecordsTemplate	door	Property<string>
-MentionModel	opened	skip	an event of a nested object: only the component's own events are listened to
+MentionModel	opened	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 MentionModel	popupHeight	door	WriteOnly<double>
 MentionModel	popupHeight	door	WriteOnly<string>
 MentionModel	popupWidth	door	WriteOnly<double>
 MentionModel	popupWidth	door	WriteOnly<string>
 MentionModel	query	door	LiveObject<Query>
 MentionModel	requireLeadingSpace	door	Property<bool>
-MentionModel	select	skip	an event of a nested object: only the component's own events are listened to
+MentionModel	select	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 MentionModel	showMentionChar	door	Property<bool>
 MentionModel	sortOrder	door	Property<FusionDocumentEditorSortOrder>
 MentionModel	spinnerTemplate	door	WriteOnly<string>

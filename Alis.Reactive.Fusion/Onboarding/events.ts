@@ -1,5 +1,5 @@
 import { door, nested, skip, stated, synthetic, type ClassEntry, type Context } from "./context.ts";
-import { TEMPLATE_ANSWER, TEMPLATE_ARGUMENTS } from "./ej2.ts";
+import { PLUMBING, TEMPLATE_ANSWER, TEMPLATE_ARGUMENTS } from "./ej2.ts";
 import type { Naming } from "./enums.ts";
 import { named, type Door } from "./ir.ts";
 import { csName, pascal } from "./names.ts";
@@ -25,10 +25,11 @@ function argumentType(observed: string, js: string): string | undefined {
   return undefined;
 }
 
-function payload(context: Context, holds: readonly TableHold[], mirror: string, wanted: string): string | null {
+function payload(context: Context, holds: readonly TableHold[], mirror: string, wanted: string, probed: boolean): string | null {
   const found = branches(context, shape(context.table, holds, context.rootId).parts, "", unnamed);
   const [only] = found;
   if (found.length === 1 && only?.kind === "object") return nested(context, only.ref, null);
+  if (!probed) return null;
   const module = context.config.root.module;
   const declaredBy = found.flatMap((branch) => (branch.kind === "object" ? [branch.ref] : []));
   return context.probe.types.has(module + "|" + mirror) ? synthetic(context, mirror, [wanted, wanted + "Object"], module, declaredBy) : null;
@@ -84,23 +85,26 @@ function told(context: Context, js: string, owner: ClassEntry, doc: string): str
 
 export function callable(context: Context, member: TableMember, owner: ClassEntry, cs: string, doc: string): readonly Door[] {
   const { table, rootId } = context;
-  const hand = owner === context.root ? stated(context, "hand", member.name) : undefined;
+  const rooted = owner === context.root;
+  const hand = rooted ? stated(context, "hand", member.name) : undefined;
   if (hand !== undefined) return skip(context, { kind: "skip", owner: owner.name, js: member.name, reason: "hand", text: hand });
   const [signature] = signaturesOf(table, member.id);
   if (signature === undefined) return skip(context, { kind: "skip", owner: owner.name, js: member.name, reason: "noSignature" });
   const [first] = parametersOf(table, signature.id);
   const holds = first === undefined ? [] : holdsOf(table, first.id, "value");
   const answer = branches(context, shape(table, holdsOf(table, signature.id, "returns"), rootId).parts, "", unnamed);
-  if (answer.length === 0 && owner !== context.root) return skip(context, { kind: "skip", owner: owner.name, js: member.name, reason: "nestedEvent" });
-  const unheard = answer.length === 0 ? stated(context, "unheard", member.name) : undefined;
+  if (answer.length === 0 && !owner.evented) return skip(context, { kind: "skip", owner: owner.name, js: member.name, reason: "nestedEvent" });
+  if (answer.length === 0 && PLUMBING.has(member.name)) return skip(context, { kind: "skip", owner: owner.name, js: member.name, reason: "plumbing" });
+  const unheard = rooted && answer.length === 0 ? stated(context, "unheard", member.name) : undefined;
   if (unheard !== undefined) return skip(context, { kind: "skip", owner: owner.name, js: member.name, reason: "unheard", text: unheard });
   const mirror = context.config.root.name + "." + member.name;
   if (first !== undefined && branches(context, shape(table, holds, rootId).parts, "", unnamed).some((branch) => branch.kind === "object" && declaredTwice(table, branch.ref))) {
     return skip(context, { kind: "skip", owner: owner.name, js: member.name, reason: "payloadTwin" });
   }
-  const args = positional(context, member, cs + "EventArgs", false) ?? (first === undefined ? null : payload(context, holds, mirror, cs + "EventArgs"));
+  const probed = rooted || answer.length > 0;
+  const args = (probed ? positional(context, member, cs + "EventArgs", false) : null) ?? (first === undefined ? null : payload(context, holds, mirror, cs + "EventArgs", probed));
   if (answer.length === 0) {
-    if (first !== undefined && args === null && context.probe.unraised.has(member.name)) return skip(context, { kind: "skip", owner: owner.name, js: member.name, reason: "unraised" });
+    if (first !== undefined && args === null && rooted && context.probe.unraised.has(member.name)) return skip(context, { kind: "skip", owner: owner.name, js: member.name, reason: "unraised" });
     if (first !== undefined && args === null) return skip(context, { kind: "skip", owner: owner.name, js: member.name, reason: "untypedPayload" });
     return door(context, { kind: "Event", owner: owner.name, js: member.name, cs, doc: told(context, member.name, owner, doc), payload: args });
   }

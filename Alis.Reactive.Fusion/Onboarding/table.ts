@@ -1,3 +1,4 @@
+import { COMPONENT } from "./ej2.ts";
 import { refusal } from "./reasons.ts";
 
 interface TableType {
@@ -270,6 +271,14 @@ export function namedOf(table: ContractTable, id: string): readonly string[] {
 
 export function documentedOf(table: ContractTable, id: string): Documented {
   return table.documented.get(id) ?? { text: "", hidden: false, deprecated: false, typeText: "" };
+}
+
+export function extendsComponent(table: ContractTable, id: string, seen = new Set<string>()): boolean {
+  const type = table.types.get(id);
+  if (type !== undefined && type.module + "|" + type.bare === COMPONENT) return true;
+  if (seen.has(id)) return false;
+  seen.add(id);
+  return (table.bases.get(id) ?? []).some((base) => extendsComponent(table, base, seen));
 }
 
 export function declaredTwice(table: ContractTable, ref: string): boolean {

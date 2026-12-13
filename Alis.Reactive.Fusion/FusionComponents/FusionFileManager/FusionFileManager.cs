@@ -876,8 +876,11 @@ public sealed class FusionFileManager : FusionComponent
 
     /// <summary>Represents the dialog component that displays the information and get input from the user.</summary>
     [Mirrors("@syncfusion/ej2-popups", "Dialog")]
-    public sealed class Dialog : JsObject
+    public sealed class Dialog : EventedObject
     {
+        /// <inheritdoc />
+        protected override EventListening Listening => EventListening.CallbackProperties;
+
         /// <summary>Specifies the value whether the dialog component can be dragged by the end-user.</summary>
         public Property<bool> AllowDragging => Property<bool>();
 
@@ -896,6 +899,15 @@ public sealed class FusionFileManager : FusionComponent
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo() => Method();
 
+        /// <summary>Event triggers before the dialog is closed.</summary>
+        public Event<BeforeCloseEventArgs> BeforeClose => Event<BeforeCloseEventArgs>();
+
+        /// <summary>Event triggers when the dialog is being opened.</summary>
+        public Event<BeforeOpenEventArgs> BeforeOpen => Event<BeforeOpenEventArgs>();
+
+        /// <summary>Event triggers before sanitize the value.</summary>
+        public Event<BeforeSanitizeHtmlArgs> BeforeSanitizeHtml => Event<BeforeSanitizeHtmlArgs>();
+
         /// <summary>Configures the action buttons that contains button properties with primary attributes and click events.</summary>
         public LiveObjects<ButtonPropsModel> Buttons => LiveObjects<ButtonPropsModel>();
 
@@ -913,6 +925,9 @@ public sealed class FusionFileManager : FusionComponent
 
         /// <summary>To destroy the widget.</summary>
         public void Destroy() => Method();
+
+        /// <summary>Event triggers when the dialog is destroyed.</summary>
+        public Event<EventObject> Destroyed => Event<EventObject>();
 
         /// <summary>Mirrors EJ2's ej2StatePersistenceVersion.</summary>
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
@@ -1500,8 +1515,11 @@ public sealed class FusionFileManager : FusionComponent
 
     /// <summary>Splitter is a layout user interface (UI) control that has resizable and collapsible split panes.</summary>
     [Mirrors("@syncfusion/ej2-layouts", "Splitter")]
-    public sealed class Splitter : JsObject
+    public sealed class Splitter : EventedObject
     {
+        /// <inheritdoc />
+        protected override EventListening Listening => EventListening.CallbackProperties;
+
         /// <summary>Allows you to add a pane dynamically to the specified index position by passing the pane properties.</summary>
         public void AddPane(Arg<FusionFileManagerPanePropertiesModel> paneProperties, Arg<int> index) => Method([paneProperties, index]);
 
@@ -1517,8 +1535,20 @@ public sealed class FusionFileManager : FusionComponent
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo() => Method();
 
+        /// <summary>Triggers when before panes get collapsed.</summary>
+        public Event<BeforeExpandEventArgs> BeforeCollapse => Event<BeforeExpandEventArgs>();
+
+        /// <summary>Triggers when before panes get expanded.</summary>
+        public Event<BeforeExpandEventArgs> BeforeExpand => Event<BeforeExpandEventArgs>();
+
+        /// <summary>Event triggers before sanitize the value.</summary>
+        public Event<BeforeSanitizeHtmlArgsObject> BeforeSanitizeHtml => Event<BeforeSanitizeHtmlArgsObject>();
+
         /// <summary>collapses corresponding pane based on the index is passed.</summary>
         public void Collapse(Arg<int> index) => Method([index]);
+
+        /// <summary>Triggers when after panes get collapsed.</summary>
+        public Event<ExpandedEventArgs> Collapsed => Event<ExpandedEventArgs>();
 
         /// <summary>Specifies the CSS class names that defines specific user-defined styles and themes to be appended on the root element of the Splitter.</summary>
         public Property<string> CssClass => Property<string>();
@@ -1552,6 +1582,9 @@ public sealed class FusionFileManager : FusionComponent
 
         /// <summary>expands corresponding pane based on the index is passed.</summary>
         public void Expand(Arg<int> index) => Method([index]);
+
+        /// <summary>Triggers when after panes get expanded.</summary>
+        public Event<ExpandedEventArgs> Expanded => Event<ExpandedEventArgs>();
 
         /// <summary>Returns the route element of the component.</summary>
         public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
@@ -1594,6 +1627,15 @@ public sealed class FusionFileManager : FusionComponent
 
         /// <summary>Allows you to remove the specified pane dynamically by passing its index value.</summary>
         public void RemovePane(Arg<int> index) => Method([index]);
+
+        /// <summary>Triggers when the split pane is started to resize.</summary>
+        public Event<ResizeEventArgs> ResizeStart => Event<ResizeEventArgs>();
+
+        /// <summary>Triggers when the resizing of split pane is stopped.</summary>
+        public Event<ResizingEventArgs> ResizeStop => Event<ResizingEventArgs>();
+
+        /// <summary>Triggers when a split pane is being resized.</summary>
+        public Event<ResizingEventArgs> Resizing => Event<ResizingEventArgs>();
 
         /// <summary>Specifies the size of the separator line for both horizontal or vertical orientation.</summary>
         public Property<double?> SeparatorSize => Property<double?>();
@@ -1722,8 +1764,14 @@ public sealed class FusionFileManager : FusionComponent
 
     /// <summary>The TreeView component is used to represent hierarchical data in a tree like structure with advanced functions to perform edit, drag and drop, selection with check-box, and more.</summary>
     [Mirrors("@syncfusion/ej2-navigations", "TreeView")]
-    public sealed class TreeView : JsObject
+    public sealed class TreeView : EventedObject
     {
+        /// <inheritdoc />
+        protected override EventListening Listening => EventListening.CallbackProperties;
+
+        /// <summary>Event callback that is raised while any TreeView action failed to fetch the desired results.</summary>
+        public Event<FailureEventArgsObject> ActionFailure => Event<FailureEventArgsObject>();
+
         /// <summary>Indicates whether the TreeView allows drag and drop of nodes.</summary>
         public Property<bool> AllowDragAndDrop => Property<bool>();
 
@@ -1793,6 +1841,12 @@ public sealed class FusionFileManager : FusionComponent
         /// <summary>When invoked, applies the pending property changes immediately to the component.</summary>
         public void DataBind() => Method();
 
+        /// <summary>Event callback that is raised when data source is populated in the TreeView.</summary>
+        public Event<DataBoundEventArgs> DataBound => Event<DataBoundEventArgs>();
+
+        /// <summary>Event callback that is raised when data source is changed in the TreeView.</summary>
+        public Event<DataSourceChangedEventArgs> DataSourceChanged => Event<DataSourceChangedEventArgs>();
+
         /// <summary>Removes the component from the DOM and detaches all its related event handlers.</summary>
         public void Destroy() => Method();
 
@@ -1810,6 +1864,9 @@ public sealed class FusionFileManager : FusionComponent
 
         /// <summary>Specifies the target in which the draggable element can be moved and dropped.</summary>
         public HTMLElement DragAreaElement => LiveObject<HTMLElement>(name: "dragArea", nullable: true);
+
+        /// <summary>Event callback that is raised before the TreeView node is appended to the TreeView element.</summary>
+        public Event<DrawNodeEventArgs> DrawNode => Event<DrawNodeEventArgs>();
 
         /// <summary>Mirrors EJ2's ej2StatePersistenceVersion.</summary>
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
@@ -1910,6 +1967,9 @@ public sealed class FusionFileManager : FusionComponent
         /// <summary>Mirrors EJ2's isVue.</summary>
         public Property<bool> IsVue => Property<bool>();
 
+        /// <summary>Event callback that is raised when key press is successful.</summary>
+        public Event<NodeKeyPressEventArgs> KeyPress => Event<NodeKeyPressEventArgs>();
+
         /// <summary>By default, the load on demand (Lazy load) is set to true.</summary>
         public Property<bool> LoadOnDemand => Property<bool>();
 
@@ -1924,6 +1984,51 @@ public sealed class FusionFileManager : FusionComponent
 
         /// <summary>Moves the collection of nodes within the same TreeView based on target or its index position.</summary>
         public void MoveNodes(Arg<IReadOnlyList<string>> sourceNodes, Arg<string> target, Arg<int> index) => Method([sourceNodes, target, index]);
+
+        /// <summary>Event callback that is raised when the TreeView node is checked/unchecked successfully.</summary>
+        public Event<NodeCheckEventArgs> NodeChecked => Event<NodeCheckEventArgs>();
+
+        /// <summary>Event callback that is raised before the TreeView node is to be checked/unchecked.</summary>
+        public Event<NodeCheckEventArgs> NodeChecking => Event<NodeCheckEventArgs>();
+
+        /// <summary>Event callback that is raised when the TreeView node is clicked successfully.</summary>
+        public Event<NodeClickEventArgs> NodeClicked => Event<NodeClickEventArgs>();
+
+        /// <summary>Event callback that is raised when the TreeView node collapses successfully.</summary>
+        public Event<NodeExpandEventArgs> NodeCollapsed => Event<NodeExpandEventArgs>();
+
+        /// <summary>Event callback that is raised before the TreeView node collapses.</summary>
+        public Event<NodeExpandEventArgs> NodeCollapsing => Event<NodeExpandEventArgs>();
+
+        /// <summary>Event callback that is raised when the TreeView node drag (move) starts.</summary>
+        public Event<DragAndDropEventArgs> NodeDragStart => Event<DragAndDropEventArgs>();
+
+        /// <summary>Event callback that is raised when the TreeView node drag (move) is stopped.</summary>
+        public Event<DragAndDropEventArgs> NodeDragStop => Event<DragAndDropEventArgs>();
+
+        /// <summary>Event callback that is raised when the TreeView node is dragged (moved) continuously.</summary>
+        public Event<DragAndDropEventArgs> NodeDragging => Event<DragAndDropEventArgs>();
+
+        /// <summary>Event callback that is raised when the TreeView node is dropped on target element successfully.</summary>
+        public Event<DragAndDropEventArgs> NodeDropped => Event<DragAndDropEventArgs>();
+
+        /// <summary>Event callback that is raised when the TreeView node is renamed successfully.</summary>
+        public Event<NodeEditEventArgs> NodeEdited => Event<NodeEditEventArgs>();
+
+        /// <summary>Event callback that is raised before the TreeView node is renamed.</summary>
+        public Event<NodeEditEventArgs> NodeEditing => Event<NodeEditEventArgs>();
+
+        /// <summary>Event callback that is raised when the TreeView node expands successfully.</summary>
+        public Event<NodeExpandEventArgs> NodeExpanded => Event<NodeExpandEventArgs>();
+
+        /// <summary>Event callback that is raised before the TreeView node is to be expanded.</summary>
+        public Event<NodeExpandEventArgs> NodeExpanding => Event<NodeExpandEventArgs>();
+
+        /// <summary>Event callback that is raised when the TreeView node is selected/unselected successfully.</summary>
+        public Event<NodeSelectEventArgs> NodeSelected => Event<NodeSelectEventArgs>();
+
+        /// <summary>Event callback that is raised before the TreeView node is selected/unselected.</summary>
+        public Event<NodeSelectEventArgs> NodeSelecting => Event<NodeSelectEventArgs>();
 
         /// <summary>Specifies a template to render customized content for all the nodes.</summary>
         public WriteOnly<string> NodeTemplate => WriteOnly<string>();
@@ -1990,8 +2095,14 @@ public sealed class FusionFileManager : FusionComponent
 
     /// <summary>The uploader component allows to upload images, documents, and other files from local to server.</summary>
     [Mirrors("@syncfusion/ej2-inputs", "Uploader")]
-    public sealed class Uploader : JsObject
+    public sealed class Uploader : EventedObject
     {
+        /// <inheritdoc />
+        protected override EventListening Listening => EventListening.CallbackProperties;
+
+        /// <summary>Triggers after all the selected files has processed to upload successfully or failed to server.</summary>
+        public Event<ActionCompleteEventArgs> ActionComplete => Event<ActionCompleteEventArgs>();
+
         /// <summary>Mirrors EJ2's allowServerDataBinding.</summary>
         public Property<bool> AllowServerDataBinding => Property<bool>();
 
@@ -2013,6 +2124,12 @@ public sealed class FusionFileManager : FusionComponent
         /// <summary>By default, the uploader component initiates automatic upload when the files are added in upload queue.</summary>
         public Property<bool> AutoUpload => Property<bool>();
 
+        /// <summary>Triggers on remove the uploaded file.</summary>
+        public Event<BeforeRemoveEventArgs> BeforeRemove => Event<BeforeRemoveEventArgs>();
+
+        /// <summary>Triggers when the upload process before.</summary>
+        public Event<BeforeUploadEventArgs> BeforeUpload => Event<BeforeUploadEventArgs>();
+
         /// <summary>You can customize the default text of “browse, clear, and upload” buttons with plain text or HTML elements.</summary>
         public ButtonsPropsModel Buttons => LiveObject<ButtonsPropsModel>();
 
@@ -2022,8 +2139,17 @@ public sealed class FusionFileManager : FusionComponent
         /// <summary>Stops the in-progress chunked upload based on the file data.</summary>
         public void Cancel() => Method();
 
+        /// <summary>Fires if cancel the chunk file uploading.</summary>
+        public Event<CancelEventArgs> Canceling => Event<CancelEventArgs>();
+
+        /// <summary>Fires when every chunk upload process gets started.</summary>
+        public Event<UploadingEventArgs> ChunkUploading => Event<UploadingEventArgs>();
+
         /// <summary>Clear all the file entries from list that can be uploaded files or added in upload queue.</summary>
         public void ClearAll() => Method();
+
+        /// <summary>Triggers before clearing the items in file list when clicking “clear”.</summary>
+        public Event<ClearingEventArgs> Clearing => Event<ClearingEventArgs>();
 
         /// <summary>Specifies the CSS class name that can be appended with root element of the uploader.</summary>
         public Property<string> CssClass => Property<string>();
@@ -2064,8 +2190,14 @@ public sealed class FusionFileManager : FusionComponent
         /// <summary>Specifies Boolean value that indicates whether the component is enabled or disabled.</summary>
         public Property<bool> Enabled => Property<bool>();
 
+        /// <summary>Triggers before rendering each file item from the file list in a page.</summary>
+        public Event<FileListRenderingEventArgs> FileListRendering => Event<FileListRenderingEventArgs>();
+
         /// <summary>Specifies the list of files that will be preloaded on rendering of uploader component.</summary>
         public LiveObjects<FilesPropModel> Files => LiveObjects<FilesPropModel>();
+
+        /// <summary>Mirrors EJ2's filesChanged.</summary>
+        public Event<FilesChangedEventArgs> FilesChanged => Event<FilesChangedEventArgs>();
 
         /// <summary>Get the data of files which are shown in file list.</summary>
         public LiveObjects<FileInfo> GetFilesData(Arg<int> index) => ReturnedObjects<FileInfo>([index]);
@@ -2121,6 +2253,9 @@ public sealed class FusionFileManager : FusionComponent
         /// <summary>Pauses the in-progress chunked upload based on the file data.</summary>
         public void Pause() => Method();
 
+        /// <summary>Fires if pause the chunk file uploading.</summary>
+        public Event<PauseResumeEventArgs> Pausing => Event<PauseResumeEventArgs>();
+
         /// <summary>Applies all the pending property changes and render the component again.</summary>
         public void Refresh() => Method();
 
@@ -2145,6 +2280,12 @@ public sealed class FusionFileManager : FusionComponent
         /// <summary>Remove the uploaded file from server manually by calling the remove URL action.</summary>
         public void Remove() => Method();
 
+        /// <summary>Triggers on removing the uploaded file.</summary>
+        public Event<RemovingEventArgs> Removing => Event<RemovingEventArgs>();
+
+        /// <summary>DEPRECATED-Triggers before rendering each file item from the file list in a page.</summary>
+        public Event<RenderingEventArgs> Rendering => Event<RenderingEventArgs>();
+
         /// <summary>Resumes the chunked upload that is previously paused based on the file data.</summary>
         public void Resume(TypedSource<FileInfo?> fileData, Arg<bool> custom) => Method([(Arg<FileInfo?>)fileData, custom]);
 
@@ -2153,6 +2294,9 @@ public sealed class FusionFileManager : FusionComponent
 
         /// <summary>Resumes the chunked upload that is previously paused based on the file data.</summary>
         public void Resume() => Method();
+
+        /// <summary>Fires if resume the paused chunk file upload.</summary>
+        public Event<PauseResumeEventArgs> Resuming => Event<PauseResumeEventArgs>();
 
         /// <summary>Retries the canceled or failed file upload based on the file data.</summary>
         public void Retry(TypedSource<FileInfo?> fileData, Arg<bool> fromcanceledStage, Arg<bool> custom) => Method([(Arg<FileInfo?>)fileData, fromcanceledStage, custom]);
@@ -2165,6 +2309,9 @@ public sealed class FusionFileManager : FusionComponent
 
         /// <summary>Retries the canceled or failed file upload based on the file data.</summary>
         public void Retry() => Method();
+
+        /// <summary>Triggers after selecting or dropping the files by adding the files in upload queue.</summary>
+        public Event<SelectedEventArgs> Selected => Event<SelectedEventArgs>();
 
         /// <summary>By default, the file uploader component is processing the multiple files simultaneously.</summary>
         public Property<bool> SequentialUpload => Property<bool>();
@@ -2195,6 +2342,9 @@ public sealed class FusionFileManager : FusionComponent
 
         /// <summary>Allows you to call the upload process manually by calling save URL action.</summary>
         public void Upload() => Method();
+
+        /// <summary>Triggers when the upload process gets started.</summary>
+        public Event<UploadingEventArgs> Uploading => Event<UploadingEventArgs>();
 
         /// <summary>Specifies the drop target to handle the drag-and-drop upload.</summary>
         public ReadOnly<HTMLElement?> DropAreaElementSource => ReadOnly<HTMLElement?>(name: "dropArea");
@@ -2360,6 +2510,93 @@ public sealed class FusionFileManager : FusionComponent
         public Property<FusionFileManagerDialogEffect> Effect => Property<FusionFileManagerDialogEffect>(optional: true);
     }
 
+    /// <summary>Provides information about a BeforeClose event.</summary>
+    [Mirrors("@syncfusion/ej2-popups", "BeforeCloseEventArgs")]
+    public sealed class BeforeCloseEventArgs : JsObject
+    {
+        /// <summary>Defines whether the current action can be prevented.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Returns whether the dialog, is closed by "close icon", "overlayClick", "escape" and "user action".</summary>
+        public Property<string> ClosedBy => Property<string>(optional: true);
+
+        /// <summary>Returns the root container element of the dialog.</summary>
+        public HTMLElement Container => LiveObject<HTMLElement>();
+
+        /// <summary>Returns the element of the dialog.</summary>
+        public ElementObject Element => LiveObject<ElementObject>();
+
+        /// <summary>Returns the original event arguments.</summary>
+        public EventObject EventValue => LiveObject<EventObject>(name: "event");
+
+        /// <summary>Determines whether the event is triggered by interaction.</summary>
+        public Property<bool> IsInteracted => Property<bool>();
+
+        /// <summary>Gets or sets a value indicating Whether to prevent focus from returning to the previously active element after dialog closure.</summary>
+        public Property<bool> PreventFocus => Property<bool>(optional: true);
+
+        /// <summary>Returns the target element of the dialog.</summary>
+        public Property<string> Target => Property<string>(optional: true);
+
+        /// <summary>Returns the target element of the dialog.</summary>
+        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true);
+
+        /// <summary>Returns the root container element of the dialog.</summary>
+        public ReadOnly<HTMLElement> ContainerSource => ReadOnly<HTMLElement>(name: "container");
+
+        /// <summary>Returns the element of the dialog.</summary>
+        public ReadOnly<ElementObject> ElementSource => ReadOnly<ElementObject>(name: "element");
+
+        /// <summary>Returns the original event arguments.</summary>
+        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
+
+        /// <summary>Returns the target element of the dialog.</summary>
+        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
+    }
+
+    /// <summary>Provides information about a BeforeOpen event.</summary>
+    [Mirrors("@syncfusion/ej2-popups", "BeforeOpenEventArgs")]
+    public sealed class BeforeOpenEventArgs : JsObject
+    {
+        /// <summary>Defines whether the current action can be prevented.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Returns the root container element of the dialog.</summary>
+        public HTMLElement Container => LiveObject<HTMLElement>();
+
+        /// <summary>Returns the element of the dialog.</summary>
+        public ElementObject Element => LiveObject<ElementObject>();
+
+        /// <summary>Specify the value to override max-height value of dialog.</summary>
+        public Property<string> MaxHeight => Property<string>();
+
+        /// <summary>Returns the target element of the dialog.</summary>
+        public Property<string> Target => Property<string>(optional: true);
+
+        /// <summary>Returns the target element of the dialog.</summary>
+        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true);
+
+        /// <summary>Returns the root container element of the dialog.</summary>
+        public ReadOnly<HTMLElement> ContainerSource => ReadOnly<HTMLElement>(name: "container");
+
+        /// <summary>Returns the element of the dialog.</summary>
+        public ReadOnly<ElementObject> ElementSource => ReadOnly<ElementObject>(name: "element");
+
+        /// <summary>Returns the target element of the dialog.</summary>
+        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
+    }
+
+    /// <summary>Provides information about a BeforeSanitizeHtml event.</summary>
+    [Mirrors("@syncfusion/ej2-popups", "BeforeSanitizeHtmlArgs")]
+    public sealed class BeforeSanitizeHtmlArgs : JsObject
+    {
+        /// <summary>Illustrates whether the current action needs to be prevented or not.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Returns the selectors object which carrying both tags and attributes selectors to block list of cross-site scripting attack.</summary>
+        public SanitizeSelectors Selectors => LiveObject<SanitizeSelectors>(optional: true);
+    }
+
     /// <summary>Interface for a class ButtonProps.</summary>
     [Mirrors("@syncfusion/ej2-popups", "ButtonPropsModel")]
     public sealed class ButtonPropsModel : JsObject
@@ -2378,14 +2615,47 @@ public sealed class FusionFileManager : FusionComponent
     [Mirrors("lib.dom", "Event")]
     public sealed class EventObject : JsObject
     {
+        /// <summary>Mirrors EJ2's NONE.</summary>
+        public ReadOnly<double> NONE => ReadOnly<double>(name: "NONE");
+
+        /// <summary>The bubbles read-only property of the Event interface indicates whether the event bubbles up through the DOM tree or not.</summary>
+        public ReadOnly<bool> Bubbles => ReadOnly<bool>();
+
+        /// <summary>The cancelable read-only property of the Event interface indicates whether the event can be canceled, and therefore prevented as if the event never happened.</summary>
+        public ReadOnly<bool> Cancelable => ReadOnly<bool>();
+
+        /// <summary>The read-only composed property of the Event interface returns a boolean value which indicates whether or not the event will propagate across the shadow DOM boundary into the standard DOM.</summary>
+        public ReadOnly<bool> Composed => ReadOnly<bool>();
+
+        /// <summary>The composedPath() method of the Event interface returns the event's path which is an array of the objects on which listeners will be invoked.</summary>
+        public LiveObjects<EventTarget> ComposedPath() => ReturnedObjects<EventTarget>();
+
+        /// <summary>The currentTarget read-only property of the Event interface identifies the element to which the event handler has been attached.</summary>
+        public EventTarget CurrentTarget => LiveObject<EventTarget>(nullable: true);
+
+        /// <summary>The defaultPrevented read-only property of the Event interface returns a boolean value indicating whether or not the call to Event.preventDefault() canceled the event.</summary>
+        public ReadOnly<bool> DefaultPrevented => ReadOnly<bool>();
+
+        /// <summary>The eventPhase read-only property of the Event interface indicates which phase of the event flow is currently being evaluated.</summary>
+        public ReadOnly<double> EventPhase => ReadOnly<double>();
+
         /// <summary>The isTrusted read-only property of the Event interface is a boolean value that is true when the event was generated by the user agent (including via user actions and programmatic methods such as HTMLElement.focus()), and false when the event was dispatched via EventTarget.dispatchEvent().</summary>
         public ReadOnly<bool> IsTrusted => ReadOnly<bool>();
 
         /// <summary>The preventDefault() method of the Event interface tells the user agent that the event is being explicitly handled, so its default action, such as page scrolling, link navigation, or pasting text, should not be taken.</summary>
         public void PreventDefault() => Method();
 
+        /// <summary>The stopImmediatePropagation() method of the Event interface prevents other listeners of the same event from being called.</summary>
+        public void StopImmediatePropagation() => Method();
+
         /// <summary>The stopPropagation() method of the Event interface prevents further propagation of the current event in the capturing and bubbling phases.</summary>
         public void StopPropagation() => Method();
+
+        /// <summary>The read-only target property of the Event interface is a reference to the object onto which the event was dispatched.</summary>
+        public EventTarget Target => LiveObject<EventTarget>(nullable: true);
+
+        /// <summary>The timeStamp read-only property of the Event interface returns the time (in milliseconds) at which the event was created.</summary>
+        public ReadOnly<double> TimeStamp => ReadOnly<double>();
 
         /// <summary>The type read-only property of the Event interface returns a string containing the event's type.</summary>
         public ReadOnly<string> Type => ReadOnly<string>();
@@ -2593,8 +2863,11 @@ public sealed class FusionFileManager : FusionComponent
 
     /// <summary>The ContextMenu is a graphical user interface that appears on the user right click/touch hold operation.</summary>
     [Mirrors("@syncfusion/ej2-navigations", "ContextMenu")]
-    public sealed class ContextMenu : JsObject
+    public sealed class ContextMenu : EventedObject
     {
+        /// <inheritdoc />
+        protected override EventListening Listening => EventListening.CallbackProperties;
+
         /// <summary>Mirrors EJ2's allowServerDataBinding.</summary>
         public Property<bool> AllowServerDataBinding => Property<bool>();
 
@@ -2609,6 +2882,15 @@ public sealed class FusionFileManager : FusionComponent
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo() => Method();
+
+        /// <summary>Triggers before closing the menu.</summary>
+        public Event<BeforeOpenCloseMenuEventArgs> BeforeClose => Event<BeforeOpenCloseMenuEventArgs>();
+
+        /// <summary>Triggers while rendering each menu item.</summary>
+        public Event<MenuEventArgs> BeforeItemRender => Event<MenuEventArgs>();
+
+        /// <summary>Triggers before opening the menu item.</summary>
+        public Event<BeforeOpenCloseMenuEventArgs> BeforeOpen => Event<BeforeOpenCloseMenuEventArgs>();
 
         /// <summary>Closes the ContextMenu if it is opened.</summary>
         public void Close() => Method();
@@ -2718,6 +3000,12 @@ public sealed class FusionFileManager : FusionComponent
         /// <summary>Overrides the global culture and localization value for this component.</summary>
         public Property<string> Locale => Property<string>();
 
+        /// <summary>Triggers while closing the menu.</summary>
+        public Event<OpenCloseMenuEventArgs> OnClose => Event<OpenCloseMenuEventArgs>();
+
+        /// <summary>Triggers while opening the menu item.</summary>
+        public Event<OpenCloseMenuEventArgs> OnOpen => Event<OpenCloseMenuEventArgs>();
+
         /// <summary>This method is used to open the ContextMenu in specified position.</summary>
         public void Open(Arg<double> top, Arg<double> left, TypedSource<HTMLElement?> target) => Method([top, left, (Arg<HTMLElement?>)target]);
 
@@ -2732,6 +3020,9 @@ public sealed class FusionFileManager : FusionComponent
 
         /// <summary>It is used to remove the menu items from the Menu based on the items text.</summary>
         public void RemoveItems(Arg<IReadOnlyList<string>> items) => Method([items]);
+
+        /// <summary>Triggers while selecting menu item.</summary>
+        public Event<MenuEventArgs> Select => Event<MenuEventArgs>();
 
         /// <summary>Mirrors EJ2's serverDataBind.</summary>
         public void ServerDataBind() => Method();
@@ -2869,6 +3160,78 @@ public sealed class FusionFileManager : FusionComponent
         public Property<string> MinSize => Property<string>(optional: true);
     }
 
+    /// <summary>Provides information about a BeforeExpand event.</summary>
+    [Mirrors("@syncfusion/ej2-layouts", "BeforeExpandEventArgs")]
+    public sealed class BeforeExpandEventArgs : JsObject
+    {
+        /// <summary>cancel argument.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>To access root element after control created.</summary>
+        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
+
+        /// <summary>default event arguments.</summary>
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
+
+        /// <summary>Index of pane.</summary>
+        public Property<IReadOnlyList<int>> Index => Property<IReadOnlyList<int>>(optional: true);
+
+        /// <summary>To get pane elements.</summary>
+        public LiveObjects<HTMLElement> Pane => LiveObjects<HTMLElement>(optional: true);
+
+        /// <summary>Respective split-bar element.</summary>
+        public HTMLElement Separator => LiveObject<HTMLElement>(optional: true);
+
+        /// <summary>To access root element after control created.</summary>
+        public ReadOnly<HTMLElement?> ElementSource => ReadOnly<HTMLElement?>(name: "element", optional: true);
+
+        /// <summary>default event arguments.</summary>
+        public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
+
+        /// <summary>Respective split-bar element.</summary>
+        public ReadOnly<HTMLElement?> SeparatorSource => ReadOnly<HTMLElement?>(name: "separator", optional: true);
+    }
+
+    /// <summary>Provides information about a BeforeSanitizeHtml event.</summary>
+    [Mirrors("@syncfusion/ej2-layouts", "BeforeSanitizeHtmlArgs")]
+    public sealed class BeforeSanitizeHtmlArgsObject : JsObject
+    {
+        /// <summary>Illustrates whether the current action needs to be prevented or not.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Returns the selectors object which carrying both tags and attributes selectors to block list of cross-site scripting attack.</summary>
+        public SanitizeSelectorsObject Selectors => LiveObject<SanitizeSelectorsObject>(optional: true);
+    }
+
+    /// <summary>Provides information about a Expanded event.</summary>
+    [Mirrors("@syncfusion/ej2-layouts", "ExpandedEventArgs")]
+    public sealed class ExpandedEventArgs : JsObject
+    {
+        /// <summary>To access root element after control created.</summary>
+        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
+
+        /// <summary>default event arguments.</summary>
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
+
+        /// <summary>Index of pane.</summary>
+        public Property<IReadOnlyList<int>> Index => Property<IReadOnlyList<int>>(optional: true);
+
+        /// <summary>To get pane elements.</summary>
+        public LiveObjects<HTMLElement> Pane => LiveObjects<HTMLElement>(optional: true);
+
+        /// <summary>Respective split-bar element.</summary>
+        public HTMLElement Separator => LiveObject<HTMLElement>(optional: true);
+
+        /// <summary>To access root element after control created.</summary>
+        public ReadOnly<HTMLElement?> ElementSource => ReadOnly<HTMLElement?>(name: "element", optional: true);
+
+        /// <summary>default event arguments.</summary>
+        public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
+
+        /// <summary>Respective split-bar element.</summary>
+        public ReadOnly<HTMLElement?> SeparatorSource => ReadOnly<HTMLElement?>(name: "separator", optional: true);
+    }
+
     /// <summary>Interface for a class PaneProperties.</summary>
     [Mirrors("@syncfusion/ej2-layouts", "PanePropertiesModel")]
     public sealed class PanePropertiesModel : JsObject
@@ -2902,6 +3265,70 @@ public sealed class FusionFileManager : FusionComponent
 
         /// <summary>Specifies the content of split pane as plain text, HTML markup, or any other JavaScript controls.</summary>
         public ReadOnly<HTMLElement?> ContentElementSource => ReadOnly<HTMLElement?>(name: "content", optional: true);
+    }
+
+    /// <summary>Provides information about a Resize event.</summary>
+    [Mirrors("@syncfusion/ej2-layouts", "ResizeEventArgs")]
+    public sealed class ResizeEventArgs : JsObject
+    {
+        /// <summary>Control the resize action whether the resize action happens continuously.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Contains the root element of resizing pane.</summary>
+        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
+
+        /// <summary>Contains default event arguments.</summary>
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
+
+        /// <summary>Contains the index of resizing pane.</summary>
+        public Property<IReadOnlyList<int>> Index => Property<IReadOnlyList<int>>(optional: true);
+
+        /// <summary>Contains the corresponding resizing pane.</summary>
+        public LiveObjects<HTMLElement> Pane => LiveObjects<HTMLElement>(optional: true);
+
+        /// <summary>Contains the resizing pane’s separator element.</summary>
+        public HTMLElement Separator => LiveObject<HTMLElement>(optional: true);
+
+        /// <summary>Contains the root element of resizing pane.</summary>
+        public ReadOnly<HTMLElement?> ElementSource => ReadOnly<HTMLElement?>(name: "element", optional: true);
+
+        /// <summary>Contains default event arguments.</summary>
+        public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
+
+        /// <summary>Contains the resizing pane’s separator element.</summary>
+        public ReadOnly<HTMLElement?> SeparatorSource => ReadOnly<HTMLElement?>(name: "separator", optional: true);
+    }
+
+    /// <summary>Provides information about a Resizing event.</summary>
+    [Mirrors("@syncfusion/ej2-layouts", "ResizingEventArgs")]
+    public sealed class ResizingEventArgs : JsObject
+    {
+        /// <summary>Contains the root element of resizing pane.</summary>
+        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
+
+        /// <summary>Contains default event arguments.</summary>
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
+
+        /// <summary>Contains the index of resizing pane.</summary>
+        public Property<IReadOnlyList<int>> Index => Property<IReadOnlyList<int>>(optional: true);
+
+        /// <summary>Contains the corresponding resizing pane.</summary>
+        public LiveObjects<HTMLElement> Pane => LiveObjects<HTMLElement>(optional: true);
+
+        /// <summary>Contains a pane size when it resizes.</summary>
+        public Property<IReadOnlyList<double>> PaneSize => Property<IReadOnlyList<double>>(optional: true);
+
+        /// <summary>Contains the resizing pane’s separator element.</summary>
+        public HTMLElement Separator => LiveObject<HTMLElement>(optional: true);
+
+        /// <summary>Contains the root element of resizing pane.</summary>
+        public ReadOnly<HTMLElement?> ElementSource => ReadOnly<HTMLElement?>(name: "element", optional: true);
+
+        /// <summary>Contains default event arguments.</summary>
+        public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
+
+        /// <summary>Contains the resizing pane’s separator element.</summary>
+        public ReadOnly<HTMLElement?> SeparatorSource => ReadOnly<HTMLElement?>(name: "separator", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as FileManager.SuccessEventArgs.result.</summary>
@@ -2989,6 +3416,12 @@ public sealed class FusionFileManager : FusionComponent
         public WriteOnly<string> Width => WriteOnly<string>(optional: true);
     }
 
+    /// <summary>Interface for Failure event arguments.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "FailureEventArgs")]
+    public sealed class FailureEventArgsObject : JsObject
+    {
+    }
+
     /// <summary>Interface for a class NodeAnimationSettings.</summary>
     [Mirrors("@syncfusion/ej2-navigations", "NodeAnimationSettingsModel")]
     public sealed class NodeAnimationSettingsModel : JsObject
@@ -2998,6 +3431,36 @@ public sealed class FusionFileManager : FusionComponent
 
         /// <summary>Specifies the animation that applies on expanding the nodes.</summary>
         public ActionSettingsModel Expand => LiveObject<ActionSettingsModel>(optional: true);
+    }
+
+    /// <summary>Interface for DataBound event arguments.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "DataBoundEventArgs")]
+    public sealed class DataBoundEventArgs : JsObject
+    {
+        /// <summary>Return the TreeView data.</summary>
+        public Property<IReadOnlyList<TRow>> Data<TRow>() => Property<IReadOnlyList<TRow>>();
+    }
+
+    /// <summary>Interface for DataSourceChanged event arguments.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "DataSourceChangedEventArgs")]
+    public sealed class DataSourceChangedEventArgs : JsObject
+    {
+        /// <summary>Return the action which triggers the event.</summary>
+        public Property<string> Action => Property<string>();
+
+        /// <summary>Return the updated TreeView data.</summary>
+        public Property<IReadOnlyList<TRow>> Data<TRow>() => Property<IReadOnlyList<TRow>>();
+    }
+
+    /// <summary>Interface for DrawNode event arguments.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "DrawNodeEventArgs")]
+    public sealed class DrawNodeEventArgs : JsObject
+    {
+        /// <summary>Return the current rendering node.</summary>
+        public HTMLLIElement Node => LiveObject<HTMLLIElement>();
+
+        /// <summary>Return the current rendering node text.</summary>
+        public Property<string> Text => Property<string>();
     }
 
     /// <summary>Interface for a class FieldsSettings.</summary>
@@ -3059,6 +3522,166 @@ public sealed class FusionFileManager : FusionComponent
         public Property<string> Tooltip => Property<string>(optional: true);
     }
 
+    /// <summary>Interface for NodeKeyPress event arguments.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "NodeKeyPressEventArgs")]
+    public sealed class NodeKeyPressEventArgs : JsObject
+    {
+        /// <summary>If you want to cancel this event then, set cancel as true.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Return the actual event.</summary>
+        public KeyboardEventArgs EventValue => LiveObject<KeyboardEventArgs>(name: "event");
+
+        /// <summary>Return the current active TreeView node.</summary>
+        public HTMLLIElement Node => LiveObject<HTMLLIElement>();
+
+        /// <summary>Return the actual event.</summary>
+        public ReadOnly<KeyboardEventArgs> EventValueSource => ReadOnly<KeyboardEventArgs>(name: "event");
+    }
+
+    /// <summary>Interface for NodeCheck event arguments.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "NodeCheckEventArgs")]
+    public sealed class NodeCheckEventArgs : JsObject
+    {
+        /// <summary>Return the name of action like check or un-check.</summary>
+        public Property<string> Action => Property<string>();
+
+        /// <summary>If you want to cancel this event then, set cancel as true.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Return the currently checked node as JSON object from data source.</summary>
+        public Property<IReadOnlyList<TRow>> Data<TRow>() => Property<IReadOnlyList<TRow>>();
+
+        /// <summary>If the event is triggered by interaction, it returns true.</summary>
+        public Property<bool> IsInteracted => Property<bool>();
+
+        /// <summary>Return the currently checked TreeView node.</summary>
+        public HTMLLIElement Node => LiveObject<HTMLLIElement>();
+    }
+
+    /// <summary>Interface for NodeClick event arguments.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "NodeClickEventArgs")]
+    public sealed class NodeClickEventArgs : JsObject
+    {
+        /// <summary>Return the actual event.</summary>
+        public MouseEvent EventValue => LiveObject<MouseEvent>(name: "event");
+
+        /// <summary>Return the current clicked TreeView node.</summary>
+        public HTMLLIElement Node => LiveObject<HTMLLIElement>();
+    }
+
+    /// <summary>Interface for NodeExpand event arguments.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "NodeExpandEventArgs")]
+    public sealed class NodeExpandEventArgs : JsObject
+    {
+        /// <summary>If you want to cancel this event then, set cancel as true.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>If the event is triggered by interaction, it returns true.</summary>
+        public Property<bool> IsInteracted => Property<bool>();
+
+        /// <summary>Return the expanded/collapsed TreeView node.</summary>
+        public HTMLLIElement Node => LiveObject<HTMLLIElement>();
+    }
+
+    /// <summary>Interface for DragAndDrop event arguments.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "DragAndDropEventArgs")]
+    public sealed class DragAndDropEventArgs : JsObject
+    {
+        /// <summary>If you want to cancel this event then, set cancel as true.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Return the cloned element.</summary>
+        public HTMLElement ClonedNode => LiveObject<HTMLElement>();
+
+        /// <summary>Return the currently dragged TreeView node.</summary>
+        public HTMLLIElement DraggedNode => LiveObject<HTMLLIElement>();
+
+        /// <summary>Return the dragged element's source parent.</summary>
+        public ElementObject DraggedParentNode => LiveObject<ElementObject>();
+
+        /// <summary>Returns the dragged/dropped element's target index position.</summary>
+        public Property<int> DropIndex => Property<int>();
+
+        /// <summary>Return the cloned element's drop status icon while dragging.</summary>
+        public Property<string> DropIndicator => Property<string>();
+
+        /// <summary>Returns the dragged/dropped element's target level.</summary>
+        public Property<double> DropLevel => Property<double>();
+
+        /// <summary>Return the dragged element's destination parent.</summary>
+        public ElementObject DropTarget => LiveObject<ElementObject>();
+
+        /// <summary>Return the dropped TreeView node.</summary>
+        public HTMLLIElement DroppedNode => LiveObject<HTMLLIElement>();
+
+        /// <summary>Denotes the cloned element's drop position relative to the dropped node while dragging.</summary>
+        public Property<string> Position => Property<string>();
+
+        /// <summary>Return boolean value for preventing auto-expanding of parent node.</summary>
+        public Property<bool> PreventTargetExpand => Property<bool>(optional: true);
+
+        /// <summary>Return the target element from which drag starts/end.</summary>
+        public HTMLElement Target => LiveObject<HTMLElement>();
+
+        /// <summary>Return the cloned element.</summary>
+        public ReadOnly<HTMLElement> ClonedNodeSource => ReadOnly<HTMLElement>(name: "clonedNode");
+
+        /// <summary>Return the dragged element's source parent.</summary>
+        public ReadOnly<ElementObject> DraggedParentNodeSource => ReadOnly<ElementObject>(name: "draggedParentNode");
+
+        /// <summary>Return the dragged element's destination parent.</summary>
+        public ReadOnly<ElementObject> DropTargetSource => ReadOnly<ElementObject>(name: "dropTarget");
+
+        /// <summary>Return the target element from which drag starts/end.</summary>
+        public ReadOnly<HTMLElement> TargetSource => ReadOnly<HTMLElement>(name: "target");
+    }
+
+    /// <summary>Interface for NodeEdit event arguments.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "NodeEditEventArgs")]
+    public sealed class NodeEditEventArgs : JsObject
+    {
+        /// <summary>If you want to cancel this event then, set cancel as true.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Gets or sets the inner HTML of TreeView node while editing.</summary>
+        public Property<string> InnerHtml => Property<string>();
+
+        /// <summary>Return the current TreeView node new text.</summary>
+        public Property<string> NewText => Property<string>();
+
+        /// <summary>Return the current TreeView node.</summary>
+        public HTMLLIElement Node => LiveObject<HTMLLIElement>();
+
+        /// <summary>Return the current TreeView node old text.</summary>
+        public Property<string> OldText => Property<string>();
+    }
+
+    /// <summary>Interface for NodeSelect event arguments.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "NodeSelectEventArgs")]
+    public sealed class NodeSelectEventArgs : JsObject
+    {
+        /// <summary>Return the name of action like select or un-select.</summary>
+        public Property<string> Action => Property<string>();
+
+        /// <summary>If you want to cancel this event then, set cancel as true.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>If the event is triggered by interaction, it returns true.</summary>
+        public Property<bool> IsInteracted => Property<bool>();
+
+        /// <summary>Return the currently selected TreeView node.</summary>
+        public HTMLLIElement Node => LiveObject<HTMLLIElement>();
+    }
+
+    /// <summary>What EJ2 passes or holds as ActionCompleteEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-inputs", "ActionCompleteEventArgs")]
+    public sealed class ActionCompleteEventArgs : JsObject
+    {
+        /// <summary>Return the selected file details.</summary>
+        public LiveObjects<FileInfo> FileData => LiveObjects<FileInfo>();
+    }
+
     /// <summary>Interface for a class AsyncSettings.</summary>
     [Mirrors("@syncfusion/ej2-inputs", "AsyncSettingsModel")]
     public sealed class AsyncSettingsModel : JsObject
@@ -3077,6 +3700,28 @@ public sealed class FusionFileManager : FusionComponent
 
         /// <summary>Specifies the URL of save action that will receive the upload files and save in the server.</summary>
         public Property<string> SaveUrl => Property<string>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as BeforeRemoveEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-inputs", "BeforeRemoveEventArgs")]
+    public sealed class BeforeRemoveEventArgs : JsObject
+    {
+        /// <summary>Defines whether the current action can be prevented.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Returns the XMLHttpRequest instance that is associated with remove action.</summary>
+        public Property<IReadOnlyList<IReadOnlyDictionary<string, string>>> CurrentRequest => Property<IReadOnlyList<IReadOnlyDictionary<string, string>>>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as BeforeUploadEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-inputs", "BeforeUploadEventArgs")]
+    public sealed class BeforeUploadEventArgs : JsObject
+    {
+        /// <summary>Defines whether the current action can be prevented.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Returns the XMLHttpRequest instance that is associated with upload action.</summary>
+        public Property<IReadOnlyList<IReadOnlyDictionary<string, string>>> CurrentRequest => Property<IReadOnlyList<IReadOnlyDictionary<string, string>>>(optional: true);
     }
 
     /// <summary>Interface for a class ButtonsProps.</summary>
@@ -3111,6 +3756,77 @@ public sealed class FusionFileManager : FusionComponent
         public ReadOnly<HTMLElement?> UploadElementSource => ReadOnly<HTMLElement?>(name: "upload", optional: true);
     }
 
+    /// <summary>What EJ2 passes or holds as CancelEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-inputs", "CancelEventArgs")]
+    public sealed class CancelEventArgs : JsObject
+    {
+        /// <summary>Defines whether the current action can be prevented.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines the additional data in key and value pair format that will be submitted on the header when the upload action is canceled.</summary>
+        public Property<IReadOnlyList<IReadOnlyDictionary<string, string>>> CurrentRequest => Property<IReadOnlyList<IReadOnlyDictionary<string, string>>>(optional: true);
+
+        /// <summary>Returns the file details that will be canceled.</summary>
+        public FileInfo FileData => LiveObject<FileInfo>();
+
+        /// <summary>Returns the file details that will be canceled.</summary>
+        public ReadOnly<FileInfo> FileDataSource => ReadOnly<FileInfo>(name: "fileData");
+    }
+
+    /// <summary>What EJ2 passes or holds as UploadingEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-inputs", "UploadingEventArgs")]
+    public sealed class UploadingEventArgs : JsObject
+    {
+        /// <summary>Defines whether the current action can be prevented.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Returns the chunk size in bytes if the chunk upload is enabled.</summary>
+        public Property<double> ChunkSize => Property<double>(optional: true);
+
+        /// <summary>Returns the index of current chunk if the chunk upload is enabled.</summary>
+        public Property<int> CurrentChunkIndex => Property<int>(optional: true);
+
+        /// <summary>Returns the list of files that will be uploaded.</summary>
+        public FileInfo FileData => LiveObject<FileInfo>();
+
+        /// <summary>Returns the list of files that will be uploaded.</summary>
+        public ReadOnly<FileInfo> FileDataSource => ReadOnly<FileInfo>(name: "fileData");
+    }
+
+    /// <summary>What EJ2 passes or holds as ClearingEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-inputs", "ClearingEventArgs")]
+    public sealed class ClearingEventArgs : JsObject
+    {
+        /// <summary>Defines whether the current action can be prevented.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Returns the list of files that will be cleared from the FileList.</summary>
+        public LiveObjects<FileInfo> FilesData => LiveObjects<FileInfo>();
+    }
+
+    /// <summary>What EJ2 passes or holds as FileListRenderingEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-inputs", "FileListRenderingEventArgs")]
+    public sealed class FileListRenderingEventArgs : JsObject
+    {
+        /// <summary>Return the current file item element.</summary>
+        public HTMLElement Element => LiveObject<HTMLElement>();
+
+        /// <summary>Return the current rendering file item data as File object.</summary>
+        public FileInfo FileInfo => LiveObject<FileInfo>();
+
+        /// <summary>Return the index of the file item in the file list.</summary>
+        public Property<int> Index => Property<int>();
+
+        /// <summary>Return whether the file is preloaded.</summary>
+        public Property<bool> IsPreload => Property<bool>();
+
+        /// <summary>Return the current file item element.</summary>
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
+
+        /// <summary>Return the current rendering file item data as File object.</summary>
+        public ReadOnly<FileInfo> FileInfoSource => ReadOnly<FileInfo>(name: "fileInfo");
+    }
+
     /// <summary>Interface for a class FilesProp.</summary>
     [Mirrors("@syncfusion/ej2-inputs", "FilesPropModel")]
     public sealed class FilesPropModel : JsObject
@@ -3123,6 +3839,40 @@ public sealed class FusionFileManager : FusionComponent
 
         /// <summary>Specifies the type of the file.</summary>
         public Property<string> Type => Property<string>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as FilesChangedEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-inputs/src/uploader/uploader", "FilesChangedEventArgs")]
+    public sealed class FilesChangedEventArgs : JsObject
+    {
+        /// <summary>Mirrors EJ2's filesData.</summary>
+        public LiveObjects<FileInfo> FilesData => LiveObjects<FileInfo>();
+    }
+
+    /// <summary>What EJ2 passes or holds as PauseResumeEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-inputs", "PauseResumeEventArgs")]
+    public sealed class PauseResumeEventArgs : JsObject
+    {
+        /// <summary>Returns the total number of chunks.</summary>
+        public Property<int> ChunkCount => Property<int>();
+
+        /// <summary>Returns the index of chunk that is Paused or Resumed.</summary>
+        public Property<int> ChunkIndex => Property<int>();
+
+        /// <summary>Returns the chunk size value in bytes.</summary>
+        public Property<double> ChunkSize => Property<double>();
+
+        /// <summary>Returns the original event arguments.</summary>
+        public EventObject EventValue => LiveObject<EventObject>(name: "event");
+
+        /// <summary>Returns the file data that is Paused or Resumed.</summary>
+        public FileInfo File => LiveObject<FileInfo>();
+
+        /// <summary>Returns the original event arguments.</summary>
+        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
+
+        /// <summary>Returns the file data that is Paused or Resumed.</summary>
+        public ReadOnly<FileInfo> FileSource => ReadOnly<FileInfo>(name: "file");
     }
 
     /// <summary>KeyboardEvents.</summary>
@@ -3211,6 +3961,86 @@ public sealed class FusionFileManager : FusionComponent
         public ReadOnly<string> Type => ReadOnly<string>();
     }
 
+    /// <summary>What EJ2 passes or holds as RemovingEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-inputs", "RemovingEventArgs")]
+    public sealed class RemovingEventArgs : JsObject
+    {
+        /// <summary>Defines whether the current action can be prevented.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Returns the list of files’ details that will be removed.</summary>
+        public LiveObjects<FileInfo> FilesData => LiveObjects<FileInfo>();
+
+        /// <summary>Defines whether the selected raw file send to server remove action.</summary>
+        public Property<bool> PostRawFile => Property<bool>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as RenderingEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-inputs", "RenderingEventArgs")]
+    public sealed class RenderingEventArgs : JsObject
+    {
+        /// <summary>Return the current file item element.</summary>
+        public HTMLElement Element => LiveObject<HTMLElement>();
+
+        /// <summary>Return the current rendering file item data as File object.</summary>
+        public FileInfo FileInfo => LiveObject<FileInfo>();
+
+        /// <summary>Return the index of the file item in the file list.</summary>
+        public Property<int> Index => Property<int>();
+
+        /// <summary>Return whether the file is preloaded.</summary>
+        public Property<bool> IsPreload => Property<bool>();
+
+        /// <summary>Return the current file item element.</summary>
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
+
+        /// <summary>Return the current rendering file item data as File object.</summary>
+        public ReadOnly<FileInfo> FileInfoSource => ReadOnly<FileInfo>(name: "fileInfo");
+    }
+
+    /// <summary>What EJ2 passes or holds as SelectedEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-inputs", "SelectedEventArgs")]
+    public sealed class SelectedEventArgs : JsObject
+    {
+        /// <summary>Defines whether the current action can be prevented.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Set the current request header to the XMLHttpRequest instance.</summary>
+        public Property<IReadOnlyList<IReadOnlyDictionary<string, string>>> CurrentRequest => Property<IReadOnlyList<IReadOnlyDictionary<string, string>>>(optional: true);
+
+        /// <summary>Returns the original event arguments.</summary>
+        public EventObject EventValue => LiveObject<EventObject>(name: "event");
+
+        /// <summary>Returns the list of selected files.</summary>
+        public LiveObjects<FileInfo> FilesData => LiveObjects<FileInfo>();
+
+        /// <summary>Specifies whether the file selection has been canceled.</summary>
+        public Property<bool> IsCanceled => Property<bool>(optional: true);
+
+        /// <summary>Determines whether the file list generates based on the modified data.</summary>
+        public Property<bool> IsModified => Property<bool>();
+
+        /// <summary>Specifies the modified files data to generate the file items.</summary>
+        public LiveObjects<FileInfo> ModifiedFilesData => LiveObjects<FileInfo>();
+
+        /// <summary>Specifies the step value to the progress bar.</summary>
+        public Property<string> ProgressInterval => Property<string>();
+
+        /// <summary>Returns the original event arguments.</summary>
+        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
+    }
+
+    /// <summary>Provides information about a SanitizeSelectors.</summary>
+    [Mirrors("@syncfusion/ej2-popups", "SanitizeSelectors")]
+    public sealed class SanitizeSelectors : JsObject
+    {
+        /// <summary>Returns the attributes.</summary>
+        public LiveObjects<SanitizeRemoveAttrs> Attributes => LiveObjects<SanitizeRemoveAttrs>(optional: true);
+
+        /// <summary>Returns the tags.</summary>
+        public Property<IReadOnlyList<string>> Tags => Property<IReadOnlyList<string>>(optional: true);
+    }
+
     /// <summary>Interface for a class Button.</summary>
     [Mirrors("@syncfusion/ej2-buttons", "ButtonModel")]
     public sealed class ButtonModel : JsObject
@@ -3246,6 +4076,12 @@ public sealed class FusionFileManager : FusionComponent
         public Property<bool> IsToggle => Property<bool>(optional: true);
     }
 
+    /// <summary>The EventTarget interface is implemented by objects that can receive events and may have listeners for them.</summary>
+    [Mirrors("lib.dom", "EventTarget")]
+    public sealed class EventTarget : JsObject
+    {
+    }
+
     /// <summary>Interface for a class MenuAnimationSettings.</summary>
     [Mirrors("@syncfusion/ej2-navigations", "MenuAnimationSettingsModel")]
     public sealed class MenuAnimationSettingsModel : JsObject
@@ -3258,6 +4094,70 @@ public sealed class FusionFileManager : FusionComponent
 
         /// <summary>Specifies the effect that shown in the sub menu transform.</summary>
         public Property<FusionFileManagerMenuEffect> Effect => Property<FusionFileManagerMenuEffect>(optional: true);
+    }
+
+    /// <summary>Interface for before open/close event.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "BeforeOpenCloseMenuEventArgs")]
+    public sealed class BeforeOpenCloseMenuEventArgs : JsObject
+    {
+        /// <summary>Mirrors EJ2's cancel.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public HTMLElement Element => LiveObject<HTMLElement>();
+
+        /// <summary>Mirrors EJ2's event.</summary>
+        public EventObject EventValue => LiveObject<EventObject>(name: "event");
+
+        /// <summary>Mirrors EJ2's isFocused.</summary>
+        public Property<bool> IsFocused => Property<bool>(optional: true);
+
+        /// <summary>Mirrors EJ2's items.</summary>
+        public LiveObjects<MenuItemModel> Items => LiveObjects<MenuItemModel>();
+
+        /// <summary>Mirrors EJ2's left.</summary>
+        public Property<double> Left => Property<double>(optional: true);
+
+        /// <summary>Specifies name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Mirrors EJ2's parentItem.</summary>
+        public MenuItemModel ParentItem => LiveObject<MenuItemModel>();
+
+        /// <summary>Mirrors EJ2's showSubMenuOn.</summary>
+        public Property<FusionFileManagerMenuOpenType> ShowSubMenuOn => Property<FusionFileManagerMenuOpenType>(optional: true);
+
+        /// <summary>Mirrors EJ2's top.</summary>
+        public Property<double> Top => Property<double>(optional: true);
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
+
+        /// <summary>Mirrors EJ2's event.</summary>
+        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
+    }
+
+    /// <summary>Interface for before item render/select event.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "MenuEventArgs")]
+    public sealed class MenuEventArgs : JsObject
+    {
+        /// <summary>Mirrors EJ2's element.</summary>
+        public HTMLElement Element => LiveObject<HTMLElement>();
+
+        /// <summary>Mirrors EJ2's event.</summary>
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
+
+        /// <summary>Mirrors EJ2's item.</summary>
+        public MenuItemModel Item => LiveObject<MenuItemModel>();
+
+        /// <summary>Specifies name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
+
+        /// <summary>Mirrors EJ2's event.</summary>
+        public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
     }
 
     /// <summary>The HTMLUListElement interface provides special properties (beyond those defined on the regular HTMLElement interface it also has available to it by inheritance) for manipulating unordered list ( ) elements.</summary>
@@ -3357,6 +4257,26 @@ public sealed class FusionFileManager : FusionComponent
         public Property<string> Url => Property<string>();
     }
 
+    /// <summary>Interface for open/close event.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "OpenCloseMenuEventArgs")]
+    public sealed class OpenCloseMenuEventArgs : JsObject
+    {
+        /// <summary>Mirrors EJ2's element.</summary>
+        public HTMLElement Element => LiveObject<HTMLElement>();
+
+        /// <summary>Mirrors EJ2's items.</summary>
+        public Property<IReadOnlyList<TRow>> Items<TRow>() => Property<IReadOnlyList<TRow>>();
+
+        /// <summary>Specifies name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Mirrors EJ2's parentItem.</summary>
+        public MenuItemModel ParentItem => LiveObject<MenuItemModel>();
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
+    }
+
     /// <summary>Interface for Validation messages.</summary>
     [Mirrors("@syncfusion/ej2-filemanager", "ValidationMessages")]
     public sealed class ValidationMessagesObject : JsObject
@@ -3366,6 +4286,17 @@ public sealed class FusionFileManager : FusionComponent
 
         /// <summary>Returns the minimum file size validation message, if selected file size is less than the specified minFileSize property.</summary>
         public Property<string> MinSize => Property<string>(optional: true);
+    }
+
+    /// <summary>Provides information about a SanitizeSelectors.</summary>
+    [Mirrors("@syncfusion/ej2-layouts", "SanitizeSelectors")]
+    public sealed class SanitizeSelectorsObject : JsObject
+    {
+        /// <summary>Returns the attributes.</summary>
+        public LiveObjects<SanitizeRemoveAttrsObject> Attributes => LiveObjects<SanitizeRemoveAttrsObject>(optional: true);
+
+        /// <summary>Returns the tags.</summary>
+        public Property<IReadOnlyList<string>> Tags => Property<IReadOnlyList<string>>(optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as FileManager.SuccessEventArgs.result.cwd.</summary>
@@ -3415,6 +4346,80 @@ public sealed class FusionFileManager : FusionComponent
 
         /// <summary>Specifies the type of animation.</summary>
         public Property<FusionFileManagerEffect> Effect => Property<FusionFileManagerEffect>(optional: true);
+    }
+
+    /// <summary>The HTMLLIElement interface exposes specific properties and methods (beyond those defined by regular HTMLElement interface it also has available to it by inheritance) for manipulating list elements.</summary>
+    [Mirrors("lib.dom", "HTMLLIElement")]
+    public sealed class HTMLLIElement : JsObject
+    {
+        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
+        public void Blur() => Method();
+
+        /// <summary>The className property of the Element interface gets and sets the value of the class attribute of the specified element.</summary>
+        public Property<string> ClassName => Property<string>();
+
+        /// <summary>The HTMLElement.click() method simulates a mouse click on an element.</summary>
+        public void Click() => Method();
+
+        /// <summary>The clientHeight read-only property of the Element interface is zero for elements with no CSS or inline layout boxes; otherwise, it's the inner height of an element in pixels.</summary>
+        public ReadOnly<double> ClientHeight => ReadOnly<double>();
+
+        /// <summary>The clientWidth read-only property of the Element interface is zero for inline elements and elements with no CSS; otherwise, it's the inner width of an element in pixels.</summary>
+        public ReadOnly<double> ClientWidth => ReadOnly<double>();
+
+        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/focus).</summary>
+        public void Focus() => Method();
+
+        /// <summary>The getAttribute() method of the Element interface returns the value of a specified attribute on the element.</summary>
+        public MethodResult<string?> GetAttribute(Arg<string> qualifiedName) => Method<string?>([qualifiedName]);
+
+        /// <summary>The Element.hasAttribute() method returns a Boolean value indicating whether the specified element has the specified attribute or not.</summary>
+        public MethodResult<bool> HasAttribute(Arg<string> qualifiedName) => Method<bool>([qualifiedName]);
+
+        /// <summary>The id property of the Element interface represents the element's identifier, reflecting the id global attribute.</summary>
+        public Property<string> Id => Property<string>();
+
+        /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
+        public Property<string> InnerText => Property<string>();
+
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
+
+        /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
+        public ReadOnly<double> OffsetHeight => ReadOnly<double>();
+
+        /// <summary>The offsetLeft read-only property of the HTMLElement interface returns the number of pixels that the upper left corner of the current element is offset to the left within the HTMLElement.offsetParent node.</summary>
+        public ReadOnly<double> OffsetLeft => ReadOnly<double>();
+
+        /// <summary>The offsetTop read-only property of the HTMLElement interface returns the distance from the outer border of the current element (including its margin) to the top padding edge of the offsetParent, the closest positioned ancestor element.</summary>
+        public ReadOnly<double> OffsetTop => ReadOnly<double>();
+
+        /// <summary>The offsetWidth read-only property of the HTMLElement interface returns the layout width of an element as an integer.</summary>
+        public ReadOnly<double> OffsetWidth => ReadOnly<double>();
+
+        /// <summary>The scrollHeight read-only property of the Element interface is a measurement of the height of an element's content, including content not visible on the screen due to overflow.</summary>
+        public ReadOnly<double> ScrollHeight => ReadOnly<double>();
+
+        /// <summary>The scrollLeft property of the Element interface gets or sets the number of pixels by which an element's content is scrolled from its left edge.</summary>
+        public Property<double> ScrollLeft => Property<double>();
+
+        /// <summary>The scrollTop property of the Element interface gets or sets the number of pixels by which an element's content is scrolled from its top edge.</summary>
+        public Property<double> ScrollTop => Property<double>();
+
+        /// <summary>The scrollWidth read-only property of the Element interface is a measurement of the width of an element's content, including content not visible on the screen due to overflow.</summary>
+        public ReadOnly<double> ScrollWidth => ReadOnly<double>();
+
+        /// <summary>The tagName read-only property of the Element interface returns the tag name of the element on which it's called.</summary>
+        public ReadOnly<string> TagName => ReadOnly<string>();
+
+        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent).</summary>
+        public Property<string> TextContent => Property<string>();
+
+        /// <summary>The HTMLElement.title property represents the title of the element: the text usually displayed in a 'tooltip' popup when the mouse is over the node.</summary>
+        public Property<string> Title => Property<string>();
     }
 
     /// <summary>Query class is used to build query which is used by the DataManager to communicate with datasource.</summary>
@@ -3644,10 +4649,70 @@ public sealed class FusionFileManager : FusionComponent
         public MethodResult<Query> Where(Arg<Field> fieldName) => Method<Query>([fieldName]);
     }
 
-    /// <summary>The EventTarget interface is implemented by objects that can receive events and may have listeners for them.</summary>
-    [Mirrors("lib.dom", "EventTarget")]
-    public sealed class EventTarget : JsObject
+    /// <summary>The MouseEvent interface represents events that occur due to the user interacting with a pointing device (such as a mouse).</summary>
+    [Mirrors("lib.dom", "MouseEvent")]
+    public sealed class MouseEvent : JsObject
     {
+        /// <summary>The MouseEvent.altKey read-only property is a boolean value that indicates whether the alt key was pressed or not when a given mouse event occurs.</summary>
+        public ReadOnly<bool> AltKey => ReadOnly<bool>();
+
+        /// <summary>The MouseEvent.button read-only property indicates which button was pressed or released on the mouse to trigger the event.</summary>
+        public ReadOnly<double> Button => ReadOnly<double>();
+
+        /// <summary>The clientX read-only property of the MouseEvent interface provides the horizontal coordinate within the application's viewport at which the event occurred (as opposed to the coordinate within the page).</summary>
+        public ReadOnly<double> ClientX => ReadOnly<double>();
+
+        /// <summary>The clientY read-only property of the MouseEvent interface provides the vertical coordinate within the application's viewport at which the event occurred (as opposed to the coordinate within the page).</summary>
+        public ReadOnly<double> ClientY => ReadOnly<double>();
+
+        /// <summary>The MouseEvent.ctrlKey read-only property is a boolean value that indicates whether the ctrl key was pressed or not when a given mouse event occurs.</summary>
+        public ReadOnly<bool> CtrlKey => ReadOnly<bool>();
+
+        /// <summary>The isTrusted read-only property of the Event interface is a boolean value that is true when the event was generated by the user agent (including via user actions and programmatic methods such as HTMLElement.focus()), and false when the event was dispatched via EventTarget.dispatchEvent().</summary>
+        public ReadOnly<bool> IsTrusted => ReadOnly<bool>();
+
+        /// <summary>The MouseEvent.metaKey read-only property is a boolean value that indicates whether the meta key was pressed or not when a given mouse event occurs.</summary>
+        public ReadOnly<bool> MetaKey => ReadOnly<bool>();
+
+        /// <summary>The pageX read-only property of the MouseEvent interface returns the X (horizontal) coordinate (in pixels) at which the mouse was clicked, relative to the left edge of the entire document.</summary>
+        public ReadOnly<double> PageX => ReadOnly<double>();
+
+        /// <summary>The pageY read-only property of the MouseEvent interface returns the Y (vertical) coordinate (in pixels) at which the mouse was clicked, relative to the top edge of the entire document.</summary>
+        public ReadOnly<double> PageY => ReadOnly<double>();
+
+        /// <summary>The preventDefault() method of the Event interface tells the user agent that the event is being explicitly handled, so its default action, such as page scrolling, link navigation, or pasting text, should not be taken.</summary>
+        public void PreventDefault() => Method();
+
+        /// <summary>The MouseEvent.shiftKey read-only property is a boolean value that indicates whether the shift key was pressed or not when a given mouse event occurs.</summary>
+        public ReadOnly<bool> ShiftKey => ReadOnly<bool>();
+
+        /// <summary>The stopPropagation() method of the Event interface prevents further propagation of the current event in the capturing and bubbling phases.</summary>
+        public void StopPropagation() => Method();
+
+        /// <summary>The type read-only property of the Event interface returns a string containing the event's type.</summary>
+        public ReadOnly<string> Type => ReadOnly<string>();
+    }
+
+    /// <summary>Provides information about a SanitizeRemoveAttributes.</summary>
+    [Mirrors("@syncfusion/ej2-popups", "SanitizeRemoveAttrs")]
+    public sealed class SanitizeRemoveAttrs : JsObject
+    {
+        /// <summary>Defines the attribute name to sanitize.</summary>
+        public Property<string> Attribute => Property<string>(optional: true);
+
+        /// <summary>Defines the selector that sanitize the specified attributes within the selector.</summary>
+        public Property<string> Selector => Property<string>(optional: true);
+    }
+
+    /// <summary>Provides information about a SanitizeRemoveAttributes.</summary>
+    [Mirrors("@syncfusion/ej2-layouts", "SanitizeRemoveAttrs")]
+    public sealed class SanitizeRemoveAttrsObject : JsObject
+    {
+        /// <summary>Defines the attribute name to sanitize.</summary>
+        public Property<string> Attribute => Property<string>(optional: true);
+
+        /// <summary>Defines the selector that sanitize the specified attributes within the selector.</summary>
+        public Property<string> Selector => Property<string>(optional: true);
     }
 
     /// <summary>Predicate class is used to generate complex filter criteria.</summary>
@@ -4616,6 +5681,23 @@ public enum FusionFileManagerMenuEffect
     /// <summary>EJ2's ZoomIn.</summary>
     [JsonStringEnumMemberName("ZoomIn")]
     ZoomIn,
+}
+
+/// <summary>The values EJ2 takes here, written by name.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<FusionFileManagerMenuOpenType>))]
+public enum FusionFileManagerMenuOpenType
+{
+    /// <summary>EJ2's Auto.</summary>
+    [JsonStringEnumMemberName("Auto")]
+    Auto,
+
+    /// <summary>EJ2's Click.</summary>
+    [JsonStringEnumMemberName("Click")]
+    Click,
+
+    /// <summary>EJ2's Hover.</summary>
+    [JsonStringEnumMemberName("Hover")]
+    Hover,
 }
 
 /// <summary>The values EJ2 takes here, written by name.</summary>

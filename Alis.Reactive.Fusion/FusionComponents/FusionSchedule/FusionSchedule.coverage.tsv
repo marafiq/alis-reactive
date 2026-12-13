@@ -1268,9 +1268,9 @@ PopupCloseEventArgs	event	door	LiveObject<EventObject>
 PopupCloseEventArgs	name	door	Property<string>
 PopupCloseEventArgs	target	door	LiveObject<ElementObject>
 PopupCloseEventArgs	type	door	Property<FusionSchedulePopupType>
-ScheduleModel	actionBegin	skip	an event of a nested object: only the component's own events are listened to
-ScheduleModel	actionComplete	skip	an event of a nested object: only the component's own events are listened to
-ScheduleModel	actionFailure	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	actionBegin	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ScheduleModel	actionComplete	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ScheduleModel	actionFailure	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ScheduleModel	agendaDaysCount	door	Property<int>
 ScheduleModel	allowClipboard	door	Property<bool>
 ScheduleModel	allowDragAndDrop	door	Property<bool>
@@ -1282,20 +1282,20 @@ ScheduleModel	allowMultiRowSelection	door	Property<bool>
 ScheduleModel	allowOverlap	door	Property<bool>
 ScheduleModel	allowResizing	door	Property<bool>
 ScheduleModel	allowSwiping	door	Property<bool>
-ScheduleModel	beforePaste	skip	an event of a nested object: only the component's own events are listened to
-ScheduleModel	beforePrint	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	beforePaste	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ScheduleModel	beforePrint	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ScheduleModel	calendarMode	door	Property<FusionScheduleCalendarType>
-ScheduleModel	cellClick	skip	an event of a nested object: only the component's own events are listened to
-ScheduleModel	cellDoubleClick	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	cellClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ScheduleModel	cellDoubleClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ScheduleModel	cellHeaderTemplate	door	WriteOnly<string>
 ScheduleModel	cellHeaderTemplate	door	Callback<CellHeaderTemplateArgs, string>
 ScheduleModel	cellTemplate	door	WriteOnly<string>
 ScheduleModel	cellTemplate	door	Callback<CellTemplateArgs, string>
-ScheduleModel	created	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ScheduleModel	cssClass	door	Property<string?>
 ScheduleModel	currentView	door	Property<FusionScheduleView>
-ScheduleModel	dataBinding	skip	an event of a nested object: only the component's own events are listened to
-ScheduleModel	dataBound	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	dataBinding	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ScheduleModel	dataBound	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ScheduleModel	dateFormat	door	Property<string?>
 ScheduleModel	dateHeaderTemplate	door	WriteOnly<string>
 ScheduleModel	dateHeaderTemplate	door	Callback<DateHeaderTemplateArgs, string>
@@ -1303,10 +1303,10 @@ ScheduleModel	dateRangeTemplate	door	WriteOnly<string>
 ScheduleModel	dateRangeTemplate	door	Callback<DateRangeTemplateArgs, string>
 ScheduleModel	dayHeaderTemplate	door	WriteOnly<string>
 ScheduleModel	dayHeaderTemplate	door	Callback<DayHeaderTemplateArgs, string>
-ScheduleModel	destroyed	skip	an event of a nested object: only the component's own events are listened to
-ScheduleModel	drag	skip	an event of a nested object: only the component's own events are listened to
-ScheduleModel	dragStart	skip	an event of a nested object: only the component's own events are listened to
-ScheduleModel	dragStop	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	destroyed	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ScheduleModel	drag	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ScheduleModel	dragStart	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ScheduleModel	dragStop	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ScheduleModel	editorFooterTemplate	door	WriteOnly<string>
 ScheduleModel	editorFooterTemplate	door	Callback<EditorFooterTemplateArgs, string>
 ScheduleModel	editorHeaderTemplate	door	WriteOnly<string>
@@ -1320,12 +1320,12 @@ ScheduleModel	enablePersistence	door	Property<bool>
 ScheduleModel	enableRecurrenceValidation	door	Property<bool>
 ScheduleModel	enableRtl	door	Property<bool>
 ScheduleModel	endHour	door	Property<string>
-ScheduleModel	eventClick	skip	an event of a nested object: only the component's own events are listened to
-ScheduleModel	eventDoubleClick	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	eventClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ScheduleModel	eventDoubleClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ScheduleModel	eventDragArea	door	Property<string?>
-ScheduleModel	eventRendered	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	eventRendered	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ScheduleModel	eventSettings	door	LiveObject<EventSettingsModel>
-ScheduleModel	excelExport	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	excelExport	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ScheduleModel	firstDayOfWeek	door	Property<double>
 ScheduleModel	firstMonthOfYear	door	Property<double>
 ScheduleModel	group	door	LiveObject<GroupModel>
@@ -1335,31 +1335,31 @@ ScheduleModel	headerRows	door	LiveObjects<HeaderRowsModel>
 ScheduleModel	height	door	WriteOnly<double>
 ScheduleModel	height	door	WriteOnly<string>
 ScheduleModel	hideEmptyAgendaDays	door	Property<bool>
-ScheduleModel	hover	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	hover	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ScheduleModel	locale	door	Property<string>
 ScheduleModel	maxDate	door	Property<DateTime>
 ScheduleModel	minDate	door	Property<DateTime>
 ScheduleModel	monthHeaderTemplate	door	WriteOnly<string>
 ScheduleModel	monthHeaderTemplate	door	Callback<MonthHeaderTemplateArgs, string>
 ScheduleModel	monthsCount	door	Property<int>
-ScheduleModel	moreEventsClick	skip	an event of a nested object: only the component's own events are listened to
-ScheduleModel	navigating	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	moreEventsClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ScheduleModel	navigating	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ScheduleModel	overscanCount	door	Property<int>
-ScheduleModel	popupClose	skip	an event of a nested object: only the component's own events are listened to
-ScheduleModel	popupOpen	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	popupClose	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ScheduleModel	popupOpen	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ScheduleModel	prerenderDialogs	door	Property<bool>
 ScheduleModel	quickInfoOnSelectionEnd	door	Property<bool>
 ScheduleModel	quickInfoTemplates	door	LiveObject<QuickInfoTemplatesModel>
 ScheduleModel	readonly	door	Property<bool>
-ScheduleModel	renderCell	skip	an event of a nested object: only the component's own events are listened to
-ScheduleModel	resizeStart	skip	an event of a nested object: only the component's own events are listened to
-ScheduleModel	resizeStop	skip	an event of a nested object: only the component's own events are listened to
-ScheduleModel	resizing	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	renderCell	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ScheduleModel	resizeStart	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ScheduleModel	resizeStop	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ScheduleModel	resizing	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ScheduleModel	resourceHeaderTemplate	door	WriteOnly<string>
 ScheduleModel	resourceHeaderTemplate	door	Callback<ResourceHeaderTemplateArgs, string>
 ScheduleModel	resources	door	LiveObjects<ResourcesModel>
 ScheduleModel	rowAutoHeight	door	Property<bool>
-ScheduleModel	select	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	select	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ScheduleModel	selectedDate	door	Property<DateTime>
 ScheduleModel	showHeaderBar	door	Property<bool>
 ScheduleModel	showQuickInfo	door	Property<bool>
@@ -1372,11 +1372,11 @@ ScheduleModel	timeScale	door	LiveObject<TimeScaleModel>
 ScheduleModel	timezone	door	Property<string?>
 ScheduleModel	timezoneDataSource	door	LiveObjects<TimezoneFields>
 ScheduleModel	toolbarItems	door	LiveObjects<ToolbarItemModel>
-ScheduleModel	tooltipOpen	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	tooltipOpen	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ScheduleModel	views	door	Property<IReadOnlyList<FusionScheduleView>>
 ScheduleModel	views	door	LiveObjects<ViewsModel>
-ScheduleModel	virtualScrollStart	skip	an event of a nested object: only the component's own events are listened to
-ScheduleModel	virtualScrollStop	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	virtualScrollStart	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+ScheduleModel	virtualScrollStop	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ScheduleModel	weekRule	door	Property<FusionScheduleWeekRule>
 ScheduleModel	width	door	WriteOnly<double>
 ScheduleModel	width	door	WriteOnly<string>
@@ -1538,14 +1538,14 @@ RecurrenceEditor	addEventListener	skip	parameter handler has no usable type
 RecurrenceEditor	allowServerDataBinding	door	Property<bool>
 RecurrenceEditor	appendTo	door	3 overloads
 RecurrenceEditor	calendarMode	door	Property<FusionScheduleCalendarType>
-RecurrenceEditor	change	skip	an event of a nested object: only the component's own events are listened to
-RecurrenceEditor	created	skip	an event of a nested object: only the component's own events are listened to
+RecurrenceEditor	change	door	Event<RecurrenceEditorChangeEventArgs>
+RecurrenceEditor	created	skip	EJ2 base plumbing
 RecurrenceEditor	cssClass	door	Property<string?>
 RecurrenceEditor	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 RecurrenceEditor	dataBind	door	1 overload
 RecurrenceEditor	dateFormat	door	Property<string?>
 RecurrenceEditor	destroy	door	1 overload
-RecurrenceEditor	destroyed	skip	an event of a nested object: only the component's own events are listened to
+RecurrenceEditor	destroyed	skip	its payload has no type and the probe saw none
 RecurrenceEditor	ej2StatePersistenceVersion	door	Property<string>
 RecurrenceEditor	element	door	LiveObject<HTMLElement>
 RecurrenceEditor	enablePersistence	door	Property<bool>
@@ -1891,7 +1891,7 @@ TimelineYear	wireExpandCollapseIconEvents	door	1 overload
 TimezoneFields	Text	door	Property<string>
 TimezoneFields	Value	door	Property<string>
 ToolbarItemModel	align	door	Property<FusionScheduleItemAlign>
-ToolbarItemModel	click	skip	an event of a nested object: only the component's own events are listened to
+ToolbarItemModel	click	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ToolbarItemModel	cssClass	door	Property<string>
 ToolbarItemModel	disabled	door	Property<bool>
 ToolbarItemModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>?>
@@ -2304,7 +2304,7 @@ EventObject	preventDefault	door	1 overload
 EventObject	stopPropagation	door	1 overload
 EventObject	type	door	ReadOnly<string>
 ItemModel	align	door	Property<FusionScheduleItemAlign>
-ItemModel	click	skip	an event of a nested object: only the component's own events are listened to
+ItemModel	click	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ItemModel	cssClass	door	Property<string>
 ItemModel	disabled	door	Property<bool>
 ItemModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>?>
@@ -2783,23 +2783,23 @@ Dialog	allowDragging	door	Property<bool>
 Dialog	allowServerDataBinding	door	Property<bool>
 Dialog	animationSettings	door	LiveObject<AnimationSettingsModel>
 Dialog	appendTo	door	3 overloads
-Dialog	beforeClose	skip	an event of a nested object: only the component's own events are listened to
-Dialog	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
-Dialog	beforeSanitizeHtml	skip	an event of a nested object: only the component's own events are listened to
+Dialog	beforeClose	door	Event<BeforeCloseEventArgs>
+Dialog	beforeOpen	door	Event<BeforeOpenEventArgs>
+Dialog	beforeSanitizeHtml	door	Event<BeforeSanitizeHtmlArgs>
 Dialog	buttons	door	LiveObjects<ButtonPropsModel>
-Dialog	close	skip	an event of a nested object: only the component's own events are listened to
+Dialog	close	skip	its payload has no type and the probe saw none
 Dialog	closeOnEscape	door	Property<bool>
 Dialog	content	door	WriteOnly<string>
 Dialog	content as a function	skip	a template the probe never saw called
-Dialog	created	skip	an event of a nested object: only the component's own events are listened to
+Dialog	created	skip	EJ2 base plumbing
 Dialog	cssClass	door	Property<string>
 Dialog	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 Dialog	dataBind	door	1 overload
 Dialog	destroy	door	1 overload
-Dialog	destroyed	skip	an event of a nested object: only the component's own events are listened to
-Dialog	drag	skip	an event of a nested object: only the component's own events are listened to
-Dialog	dragStart	skip	an event of a nested object: only the component's own events are listened to
-Dialog	dragStop	skip	an event of a nested object: only the component's own events are listened to
+Dialog	destroyed	door	Event<EventObject>
+Dialog	drag	skip	its payload has no type and the probe saw none
+Dialog	dragStart	skip	its payload has no type and the probe saw none
+Dialog	dragStop	skip	its payload has no type and the probe saw none
 Dialog	ej2StatePersistenceVersion	door	Property<string>
 Dialog	element	door	LiveObject<HTMLElement>
 Dialog	enableHtmlSanitizer	door	Property<bool>
@@ -2826,17 +2826,17 @@ Dialog	isVue	door	Property<bool>
 Dialog	locale	door	Property<string>
 Dialog	minHeight	door	WriteOnly<double>
 Dialog	minHeight	door	WriteOnly<string>
-Dialog	open	skip	an event of a nested object: only the component's own events are listened to
-Dialog	overlayClick	skip	an event of a nested object: only the component's own events are listened to
+Dialog	open	skip	its payload has no type and the probe saw none
+Dialog	overlayClick	skip	its payload has no type and the probe saw none
 Dialog	portals	skip	untyped (any or Object), not observed by the probe
 Dialog	position	door	LiveObject<PositionDataModel>
 Dialog	refresh	door	1 overload
 Dialog	refreshPosition	door	1 overload
 Dialog	removeEventListener	skip	parameter handler has no usable type
 Dialog	resizeHandles	door	Property<IReadOnlyList<FusionScheduleResizeHandles>>
-Dialog	resizeStart	skip	an event of a nested object: only the component's own events are listened to
-Dialog	resizeStop	skip	an event of a nested object: only the component's own events are listened to
-Dialog	resizing	skip	an event of a nested object: only the component's own events are listened to
+Dialog	resizeStart	skip	its payload has no type and the probe saw none
+Dialog	resizeStop	skip	its payload has no type and the probe saw none
+Dialog	resizing	skip	its payload has no type and the probe saw none
 Dialog	root	skip	untyped (any or Object), not observed by the probe
 Dialog	sanitizeHelper	door	1 overload
 Dialog	serverDataBind	door	1 overload
@@ -3083,7 +3083,7 @@ Popup	actionOnScroll	door	Property<FusionScheduleActionOnScrollType>
 Popup	addEventListener	skip	parameter handler has no usable type
 Popup	allowServerDataBinding	door	Property<bool>
 Popup	appendTo	door	3 overloads
-Popup	close	skip	an event of a nested object: only the component's own events are listened to
+Popup	close	skip	its payload has no type and the probe saw none
 Popup	collision	door	LiveObject<CollisionAxis>
 Popup	content	door	Property<string?>
 Popup	content	door	LiveObject<HTMLElement>
@@ -3109,7 +3109,7 @@ Popup	isVue	door	Property<bool>
 Popup	locale	door	Property<string>
 Popup	offsetX	door	Property<double>
 Popup	offsetY	door	Property<double>
-Popup	open	skip	an event of a nested object: only the component's own events are listened to
+Popup	open	skip	its payload has no type and the probe saw none
 Popup	portals	skip	untyped (any or Object), not observed by the probe
 Popup	position	door	LiveObject<PositionDataModel>
 Popup	refresh	door	1 overload
@@ -3122,7 +3122,7 @@ Popup	root	skip	untyped (any or Object), not observed by the probe
 Popup	serverDataBind	door	1 overload
 Popup	show	door	3 overloads
 Popup	showAnimation	door	LiveObject<AnimationModel>
-Popup	targetExitViewport	skip	an event of a nested object: only the component's own events are listened to
+Popup	targetExitViewport	skip	its payload has no type and the probe saw none
 Popup	targetType	door	Property<FusionScheduleTargetType>
 Popup	unwireScrollEvents	door	1 overload
 Popup	viewPortElement	door	LiveObject<HTMLElement>
@@ -3178,6 +3178,7 @@ ResourceHeaderTemplateArgsResource	title	door	Property<string>
 ResourceHeaderTemplateArgsResource	workDaysField	door	Property<string>
 ResourceHeaderTemplateArgsResourceData	Id	door	Property<double>
 ResourceHeaderTemplateArgsResourceData	Text	door	Property<string>
+RecurrenceEditorChangeEventArgs	value	door	Property<string>
 HTMLTableSectionElement	blur	door	1 overload
 HTMLTableSectionElement	className	door	Property<string>
 HTMLTableSectionElement	click	door	1 overload
@@ -3208,8 +3209,26 @@ FieldOptionsModel	validation	skip	untyped (any or Object), not observed by the p
 AnimationSettingsModel	delay	door	Property<double>
 AnimationSettingsModel	duration	door	Property<double>
 AnimationSettingsModel	effect	door	Property<FusionScheduleDialogEffect>
+BeforeCloseEventArgs	cancel	door	Property<bool>
+BeforeCloseEventArgs	closedBy	door	Property<string>
+BeforeCloseEventArgs	container	door	LiveObject<HTMLElement>
+BeforeCloseEventArgs	element	door	LiveObject<ElementObject>
+BeforeCloseEventArgs	event	door	LiveObject<EventObject>
+BeforeCloseEventArgs	isInteracted	door	Property<bool>
+BeforeCloseEventArgs	preventFocus	door	Property<bool>
+BeforeCloseEventArgs	target	door	Property<string>
+BeforeCloseEventArgs	target	door	LiveObject<HTMLElement>
+BeforeOpenEventArgs	cancel	door	Property<bool>
+BeforeOpenEventArgs	container	door	LiveObject<HTMLElement>
+BeforeOpenEventArgs	element	door	LiveObject<ElementObject>
+BeforeOpenEventArgs	maxHeight	door	Property<string>
+BeforeOpenEventArgs	target	door	Property<string>
+BeforeOpenEventArgs	target	door	LiveObject<HTMLElement>
+BeforeSanitizeHtmlArgs	cancel	door	Property<bool>
+BeforeSanitizeHtmlArgs	helper	skip	a Function EJ2 gives no signature
+BeforeSanitizeHtmlArgs	selectors	door	LiveObject<SanitizeSelectors>
 ButtonPropsModel	buttonModel	door	LiveObject<ButtonModel>
-ButtonPropsModel	click	skip	an event of a nested object: only the component's own events are listened to
+ButtonPropsModel	click	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ButtonPropsModel	isFlat	door	Property<bool>
 ButtonPropsModel	type	door	Property<string>
 PositionDataModel	X	door	WriteOnly<double>
@@ -3230,16 +3249,18 @@ Worksheet	rows	door	LiveObject<Rows>
 Worksheet	showGridLines	door	Property<bool>
 CollisionAxis	X	door	Property<FusionScheduleCollisionType>
 CollisionAxis	Y	door	Property<FusionScheduleCollisionType>
-AnimationModel	begin	skip	an event of a nested object: only the component's own events are listened to
+AnimationModel	begin	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 AnimationModel	delay	door	Property<double>
 AnimationModel	duration	door	Property<double>
-AnimationModel	end	skip	an event of a nested object: only the component's own events are listened to
-AnimationModel	fail	skip	an event of a nested object: only the component's own events are listened to
+AnimationModel	end	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+AnimationModel	fail	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 AnimationModel	name	door	Property<FusionScheduleEffect>
-AnimationModel	progress	skip	an event of a nested object: only the component's own events are listened to
+AnimationModel	progress	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 AnimationModel	timingFunction	door	Property<string>
+SanitizeSelectors	attributes	door	LiveObjects<SanitizeRemoveAttrs>
+SanitizeSelectors	tags	door	Property<IReadOnlyList<string>>
 ButtonModel	content	door	Property<string>
-ButtonModel	created	skip	an event of a nested object: only the component's own events are listened to
+ButtonModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ButtonModel	cssClass	door	Property<string>
 ButtonModel	disabled	door	Property<bool>
 ButtonModel	enableHtmlSanitizer	door	Property<bool>
@@ -3281,7 +3302,9 @@ Image	row	door	Property<double>
 Image	verticalFlip	door	Property<bool>
 Image	width	door	Property<double>
 MergeCells	add	skip	a callback whose answer or argument has no single type
-Rows	add	skip	an event of a nested object: only the component's own events are listened to
+Rows	add	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+SanitizeRemoveAttrs	attribute	door	Property<string>
+SanitizeRemoveAttrs	selector	door	Property<string>
 MergeCell	height	door	Property<double>
 MergeCell	ref	door	Property<string>
 MergeCell	width	door	Property<double>
@@ -3342,3 +3365,10 @@ Popup	hideAnimation	door	ReadOnly<AnimationModel>
 Popup	relateTo	door	ReadOnly<HTMLElement>
 Popup	showAnimation	door	ReadOnly<AnimationModel>
 Popup	viewPortElement	door	ReadOnly<HTMLElement?>
+BeforeCloseEventArgs	container	door	ReadOnly<HTMLElement>
+BeforeCloseEventArgs	element	door	ReadOnly<ElementObject>
+BeforeCloseEventArgs	event	door	ReadOnly<EventObject>
+BeforeCloseEventArgs	target	door	ReadOnly<HTMLElement?>
+BeforeOpenEventArgs	container	door	ReadOnly<HTMLElement>
+BeforeOpenEventArgs	element	door	ReadOnly<ElementObject>
+BeforeOpenEventArgs	target	door	ReadOnly<HTMLElement?>

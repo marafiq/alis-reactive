@@ -1061,44 +1061,44 @@ IImageLoadEventArgs	element	door	LiveObject<NodeModel>
 IImageLoadEventArgs	size	door	LiveObject<Size>
 IImageLoadEventArgs	name	door	Property<string>
 DiagramModel	addInfo	skip	untyped (any or Object), not observed by the probe
-DiagramModel	animationComplete	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	animationComplete	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DiagramModel	annotationTemplate	door	WriteOnly<string>
 DiagramModel	annotationTemplate	door	Callback<AnnotationTemplateArgs, string>
 DiagramModel	backgroundColor	door	Property<string>
 DiagramModel	basicElements	skip	@hidden
 DiagramModel	bridgeDirection	door	Property<FusionDiagramBridgeDirection>
-DiagramModel	click	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	collectionChange	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	commandExecute	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	click	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	collectionChange	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	commandExecute	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DiagramModel	commandManager	door	LiveObject<CommandManagerModel>
-DiagramModel	connectionChange	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	connectionChange	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DiagramModel	connectorDefaults	door	LiveObject<ConnectorModel>
 DiagramModel	connectors	door	LiveObjects<ConnectorModel>
 DiagramModel	constraints	door	Property<FusionDiagramDiagramConstraints>
-DiagramModel	contextMenuBeforeItemRender	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	contextMenuClick	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	contextMenuOpen	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	contextMenuBeforeItemRender	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	contextMenuClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	contextMenuOpen	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DiagramModel	contextMenuSettings	door	LiveObject<ContextMenuSettingsModel>
-DiagramModel	created	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DiagramModel	customCursor	door	LiveObjects<CustomCursorActionModel>
-DiagramModel	dataLoaded	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	dataLoaded	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DiagramModel	dataSourceSettings	door	LiveObject<DataSourceModel>
-DiagramModel	diagramExporting	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	diagramImporting	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	diagramExporting	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	diagramImporting	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DiagramModel	diagramSettings	door	LiveObject<DiagramSettingsModel>
-DiagramModel	doubleClick	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	dragEnter	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	dragLeave	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	dragOver	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	doubleClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	dragEnter	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	dragLeave	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	dragOver	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DiagramModel	drawingObject	skip	a union of object %40syncfusion%2Fej2-diagrams:ConnectorModel@1, object %40syncfusion%2Fej2-diagrams:NodeModel@1
-DiagramModel	drop	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	elementDraw	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	drop	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	elementDraw	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DiagramModel	enableCollaborativeEditing	door	Property<bool>
 DiagramModel	enableConnectorSplit	door	Property<bool>
 DiagramModel	enablePersistence	door	Property<bool>
 DiagramModel	enableRtl	door	Property<bool>
-DiagramModel	expandStateChange	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	fixedUserHandleClick	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	expandStateChange	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	fixedUserHandleClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DiagramModel	fixedUserHandleTemplate	door	WriteOnly<string>
 DiagramModel	fixedUserHandleTemplate	door	Callback<FixedUserHandleTemplateArgs, string>
 DiagramModel	getConnectorDefaults	door	WriteOnly<string>
@@ -1115,57 +1115,57 @@ DiagramModel	getNodeDefaults	door	WriteOnly<string>
 DiagramModel	getNodeDefaults as a function	skip	a template the probe never saw called
 DiagramModel	height	door	WriteOnly<double>
 DiagramModel	height	door	WriteOnly<string>
-DiagramModel	historyChange	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	historyChange	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DiagramModel	historyManager	door	LiveObject<History>
-DiagramModel	historyStateChange	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	keyDown	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	keyUp	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	historyStateChange	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	keyDown	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	keyUp	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DiagramModel	layers	door	LiveObjects<LayerModel>
 DiagramModel	layout	door	LiveObject<LayoutModel>
-DiagramModel	layoutUpdated	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	load	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	loaded	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	layoutUpdated	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	load	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	loaded	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DiagramModel	locale	door	Property<string>
 DiagramModel	mode	door	Property<FusionDiagramRenderingMode>
 DiagramModel	model	door	LiveObject<UmlSequenceDiagramModel>
-DiagramModel	mouseEnter	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	mouseLeave	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	mouseOver	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	mouseWheel	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	mouseEnter	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	mouseLeave	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	mouseOver	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	mouseWheel	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DiagramModel	nodeDefaults	door	LiveObject<NodeModel>
 DiagramModel	nodeTemplate	door	WriteOnly<string>
 DiagramModel	nodeTemplate	door	Callback<NodeTemplateArgs, string>
 DiagramModel	nodes	door	LiveObjects<NodeModel>
-DiagramModel	onFixedUserHandleMouseDown	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	onFixedUserHandleMouseEnter	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	onFixedUserHandleMouseLeave	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	onFixedUserHandleMouseUp	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	onImageLoad	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	onUserHandleMouseDown	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	onUserHandleMouseEnter	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	onUserHandleMouseLeave	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	onUserHandleMouseUp	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	onFixedUserHandleMouseDown	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	onFixedUserHandleMouseEnter	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	onFixedUserHandleMouseLeave	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	onFixedUserHandleMouseUp	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	onImageLoad	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	onUserHandleMouseDown	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	onUserHandleMouseEnter	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	onUserHandleMouseLeave	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	onUserHandleMouseUp	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DiagramModel	pageSettings	door	LiveObject<PageSettingsModel>
-DiagramModel	positionChange	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	propertyChange	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	rotateChange	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	positionChange	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	propertyChange	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	rotateChange	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DiagramModel	rulerSettings	door	LiveObject<RulerSettingsModel>
-DiagramModel	scrollChange	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	scrollChange	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DiagramModel	scrollSettings	door	LiveObject<ScrollSettingsModel>
-DiagramModel	segmentChange	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	segmentCollectionChange	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	segmentChange	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	segmentCollectionChange	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DiagramModel	segmentThumbShape	door	Property<FusionDiagramSegmentThumbShapes>
 DiagramModel	segmentThumbSize	door	Property<double>
 DiagramModel	selectedItems	door	LiveObject<SelectorModel>
-DiagramModel	selectionChange	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	selectionChange	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DiagramModel	serializationSettings	door	LiveObject<SerializationSettingsModel>
 DiagramModel	setNodeTemplate	door	WriteOnly<string>
 DiagramModel	setNodeTemplate as a function	skip	a template the probe never saw called
-DiagramModel	sizeChange	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	sizeChange	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DiagramModel	snapSettings	door	LiveObject<SnapSettingsModel>
-DiagramModel	sourcePointChange	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	targetPointChange	skip	an event of a nested object: only the component's own events are listened to
-DiagramModel	textEdit	skip	an event of a nested object: only the component's own events are listened to
+DiagramModel	sourcePointChange	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	targetPointChange	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+DiagramModel	textEdit	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 DiagramModel	tool	door	Property<FusionDiagramDiagramTools>
 DiagramModel	tooltip	door	LiveObject<DiagramTooltipModel>
 DiagramModel	updateSelection	door	WriteOnly<string>

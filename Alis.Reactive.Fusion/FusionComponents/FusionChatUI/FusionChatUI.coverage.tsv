@@ -108,7 +108,7 @@ RemovingEventArgs	name	door	Property<string>
 RemovingEventArgs	operation	door	Property<string>
 RemovingEventArgs	response	door	LiveObject<RemovingEventArgsResponse>
 FileAttachmentSettingsModel	allowedFileTypes	door	Property<string>
-FileAttachmentSettingsModel	attachmentClick	skip	an event of a nested object: only the component's own events are listened to
+FileAttachmentSettingsModel	attachmentClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 FileAttachmentSettingsModel	attachmentTemplate	door	WriteOnly<string>
 FileAttachmentSettingsModel	attachmentTemplate as a function	skip	a template the probe never saw called
 FileAttachmentSettingsModel	enableDragAndDrop	door	Property<bool>
@@ -168,7 +168,7 @@ HTMLElement	scrollWidth	door	ReadOnly<double>
 HTMLElement	tagName	door	ReadOnly<string>
 HTMLElement	textContent	door	Property<string>
 HTMLElement	title	door	Property<string>
-ToolbarSettingsModel	itemClicked	skip	an event of a nested object: only the component's own events are listened to
+ToolbarSettingsModel	itemClicked	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ToolbarSettingsModel	items	door	LiveObjects<ToolbarItemModel>
 MentionSelectEventArgs	cancel	door	Property<bool>
 MentionSelectEventArgs	event	door	LiveObject<EventObject>
@@ -186,7 +186,7 @@ MessageSendEventArgs	message	door	LiveObject<MessageModel>
 MessageSendEventArgs	name	door	Property<string>
 MessageTemplateArgs	index	door	Property<int>
 MessageTemplateArgs	message	door	LiveObject<MessageTemplateArgsMessage>
-MessageToolbarSettingsModel	itemClicked	skip	an event of a nested object: only the component's own events are listened to
+MessageToolbarSettingsModel	itemClicked	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 MessageToolbarSettingsModel	items	door	LiveObjects<ToolbarItemModel>
 MessageToolbarSettingsModel	width	door	WriteOnly<double>
 MessageToolbarSettingsModel	width	door	WriteOnly<string>

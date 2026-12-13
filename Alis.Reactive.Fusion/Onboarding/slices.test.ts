@@ -229,7 +229,7 @@ function foreignDoors(result: SliceModel, names: (owner: Owner) => ReadonlySet<s
 }
 
 test("a door whose JavaScript name is no member of its EJ2 object is refused by name, and one whose name is is not", () => {
-  const owner: Owner = { name: "FusionRating", module: "@syncfusion/ej2-inputs", mirror: "Rating", doc: "", valueBound: false, doors: [{ kind: "Property", owner: "FusionRating", js: "valu", cs: "Value", doc: "", type: { kind: "named", name: "double", args: [], nullable: false }, rowGeneric: false, optional: false }] };
+  const owner: Owner = { name: "FusionRating", module: "@syncfusion/ej2-inputs", mirror: "Rating", doc: "", valueBound: false, evented: false, doors: [{ kind: "Property", owner: "FusionRating", js: "valu", cs: "Value", doc: "", type: { kind: "named", name: "double", args: [], nullable: false }, rowGeneric: false, optional: false }] };
   const result: SliceModel = { slice: "FusionRating", generic: false, partial: false, input: null, root: owner, classes: [], records: [], enums: [], unions: [], verdicts: [] };
   assert.deepEqual(foreignDoors(result, () => new Set(["value"])), ["FusionRating FusionRating.Value writes valu, which is no member of EJ2's Rating"]);
   assert.deepEqual(foreignDoors(result, () => new Set(["valu"])), []);

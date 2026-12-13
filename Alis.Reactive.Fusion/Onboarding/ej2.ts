@@ -52,6 +52,8 @@ export const INTEGERS: ReadonlySet<string> = new Set(["activeStep", "count", "cu
 
 export const SHARED: ReadonlySet<string> = new Set(["@syncfusion/ej2-data|DataManager"]);
 
+export const COMPONENT = "@syncfusion/ej2-base|Component";
+
 export const CONSTRUCT: Readonly<Record<string, Construct>> = { "@syncfusion/ej2-data|Query": { global: "data.Query", samples: { where: ["a", "equal", 1] } } };
 
 export const TEMPLATE_ARGUMENTS: readonly string[] = ["data", "component", "propName"];

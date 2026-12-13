@@ -5844,8 +5844,11 @@ public sealed class FusionGrid : FusionComponent
 
     /// <summary>Represents the dialog component that displays the information and get input from the user.</summary>
     [Mirrors("@syncfusion/ej2-popups", "Dialog")]
-    public sealed class Dialog : JsObject
+    public sealed class Dialog : EventedObject
     {
+        /// <inheritdoc />
+        protected override EventListening Listening => EventListening.CallbackProperties;
+
         /// <summary>Specifies the value whether the dialog component can be dragged by the end-user.</summary>
         public Property<bool> AllowDragging => Property<bool>();
 
@@ -5864,6 +5867,15 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo() => Method();
 
+        /// <summary>Event triggers before the dialog is closed.</summary>
+        public Event<BeforeCloseEventArgs> BeforeClose => Event<BeforeCloseEventArgs>();
+
+        /// <summary>Event triggers when the dialog is being opened.</summary>
+        public Event<BeforeOpenEventArgs> BeforeOpen => Event<BeforeOpenEventArgs>();
+
+        /// <summary>Event triggers before sanitize the value.</summary>
+        public Event<BeforeSanitizeHtmlArgs> BeforeSanitizeHtml => Event<BeforeSanitizeHtmlArgs>();
+
         /// <summary>Configures the action buttons that contains button properties with primary attributes and click events.</summary>
         public LiveObjects<ButtonPropsModel> Buttons => LiveObjects<ButtonPropsModel>();
 
@@ -5881,6 +5893,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>To destroy the widget.</summary>
         public void Destroy() => Method();
+
+        /// <summary>Event triggers when the dialog is destroyed.</summary>
+        public Event<EventObject> Destroyed => Event<EventObject>();
 
         /// <summary>Mirrors EJ2's ej2StatePersistenceVersion.</summary>
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
@@ -6570,8 +6585,11 @@ public sealed class FusionGrid : FusionComponent
 
     /// <summary>The ContextMenu is a graphical user interface that appears on the user right click/touch hold operation.</summary>
     [Mirrors("@syncfusion/ej2-navigations", "ContextMenu")]
-    public sealed class ContextMenuObject : JsObject
+    public sealed class ContextMenuObject : EventedObject
     {
+        /// <inheritdoc />
+        protected override EventListening Listening => EventListening.CallbackProperties;
+
         /// <summary>Mirrors EJ2's allowServerDataBinding.</summary>
         public Property<bool> AllowServerDataBinding => Property<bool>();
 
@@ -6586,6 +6604,15 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo() => Method();
+
+        /// <summary>Triggers before closing the menu.</summary>
+        public Event<BeforeOpenCloseMenuEventArgs> BeforeClose => Event<BeforeOpenCloseMenuEventArgs>();
+
+        /// <summary>Triggers while rendering each menu item.</summary>
+        public Event<MenuEventArgs> BeforeItemRender => Event<MenuEventArgs>();
+
+        /// <summary>Triggers before opening the menu item.</summary>
+        public Event<BeforeOpenCloseMenuEventArgs> BeforeOpen => Event<BeforeOpenCloseMenuEventArgs>();
 
         /// <summary>Closes the ContextMenu if it is opened.</summary>
         public void Close() => Method();
@@ -6695,6 +6722,12 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Overrides the global culture and localization value for this component.</summary>
         public Property<string> Locale => Property<string>();
 
+        /// <summary>Triggers while closing the menu.</summary>
+        public Event<OpenCloseMenuEventArgs> OnClose => Event<OpenCloseMenuEventArgs>();
+
+        /// <summary>Triggers while opening the menu item.</summary>
+        public Event<OpenCloseMenuEventArgs> OnOpen => Event<OpenCloseMenuEventArgs>();
+
         /// <summary>This method is used to open the ContextMenu in specified position.</summary>
         public void Open(Arg<double> top, Arg<double> left, TypedSource<HTMLElement?> target) => Method([top, left, (Arg<HTMLElement?>)target]);
 
@@ -6709,6 +6742,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>It is used to remove the menu items from the Menu based on the items text.</summary>
         public void RemoveItems(Arg<IReadOnlyList<string>> items) => Method([items]);
+
+        /// <summary>Triggers while selecting menu item.</summary>
+        public Event<MenuEventArgs> Select => Event<MenuEventArgs>();
 
         /// <summary>Mirrors EJ2's serverDataBind.</summary>
         public void ServerDataBind() => Method();
@@ -8041,8 +8077,11 @@ public sealed class FusionGrid : FusionComponent
 
     /// <summary>The Toolbar control contains a group of commands that are aligned horizontally.</summary>
     [Mirrors("@syncfusion/ej2-navigations", "Toolbar")]
-    public sealed class NavigationsToolbar : JsObject
+    public sealed class NavigationsToolbar : EventedObject
     {
+        /// <inheritdoc />
+        protected override EventListening Listening => EventListening.CallbackProperties;
+
         /// <summary>When this property is set to true, it allows the keyboard interaction in toolbar.</summary>
         public Property<bool> AllowKeyboard => Property<bool>();
 
@@ -8058,6 +8097,12 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo() => Method();
 
+        /// <summary>The event will be fired before the control is rendered on a page.</summary>
+        public Event<BeforeCreateArgs> BeforeCreate => Event<BeforeCreateArgs>();
+
+        /// <summary>The event will be fired on clicking the Toolbar elements.</summary>
+        public Event<ClickEventArgs> Clicked => Event<ClickEventArgs>();
+
         /// <summary>Sets the CSS classes to root element of the Tab that helps to customize component styles.</summary>
         public Property<string> CssClass => Property<string>();
 
@@ -8066,6 +8111,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Removes the control from the DOM and also removes all its related events.</summary>
         public void Destroy() => Method();
+
+        /// <summary>The event will be fired when the control gets destroyed.</summary>
+        public Event<EventObject> Destroyed => Event<EventObject>();
 
         /// <summary>Specifies the value to disable/enable the Toolbar component.</summary>
         public void Disable(Arg<bool> value) => Method([value]);
@@ -8147,6 +8195,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>An array of items that is used to configure Toolbar commands.</summary>
         public LiveObjects<ItemModel> Items => LiveObjects<ItemModel>();
+
+        /// <summary>The event will be fired when the keyboard interaction occurs on the Toolbar.</summary>
+        public Event<KeyDownEventArgs> KeyDown => Event<KeyDownEventArgs>();
 
         /// <summary>Overrides the global culture and localization value for this component.</summary>
         public Property<string> Locale => Property<string>();
@@ -8318,6 +8369,93 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Specifies the animation name that should be applied on open and close the dialog.</summary>
         public Property<FusionGridDialogEffect> Effect => Property<FusionGridDialogEffect>(optional: true);
+    }
+
+    /// <summary>Provides information about a BeforeClose event.</summary>
+    [Mirrors("@syncfusion/ej2-popups", "BeforeCloseEventArgs")]
+    public sealed class BeforeCloseEventArgs : JsObject
+    {
+        /// <summary>Defines whether the current action can be prevented.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Returns whether the dialog, is closed by "close icon", "overlayClick", "escape" and "user action".</summary>
+        public Property<string> ClosedBy => Property<string>(optional: true);
+
+        /// <summary>Returns the root container element of the dialog.</summary>
+        public HTMLElement Container => LiveObject<HTMLElement>();
+
+        /// <summary>Returns the element of the dialog.</summary>
+        public ElementObject Element => LiveObject<ElementObject>();
+
+        /// <summary>Returns the original event arguments.</summary>
+        public EventObject EventValue => LiveObject<EventObject>(name: "event");
+
+        /// <summary>Determines whether the event is triggered by interaction.</summary>
+        public Property<bool> IsInteracted => Property<bool>();
+
+        /// <summary>Gets or sets a value indicating Whether to prevent focus from returning to the previously active element after dialog closure.</summary>
+        public Property<bool> PreventFocus => Property<bool>(optional: true);
+
+        /// <summary>Returns the target element of the dialog.</summary>
+        public Property<string> Target => Property<string>(optional: true);
+
+        /// <summary>Returns the target element of the dialog.</summary>
+        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true);
+
+        /// <summary>Returns the root container element of the dialog.</summary>
+        public ReadOnly<HTMLElement> ContainerSource => ReadOnly<HTMLElement>(name: "container");
+
+        /// <summary>Returns the element of the dialog.</summary>
+        public ReadOnly<ElementObject> ElementSource => ReadOnly<ElementObject>(name: "element");
+
+        /// <summary>Returns the original event arguments.</summary>
+        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
+
+        /// <summary>Returns the target element of the dialog.</summary>
+        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
+    }
+
+    /// <summary>Provides information about a BeforeOpen event.</summary>
+    [Mirrors("@syncfusion/ej2-popups", "BeforeOpenEventArgs")]
+    public sealed class BeforeOpenEventArgs : JsObject
+    {
+        /// <summary>Defines whether the current action can be prevented.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Returns the root container element of the dialog.</summary>
+        public HTMLElement Container => LiveObject<HTMLElement>();
+
+        /// <summary>Returns the element of the dialog.</summary>
+        public ElementObject Element => LiveObject<ElementObject>();
+
+        /// <summary>Specify the value to override max-height value of dialog.</summary>
+        public Property<string> MaxHeight => Property<string>();
+
+        /// <summary>Returns the target element of the dialog.</summary>
+        public Property<string> Target => Property<string>(optional: true);
+
+        /// <summary>Returns the target element of the dialog.</summary>
+        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true);
+
+        /// <summary>Returns the root container element of the dialog.</summary>
+        public ReadOnly<HTMLElement> ContainerSource => ReadOnly<HTMLElement>(name: "container");
+
+        /// <summary>Returns the element of the dialog.</summary>
+        public ReadOnly<ElementObject> ElementSource => ReadOnly<ElementObject>(name: "element");
+
+        /// <summary>Returns the target element of the dialog.</summary>
+        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
+    }
+
+    /// <summary>Provides information about a BeforeSanitizeHtml event.</summary>
+    [Mirrors("@syncfusion/ej2-popups", "BeforeSanitizeHtmlArgs")]
+    public sealed class BeforeSanitizeHtmlArgs : JsObject
+    {
+        /// <summary>Illustrates whether the current action needs to be prevented or not.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Returns the selectors object which carrying both tags and attributes selectors to block list of cross-site scripting attack.</summary>
+        public SanitizeSelectors Selectors => LiveObject<SanitizeSelectors>(optional: true);
     }
 
     /// <summary>Interface for a class ButtonProps.</summary>
@@ -8496,6 +8634,47 @@ public sealed class FusionGrid : FusionComponent
         public Property<FusionGridMenuEffect> Effect => Property<FusionGridMenuEffect>(optional: true);
     }
 
+    /// <summary>Interface for before open/close event.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "BeforeOpenCloseMenuEventArgs")]
+    public sealed class BeforeOpenCloseMenuEventArgs : JsObject
+    {
+        /// <summary>Mirrors EJ2's cancel.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public HTMLElement Element => LiveObject<HTMLElement>();
+
+        /// <summary>Mirrors EJ2's event.</summary>
+        public EventObject EventValue => LiveObject<EventObject>(name: "event");
+
+        /// <summary>Mirrors EJ2's isFocused.</summary>
+        public Property<bool> IsFocused => Property<bool>(optional: true);
+
+        /// <summary>Mirrors EJ2's items.</summary>
+        public LiveObjects<MenuItemModel> Items => LiveObjects<MenuItemModel>();
+
+        /// <summary>Mirrors EJ2's left.</summary>
+        public Property<double> Left => Property<double>(optional: true);
+
+        /// <summary>Specifies name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Mirrors EJ2's parentItem.</summary>
+        public MenuItemModel ParentItem => LiveObject<MenuItemModel>();
+
+        /// <summary>Mirrors EJ2's showSubMenuOn.</summary>
+        public Property<FusionGridMenuOpenType> ShowSubMenuOn => Property<FusionGridMenuOpenType>(optional: true);
+
+        /// <summary>Mirrors EJ2's top.</summary>
+        public Property<double> Top => Property<double>(optional: true);
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
+
+        /// <summary>Mirrors EJ2's event.</summary>
+        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
+    }
+
     /// <summary>The HTMLUListElement interface provides special properties (beyond those defined on the regular HTMLElement interface it also has available to it by inheritance) for manipulating unordered list ( ) elements.</summary>
     [Mirrors("lib.dom", "HTMLUListElement")]
     public sealed class HTMLUListElement : JsObject
@@ -8591,6 +8770,26 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Specifies url for menu item that creates the anchor link to navigate to the url provided.</summary>
         public Property<string> Url => Property<string>();
+    }
+
+    /// <summary>Interface for open/close event.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "OpenCloseMenuEventArgs")]
+    public sealed class OpenCloseMenuEventArgs : JsObject
+    {
+        /// <summary>Mirrors EJ2's element.</summary>
+        public HTMLElement Element => LiveObject<HTMLElement>();
+
+        /// <summary>Mirrors EJ2's items.</summary>
+        public Property<IReadOnlyList<TRow>> Items<TRow>() => Property<IReadOnlyList<TRow>>();
+
+        /// <summary>Specifies name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Mirrors EJ2's parentItem.</summary>
+        public MenuItemModel ParentItem => LiveObject<MenuItemModel>();
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>What EJ2 passes or holds as Grid.DataStateChangeEventArgs.action.filterModel.</summary>
@@ -8987,6 +9186,57 @@ public sealed class FusionGrid : FusionComponent
         public ReadOnly<string> Type => ReadOnly<string>();
     }
 
+    /// <summary>An interface that holds options to control before the toolbar create.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "BeforeCreateArgs")]
+    public sealed class BeforeCreateArgs : JsObject
+    {
+        /// <summary>Enable or disable the popup collision.</summary>
+        public Property<bool> EnableCollision => Property<bool>();
+
+        /// <summary>Specifies name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Specifies the scrolling distance in scroller.</summary>
+        public Property<double> ScrollStep => Property<double>();
+    }
+
+    /// <summary>An interface that holds options to control keyDown event in the toolbar.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "KeyDownEventArgs")]
+    public sealed class KeyDownEventArgs : JsObject
+    {
+        /// <summary>Defines the prevent action.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the current Toolbar item.</summary>
+        public HTMLElement CurrentItem => LiveObject<HTMLElement>(optional: true);
+
+        /// <summary>Specifies name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Defines the next Toolbar item.</summary>
+        public HTMLElement NextItem => LiveObject<HTMLElement>(optional: true);
+
+        /// <summary>Defines the keyboard event arguments.</summary>
+        public KeyboardEventArgs OriginalEvent => LiveObject<KeyboardEventArgs>();
+
+        /// <summary>Defines the current Toolbar item.</summary>
+        public ReadOnly<HTMLElement?> CurrentItemSource => ReadOnly<HTMLElement?>(name: "currentItem", optional: true);
+
+        /// <summary>Defines the next Toolbar item.</summary>
+        public ReadOnly<HTMLElement?> NextItemSource => ReadOnly<HTMLElement?>(name: "nextItem", optional: true);
+    }
+
+    /// <summary>Provides information about a SanitizeSelectors.</summary>
+    [Mirrors("@syncfusion/ej2-popups", "SanitizeSelectors")]
+    public sealed class SanitizeSelectors : JsObject
+    {
+        /// <summary>Returns the attributes.</summary>
+        public LiveObjects<SanitizeRemoveAttrs> Attributes => LiveObjects<SanitizeRemoveAttrs>(optional: true);
+
+        /// <summary>Returns the tags.</summary>
+        public Property<IReadOnlyList<string>> Tags => Property<IReadOnlyList<string>>(optional: true);
+    }
+
     /// <summary>Interface for a class Button.</summary>
     [Mirrors("@syncfusion/ej2-buttons", "ButtonModel")]
     public sealed class ButtonModel : JsObject
@@ -9040,6 +9290,109 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Defines the style of the cell.</summary>
         public DetailTemplateCellStyle Style => LiveObject<DetailTemplateCellStyle>(optional: true);
+    }
+
+    /// <summary>KeyboardEvents.</summary>
+    [Mirrors("@syncfusion/ej2-base", "KeyboardEventArgs")]
+    public sealed class KeyboardEventArgs : JsObject
+    {
+        /// <summary>Mirrors EJ2's NONE.</summary>
+        public ReadOnly<double> NONE => ReadOnly<double>(name: "NONE");
+
+        /// <summary>action of the KeyboardEvent.</summary>
+        public Property<string> Action => Property<string>();
+
+        /// <summary>The KeyboardEvent.altKey read-only property is a boolean value that indicates if the alt key (Option or ⌥ on macOS) was pressed (true) or not (false) when the event occurred.</summary>
+        public ReadOnly<bool> AltKey => ReadOnly<bool>();
+
+        /// <summary>The bubbles read-only property of the Event interface indicates whether the event bubbles up through the DOM tree or not.</summary>
+        public ReadOnly<bool> Bubbles => ReadOnly<bool>();
+
+        /// <summary>The cancelable read-only property of the Event interface indicates whether the event can be canceled, and therefore prevented as if the event never happened.</summary>
+        public ReadOnly<bool> Cancelable => ReadOnly<bool>();
+
+        /// <summary>The KeyboardEvent.code property represents a physical key on the keyboard (as opposed to the character generated by pressing the key).</summary>
+        public ReadOnly<string> Code => ReadOnly<string>();
+
+        /// <summary>The read-only composed property of the Event interface returns a boolean value which indicates whether or not the event will propagate across the shadow DOM boundary into the standard DOM.</summary>
+        public ReadOnly<bool> Composed => ReadOnly<bool>();
+
+        /// <summary>The composedPath() method of the Event interface returns the event's path which is an array of the objects on which listeners will be invoked.</summary>
+        public LiveObjects<EventTarget> ComposedPath() => ReturnedObjects<EventTarget>();
+
+        /// <summary>The KeyboardEvent.ctrlKey read-only property returns a boolean value that indicates if the control key was pressed (true) or not (false) when the event occurred.</summary>
+        public ReadOnly<bool> CtrlKey => ReadOnly<bool>();
+
+        /// <summary>The currentTarget read-only property of the Event interface identifies the element to which the event handler has been attached.</summary>
+        public EventTarget CurrentTarget => LiveObject<EventTarget>(nullable: true);
+
+        /// <summary>The defaultPrevented read-only property of the Event interface returns a boolean value indicating whether or not the call to Event.preventDefault() canceled the event.</summary>
+        public ReadOnly<bool> DefaultPrevented => ReadOnly<bool>();
+
+        /// <summary>The UIEvent.detail read-only property, when non-zero, provides the current (or next, depending on the event) click count.</summary>
+        public ReadOnly<double> Detail => ReadOnly<double>();
+
+        /// <summary>The eventPhase read-only property of the Event interface indicates which phase of the event flow is currently being evaluated.</summary>
+        public ReadOnly<double> EventPhase => ReadOnly<double>();
+
+        /// <summary>The KeyboardEvent.getModifierState() method returns the current state of the specified modifier key: true if the modifier is active (that is the modifier key is pressed or locked), otherwise, false.</summary>
+        public MethodResult<bool> GetModifierState(Arg<string> keyArg) => Method<bool>([keyArg]);
+
+        /// <summary>The KeyboardEvent.isComposing read-only property returns a boolean value indicating if the event is fired within a composition session, i.e., after compositionstart and before compositionend.</summary>
+        public ReadOnly<bool> IsComposing => ReadOnly<bool>();
+
+        /// <summary>The isTrusted read-only property of the Event interface is a boolean value that is true when the event was generated by the user agent (including via user actions and programmatic methods such as HTMLElement.focus()), and false when the event was dispatched via EventTarget.dispatchEvent().</summary>
+        public ReadOnly<bool> IsTrusted => ReadOnly<bool>();
+
+        /// <summary>The KeyboardEvent interface's key read-only property returns the value of the key pressed by the user, taking into consideration the state of modifier keys such as Shift as well as the keyboard locale and layout.</summary>
+        public ReadOnly<string> Key => ReadOnly<string>();
+
+        /// <summary>The KeyboardEvent.location read-only property returns an unsigned long representing the location of the key on the keyboard or other input device.</summary>
+        public ReadOnly<double> Location => ReadOnly<double>();
+
+        /// <summary>The KeyboardEvent.metaKey read-only property returning a boolean value that indicates if the Meta key was pressed (true) or not (false) when the event occurred.</summary>
+        public ReadOnly<bool> MetaKey => ReadOnly<bool>();
+
+        /// <summary>The preventDefault() method of the Event interface tells the user agent that the event is being explicitly handled, so its default action, such as page scrolling, link navigation, or pasting text, should not be taken.</summary>
+        public void PreventDefault() => Method();
+
+        /// <summary>The repeat read-only property of the KeyboardEvent interface returns a boolean value that is true if the given key is being held down such that it is automatically repeating.</summary>
+        public ReadOnly<bool> Repeat => ReadOnly<bool>();
+
+        /// <summary>The KeyboardEvent.shiftKey read-only property is a boolean value that indicates if the shift key was pressed (true) or not (false) when the event occurred.</summary>
+        public ReadOnly<bool> ShiftKey => ReadOnly<bool>();
+
+        /// <summary>The stopImmediatePropagation() method of the Event interface prevents other listeners of the same event from being called.</summary>
+        public void StopImmediatePropagation() => Method();
+
+        /// <summary>The stopPropagation() method of the Event interface prevents further propagation of the current event in the capturing and bubbling phases.</summary>
+        public void StopPropagation() => Method();
+
+        /// <summary>The read-only target property of the Event interface is a reference to the object onto which the event was dispatched.</summary>
+        public EventTarget Target => LiveObject<EventTarget>(nullable: true);
+
+        /// <summary>The timeStamp read-only property of the Event interface returns the time (in milliseconds) at which the event was created.</summary>
+        public ReadOnly<double> TimeStamp => ReadOnly<double>();
+
+        /// <summary>The type read-only property of the Event interface returns a string containing the event's type.</summary>
+        public ReadOnly<string> Type => ReadOnly<string>();
+
+        /// <summary>The currentTarget read-only property of the Event interface identifies the element to which the event handler has been attached.</summary>
+        public ReadOnly<EventTarget?> CurrentTargetSource => ReadOnly<EventTarget?>(name: "currentTarget");
+
+        /// <summary>The read-only target property of the Event interface is a reference to the object onto which the event was dispatched.</summary>
+        public ReadOnly<EventTarget?> TargetSource => ReadOnly<EventTarget?>(name: "target");
+    }
+
+    /// <summary>Provides information about a SanitizeRemoveAttributes.</summary>
+    [Mirrors("@syncfusion/ej2-popups", "SanitizeRemoveAttrs")]
+    public sealed class SanitizeRemoveAttrs : JsObject
+    {
+        /// <summary>Defines the attribute name to sanitize.</summary>
+        public Property<string> Attribute => Property<string>(optional: true);
+
+        /// <summary>Defines the selector that sanitize the specified attributes within the selector.</summary>
+        public Property<string> Selector => Property<string>(optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as DetailTemplateCellStyle.</summary>

@@ -101,11 +101,11 @@ EventObject	preventDefault	door	1 overload
 EventObject	stopPropagation	door	1 overload
 EventObject	type	door	ReadOnly<string>
 SidebarModel	animate	door	Property<bool>
-SidebarModel	change	skip	an event of a nested object: only the component's own events are listened to
-SidebarModel	close	skip	an event of a nested object: only the component's own events are listened to
+SidebarModel	change	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+SidebarModel	close	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 SidebarModel	closeOnDocumentClick	door	Property<bool>
-SidebarModel	created	skip	an event of a nested object: only the component's own events are listened to
-SidebarModel	destroyed	skip	an event of a nested object: only the component's own events are listened to
+SidebarModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+SidebarModel	destroyed	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 SidebarModel	dockSize	door	WriteOnly<double>
 SidebarModel	dockSize	door	WriteOnly<string>
 SidebarModel	enableDock	door	Property<bool>
@@ -114,7 +114,7 @@ SidebarModel	enablePersistence	door	Property<bool>
 SidebarModel	enableRtl	door	Property<bool>
 SidebarModel	isOpen	door	Property<bool>
 SidebarModel	mediaQuery	skip	a union of other MediaQueryList, value string
-SidebarModel	open	skip	an event of a nested object: only the component's own events are listened to
+SidebarModel	open	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 SidebarModel	position	door	Property<FusionSidebarSidebarPosition>
 SidebarModel	showBackdrop	door	Property<bool>
 SidebarModel	target	door	Property<string?>

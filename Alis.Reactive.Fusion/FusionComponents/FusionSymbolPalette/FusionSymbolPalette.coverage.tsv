@@ -274,8 +274,8 @@ SymbolPaletteModel	locale	door	Property<string>
 SymbolPaletteModel	nodeDefaults	door	LiveObject<NodeModel>
 SymbolPaletteModel	nodeTemplate	door	WriteOnly<string>
 SymbolPaletteModel	nodeTemplate	door	Callback<NodeTemplateArgs, string>
-SymbolPaletteModel	paletteExpanding	skip	an event of a nested object: only the component's own events are listened to
-SymbolPaletteModel	paletteSelectionChange	skip	an event of a nested object: only the component's own events are listened to
+SymbolPaletteModel	paletteExpanding	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+SymbolPaletteModel	paletteSelectionChange	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 SymbolPaletteModel	palettes	door	LiveObjects<PaletteModel>
 SymbolPaletteModel	symbolDragSize	door	LiveObject<SymbolDragSizeModel>
 SymbolPaletteModel	symbolHeight	door	Property<double>
@@ -318,27 +318,27 @@ SymbolPreviewModel	height	door	Property<double>
 SymbolPreviewModel	offset	door	LiveObject<PointModel>
 SymbolPreviewModel	width	door	Property<double>
 Tooltip	addEventListener	skip	parameter handler has no usable type
-Tooltip	afterClose	skip	an event of a nested object: only the component's own events are listened to
-Tooltip	afterOpen	skip	an event of a nested object: only the component's own events are listened to
+Tooltip	afterClose	door	Event<TooltipEventArgs>
+Tooltip	afterOpen	door	Event<TooltipEventArgs>
 Tooltip	allowServerDataBinding	door	Property<bool>
 Tooltip	animation	door	LiveObject<AnimationModel>
 Tooltip	appendTo	door	3 overloads
-Tooltip	beforeClose	skip	an event of a nested object: only the component's own events are listened to
-Tooltip	beforeCollision	skip	an event of a nested object: only the component's own events are listened to
-Tooltip	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
-Tooltip	beforeRender	skip	an event of a nested object: only the component's own events are listened to
+Tooltip	beforeClose	door	Event<TooltipEventArgs>
+Tooltip	beforeCollision	door	Event<TooltipEventArgs>
+Tooltip	beforeOpen	door	Event<TooltipEventArgs>
+Tooltip	beforeRender	door	Event<TooltipEventArgs>
 Tooltip	close	door	2 overloads
 Tooltip	closeDelay	door	Property<double>
 Tooltip	container	door	Property<string>
 Tooltip	container	door	LiveObject<HTMLElement>
 Tooltip	content	door	WriteOnly<string>
 Tooltip	content as a function	skip	a template the probe never saw called
-Tooltip	created	skip	an event of a nested object: only the component's own events are listened to
+Tooltip	created	skip	EJ2 base plumbing
 Tooltip	cssClass	door	Property<string?>
 Tooltip	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 Tooltip	dataBind	door	1 overload
 Tooltip	destroy	door	1 overload
-Tooltip	destroyed	skip	an event of a nested object: only the component's own events are listened to
+Tooltip	destroyed	skip	its payload has no type and the probe saw none
 Tooltip	ej2StatePersistenceVersion	door	Property<string>
 Tooltip	element	door	LiveObject<HTMLElement>
 Tooltip	enableHtmlParse	door	Property<bool>
@@ -700,6 +700,14 @@ DiagramElement	outerBounds	skip	@private
 DiagramElement	preventContainer	skip	@private
 DiagramElement	setOffsetWithRespectToBounds	skip	@private
 DiagramElement	updateBounds	skip	@private
+TooltipEventArgs	cancel	door	Property<bool>
+TooltipEventArgs	collidedPosition	door	Property<string>
+TooltipEventArgs	element	door	LiveObject<HTMLElement>
+TooltipEventArgs	event	door	LiveObject<EventObject>
+TooltipEventArgs	isInteracted	door	Property<bool>
+TooltipEventArgs	name	door	Property<string>
+TooltipEventArgs	target	door	LiveObject<HTMLElement>
+TooltipEventArgs	type	door	Property<string>
 AnimationModel	close	door	LiveObject<TooltipAnimationSettings>
 AnimationModel	open	door	LiveObject<TooltipAnimationSettings>
 HyperlinkModel	color	door	Property<string>
@@ -776,6 +784,10 @@ Thickness	bottom	door	Property<double>
 Thickness	left	door	Property<double>
 Thickness	right	door	Property<double>
 Thickness	top	door	Property<double>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
 TooltipAnimationSettings	delay	door	Property<double>
 TooltipAnimationSettings	duration	door	Property<double>
 TooltipAnimationSettings	effect	door	Property<FusionSymbolPaletteEffect>
@@ -789,3 +801,5 @@ GroupableView	actualSize	door	ReadOnly<Size>
 GroupableView	desiredSize	door	ReadOnly<Size>
 DiagramElement	actualSize	door	ReadOnly<Size>
 DiagramElement	desiredSize	door	ReadOnly<Size>
+TooltipEventArgs	element	door	ReadOnly<HTMLElement>
+TooltipEventArgs	target	door	ReadOnly<HTMLElement>

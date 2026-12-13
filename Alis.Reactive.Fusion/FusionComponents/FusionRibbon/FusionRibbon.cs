@@ -552,8 +552,11 @@ public sealed class FusionRibbon : FusionComponent
 
     /// <summary>Defines the items of Ribbon.</summary>
     [Mirrors("@syncfusion/ej2-ribbon", "RibbonBackstage")]
-    public sealed class RibbonBackstage : JsObject
+    public sealed class RibbonBackstage : EventedObject
     {
+        /// <inheritdoc />
+        protected override EventListening Listening => EventListening.CallbackProperties;
+
         /// <summary>Mirrors EJ2's allowServerDataBinding.</summary>
         public Property<bool> AllowServerDataBinding => Property<bool>();
 

@@ -41,7 +41,7 @@ public class WhenCodeIsWritten
         Assert.That(shippedPackages, Is.Not.Empty, "No folder holding a PublicAPI folder was found");
         Assert.That(sources, Is.Not.Empty, "No tracked C# was found");
         AssertNone(CSharpComments(sources, shippedPackages),
-            "An XML doc is IntelliSense for the members a shipped package's PublicAPI text lists, and nothing else is a comment. " + NameItInstead);
+            "An XML doc is IntelliSense for the members a shipped package's compiler asks one of, its public, protected and protected internal members in public types, and nothing else is a comment. " + NameItInstead);
     }
 
     [RefusedCase]
@@ -66,6 +66,18 @@ public class WhenCodeIsWritten
     public void an_xml_doc_on_a_shipped_packages_public_member_is_accepted()
         => Assert.That(
             CSharpComments([new("Ward/Nurse.cs", "namespace Ward;\n/// <summary>A nurse.</summary>\npublic sealed class Nurse;\n")], ["Ward"]),
+            Is.Empty);
+
+    [RefusedCase]
+    public void an_xml_doc_on_an_internal_override_in_a_public_sealed_class_is_refused()
+        => Assert.That(
+            CSharpComments([new("Ward/Nurse.cs", "namespace Ward;\npublic abstract class Carer { internal abstract Carer Next { get; } }\npublic sealed class Nurse : Carer\n{\n    /// <inheritdoc />\n    internal override Carer Next => this;\n}\n")], ["Ward"]),
+            Is.EqualTo(new[] { "Ward/Nurse.cs:5" }));
+
+    [AcceptedCase]
+    public void an_xml_doc_on_a_protected_override_in_a_public_sealed_class_is_accepted()
+        => Assert.That(
+            CSharpComments([new("Ward/Nurse.cs", "namespace Ward;\npublic abstract class Carer { protected abstract Carer Next { get; } }\npublic sealed class Nurse : Carer\n{\n    /// <inheritdoc />\n    protected override Carer Next => this;\n}\n")], ["Ward"]),
             Is.Empty);
 
     [RefusedCase]
@@ -332,8 +344,7 @@ public class WhenCodeIsWritten
             var reachable = current.DeclaredAccessibility switch
             {
                 Accessibility.Public => true,
-                Accessibility.Protected or Accessibility.ProtectedOrInternal =>
-                    current.ContainingType is { IsSealed: false, IsStatic: false, TypeKind: TypeKind.Class },
+                Accessibility.Protected or Accessibility.ProtectedOrInternal => true,
                 _ => false,
             };
             if (!reachable) return false;

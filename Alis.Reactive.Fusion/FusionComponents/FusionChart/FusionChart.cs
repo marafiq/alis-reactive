@@ -4765,8 +4765,11 @@ public sealed class FusionChart : FusionComponent
 
     /// <summary>Represents the AccumulationChart control.</summary>
     [Mirrors("@syncfusion/ej2-charts", "AccumulationChart")]
-    public sealed class AccumulationChart : JsObject
+    public sealed class AccumulationChart : EventedObject
     {
+        /// <inheritdoc />
+        protected override EventListening Listening => EventListening.CallbackProperties;
+
         /// <summary>Options to improve accessibility for accumulation chart elements.</summary>
         public AccessibilityModel Accessibility => LiveObject<AccessibilityModel>();
 
@@ -4785,14 +4788,23 @@ public sealed class FusionChart : FusionComponent
         /// <summary>The accumulationTooltipModule is used to manipulate and add tooltips to an accumulation chart.</summary>
         public AccumulationTooltip AccumulationTooltipModule => LiveObject<AccumulationTooltip>();
 
+        /// <summary>Triggers after the export is completed.</summary>
+        public Event<IAfterExportEventArgs> AfterExport => Event<IAfterExportEventArgs>();
+
         /// <summary>To enable export feature in blazor chart.</summary>
         public Property<bool> AllowExport => Property<bool>();
 
         /// <summary>Mirrors EJ2's allowServerDataBinding.</summary>
         public Property<bool> AllowServerDataBinding => Property<bool>();
 
+        /// <summary>Triggers after the animation for the series is completed.</summary>
+        public Event<IAccAnimationCompleteEventArgs> AnimationComplete => Event<IAccAnimationCompleteEventArgs>();
+
         /// <summary>The annotationModule is used to manipulate and add annotations in the chart.</summary>
         public AccumulationAnnotation AnnotationModule => LiveObject<AccumulationAnnotation>();
+
+        /// <summary>Triggers before the annotation gets rendered.</summary>
+        public Event<IAnnotationRenderEventArgs> AnnotationRender => Event<IAnnotationRenderEventArgs>();
 
         /// <summary>Annotations are used to highlight specific data points or areas in the chart, providing additional context and information.</summary>
         public LiveObjects<AccumulationAnnotationSettingsModel> Annotations => LiveObjects<AccumulationAnnotationSettingsModel>();
@@ -4812,6 +4824,15 @@ public sealed class FusionChart : FusionComponent
         /// <summary>The background image of the chart accepts a string value as a URL link or the location of an image.</summary>
         public Property<string?> BackgroundImage => Property<string?>();
 
+        /// <summary>Triggers before the export process begins.</summary>
+        public Event<IExportEventArgs> BeforeExport => Event<IExportEventArgs>();
+
+        /// <summary>Triggers before the print process starts.</summary>
+        public Event<IPrintEventArgs> BeforePrint => Event<IPrintEventArgs>();
+
+        /// <summary>Triggers before the window resize event occurs.</summary>
+        public Event<IAccBeforeResizeEventArgs> BeforeResize => Event<IAccBeforeResizeEventArgs>();
+
         /// <summary>Options for customizing the appearance of the border in the chart by using the color and width properties in the border.</summary>
         public BorderModel Border => LiveObject<BorderModel>();
 
@@ -4823,6 +4844,24 @@ public sealed class FusionChart : FusionComponent
 
         /// <summary>Options to customize the label that appears at the center of the accumulation chart.</summary>
         public CenterLabelModel CenterLabel => LiveObject<CenterLabelModel>();
+
+        /// <summary>Triggers when double-clicking the accumulation chart.</summary>
+        public Event<IMouseEventArgs> ChartDoubleClick => Event<IMouseEventArgs>();
+
+        /// <summary>Triggers when clicking on the accumulation chart.</summary>
+        public Event<IMouseEventArgs> ChartMouseClick => Event<IMouseEventArgs>();
+
+        /// <summary>Triggers on the mouse down event within the accumulation chart.</summary>
+        public Event<IMouseEventArgs> ChartMouseDown => Event<IMouseEventArgs>();
+
+        /// <summary>Triggers when the cursor leaves the accumulation chart.</summary>
+        public Event<IMouseEventArgs> ChartMouseLeave => Event<IMouseEventArgs>();
+
+        /// <summary>Triggers when hovering over the accumulation chart.</summary>
+        public Event<IMouseEventArgs> ChartMouseMove => Event<IMouseEventArgs>();
+
+        /// <summary>Triggers on the mouse up event within the accumulation chart.</summary>
+        public Event<IMouseEventArgs> ChartMouseUp => Event<IMouseEventArgs>();
 
         /// <summary>When invoked, applies the pending property changes immediately to the component.</summary>
         public void DataBind() => Method();
@@ -4911,8 +4950,20 @@ public sealed class FusionChart : FusionComponent
         /// <summary>Mirrors EJ2's isVue.</summary>
         public Property<bool> IsVue => Property<bool>();
 
+        /// <summary>Triggers after the legend is clicked.</summary>
+        public Event<IAccLegendClickEventArgs> LegendClick => Event<IAccLegendClickEventArgs>();
+
+        /// <summary>Triggers before the legend gets rendered.</summary>
+        public Event<ILegendRenderEventArgs> LegendRender => Event<ILegendRenderEventArgs>();
+
         /// <summary>The legend provides descriptive information about the data points displayed in the accumulation chart, helping to understand what each point represents.</summary>
         public LegendSettingsModel LegendSettings => LiveObject<LegendSettingsModel>();
+
+        /// <summary>Triggers before the accumulation chart loads.</summary>
+        public Event<IAccLoadedEventArgs> Load => Event<IAccLoadedEventArgs>();
+
+        /// <summary>Triggers after the accumulation chart has been loaded.</summary>
+        public Event<IAccLoadedEventArgs> Loaded => Event<IAccLoadedEventArgs>();
 
         /// <summary>Overrides the global culture and localization value for this component.</summary>
         public Property<string> Locale => Property<string>();
@@ -4925,6 +4976,15 @@ public sealed class FusionChart : FusionComponent
 
         /// <summary>Specifies the template to be displayed when the chart has no data. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<NoDataTemplateArgs, string> NoDataTemplateCallback => Callback<NoDataTemplateArgs, string>(name: "noDataTemplate");
+
+        /// <summary>Triggers when a point in the accumulation chart is clicked.</summary>
+        public Event<IPointEventArgs> PointClick => Event<IPointEventArgs>();
+
+        /// <summary>Triggers when a point in the accumulation chart is moved.</summary>
+        public Event<IPointEventArgs> PointMove => Event<IPointEventArgs>();
+
+        /// <summary>Triggers before each point in the series gets rendered.</summary>
+        public Event<IAccPointRenderEventArgs> PointRender => Event<IAccPointRenderEventArgs>();
 
         /// <summary>Handles the print method for accumulation chart control.</summary>
         public void Print(TypedSource<ElementObject?> id) => Method([(Arg<ElementObject?>)id]);
@@ -4941,8 +5001,14 @@ public sealed class FusionChart : FusionComponent
         /// <summary>Applies all the pending property changes and render the component again.</summary>
         public void Refresh() => Method();
 
+        /// <summary>Triggers after the window resize event completes.</summary>
+        public Event<IAccResizeEventArgs> Resized => Event<IAccResizeEventArgs>();
+
         /// <summary>Specifies the point indexes to be selected when the accumulation chart is initially loaded.</summary>
         public LiveObjects<IndexesModel> SelectedDataIndexes => LiveObjects<IndexesModel>();
+
+        /// <summary>Triggers after the selection is completed.</summary>
+        public Event<IAccSelectionCompleteEventArgs> SelectionComplete => Event<IAccSelectionCompleteEventArgs>();
 
         /// <summary>Specifies whether points in the accumulation chart can be selected.</summary>
         public Property<FusionChartAccumulationHighlightMode> SelectionMode => Property<FusionChartAccumulationHighlightMode>();
@@ -4952,6 +5018,9 @@ public sealed class FusionChart : FusionComponent
 
         /// <summary>The configuration for series in the accumulation chart.</summary>
         public LiveObjects<AccumulationSeriesModel> Series => LiveObjects<AccumulationSeriesModel>();
+
+        /// <summary>Triggers before the series gets rendered.</summary>
+        public Event<IAccSeriesRenderEventArgs> SeriesRender => Event<IAccSeriesRenderEventArgs>();
 
         /// <summary>Mirrors EJ2's serverDataBind.</summary>
         public void ServerDataBind() => Method();
@@ -4964,6 +5033,9 @@ public sealed class FusionChart : FusionComponent
 
         /// <summary>Options for customizing the appearance of the subtitle, which displays information about the plotted data below the main title.</summary>
         public TitleStyleSettingsModel SubTitleStyle => LiveObject<TitleStyleSettingsModel>();
+
+        /// <summary>Triggers before the data label for the series gets rendered.</summary>
+        public Event<IAccTextRenderEventArgs> TextRender => Event<IAccTextRenderEventArgs>();
 
         /// <summary>The theme applied to the accumulation chart for visual styling.</summary>
         public Property<FusionChartAccumulationTheme> Theme => Property<FusionChartAccumulationTheme>();
@@ -4982,6 +5054,9 @@ public sealed class FusionChart : FusionComponent
 
         /// <summary>Tooltips display information about the data points when the mouse hovers over a point.</summary>
         public TooltipSettingsModel Tooltip => LiveObject<TooltipSettingsModel>();
+
+        /// <summary>Triggers before the tooltip for the series gets rendered.</summary>
+        public Event<ITooltipRenderEventArgs> TooltipRender => Event<ITooltipRenderEventArgs>();
 
         /// <summary>When set to true, a grouping separator will be used for numbers to separate groups of thousands in the accumulation chart.</summary>
         public Property<bool> UseGroupingSeparator => Property<bool>();
@@ -5006,10 +5081,16 @@ public sealed class FusionChart : FusionComponent
 
     /// <summary>The Chart3D class represents a 3D chart component that extends the Component class and implements the INotifyPropertyChanged interface.</summary>
     [Mirrors("@syncfusion/ej2-charts", "Chart3D")]
-    public sealed class Chart3D : JsObject
+    public sealed class Chart3D : EventedObject
     {
+        /// <inheritdoc />
+        protected override EventListening Listening => EventListening.CallbackProperties;
+
         /// <summary>Adds new series to the chart.</summary>
         public void AddSeries<TRow>(Arg<IReadOnlyList<FusionChartChart3DSeriesModel<TRow>>> seriesCollection) => Method([seriesCollection]);
+
+        /// <summary>Triggers after the export completed.</summary>
+        public Event<IAfterExportEventArgs> AfterExport => Event<IAfterExportEventArgs>();
 
         /// <summary>Mirrors EJ2's allowServerDataBinding.</summary>
         public Property<bool> AllowServerDataBinding => Property<bool>();
@@ -5029,14 +5110,41 @@ public sealed class FusionChart : FusionComponent
         /// <summary>Secondary axis collection for the chart.</summary>
         public LiveObjects<Chart3DAxisModel> Axes => LiveObjects<Chart3DAxisModel>();
 
+        /// <summary>Triggers before each axis label is rendered.</summary>
+        public Event<Chart3DAxisLabelRenderEventArgs> AxisLabelRender => Event<Chart3DAxisLabelRenderEventArgs>();
+
         /// <summary>The background color of the chart that accepts value in hex and rgba as a valid CSS color string.</summary>
         public Property<string?> Background => Property<string?>();
 
         /// <summary>The background image of the chart that accepts value in string as url link or location of an image.</summary>
         public Property<string?> BackgroundImage => Property<string?>();
 
+        /// <summary>Triggers before the export gets started.</summary>
+        public Event<Chart3DExportEventArgs> BeforeExport => Event<Chart3DExportEventArgs>();
+
+        /// <summary>Triggers before the prints gets started.</summary>
+        public Event<Chart3DPrintEventArgs> BeforePrint => Event<Chart3DPrintEventArgs>();
+
+        /// <summary>Triggers before resizing of chart.</summary>
+        public Event<Chart3DBeforeResizeEventArgs> BeforeResize => Event<Chart3DBeforeResizeEventArgs>();
+
         /// <summary>Options for customizing the color and width of the chart border.</summary>
         public BorderModel Border => LiveObject<BorderModel>();
+
+        /// <summary>Triggered when the user clicks on a 3D chart.</summary>
+        public Event<Chart3DMouseEventArgs> Chart3DMouseClick => Event<Chart3DMouseEventArgs>();
+
+        /// <summary>Triggered when the mouse is pressed down on a 3D chart.</summary>
+        public Event<Chart3DMouseEventArgs> Chart3DMouseDown => Event<Chart3DMouseEventArgs>();
+
+        /// <summary>Triggered when the cursor leaves a 3D chart.</summary>
+        public Event<Chart3DMouseEventArgs> Chart3DMouseLeave => Event<Chart3DMouseEventArgs>();
+
+        /// <summary>Triggered when the user hovers over a 3D chart.</summary>
+        public Event<Chart3DMouseEventArgs> Chart3DMouseMove => Event<Chart3DMouseEventArgs>();
+
+        /// <summary>Triggered when the mouse button is released on a 3D chart.</summary>
+        public Event<Chart3DMouseEventArgs> Chart3DMouseUp => Event<Chart3DMouseEventArgs>();
 
         /// <summary>Options to split chart into multiple plotting areas vertically.</summary>
         public LiveObjects<Chart3DColumnModel> Columns => LiveObjects<Chart3DColumnModel>();
@@ -5137,8 +5245,20 @@ public sealed class FusionChart : FusionComponent
         /// <summary>Mirrors EJ2's isVue.</summary>
         public Property<bool> IsVue => Property<bool>();
 
+        /// <summary>Triggered when the user clicks on the legend.</summary>
+        public Event<Chart3DLegendClickEventArgs> LegendClick => Event<Chart3DLegendClickEventArgs>();
+
+        /// <summary>Triggered when the legend is ready to render on the screen.</summary>
+        public Event<Chart3DLegendRenderEventArgs> LegendRender => Event<Chart3DLegendRenderEventArgs>();
+
         /// <summary>The chart legend configuration options.</summary>
         public Chart3DLegendSettingsModel LegendSettings => LiveObject<Chart3DLegendSettingsModel>();
+
+        /// <summary>Triggered before the chart is loaded.</summary>
+        public Event<Chart3DLoadedEventArgs> Load => Event<Chart3DLoadedEventArgs>();
+
+        /// <summary>Triggered after the chart is loaded.</summary>
+        public Event<Chart3DLoadedEventArgs> Loaded => Event<Chart3DLoadedEventArgs>();
 
         /// <summary>Overrides the global culture and localization value for this component.</summary>
         public Property<string> Locale => Property<string>();
@@ -5151,6 +5271,15 @@ public sealed class FusionChart : FusionComponent
 
         /// <summary>Defines the perspective angle for the 3D chart.</summary>
         public Property<double> PerspectiveAngle => Property<double>();
+
+        /// <summary>Triggered when the user clicks on data points.</summary>
+        public Event<Chart3DPointEventArgs> PointClick => Event<Chart3DPointEventArgs>();
+
+        /// <summary>Triggered when the user hovers over data points.</summary>
+        public Event<Chart3DPointEventArgs> PointMove => Event<Chart3DPointEventArgs>();
+
+        /// <summary>Triggered when the data point is ready to render on the screen.</summary>
+        public Event<Chart3DPointRenderEventArgs> PointRender => Event<Chart3DPointRenderEventArgs>();
 
         /// <summary>Options to configure the horizontal axis.</summary>
         public Chart3DAxisModel PrimaryXAxis => LiveObject<Chart3DAxisModel>();
@@ -5179,6 +5308,9 @@ public sealed class FusionChart : FusionComponent
         /// <summary>Mirrors EJ2's requireInvertedAxis.</summary>
         public Property<bool> RequireInvertedAxis => Property<bool>();
 
+        /// <summary>Triggers after resizing of chart.</summary>
+        public Event<Chart3DResizeEventArgs> Resized => Event<Chart3DResizeEventArgs>();
+
         /// <summary>Defines the rotating angle for the 3D chart.</summary>
         public Property<double> Rotation => Property<double>();
 
@@ -5191,6 +5323,9 @@ public sealed class FusionChart : FusionComponent
         /// <summary>The selection3DModule is used to manipulate and add selection to the chart.</summary>
         public Selection3D Selection3DModule => LiveObject<Selection3D>();
 
+        /// <summary>Triggers after the selection is completed.</summary>
+        public Event<Chart3DSelectionCompleteEventArgs> SelectionComplete => Event<Chart3DSelectionCompleteEventArgs>();
+
         /// <summary>Specifies whether a series or data point should be highlighted.</summary>
         public Property<FusionChartChart3DSelectionMode> SelectionMode => Property<FusionChartChart3DSelectionMode>();
 
@@ -5199,6 +5334,9 @@ public sealed class FusionChart : FusionComponent
 
         /// <summary>The configuration for series in the chart.</summary>
         public LiveObjects<Chart3DSeriesModel> Series => LiveObjects<Chart3DSeriesModel>();
+
+        /// <summary>Triggered when the series is ready to render on the screen.</summary>
+        public Event<Chart3DSeriesRenderEventArgs> SeriesRender => Event<Chart3DSeriesRenderEventArgs>();
 
         /// <summary>Mirrors EJ2's serverDataBind.</summary>
         public void ServerDataBind() => Method();
@@ -5211,6 +5349,9 @@ public sealed class FusionChart : FusionComponent
 
         /// <summary>Options for customizing the Subtitle of the Chart.</summary>
         public TitleSettingsModelObject SubTitleStyle => LiveObject<TitleSettingsModelObject>();
+
+        /// <summary>Triggered when the data label is ready to render on the screen.</summary>
+        public Event<Chart3DTextRenderEventArgs> TextRender => Event<Chart3DTextRenderEventArgs>();
 
         /// <summary>Specifies the theme for the chart.</summary>
         public Property<FusionChartAccumulationTheme> Theme => Property<FusionChartAccumulationTheme>();
@@ -5230,6 +5371,9 @@ public sealed class FusionChart : FusionComponent
         /// <summary>The tooltip3DModule is used to manipulate and add tooltip to the series.</summary>
         public Tooltip3D Tooltip3DModule => LiveObject<Tooltip3D>();
 
+        /// <summary>Triggered when the tooltip is ready to render on the screen.</summary>
+        public Event<Chart3DTooltipRenderEventArgs> TooltipRender => Event<Chart3DTooltipRenderEventArgs>();
+
         /// <summary>Specifies whether a grouping separator should be used for a number.</summary>
         public Property<bool> UseGroupingSeparator => Property<bool>();
 
@@ -5248,8 +5392,14 @@ public sealed class FusionChart : FusionComponent
 
     /// <summary>Represents the circular 3D chart control.</summary>
     [Mirrors("@syncfusion/ej2-charts", "CircularChart3D")]
-    public sealed class CircularChart3D : JsObject
+    public sealed class CircularChart3D : EventedObject
     {
+        /// <inheritdoc />
+        protected override EventListening Listening => EventListening.CallbackProperties;
+
+        /// <summary>Triggers after the export is completed.</summary>
+        public Event<CircularChart3DAfterExportEventArgs> AfterExport => Event<CircularChart3DAfterExportEventArgs>();
+
         /// <summary>Mirrors EJ2's allowServerDataBinding.</summary>
         public Property<bool> AllowServerDataBinding => Property<bool>();
 
@@ -5268,8 +5418,32 @@ public sealed class FusionChart : FusionComponent
         /// <summary>The background image of the chart, specified as a URL link or the location of an image.</summary>
         public Property<string?> BackgroundImage => Property<string?>();
 
+        /// <summary>Triggers before the export starts.</summary>
+        public Event<CircularChart3DExportEventArgs> BeforeExport => Event<CircularChart3DExportEventArgs>();
+
+        /// <summary>Triggers before printing starts.</summary>
+        public Event<CircularChart3DPrintEventArgs> BeforePrint => Event<CircularChart3DPrintEventArgs>();
+
+        /// <summary>Triggered before resizing the chart.</summary>
+        public Event<CircularChart3DBeforeResizeEventArgs> BeforeResize => Event<CircularChart3DBeforeResizeEventArgs>();
+
         /// <summary>Options for customizing the color and width of the circular 3D chart border.</summary>
         public BorderModel Border => LiveObject<BorderModel>();
+
+        /// <summary>Triggered when the user clicks on a circular 3D chart.</summary>
+        public Event<CircularChart3DMouseEventArgs> CircularChart3DMouseClick => Event<CircularChart3DMouseEventArgs>();
+
+        /// <summary>Triggered when the mouse is pressed down on a circular 3D chart.</summary>
+        public Event<CircularChart3DMouseEventArgs> CircularChart3DMouseDown => Event<CircularChart3DMouseEventArgs>();
+
+        /// <summary>Triggered when the cursor leaves a circular 3D chart.</summary>
+        public Event<CircularChart3DMouseEventArgs> CircularChart3DMouseLeave => Event<CircularChart3DMouseEventArgs>();
+
+        /// <summary>Triggered when the user hovers over a circular 3D chart.</summary>
+        public Event<CircularChart3DMouseEventArgs> CircularChart3DMouseMove => Event<CircularChart3DMouseEventArgs>();
+
+        /// <summary>Triggered when the mouse button is released on a circular 3D chart.</summary>
+        public Event<CircularChart3DMouseEventArgs> CircularChart3DMouseUp => Event<CircularChart3DMouseEventArgs>();
 
         /// <summary>The circularChartDataLabel3DModule is used to manipulate and add data labels in the circular 3D chart.</summary>
         public CircularChartDataLabel3D CircularChartDataLabel3DModule => LiveObject<CircularChartDataLabel3D>();
@@ -5358,8 +5532,20 @@ public sealed class FusionChart : FusionComponent
         /// <summary>Mirrors EJ2's isVue.</summary>
         public Property<bool> IsVue => Property<bool>();
 
+        /// <summary>Triggers after a legend is clicked.</summary>
+        public Event<CircularChart3DLegendClickEventArgs> LegendClick => Event<CircularChart3DLegendClickEventArgs>();
+
+        /// <summary>Triggers before the legend is rendered.</summary>
+        public Event<CircularChart3DLegendRenderEventArgs> LegendRender => Event<CircularChart3DLegendRenderEventArgs>();
+
         /// <summary>Options for customizing the legend of the circular 3D chart.</summary>
         public CircularChart3DLegendSettingsModel LegendSettings => LiveObject<CircularChart3DLegendSettingsModel>();
+
+        /// <summary>Triggered before the circular 3D is loaded.</summary>
+        public Event<CircularChart3DLoadedEventArgs> Load => Event<CircularChart3DLoadedEventArgs>();
+
+        /// <summary>Triggers after the circular 3D chart is loaded.</summary>
+        public Event<CircularChart3DLoadedEventArgs> Loaded => Event<CircularChart3DLoadedEventArgs>();
 
         /// <summary>Overrides the global culture and localization value for this component.</summary>
         public Property<string> Locale => Property<string>();
@@ -5372,6 +5558,15 @@ public sealed class FusionChart : FusionComponent
 
         /// <summary>Export the chart on the page to a PDF document.</summary>
         public void PdfExport(Arg<string> fileName) => Method([fileName]);
+
+        /// <summary>Triggered when the user clicks on data points.</summary>
+        public Event<CircularChart3DPointEventArgs> PointClick => Event<CircularChart3DPointEventArgs>();
+
+        /// <summary>Triggered when the user hovers over data points.</summary>
+        public Event<CircularChart3DPointEventArgs> PointMove => Event<CircularChart3DPointEventArgs>();
+
+        /// <summary>Triggers before each point for a series is rendered.</summary>
+        public Event<CircularChart3DPointRenderEventArgs> PointRender => Event<CircularChart3DPointRenderEventArgs>();
 
         /// <summary>Handles the print method for the circular 3D chart control.</summary>
         public void Print(TypedSource<ElementObject?> id) => Method([(Arg<ElementObject?>)id]);
@@ -5388,11 +5583,17 @@ public sealed class FusionChart : FusionComponent
         /// <summary>Applies all the pending property changes and render the component again.</summary>
         public void Refresh() => Method();
 
+        /// <summary>Triggered after the chart is resized.</summary>
+        public Event<CircularChart3DResizeEventArgs> Resized => Event<CircularChart3DResizeEventArgs>();
+
         /// <summary>Defines the rotation angle for the circular 3D chart.</summary>
         public Property<double> Rotation => Property<double>();
 
         /// <summary>Specifies the point indexes to be selected while loading a circular 3D chart.</summary>
         public LiveObjects<IndexesModel> SelectedDataIndexes => LiveObjects<IndexesModel>();
+
+        /// <summary>Triggers after the selection is completed.</summary>
+        public Event<CircularChart3DSelectionCompleteEventArgs> SelectionComplete => Event<CircularChart3DSelectionCompleteEventArgs>();
 
         /// <summary>Specifies whether a point has to be selected or not.</summary>
         public Property<FusionChartAccumulationHighlightMode> SelectionMode => Property<FusionChartAccumulationHighlightMode>();
@@ -5403,6 +5604,9 @@ public sealed class FusionChart : FusionComponent
         /// <summary>The configuration for series in circular 3D chart.</summary>
         public LiveObjects<CircularChart3DSeriesModel> Series => LiveObjects<CircularChart3DSeriesModel>();
 
+        /// <summary>Triggers before a series is rendered.</summary>
+        public Event<CircularChart3DSeriesRenderEventArgs> SeriesRender => Event<CircularChart3DSeriesRenderEventArgs>();
+
         /// <summary>Mirrors EJ2's serverDataBind.</summary>
         public void ServerDataBind() => Method();
 
@@ -5411,6 +5615,9 @@ public sealed class FusionChart : FusionComponent
 
         /// <summary>Options for customizing the subtitle of the circular 3D Chart.</summary>
         public FontModel SubTitleStyle => LiveObject<FontModel>();
+
+        /// <summary>Triggers before the data label for a series is rendered.</summary>
+        public Event<CircularChart3DTextRenderEventArgs> TextRender => Event<CircularChart3DTextRenderEventArgs>();
 
         /// <summary>Specifies the theme for the circular 3D chart.</summary>
         public Property<FusionChartAccumulationTheme> Theme => Property<FusionChartAccumulationTheme>();
@@ -5426,6 +5633,9 @@ public sealed class FusionChart : FusionComponent
 
         /// <summary>Options for customizing the tooltip of the circular 3D chart.</summary>
         public CircularChart3DTooltipSettingsModel Tooltip => LiveObject<CircularChart3DTooltipSettingsModel>();
+
+        /// <summary>Triggered when the tooltip is ready to render on the screen.</summary>
+        public Event<CircularChart3DTooltipRenderEventArgs> TooltipRender => Event<CircularChart3DTooltipRenderEventArgs>();
 
         /// <summary>Mirrors EJ2's type.</summary>
         public ReadOnly<string> Type => ReadOnly<string>();
@@ -7048,8 +7258,11 @@ public sealed class FusionChart : FusionComponent
 
     /// <summary>Represents the Tooltip control.</summary>
     [Mirrors("@syncfusion/ej2-svg-base", "Tooltip")]
-    public sealed class SvgBaseTooltip : JsObject
+    public sealed class SvgBaseTooltip : EventedObject
     {
+        /// <inheritdoc />
+        protected override EventListening Listening => EventListening.CallbackProperties;
+
         /// <summary>Mirrors EJ2's allowServerDataBinding.</summary>
         public Property<bool> AllowServerDataBinding => Property<bool>();
 
@@ -7623,6 +7836,35 @@ public sealed class FusionChart : FusionComponent
         public ReadOnly<Size> ElementSizeSource => ReadOnly<Size>(name: "elementSize");
     }
 
+    /// <summary>Accumulation Chart AnimationComplete event arguments.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "IAccAnimationCompleteEventArgs")]
+    public sealed class IAccAnimationCompleteEventArgs : JsObject
+    {
+        /// <summary>Defines the accumulation chart instance.</summary>
+        public AccumulationChart Accumulation => LiveObject<AccumulationChart>();
+
+        /// <summary>Defines the event's cancellation status.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines the chart instance.</summary>
+        public AccumulationChart Chart => LiveObject<AccumulationChart>();
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the animation series.</summary>
+        public AccumulationSeries Series => LiveObject<AccumulationSeries>();
+
+        /// <summary>Defines the accumulation chart instance.</summary>
+        public ReadOnly<AccumulationChart> AccumulationSource => ReadOnly<AccumulationChart>(name: "accumulation");
+
+        /// <summary>Defines the chart instance.</summary>
+        public ReadOnly<AccumulationChart> ChartSource => ReadOnly<AccumulationChart>(name: "chart");
+
+        /// <summary>Defines the animation series.</summary>
+        public ReadOnly<AccumulationSeries> SeriesSource => ReadOnly<AccumulationSeries>(name: "series");
+    }
+
     /// <summary>AccumulationAnnotation module handles the annotation for accumulation chart.</summary>
     [Mirrors("@syncfusion/ej2-charts", "AccumulationAnnotation")]
     public sealed class AccumulationAnnotation : JsObject
@@ -7667,6 +7909,17 @@ public sealed class FusionChart : FusionComponent
         public WriteOnly<string> Y => WriteOnly<string>(optional: true);
     }
 
+    /// <summary>Accumulation Chart Before Resize event arguments.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "IAccBeforeResizeEventArgs")]
+    public sealed class IAccBeforeResizeEventArgs : JsObject
+    {
+        /// <summary>Indicates whether the resizing event should be canceled.</summary>
+        public Property<bool> CancelResizedEvent => Property<bool>();
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Name => Property<string>();
+    }
+
     /// <summary>Interface for a class PieCenter.</summary>
     [Mirrors("@syncfusion/ej2-charts", "PieCenterModel")]
     public sealed class PieCenterModel : JsObject
@@ -7690,6 +7943,154 @@ public sealed class FusionChart : FusionComponent
 
         /// <summary>Defines the font style for the center label of the Pie and Donut charts.</summary>
         public FontModel TextStyle => LiveObject<FontModel>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as IAccLegendClickEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "IAccLegendClickEventArgs")]
+    public sealed class IAccLegendClickEventArgs : JsObject
+    {
+        /// <summary>Defines the event's cancellation status.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines the chart instance when the legend is clicked.</summary>
+        public AccumulationChart Chart => LiveObject<AccumulationChart>();
+
+        /// <summary>Defines the shape of the clicked legend item.</summary>
+        public Property<FusionChartLegendShape> LegendShape => Property<FusionChartLegendShape>();
+
+        /// <summary>Defines the text of the clicked legend item.</summary>
+        public Property<string> LegendText => Property<string>();
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the list of points mapped to the legend item.</summary>
+        public AccPoints Point => LiveObject<AccPoints>();
+
+        /// <summary>Defines the series associated with the clicked legend item.</summary>
+        public AccumulationSeries Series => LiveObject<AccumulationSeries>();
+
+        /// <summary>Defines the chart instance when the legend is clicked.</summary>
+        public ReadOnly<AccumulationChart> ChartSource => ReadOnly<AccumulationChart>(name: "chart");
+
+        /// <summary>Defines the list of points mapped to the legend item.</summary>
+        public ReadOnly<AccPoints> PointSource => ReadOnly<AccPoints>(name: "point");
+
+        /// <summary>Defines the series associated with the clicked legend item.</summary>
+        public ReadOnly<AccumulationSeries> SeriesSource => ReadOnly<AccumulationSeries>(name: "series");
+    }
+
+    /// <summary>Accumulation Chart Load or Loaded event arguments.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "IAccLoadedEventArgs")]
+    public sealed class IAccLoadedEventArgs : JsObject
+    {
+        /// <summary>Defines the instance of the accumulation chart.</summary>
+        public AccumulationChart Accumulation => LiveObject<AccumulationChart>();
+
+        /// <summary>Defines the event's cancellation status.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines the instance of the chart.</summary>
+        public AccumulationChart Chart => LiveObject<AccumulationChart>();
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the theme applied to the accumulation chart, if available.</summary>
+        public Property<FusionChartAccumulationTheme> Theme => Property<FusionChartAccumulationTheme>(optional: true);
+
+        /// <summary>Defines the instance of the accumulation chart.</summary>
+        public ReadOnly<AccumulationChart> AccumulationSource => ReadOnly<AccumulationChart>(name: "accumulation");
+
+        /// <summary>Defines the instance of the chart.</summary>
+        public ReadOnly<AccumulationChart> ChartSource => ReadOnly<AccumulationChart>(name: "chart");
+    }
+
+    /// <summary>Accumulation Chart PointRender event arguments.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "IAccPointRenderEventArgs")]
+    public sealed class IAccPointRenderEventArgs : JsObject
+    {
+        /// <summary>Defines the point border.</summary>
+        public BorderModel Border => LiveObject<BorderModel>();
+
+        /// <summary>Defines the event's cancellation status.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines the point fill color.</summary>
+        public Property<string> Fill => Property<string>();
+
+        /// <summary>Defines the point height.</summary>
+        public Property<double> Height => Property<double>(optional: true);
+
+        /// <summary>Defines the linear gradient.</summary>
+        public LinearGradientModel LinearGradient => LiveObject<LinearGradientModel>(optional: true);
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the current point fill pattern.</summary>
+        public Property<FusionChartSelectionPattern> Pattern => Property<FusionChartSelectionPattern>();
+
+        /// <summary>Defines the point.</summary>
+        public AccPoints Point => LiveObject<AccPoints>();
+
+        /// <summary>Defines the radial gradient.</summary>
+        public RadialGradientModel RadialGradient => LiveObject<RadialGradientModel>(optional: true);
+
+        /// <summary>Defines the series of the point.</summary>
+        public AccumulationSeries Series => LiveObject<AccumulationSeries>();
+
+        /// <summary>Defines the point width.</summary>
+        public Property<double> Width => Property<double>(optional: true);
+
+        /// <summary>Defines the point.</summary>
+        public ReadOnly<AccPoints> PointSource => ReadOnly<AccPoints>(name: "point");
+
+        /// <summary>Defines the series of the point.</summary>
+        public ReadOnly<AccumulationSeries> SeriesSource => ReadOnly<AccumulationSeries>(name: "series");
+    }
+
+    /// <summary>Accumulation Chart Resize event arguments.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "IAccResizeEventArgs")]
+    public sealed class IAccResizeEventArgs : JsObject
+    {
+        /// <summary>Defines the instance of the accumulation chart that has been resized.</summary>
+        public AccumulationChart Accumulation => LiveObject<AccumulationChart>();
+
+        /// <summary>Defines the instance of the chart that has been resized.</summary>
+        public AccumulationChart Chart => LiveObject<AccumulationChart>();
+
+        /// <summary>Defines the size of the accumulation chart after resizing.</summary>
+        public Size CurrentSize => LiveObject<Size>();
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the previous size of the accumulation chart before resizing.</summary>
+        public Size PreviousSize => LiveObject<Size>();
+
+        /// <summary>Defines the instance of the accumulation chart that has been resized.</summary>
+        public ReadOnly<AccumulationChart> AccumulationSource => ReadOnly<AccumulationChart>(name: "accumulation");
+
+        /// <summary>Defines the instance of the chart that has been resized.</summary>
+        public ReadOnly<AccumulationChart> ChartSource => ReadOnly<AccumulationChart>(name: "chart");
+
+        /// <summary>Defines the size of the accumulation chart after resizing.</summary>
+        public ReadOnly<Size> CurrentSizeSource => ReadOnly<Size>(name: "currentSize");
+
+        /// <summary>Defines the previous size of the accumulation chart before resizing.</summary>
+        public ReadOnly<Size> PreviousSizeSource => ReadOnly<Size>(name: "previousSize");
+    }
+
+    /// <summary>Accumulation Chart SelectionComplete event arguments.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "IAccSelectionCompleteEventArgs")]
+    public sealed class IAccSelectionCompleteEventArgs : JsObject
+    {
+        /// <summary>Defines the event's cancellation status.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Name => Property<string>();
     }
 
     /// <summary>Interface for a class AccumulationSeries.</summary>
@@ -7835,6 +8236,23 @@ public sealed class FusionChart : FusionComponent
         public Property<string> YName => Property<string>(optional: true);
     }
 
+    /// <summary>Accumulation Chart SeriesRender event arguments.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "IAccSeriesRenderEventArgs")]
+    public sealed class IAccSeriesRenderEventArgs : JsObject
+    {
+        /// <summary>Defines the series data object.</summary>
+        public Property<TRow> Data<TRow>() => Property<TRow>();
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the series to be rendered.</summary>
+        public AccumulationSeries Series => LiveObject<AccumulationSeries>();
+
+        /// <summary>Defines the series to be rendered.</summary>
+        public ReadOnly<AccumulationSeries> SeriesSource => ReadOnly<AccumulationSeries>(name: "series");
+    }
+
     /// <summary>Interface for a class TitleStyleSettings.</summary>
     [Mirrors("@syncfusion/ej2-charts", "TitleStyleSettingsModel")]
     public sealed class TitleStyleSettingsModel : JsObject
@@ -7871,6 +8289,41 @@ public sealed class FusionChart : FusionComponent
 
         /// <summary>Defines the Y coordinate for the accumulation chart title and subtitle.</summary>
         public Property<double> Y => Property<double>(optional: true);
+    }
+
+    /// <summary>Accumulation Chart TextRender event arguments.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "IAccTextRenderEventArgs")]
+    public sealed class IAccTextRenderEventArgs : JsObject
+    {
+        /// <summary>Defines the border of the label.</summary>
+        public BorderModel Border => LiveObject<BorderModel>();
+
+        /// <summary>Defines the event's cancellation status.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines the fill color of the label.</summary>
+        public Property<string> Color => Property<string>();
+
+        /// <summary>Defines the font used for the label.</summary>
+        public FontModel Font => LiveObject<FontModel>();
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the point of the label.</summary>
+        public AccPoints Point => LiveObject<AccPoints>();
+
+        /// <summary>Defines the series of the labels.</summary>
+        public AccumulationSeriesModel Series => LiveObject<AccumulationSeriesModel>();
+
+        /// <summary>Defines the template for the data label.</summary>
+        public WriteOnly<string> Template => WriteOnly<string>();
+
+        /// <summary>Defines the text of the label.</summary>
+        public Property<string> Text => Property<string>();
+
+        /// <summary>Defines the point of the label.</summary>
+        public ReadOnly<AccPoints> PointSource => ReadOnly<AccPoints>(name: "point");
     }
 
     /// <summary>Interface for a class Chart3DAxis.</summary>
@@ -8001,6 +8454,82 @@ public sealed class FusionChart : FusionComponent
         public Property<bool> Visible => Property<bool>(optional: true);
     }
 
+    /// <summary>Interface for event argument objects representing the rendering of labels on a 3D axis in a chart.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "Chart3DAxisLabelRenderEventArgs")]
+    public sealed class Chart3DAxisLabelRenderEventArgs : JsObject
+    {
+        /// <summary>Defines the current axis.</summary>
+        public Chart3DAxis Axis => LiveObject<Chart3DAxis>();
+
+        /// <summary>Defines the event cancel status.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines axis current label font style.</summary>
+        public FontModel LabelStyle => LiveObject<FontModel>();
+
+        /// <summary>Defines axis current label text.</summary>
+        public Property<string> Text => Property<string>();
+
+        /// <summary>Defines axis current label value.</summary>
+        public Property<double> Value => Property<double>();
+
+        /// <summary>Defines the current axis.</summary>
+        public ReadOnly<Chart3DAxis> AxisSource => ReadOnly<Chart3DAxis>(name: "axis");
+    }
+
+    /// <summary>Represents event arguments for 3D chart export.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "Chart3DExportEventArgs")]
+    public sealed class Chart3DExportEventArgs : JsObject
+    {
+        /// <summary>Defines the event cancel status.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>The height of the exported chart.</summary>
+        public Property<double> Height => Property<double>();
+
+        /// <summary>The width of the exported chart.</summary>
+        public Property<double> Width => Property<double>();
+    }
+
+    /// <summary>Represents the arguments for the 3D print event in a chart.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "Chart3DPrintEventArgs")]
+    public sealed class Chart3DPrintEventArgs : JsObject
+    {
+        /// <summary>Defines the event cancel status.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Specifies the HTML content to be printed.</summary>
+        public ElementObject HtmlContent => LiveObject<ElementObject>();
+
+        /// <summary>Specifies the HTML content to be printed.</summary>
+        public ReadOnly<ElementObject> HtmlContentSource => ReadOnly<ElementObject>(name: "htmlContent");
+    }
+
+    /// <summary>Represents event arguments before 3D chart resize.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "Chart3DBeforeResizeEventArgs")]
+    public sealed class Chart3DBeforeResizeEventArgs : JsObject
+    {
+        /// <summary>Specifies whether to cancel the resize event.</summary>
+        public Property<bool> Cancel => Property<bool>();
+    }
+
+    /// <summary>Represents event arguments for 3D mouse interaction.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "Chart3DMouseEventArgs")]
+    public sealed class Chart3DMouseEventArgs : JsObject
+    {
+        /// <summary>Defines the event cancel status.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines current mouse event target id.</summary>
+        public Property<string> Target => Property<string>();
+
+        /// <summary>Defines current mouse x location.</summary>
+        public Property<double> X => Property<double>();
+
+        /// <summary>Defines current mouse y location.</summary>
+        public Property<double> Y => Property<double>();
+    }
+
     /// <summary>Interface for a class Chart3DColumn.</summary>
     [Mirrors("@syncfusion/ej2-charts", "Chart3DColumnModel")]
     public sealed class Chart3DColumnModel : JsObject
@@ -8117,6 +8646,43 @@ public sealed class FusionChart : FusionComponent
         public MethodResult<bool> ToEquals(TypedSource<Index> first, TypedSource<Index> second, Arg<bool> checkSeriesOnly) => Method<bool>([(Arg<Index>)first, (Arg<Index>)second, checkSeriesOnly]);
     }
 
+    /// <summary>Represents event arguments for 3D chart legend click.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "Chart3DLegendClickEventArgs")]
+    public sealed class Chart3DLegendClickEventArgs : JsObject
+    {
+        /// <summary>Defines the legend fill color.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines the shape of the legend clicked.</summary>
+        public Property<FusionChartLegendShape> LegendShape => Property<FusionChartLegendShape>();
+
+        /// <summary>Defines the legend text.</summary>
+        public Property<string> LegendText => Property<string>();
+
+        /// <summary>Defines the series for the legend clicked.</summary>
+        public Chart3DSeries Series => LiveObject<Chart3DSeries>();
+
+        /// <summary>Defines the series for the legend clicked.</summary>
+        public ReadOnly<Chart3DSeries> SeriesSource => ReadOnly<Chart3DSeries>(name: "series");
+    }
+
+    /// <summary>Represents event arguments for 3D legend rendering.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "Chart3DLegendRenderEventArgs")]
+    public sealed class Chart3DLegendRenderEventArgs : JsObject
+    {
+        /// <summary>Specifies whether to cancel the legend render.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines the legend fill color.</summary>
+        public Property<string> Fill => Property<string>();
+
+        /// <summary>Defines the legend shape.</summary>
+        public Property<FusionChartLegendShape> Shape => Property<FusionChartLegendShape>();
+
+        /// <summary>Defines the legend text.</summary>
+        public Property<string> Text => Property<string>();
+    }
+
     /// <summary>Interface for a class Chart3DLegendSettings.</summary>
     [Mirrors("@syncfusion/ej2-charts", "Chart3DLegendSettingsModel")]
     public sealed class Chart3DLegendSettingsModel : JsObject
@@ -8218,6 +8784,98 @@ public sealed class FusionChart : FusionComponent
         public Property<string?> Width => Property<string?>(optional: true);
     }
 
+    /// <summary>Interface for event argument objects representing the "3D loaded" event in a 3D chart.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "Chart3DLoadedEventArgs")]
+    public sealed class Chart3DLoadedEventArgs : JsObject
+    {
+        /// <summary>Defines the event cancel status.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines the chart instance.</summary>
+        public Chart3D Chart => LiveObject<Chart3D>();
+
+        /// <summary>Defines the theme in which the chart renders.</summary>
+        public Property<FusionChartAccumulationTheme> Theme => Property<FusionChartAccumulationTheme>(optional: true);
+
+        /// <summary>Defines the chart instance.</summary>
+        public ReadOnly<Chart3D> ChartSource => ReadOnly<Chart3D>(name: "chart");
+    }
+
+    /// <summary>Represents event arguments for 3D point interactions.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "Chart3DPointEventArgs")]
+    public sealed class Chart3DPointEventArgs : JsObject
+    {
+        /// <summary>Defines the event cancel status.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines the point where the mouse hovered or clicked.</summary>
+        public Chart3DPoint Point => LiveObject<Chart3DPoint>();
+
+        /// <summary>Defines the point index where the mouse hovered or clicked.</summary>
+        public Property<int> PointIndex => Property<int>();
+
+        /// <summary>Defines the series where the mouse hovered or clicked.</summary>
+        public Chart3DSeriesModel Series => LiveObject<Chart3DSeriesModel>();
+
+        /// <summary>Defines the series index where the mouse hovered or clicked.</summary>
+        public Property<int> SeriesIndex => Property<int>();
+
+        /// <summary>Specifies the current mouse X-coordinate.</summary>
+        public Property<double> X => Property<double>();
+
+        /// <summary>Specifies the current mouse Y-coordinate.</summary>
+        public Property<double> Y => Property<double>();
+
+        /// <summary>Defines the point where the mouse hovered or clicked.</summary>
+        public ReadOnly<Chart3DPoint> PointSource => ReadOnly<Chart3DPoint>(name: "point");
+    }
+
+    /// <summary>Represents event arguments for 3D chart printing.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "Chart3DPointRenderEventArgs")]
+    public sealed class Chart3DPointRenderEventArgs : JsObject
+    {
+        /// <summary>Specifies whether to cancel the point render.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines the point fill color.</summary>
+        public Property<string> Fill => Property<string>();
+
+        /// <summary>Defines the point.</summary>
+        public Chart3DPoint Point => LiveObject<Chart3DPoint>();
+
+        /// <summary>Defines the series for the point.</summary>
+        public Chart3DSeries Series => LiveObject<Chart3DSeries>();
+
+        /// <summary>Defines the point.</summary>
+        public ReadOnly<Chart3DPoint> PointSource => ReadOnly<Chart3DPoint>(name: "point");
+
+        /// <summary>Defines the series for the point.</summary>
+        public ReadOnly<Chart3DSeries> SeriesSource => ReadOnly<Chart3DSeries>(name: "series");
+    }
+
+    /// <summary>Represents event arguments for 3D chart resize.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "Chart3DResizeEventArgs")]
+    public sealed class Chart3DResizeEventArgs : JsObject
+    {
+        /// <summary>Defines the 3D chart instance.</summary>
+        public Chart3D Chart => LiveObject<Chart3D>();
+
+        /// <summary>Specifies the current size of the 3D chart.</summary>
+        public Size CurrentSize => LiveObject<Size>();
+
+        /// <summary>Specifies the previous size of the 3D chart.</summary>
+        public Size PreviousSize => LiveObject<Size>();
+
+        /// <summary>Defines the 3D chart instance.</summary>
+        public ReadOnly<Chart3D> ChartSource => ReadOnly<Chart3D>(name: "chart");
+
+        /// <summary>Specifies the current size of the 3D chart.</summary>
+        public ReadOnly<Size> CurrentSizeSource => ReadOnly<Size>(name: "currentSize");
+
+        /// <summary>Specifies the previous size of the 3D chart.</summary>
+        public ReadOnly<Size> PreviousSizeSource => ReadOnly<Size>(name: "previousSize");
+    }
+
     /// <summary>Interface for a class Chart3DRow.</summary>
     [Mirrors("@syncfusion/ej2-charts", "Chart3DRowModel")]
     public sealed class Chart3DRowModel : JsObject
@@ -8301,6 +8959,20 @@ public sealed class FusionChart : FusionComponent
 
         /// <summary>Compares two Index objects for equality.</summary>
         public MethodResult<bool> ToEquals(TypedSource<Index> first, TypedSource<Index> second, Arg<bool> checkSeriesOnly) => Method<bool>([(Arg<Index>)first, (Arg<Index>)second, checkSeriesOnly]);
+    }
+
+    /// <summary>Represents event arguments for the completion of 3D selection.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "Chart3DSelectionCompleteEventArgs")]
+    public sealed class Chart3DSelectionCompleteEventArgs : JsObject
+    {
+        /// <summary>Defines the event cancel status.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Reference to the 3D chart instance.</summary>
+        public Chart3D Chart => LiveObject<Chart3D>();
+
+        /// <summary>Reference to the 3D chart instance.</summary>
+        public ReadOnly<Chart3D> ChartSource => ReadOnly<Chart3D>(name: "chart");
     }
 
     /// <summary>Interface for a class Chart3DSeries.</summary>
@@ -8389,6 +9061,23 @@ public sealed class FusionChart : FusionComponent
         public ReadOnly<Chart3DDataLabelSettingsModel?> DataLabelSource => ReadOnly<Chart3DDataLabelSettingsModel?>(name: "dataLabel", optional: true);
     }
 
+    /// <summary>Interface for event argument objects representing the rendering of a 3D series in a chart.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "Chart3DSeriesRenderEventArgs")]
+    public sealed class Chart3DSeriesRenderEventArgs : JsObject
+    {
+        /// <summary>Defines the current series data source.</summary>
+        public Property<TRow> Data<TRow>() => Property<TRow>();
+
+        /// <summary>Defines the current series fill.</summary>
+        public Property<string> Fill => Property<string>();
+
+        /// <summary>Defines the series that is getting rendered.</summary>
+        public Chart3DSeries Series => LiveObject<Chart3DSeries>();
+
+        /// <summary>Defines the series that is getting rendered.</summary>
+        public ReadOnly<Chart3DSeries> SeriesSource => ReadOnly<Chart3DSeries>(name: "series");
+    }
+
     /// <summary>Interface for a class TitleSettings.</summary>
     [Mirrors("@syncfusion/ej2-charts", "TitleSettingsModel")]
     public sealed class TitleSettingsModelObject : JsObject
@@ -8431,6 +9120,38 @@ public sealed class FusionChart : FusionComponent
 
         /// <summary>Defines the Y coordinate for the chart title.</summary>
         public Property<double> Y => Property<double>(optional: true);
+    }
+
+    /// <summary>Represents the arguments for the 3D text rendering event in a chart.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "Chart3DTextRenderEventArgs")]
+    public sealed class Chart3DTextRenderEventArgs : JsObject
+    {
+        /// <summary>Defines the data label border.</summary>
+        public BorderModel Border => LiveObject<BorderModel>();
+
+        /// <summary>Specifies whether to cancel the text render.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines the data label color.</summary>
+        public Property<string> Color => Property<string>();
+
+        /// <summary>Defines the point information for the data label.</summary>
+        public Chart3DPoint Point => LiveObject<Chart3DPoint>();
+
+        /// <summary>Defines the series information for the data label.</summary>
+        public Chart3DSeriesModel Series => LiveObject<Chart3DSeriesModel>();
+
+        /// <summary>Defines the data label template.</summary>
+        public WriteOnly<string> Template => WriteOnly<string>();
+
+        /// <summary>Defines the text for the data label.</summary>
+        public Property<string> Text => Property<string>();
+
+        /// <summary>Defines data label text style.</summary>
+        public Chart3DTextFontModel TextStyle => LiveObject<Chart3DTextFontModel>();
+
+        /// <summary>Defines the point information for the data label.</summary>
+        public ReadOnly<Chart3DPoint> PointSource => ReadOnly<Chart3DPoint>(name: "point");
     }
 
     /// <summary>Interface for a class Chart3DTooltipSettings.</summary>
@@ -8635,6 +9356,102 @@ public sealed class FusionChart : FusionComponent
         public ReadOnly<Size> ElementSizeSource => ReadOnly<Size>(name: "elementSize");
     }
 
+    /// <summary>Represents the arguments for 3D tooltip rendering event.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "Chart3DTooltipRenderEventArgs")]
+    public sealed class Chart3DTooltipRenderEventArgs : JsObject
+    {
+        /// <summary>Specifies whether to cancel the tooltip render.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines the point information for the tooltip.</summary>
+        public Chart3DPointInformation Data => LiveObject<Chart3DPointInformation>(optional: true);
+
+        /// <summary>Defines the header text for the tooltip.</summary>
+        public Property<string> HeaderText => Property<string>(optional: true);
+
+        /// <summary>Defines the tooltip template.</summary>
+        public Property<string> Template => Property<string>(optional: true);
+
+        /// <summary>Specifies collections of tooltip text.</summary>
+        public Property<string> Text => Property<string>(optional: true);
+
+        /// <summary>Defines tooltip text style.</summary>
+        public FontModel TextStyle => LiveObject<FontModel>(optional: true);
+    }
+
+    /// <summary>Interface representing the arguments passed to an event that occurs after exporting data.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "CircularChart3DAfterExportEventArgs")]
+    public sealed class CircularChart3DAfterExportEventArgs : JsObject
+    {
+        /// <summary>Specifies the event cancel status.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>The data URL generated after exporting.</summary>
+        public Property<string> DataUrl => Property<string>();
+    }
+
+    /// <summary>Represents event arguments for circular 3D chart export.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "CircularChart3DExportEventArgs")]
+    public sealed class CircularChart3DExportEventArgs : JsObject
+    {
+        /// <summary>Defines the event cancel status.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>The height of the exported chart.</summary>
+        public Property<double> Height => Property<double>();
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>The width of the exported chart.</summary>
+        public Property<double> Width => Property<double>();
+    }
+
+    /// <summary>Represents the arguments for the circular 3D print event in a chart.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "CircularChart3DPrintEventArgs")]
+    public sealed class CircularChart3DPrintEventArgs : JsObject
+    {
+        /// <summary>Defines the event cancel status.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Specifies the HTML content to be printed.</summary>
+        public ElementObject HtmlContent => LiveObject<ElementObject>();
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Specifies the HTML content to be printed.</summary>
+        public ReadOnly<ElementObject> HtmlContentSource => ReadOnly<ElementObject>(name: "htmlContent");
+    }
+
+    /// <summary>Represents event arguments for the before resize event in a circular 3D chart.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "CircularChart3DBeforeResizeEventArgs")]
+    public sealed class CircularChart3DBeforeResizeEventArgs : JsObject
+    {
+        /// <summary>Specifies whether to cancel the resize event.</summary>
+        public Property<bool> Cancel => Property<bool>();
+    }
+
+    /// <summary>Represents event arguments for mouse interactions in a circular 3D chart.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "CircularChart3DMouseEventArgs")]
+    public sealed class CircularChart3DMouseEventArgs : JsObject
+    {
+        /// <summary>Defines the event cancel status.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Defines the target element ID related to the mouse event.</summary>
+        public Property<string> Target => Property<string>();
+
+        /// <summary>Defines the x-coordinate of the mouse pointer during the event.</summary>
+        public Property<double> X => Property<double>();
+
+        /// <summary>Defines the y-coordinate of the mouse pointer during the event.</summary>
+        public Property<double> Y => Property<double>();
+    }
+
     /// <summary>The 'CircularChartDataLabel3D' module used to render dataLabel in circular 3D charts.</summary>
     [Mirrors("@syncfusion/ej2-charts", "CircularChartDataLabel3D")]
     public sealed class CircularChartDataLabel3D : JsObject
@@ -8771,6 +9588,55 @@ public sealed class FusionChart : FusionComponent
         public void MouseUpHandler(TypedSource<EventObject> @event, TypedSource<CircularChart3D> chart) => Method([(Arg<EventObject>)@event, (Arg<CircularChart3D>)chart]);
     }
 
+    /// <summary>Represents the arguments for handling a legend click event in a circular 3D chart.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "CircularChart3DLegendClickEventArgs")]
+    public sealed class CircularChart3DLegendClickEventArgs : JsObject
+    {
+        /// <summary>Defines the event cancel status.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines the chart when legendClick.</summary>
+        public CircularChart3D Chart => LiveObject<CircularChart3D>();
+
+        /// <summary>Defines the current legend shape.</summary>
+        public Property<FusionChartLegendShape> LegendShape => Property<FusionChartLegendShape>();
+
+        /// <summary>Defines the current legend text.</summary>
+        public Property<string> LegendText => Property<string>();
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Defines the list of points mapped to a legend.</summary>
+        public CircularChart3DPoints Point => LiveObject<CircularChart3DPoints>();
+
+        /// <summary>Defines the current series.</summary>
+        public CircularChart3DSeries Series => LiveObject<CircularChart3DSeries>();
+
+        /// <summary>Defines the chart when legendClick.</summary>
+        public ReadOnly<CircularChart3D> ChartSource => ReadOnly<CircularChart3D>(name: "chart");
+    }
+
+    /// <summary>Represents the arguments for rendering the legend in a circular 3D chart.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "CircularChart3DLegendRenderEventArgs")]
+    public sealed class CircularChart3DLegendRenderEventArgs : JsObject
+    {
+        /// <summary>Defines the event cancel status.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines the current legend fill color.</summary>
+        public Property<string> Fill => Property<string>();
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Defines the current legend shape.</summary>
+        public Property<FusionChartLegendShape> Shape => Property<FusionChartLegendShape>();
+
+        /// <summary>Defines the current legend text.</summary>
+        public Property<string> Text => Property<string>();
+    }
+
     /// <summary>Interface for a class CircularChart3DLegendSettings.</summary>
     [Mirrors("@syncfusion/ej2-charts", "CircularChart3DLegendSettingsModel")]
     public sealed class CircularChart3DLegendSettingsModel : JsObject
@@ -8869,6 +9735,115 @@ public sealed class FusionChart : FusionComponent
         public Property<string?> Width => Property<string?>(optional: true);
     }
 
+    /// <summary>Circular 3D chart load or loaded event arguments.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "CircularChart3DLoadedEventArgs")]
+    public sealed class CircularChart3DLoadedEventArgs : JsObject
+    {
+        /// <summary>Defines the event cancel status.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines the circular 3D chart instance.</summary>
+        public CircularChart3D Chart => LiveObject<CircularChart3D>();
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Theme for the circular 3D chart.</summary>
+        public Property<FusionChartAccumulationTheme> Theme => Property<FusionChartAccumulationTheme>(optional: true);
+
+        /// <summary>Defines the circular 3D chart instance.</summary>
+        public ReadOnly<CircularChart3D> ChartSource => ReadOnly<CircularChart3D>(name: "chart");
+    }
+
+    /// <summary>Represents event arguments for points in a circular 3D chart.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "CircularChart3DPointEventArgs")]
+    public sealed class CircularChart3DPointEventArgs : JsObject
+    {
+        /// <summary>Defines the current instance of the circular 3D chart.</summary>
+        public CircularChart3D Chart => LiveObject<CircularChart3D>();
+
+        /// <summary>Defines the x-coordinate of the mouse pointer in the window's page coordinates.</summary>
+        public Property<double> PageX => Property<double>(optional: true);
+
+        /// <summary>Defines the y-coordinate of the mouse pointer in the window's page coordinates.</summary>
+        public Property<double> PageY => Property<double>(optional: true);
+
+        /// <summary>Defines the current data point.</summary>
+        public CircularChart3DPoints Point => LiveObject<CircularChart3DPoints>();
+
+        /// <summary>Defines the index of the data point.</summary>
+        public Property<int> PointIndex => Property<int>();
+
+        /// <summary>Defines the current series associated with the point.</summary>
+        public CircularChart3DSeriesModel Series => LiveObject<CircularChart3DSeriesModel>();
+
+        /// <summary>Defines the index of the series.</summary>
+        public Property<int> SeriesIndex => Property<int>();
+
+        /// <summary>Defines the x-coordinate of the mouse pointer during the event.</summary>
+        public Property<double> X => Property<double>();
+
+        /// <summary>Defines the x-coordinate of the mouse pointer during the event.</summary>
+        public Property<double> Y => Property<double>();
+
+        /// <summary>Defines the current instance of the circular 3D chart.</summary>
+        public ReadOnly<CircularChart3D> ChartSource => ReadOnly<CircularChart3D>(name: "chart");
+    }
+
+    /// <summary>Circular 3D chart PointRender event arguments.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "CircularChart3DPointRenderEventArgs")]
+    public sealed class CircularChart3DPointRenderEventArgs : JsObject
+    {
+        /// <summary>Defines the event cancel status.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines the current point fill color.</summary>
+        public Property<string> Fill => Property<string>();
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Defines the current point.</summary>
+        public CircularChart3DPoints Point => LiveObject<CircularChart3DPoints>();
+
+        /// <summary>Defines the current series of the point.</summary>
+        public CircularChart3DSeries Series => LiveObject<CircularChart3DSeries>();
+    }
+
+    /// <summary>Represents event arguments for the resize event in a circular 3D chart.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "CircularChart3DResizeEventArgs")]
+    public sealed class CircularChart3DResizeEventArgs : JsObject
+    {
+        /// <summary>Defines the circular 3D chart instance.</summary>
+        public CircularChart3D Chart => LiveObject<CircularChart3D>();
+
+        /// <summary>Defines the current size of the circular 3D chart.</summary>
+        public Size CurrentSize => LiveObject<Size>();
+
+        /// <summary>Defines the previous size of the circular 3D chart.</summary>
+        public Size PreviousSize => LiveObject<Size>();
+
+        /// <summary>Defines the circular 3D chart instance.</summary>
+        public ReadOnly<CircularChart3D> ChartSource => ReadOnly<CircularChart3D>(name: "chart");
+
+        /// <summary>Defines the current size of the circular 3D chart.</summary>
+        public ReadOnly<Size> CurrentSizeSource => ReadOnly<Size>(name: "currentSize");
+
+        /// <summary>Defines the previous size of the circular 3D chart.</summary>
+        public ReadOnly<Size> PreviousSizeSource => ReadOnly<Size>(name: "previousSize");
+    }
+
+    /// <summary>Represents the arguments for the completion of a selection in a circular 3D chart.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "CircularChart3DSelectionCompleteEventArgs")]
+    public sealed class CircularChart3DSelectionCompleteEventArgs : JsObject
+    {
+        /// <summary>Defines the event cancel status.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+    }
+
     /// <summary>Interface for a class CircularChart3DSeries.</summary>
     [Mirrors("@syncfusion/ej2-charts", "CircularChart3DSeriesModel")]
     public sealed class CircularChart3DSeriesModel : JsObject
@@ -8940,6 +9915,52 @@ public sealed class FusionChart : FusionComponent
         public Property<string> YName => Property<string>(optional: true);
     }
 
+    /// <summary>Circular 3D chart series render event arguments.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "CircularChart3DSeriesRenderEventArgs")]
+    public sealed class CircularChart3DSeriesRenderEventArgs : JsObject
+    {
+        /// <summary>Defines the current data object.</summary>
+        public Property<TRow> Data<TRow>() => Property<TRow>();
+
+        /// <summary>Defines the current series name.</summary>
+        public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the current circular 3D series.</summary>
+        public CircularChart3DSeries Series => LiveObject<CircularChart3DSeries>();
+    }
+
+    /// <summary>Circular 3D chart TextRender event arguments.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "CircularChart3DTextRenderEventArgs")]
+    public sealed class CircularChart3DTextRenderEventArgs : JsObject
+    {
+        /// <summary>Defines the current label border.</summary>
+        public BorderModel Border => LiveObject<BorderModel>();
+
+        /// <summary>Defines the event cancel status.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines the current fill color.</summary>
+        public Property<string> Color => Property<string>();
+
+        /// <summary>Defines the current font.</summary>
+        public FontModel Font => LiveObject<FontModel>();
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Defines the current point.</summary>
+        public CircularChart3DPoints Point => LiveObject<CircularChart3DPoints>();
+
+        /// <summary>Defines the current series.</summary>
+        public CircularChart3DSeriesModel Series => LiveObject<CircularChart3DSeriesModel>();
+
+        /// <summary>Defines the current text template.</summary>
+        public WriteOnly<string> Template => WriteOnly<string>();
+
+        /// <summary>Defines the current text.</summary>
+        public Property<string> Text => Property<string>();
+    }
+
     /// <summary>Interface for a class CircularChart3DTooltipSettings.</summary>
     [Mirrors("@syncfusion/ej2-charts", "CircularChart3DTooltipSettingsModel")]
     public sealed class CircularChart3DTooltipSettingsModel : JsObject
@@ -8984,6 +10005,35 @@ public sealed class FusionChart : FusionComponent
         public WriteOnly<string> Template => WriteOnly<string>(optional: true);
 
         /// <summary>Options for customizing the tooltip text appearance.</summary>
+        public FontModel TextStyle => LiveObject<FontModel>(optional: true);
+    }
+
+    /// <summary>Represents the arguments for rendering a tooltip in a circular 3D chart.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "CircularChart3DTooltipRenderEventArgs")]
+    public sealed class CircularChart3DTooltipRenderEventArgs : JsObject
+    {
+        /// <summary>Specifies whether to cancel the tooltip render.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines the point information for the tooltip.</summary>
+        public CircularChart3DPointInformation Data => LiveObject<CircularChart3DPointInformation>(optional: true);
+
+        /// <summary>Defines the header text for the tooltip.</summary>
+        public Property<string> HeaderText => Property<string>(optional: true);
+
+        /// <summary>Defines the current tooltip point.</summary>
+        public CircularChart3DPoints Point => LiveObject<CircularChart3DPoints>();
+
+        /// <summary>Defines the current tooltip series.</summary>
+        public CircularChart3DSeries Series => LiveObject<CircularChart3DSeries>();
+
+        /// <summary>Defines the tooltip template.</summary>
+        public WriteOnly<string> Template => WriteOnly<string>();
+
+        /// <summary>Specifies a collection of tooltip text.</summary>
+        public Property<string> Text => Property<string>(optional: true);
+
+        /// <summary>Defines the style for tooltip text.</summary>
         public FontModel TextStyle => LiveObject<FontModel>(optional: true);
     }
 
@@ -9922,69 +10972,6 @@ public sealed class FusionChart : FusionComponent
         public Property<double> Width => Property<double>(optional: true);
     }
 
-    /// <summary>Interface for a class TitleBorder.</summary>
-    [Mirrors("@syncfusion/ej2-charts", "TitleBorderModel")]
-    public sealed class TitleBorderModelObject : JsObject
-    {
-        /// <summary>The color of the border that accepts value in hex and rgba as a valid CSS color string.</summary>
-        public Property<string> Color => Property<string>(optional: true);
-
-        /// <summary>corder radius for the border.</summary>
-        public Property<double> CornerRadius => Property<double>(optional: true);
-
-        /// <summary>The width of the border in pixels.</summary>
-        public Property<double> Width => Property<double>(optional: true);
-    }
-
-    /// <summary>Interface for a class CircularChart3DDataLabelSettings.</summary>
-    [Mirrors("@syncfusion/ej2-charts", "CircularChart3DDataLabelSettingsModel")]
-    public sealed class CircularChart3DDataLabelSettingsModel : JsObject
-    {
-        /// <summary>Specifies angle for data label.</summary>
-        public Property<double> Angle => Property<double>(optional: true);
-
-        /// <summary>Options for customizing the border lines.</summary>
-        public BorderModel Border => LiveObject<BorderModel>(optional: true);
-
-        /// <summary>Options for customize the connector line in series.</summary>
-        public CircularChart3DConnectorModel ConnectorStyle => LiveObject<CircularChart3DConnectorModel>(optional: true);
-
-        /// <summary>Specifies whether rotation is enabled for data labels.</summary>
-        public Property<bool> EnableRotation => Property<bool>(optional: true);
-
-        /// <summary>The background color of the data label, which accepts value in hex, rgba as a valid CSS color string.</summary>
-        public Property<string> Fill => Property<string>(optional: true);
-
-        /// <summary>Options for customizing the data label text.</summary>
-        public CircularChart3DDataLabelFontModel Font => LiveObject<CircularChart3DDataLabelFontModel>(optional: true);
-
-        /// <summary>Used to format the data label that accepts any global string format like 'C', 'n1', 'P' etc.</summary>
-        public Property<string> Format => Property<string>(optional: true);
-
-        /// <summary>The DataSource field which contains the data label value.</summary>
-        public Property<string?> Name => Property<string?>(optional: true);
-
-        /// <summary>Specifies the position of data label.</summary>
-        public Property<FusionChartAccumulationLabelPosition> Position => Property<FusionChartAccumulationLabelPosition>(optional: true);
-
-        /// <summary>Custom template to format the data label content.</summary>
-        public WriteOnly<string> Template => WriteOnly<string>(optional: true);
-
-        /// <summary>If set true, data label for series gets render.</summary>
-        public Property<bool> Visible => Property<bool>(optional: true);
-    }
-
-    /// <summary>Interface for a class CircularChart3DEmptyPointSettings.</summary>
-    [Mirrors("@syncfusion/ej2-charts", "CircularChart3DEmptyPointSettingsModel")]
-    public sealed class CircularChart3DEmptyPointSettingsModel : JsObject
-    {
-        /// <summary>Customize the fill color of empty points.</summary>
-        public Property<string?> Fill => Property<string?>(optional: true);
-
-        /// <summary>Customize the mode of empty points.</summary>
-        public Property<FusionChartEmptyPointMode> Mode => Property<FusionChartEmptyPointMode>(optional: true);
-    }
-
     /// <summary>Configures the axes in the chart.</summary>
     [Mirrors("@syncfusion/ej2-charts", "Chart3DAxis")]
     public sealed class Chart3DAxis : JsObject
@@ -10117,6 +11104,206 @@ public sealed class FusionChart : FusionComponent
 
         /// <summary>If set to true, axis label will be visible.</summary>
         public Property<bool> Visible => Property<bool>();
+    }
+
+    /// <summary>Interface for a class TitleBorder.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "TitleBorderModel")]
+    public sealed class TitleBorderModelObject : JsObject
+    {
+        /// <summary>The color of the border that accepts value in hex and rgba as a valid CSS color string.</summary>
+        public Property<string> Color => Property<string>(optional: true);
+
+        /// <summary>corder radius for the border.</summary>
+        public Property<double> CornerRadius => Property<double>(optional: true);
+
+        /// <summary>The width of the border in pixels.</summary>
+        public Property<double> Width => Property<double>(optional: true);
+    }
+
+    /// <summary>Represents information about a 3D point.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "Chart3DPointInformation")]
+    public sealed class Chart3DPointInformation : JsObject
+    {
+        /// <summary>point index.</summary>
+        public Property<int> PointIndex => Property<int>();
+
+        /// <summary>point text.</summary>
+        public Property<string> PointText => Property<string>();
+
+        /// <summary>series index.</summary>
+        public Property<int> SeriesIndex => Property<int>();
+
+        /// <summary>series name.</summary>
+        public Property<string> SeriesName => Property<string>();
+    }
+
+    /// <summary>Model representing data points for the circular 3D series.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "CircularChart3DPoints")]
+    public sealed class CircularChart3DPoints : JsObject
+    {
+        /// <summary>Circular 3D point color.</summary>
+        public Property<string> Color => Property<string>();
+
+        /// <summary>Circular 3D point index.</summary>
+        public Property<int> Index => Property<int>();
+
+        /// <summary>Circular 3D point percentage value.</summary>
+        public Property<double> Percentage => Property<double>();
+
+        /// <summary>Circular 3D point slice radius.</summary>
+        public Property<double> Radius => Property<double>();
+
+        /// <summary>accumulation point slice radius.</summary>
+        public Property<string> SliceRadius => Property<string>();
+
+        /// <summary>Circular 3D point text.</summary>
+        public Property<string> Text => Property<string>();
+
+        /// <summary>Circular 3D point tooltip.</summary>
+        public Property<string> Tooltip => Property<string>();
+
+        /// <summary>Circular 3D point visibility.</summary>
+        public Property<bool> Visible => Property<bool>();
+
+        /// <summary>Circular 3D point y value.</summary>
+        public Property<double> Y => Property<double>();
+    }
+
+    /// <summary>Configures the series in a circular 3D chart.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "CircularChart3DSeries")]
+    public sealed class CircularChart3DSeries : JsObject
+    {
+        /// <summary>Options for customizing the animation of the series.</summary>
+        public AnimationModel Animation => LiveObject<AnimationModel>();
+
+        /// <summary>The data label settings for the circular 3D series.</summary>
+        public CircularChart3DDataLabelSettingsModel DataLabel => LiveObject<CircularChart3DDataLabelSettingsModel>();
+
+        /// <summary>Specifies the dataSource for the series.</summary>
+        public Property<IReadOnlyList<TRow>> DataSource<TRow>() => Property<IReadOnlyList<TRow>>();
+
+        /// <summary>Options to customize the appearance of empty points in the circular 3D series.</summary>
+        public CircularChart3DEmptyPointSettingsModel EmptyPointSettings => LiveObject<CircularChart3DEmptyPointSettingsModel>();
+
+        /// <summary>Specifies whether the tooltip is enabled or disabled for the circular 3D series.</summary>
+        public Property<bool> EnableTooltip => Property<bool>();
+
+        /// <summary>If set true, series points will be exploded on mouse click or touch.</summary>
+        public Property<bool> Explode => Property<bool>();
+
+        /// <summary>If set true, all the points in the series will get exploded on load.</summary>
+        public Property<bool> ExplodeAll => Property<bool>();
+
+        /// <summary>Index of the point to be exploded on load.</summary>
+        public Property<int?> ExplodeIndex => Property<int?>();
+
+        /// <summary>Distance of the point from the center, which takes values in both pixels and percentage.</summary>
+        public Property<string> ExplodeOffset => Property<string>();
+
+        /// <summary>When the innerRadius value is greater than 0 percentage, a donut will appear in the pie series.</summary>
+        public Property<string> InnerRadius => Property<string>();
+
+        /// <summary>The URL for the image that is to be displayed as a legend icon.</summary>
+        public Property<string> LegendImageUrl => Property<string>();
+
+        /// <summary>The shape of the legend.</summary>
+        public Property<FusionChartLegendShape> LegendShape => Property<FusionChartLegendShape>();
+
+        /// <summary>The name of the series as displayed in the legend.</summary>
+        public Property<string> Name => Property<string>();
+
+        /// <summary>The opacity of the series.</summary>
+        public Property<double> Opacity => Property<double>();
+
+        /// <summary>Palette configuration for the points in the circular 3D series.</summary>
+        public Property<IReadOnlyList<string>> Palettes => Property<IReadOnlyList<string>>();
+
+        /// <summary>The DataSource field that contains the point colors.</summary>
+        public Property<string> PointColorMapping => Property<string>();
+
+        /// <summary>Specifies the query to select data from the dataSource.</summary>
+        public Query Query => LiveObject<Query>(nullable: true);
+
+        /// <summary>Specifies the radius of the pie series in percentage.</summary>
+        public Property<string?> Radius => Property<string?>();
+
+        /// <summary>The data source field that contains the tooltip value.</summary>
+        public Property<string> TooltipMappingName => Property<string>();
+
+        /// <summary>Specifies the visibility of the series.</summary>
+        public Property<bool> Visible => Property<bool>();
+
+        /// <summary>The DataSource field that contains the x value.</summary>
+        public Property<string> XName => Property<string>();
+
+        /// <summary>The DataSource field that contains the y value.</summary>
+        public Property<string> YName => Property<string>();
+    }
+
+    /// <summary>Interface for a class CircularChart3DDataLabelSettings.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "CircularChart3DDataLabelSettingsModel")]
+    public sealed class CircularChart3DDataLabelSettingsModel : JsObject
+    {
+        /// <summary>Specifies angle for data label.</summary>
+        public Property<double> Angle => Property<double>(optional: true);
+
+        /// <summary>Options for customizing the border lines.</summary>
+        public BorderModel Border => LiveObject<BorderModel>(optional: true);
+
+        /// <summary>Options for customize the connector line in series.</summary>
+        public CircularChart3DConnectorModel ConnectorStyle => LiveObject<CircularChart3DConnectorModel>(optional: true);
+
+        /// <summary>Specifies whether rotation is enabled for data labels.</summary>
+        public Property<bool> EnableRotation => Property<bool>(optional: true);
+
+        /// <summary>The background color of the data label, which accepts value in hex, rgba as a valid CSS color string.</summary>
+        public Property<string> Fill => Property<string>(optional: true);
+
+        /// <summary>Options for customizing the data label text.</summary>
+        public CircularChart3DDataLabelFontModel Font => LiveObject<CircularChart3DDataLabelFontModel>(optional: true);
+
+        /// <summary>Used to format the data label that accepts any global string format like 'C', 'n1', 'P' etc.</summary>
+        public Property<string> Format => Property<string>(optional: true);
+
+        /// <summary>The DataSource field which contains the data label value.</summary>
+        public Property<string?> Name => Property<string?>(optional: true);
+
+        /// <summary>Specifies the position of data label.</summary>
+        public Property<FusionChartAccumulationLabelPosition> Position => Property<FusionChartAccumulationLabelPosition>(optional: true);
+
+        /// <summary>Custom template to format the data label content.</summary>
+        public WriteOnly<string> Template => WriteOnly<string>(optional: true);
+
+        /// <summary>If set true, data label for series gets render.</summary>
+        public Property<bool> Visible => Property<bool>(optional: true);
+    }
+
+    /// <summary>Interface for a class CircularChart3DEmptyPointSettings.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "CircularChart3DEmptyPointSettingsModel")]
+    public sealed class CircularChart3DEmptyPointSettingsModel : JsObject
+    {
+        /// <summary>Customize the fill color of empty points.</summary>
+        public Property<string?> Fill => Property<string?>(optional: true);
+
+        /// <summary>Customize the mode of empty points.</summary>
+        public Property<FusionChartEmptyPointMode> Mode => Property<FusionChartEmptyPointMode>(optional: true);
+    }
+
+    /// <summary>Represents information about a point in a circular 3D chart.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "CircularChart3DPointInformation")]
+    public sealed class CircularChart3DPointInformation : JsObject
+    {
+        /// <summary>The index of the point.</summary>
+        public Property<int> PointIndex => Property<int>();
+
+        /// <summary>The text associated with the point.</summary>
+        public Property<string> PointText => Property<string>();
+
+        /// <summary>The index of the point.</summary>
+        public Property<int> SeriesIndex => Property<int>();
+
+        /// <summary>The name of the series.</summary>
+        public Property<string> SeriesName => Property<string>();
     }
 
     /// <summary>Interface for a class CircularChart3DConnector.</summary>

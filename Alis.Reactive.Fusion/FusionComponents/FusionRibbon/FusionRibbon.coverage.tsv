@@ -171,19 +171,19 @@ HTMLElement	tagName	door	ReadOnly<string>
 HTMLElement	textContent	door	Property<string>
 HTMLElement	title	door	Property<string>
 FileMenuSettingsModel	animationSettings	door	LiveObject<MenuAnimationSettingsModel>
-FileMenuSettingsModel	beforeClose	skip	an event of a nested object: only the component's own events are listened to
-FileMenuSettingsModel	beforeItemRender	skip	an event of a nested object: only the component's own events are listened to
-FileMenuSettingsModel	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
-FileMenuSettingsModel	close	skip	an event of a nested object: only the component's own events are listened to
+FileMenuSettingsModel	beforeClose	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+FileMenuSettingsModel	beforeItemRender	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+FileMenuSettingsModel	beforeOpen	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+FileMenuSettingsModel	close	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 FileMenuSettingsModel	itemTemplate	door	WriteOnly<string>
 FileMenuSettingsModel	itemTemplate as a function	skip	a template the probe never saw called
 FileMenuSettingsModel	keyTip	door	Property<string>
 FileMenuSettingsModel	menuItems	door	LiveObjects<MenuItemModel>
-FileMenuSettingsModel	open	skip	an event of a nested object: only the component's own events are listened to
+FileMenuSettingsModel	open	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 FileMenuSettingsModel	popupTemplate	door	Property<string>
 FileMenuSettingsModel	popupTemplate	door	LiveObject<HTMLElement>
 FileMenuSettingsModel	ribbonTooltipSettings	door	LiveObject<RibbonTooltipModel>
-FileMenuSettingsModel	select	skip	an event of a nested object: only the component's own events are listened to
+FileMenuSettingsModel	select	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 FileMenuSettingsModel	showItemOnClick	door	Property<bool>
 FileMenuSettingsModel	text	door	Property<string>
 FileMenuSettingsModel	visible	door	Property<bool>
@@ -333,27 +333,27 @@ RibbonTabModel	groups	door	LiveObjects<RibbonGroupModel>
 RibbonTabModel	header	door	Property<string>
 RibbonTabModel	id	door	Property<string>
 RibbonTabModel	keyTip	door	Property<string>
-RibbonButtonSettingsModel	clicked	skip	an event of a nested object: only the component's own events are listened to
+RibbonButtonSettingsModel	clicked	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 RibbonButtonSettingsModel	content	door	Property<string>
-RibbonButtonSettingsModel	created	skip	an event of a nested object: only the component's own events are listened to
+RibbonButtonSettingsModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 RibbonButtonSettingsModel	cssClass	door	Property<string>
 RibbonButtonSettingsModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
 RibbonButtonSettingsModel	iconCss	door	Property<string>
 RibbonButtonSettingsModel	isPrimary	door	Property<bool>
 RibbonButtonSettingsModel	isToggle	door	Property<bool>
-RibbonCheckBoxSettingsModel	change	skip	an event of a nested object: only the component's own events are listened to
+RibbonCheckBoxSettingsModel	change	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 RibbonCheckBoxSettingsModel	checked	door	Property<bool>
-RibbonCheckBoxSettingsModel	created	skip	an event of a nested object: only the component's own events are listened to
+RibbonCheckBoxSettingsModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 RibbonCheckBoxSettingsModel	cssClass	door	Property<string>
 RibbonCheckBoxSettingsModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
 RibbonCheckBoxSettingsModel	label	door	Property<string>
 RibbonCheckBoxSettingsModel	labelPosition	door	Property<FusionRibbonLabelPosition>
-RibbonColorPickerSettingsModel	beforeClose	skip	an event of a nested object: only the component's own events are listened to
-RibbonColorPickerSettingsModel	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
-RibbonColorPickerSettingsModel	beforeTileRender	skip	an event of a nested object: only the component's own events are listened to
-RibbonColorPickerSettingsModel	change	skip	an event of a nested object: only the component's own events are listened to
+RibbonColorPickerSettingsModel	beforeClose	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+RibbonColorPickerSettingsModel	beforeOpen	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+RibbonColorPickerSettingsModel	beforeTileRender	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+RibbonColorPickerSettingsModel	change	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 RibbonColorPickerSettingsModel	columns	door	Property<double>
-RibbonColorPickerSettingsModel	created	skip	an event of a nested object: only the component's own events are listened to
+RibbonColorPickerSettingsModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 RibbonColorPickerSettingsModel	cssClass	door	Property<string>
 RibbonColorPickerSettingsModel	enableOpacity	door	Property<bool>
 RibbonColorPickerSettingsModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
@@ -361,22 +361,22 @@ RibbonColorPickerSettingsModel	label	door	Property<string>
 RibbonColorPickerSettingsModel	mode	door	Property<FusionRibbonColorPickerMode>
 RibbonColorPickerSettingsModel	modeSwitcher	door	Property<bool>
 RibbonColorPickerSettingsModel	noColor	door	Property<bool>
-RibbonColorPickerSettingsModel	open	skip	an event of a nested object: only the component's own events are listened to
+RibbonColorPickerSettingsModel	open	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 RibbonColorPickerSettingsModel	presetColors	skip	untyped (any or Object), not observed by the probe
-RibbonColorPickerSettingsModel	select	skip	an event of a nested object: only the component's own events are listened to
+RibbonColorPickerSettingsModel	select	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 RibbonColorPickerSettingsModel	showButtons	door	Property<bool>
 RibbonColorPickerSettingsModel	value	door	Property<string>
 RibbonComboBoxSettingsModel	allowFiltering	door	Property<bool>
 RibbonComboBoxSettingsModel	autofill	door	Property<bool>
-RibbonComboBoxSettingsModel	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
-RibbonComboBoxSettingsModel	change	skip	an event of a nested object: only the component's own events are listened to
-RibbonComboBoxSettingsModel	close	skip	an event of a nested object: only the component's own events are listened to
-RibbonComboBoxSettingsModel	created	skip	an event of a nested object: only the component's own events are listened to
+RibbonComboBoxSettingsModel	beforeOpen	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+RibbonComboBoxSettingsModel	change	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+RibbonComboBoxSettingsModel	close	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+RibbonComboBoxSettingsModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 RibbonComboBoxSettingsModel	cssClass	door	Property<string>
 RibbonComboBoxSettingsModel	dataSource	door	Property<IReadOnlyList<TRow>>
 RibbonComboBoxSettingsModel	fields	door	LiveObject<FieldSettingsModel>
 RibbonComboBoxSettingsModel	filterType	door	Property<FusionRibbonFilterType>
-RibbonComboBoxSettingsModel	filtering	skip	an event of a nested object: only the component's own events are listened to
+RibbonComboBoxSettingsModel	filtering	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 RibbonComboBoxSettingsModel	footerTemplate	door	WriteOnly<string>
 RibbonComboBoxSettingsModel	footerTemplate as a function	skip	a template the probe never saw called
 RibbonComboBoxSettingsModel	groupTemplate	door	WriteOnly<string>
@@ -390,13 +390,13 @@ RibbonComboBoxSettingsModel	itemTemplate as a function	skip	a template the probe
 RibbonComboBoxSettingsModel	label	door	Property<string>
 RibbonComboBoxSettingsModel	noRecordsTemplate	door	WriteOnly<string>
 RibbonComboBoxSettingsModel	noRecordsTemplate as a function	skip	a template the probe never saw called
-RibbonComboBoxSettingsModel	open	skip	an event of a nested object: only the component's own events are listened to
+RibbonComboBoxSettingsModel	open	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 RibbonComboBoxSettingsModel	placeholder	door	Property<string?>
 RibbonComboBoxSettingsModel	popupHeight	door	WriteOnly<double>
 RibbonComboBoxSettingsModel	popupHeight	door	WriteOnly<string>
 RibbonComboBoxSettingsModel	popupWidth	door	WriteOnly<double>
 RibbonComboBoxSettingsModel	popupWidth	door	WriteOnly<string>
-RibbonComboBoxSettingsModel	select	skip	an event of a nested object: only the component's own events are listened to
+RibbonComboBoxSettingsModel	select	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 RibbonComboBoxSettingsModel	showClearButton	door	Property<bool>
 RibbonComboBoxSettingsModel	sortOrder	door	Property<FusionRibbonSortOrder?>
 RibbonComboBoxSettingsModel	text	door	Property<string?>
@@ -405,34 +405,34 @@ RibbonComboBoxSettingsModel	value	door	WriteOnly<double>
 RibbonComboBoxSettingsModel	value	door	WriteOnly<string>
 RibbonComboBoxSettingsModel	width	door	WriteOnly<double>
 RibbonComboBoxSettingsModel	width	door	WriteOnly<string>
-RibbonDropDownSettingsModel	beforeClose	skip	an event of a nested object: only the component's own events are listened to
-RibbonDropDownSettingsModel	beforeItemRender	skip	an event of a nested object: only the component's own events are listened to
-RibbonDropDownSettingsModel	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
-RibbonDropDownSettingsModel	close	skip	an event of a nested object: only the component's own events are listened to
+RibbonDropDownSettingsModel	beforeClose	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+RibbonDropDownSettingsModel	beforeItemRender	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+RibbonDropDownSettingsModel	beforeOpen	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+RibbonDropDownSettingsModel	close	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 RibbonDropDownSettingsModel	closeActionEvents	door	Property<string>
 RibbonDropDownSettingsModel	content	door	Property<string>
 RibbonDropDownSettingsModel	createPopupOnClick	door	Property<bool>
-RibbonDropDownSettingsModel	created	skip	an event of a nested object: only the component's own events are listened to
+RibbonDropDownSettingsModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 RibbonDropDownSettingsModel	cssClass	door	Property<string>
 RibbonDropDownSettingsModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
 RibbonDropDownSettingsModel	iconCss	door	Property<string>
 RibbonDropDownSettingsModel	items	door	LiveObjects<ItemModel>
-RibbonDropDownSettingsModel	open	skip	an event of a nested object: only the component's own events are listened to
-RibbonDropDownSettingsModel	select	skip	an event of a nested object: only the component's own events are listened to
+RibbonDropDownSettingsModel	open	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+RibbonDropDownSettingsModel	select	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 RibbonDropDownSettingsModel	target	door	Property<string>
 RibbonDropDownSettingsModel	target	door	LiveObject<HTMLElement>
-RibbonGallerySettingsModel	beforeItemRender	skip	an event of a nested object: only the component's own events are listened to
-RibbonGallerySettingsModel	beforeSelect	skip	an event of a nested object: only the component's own events are listened to
+RibbonGallerySettingsModel	beforeItemRender	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+RibbonGallerySettingsModel	beforeSelect	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 RibbonGallerySettingsModel	groups	door	LiveObjects<RibbonGalleryGroupModel>
 RibbonGallerySettingsModel	itemCount	door	Property<int>
-RibbonGallerySettingsModel	itemHover	skip	an event of a nested object: only the component's own events are listened to
-RibbonGallerySettingsModel	popupClose	skip	an event of a nested object: only the component's own events are listened to
+RibbonGallerySettingsModel	itemHover	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+RibbonGallerySettingsModel	popupClose	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 RibbonGallerySettingsModel	popupHeight	door	Property<string>
-RibbonGallerySettingsModel	popupOpen	skip	an event of a nested object: only the component's own events are listened to
+RibbonGallerySettingsModel	popupOpen	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 RibbonGallerySettingsModel	popupTemplate	door	WriteOnly<string>
 RibbonGallerySettingsModel	popupTemplate as a function	skip	a template the probe never saw called
 RibbonGallerySettingsModel	popupWidth	door	Property<string>
-RibbonGallerySettingsModel	select	skip	an event of a nested object: only the component's own events are listened to
+RibbonGallerySettingsModel	select	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 RibbonGallerySettingsModel	selectedItemIndex	door	Property<int?>
 RibbonGallerySettingsModel	template	door	WriteOnly<string>
 RibbonGallerySettingsModel	template as a function	skip	a template the probe never saw called
@@ -444,26 +444,26 @@ RibbonTooltipModel	cssClass	door	Property<string>
 RibbonTooltipModel	iconCss	door	Property<string>
 RibbonTooltipModel	id	door	Property<string>
 RibbonTooltipModel	title	door	Property<string>
-RibbonSplitButtonSettingsModel	beforeClose	skip	an event of a nested object: only the component's own events are listened to
-RibbonSplitButtonSettingsModel	beforeItemRender	skip	an event of a nested object: only the component's own events are listened to
-RibbonSplitButtonSettingsModel	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
-RibbonSplitButtonSettingsModel	click	skip	an event of a nested object: only the component's own events are listened to
-RibbonSplitButtonSettingsModel	close	skip	an event of a nested object: only the component's own events are listened to
+RibbonSplitButtonSettingsModel	beforeClose	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+RibbonSplitButtonSettingsModel	beforeItemRender	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+RibbonSplitButtonSettingsModel	beforeOpen	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+RibbonSplitButtonSettingsModel	click	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+RibbonSplitButtonSettingsModel	close	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 RibbonSplitButtonSettingsModel	closeActionEvents	door	Property<string>
 RibbonSplitButtonSettingsModel	content	door	Property<string>
-RibbonSplitButtonSettingsModel	created	skip	an event of a nested object: only the component's own events are listened to
+RibbonSplitButtonSettingsModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 RibbonSplitButtonSettingsModel	cssClass	door	Property<string>
 RibbonSplitButtonSettingsModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
 RibbonSplitButtonSettingsModel	iconCss	door	Property<string>
 RibbonSplitButtonSettingsModel	items	door	LiveObjects<ItemModel>
-RibbonSplitButtonSettingsModel	open	skip	an event of a nested object: only the component's own events are listened to
-RibbonSplitButtonSettingsModel	select	skip	an event of a nested object: only the component's own events are listened to
+RibbonSplitButtonSettingsModel	open	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+RibbonSplitButtonSettingsModel	select	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 RibbonSplitButtonSettingsModel	target	door	Property<string>
 RibbonSplitButtonSettingsModel	target	door	LiveObject<HTMLElement>
 BackstageBackButtonModel	iconCss	door	Property<string>
 BackstageBackButtonModel	text	door	Property<string>
 BackstageBackButtonModel	visible	door	Property<bool>
-BackstageItemModel	backStageItemClick	skip	an event of a nested object: only the component's own events are listened to
+BackstageItemModel	backStageItemClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 BackstageItemModel	content	door	WriteOnly<string>
 BackstageItemModel	content as a function	skip	a template the probe never saw called
 BackstageItemModel	iconCss	door	Property<string>
@@ -568,8 +568,8 @@ RibbonGalleryGroupModel	header	door	Property<string>
 RibbonGalleryGroupModel	itemHeight	door	Property<string>
 RibbonGalleryGroupModel	itemWidth	door	Property<string>
 RibbonGalleryGroupModel	items	door	LiveObjects<RibbonGalleryItemModel>
-RibbonGroupButtonItemModel	beforeClick	skip	an event of a nested object: only the component's own events are listened to
-RibbonGroupButtonItemModel	click	skip	an event of a nested object: only the component's own events are listened to
+RibbonGroupButtonItemModel	beforeClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+RibbonGroupButtonItemModel	click	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 RibbonGroupButtonItemModel	content	door	Property<string>
 RibbonGroupButtonItemModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
 RibbonGroupButtonItemModel	iconCss	door	Property<string>

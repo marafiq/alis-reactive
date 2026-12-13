@@ -108,7 +108,7 @@ BeginEditEventArgs	cancelFocus	door	Property<bool>
 BeginEditEventArgs	mode	door	Property<FusionInPlaceEditorRenderMode>
 BeginEditEventArgs	name	door	Property<string>
 ButtonModel	content	door	Property<string>
-ButtonModel	created	skip	an event of a nested object: only the component's own events are listened to
+ButtonModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ButtonModel	cssClass	door	Property<string>
 ButtonModel	disabled	door	Property<bool>
 ButtonModel	enableHtmlSanitizer	door	Property<bool>
@@ -199,21 +199,21 @@ ActionEventArgsData	error	door	LiveObject<ActionEventArgsDataError>
 ActionEventArgsData	query	door	LiveObject<ActionEventArgsDataQuery>
 SanitizeSelectors	attributes	door	LiveObjects<SanitizeRemoveAttrs>
 SanitizeSelectors	tags	door	Property<IReadOnlyList<string>>
-TooltipModel	afterClose	skip	an event of a nested object: only the component's own events are listened to
-TooltipModel	afterOpen	skip	an event of a nested object: only the component's own events are listened to
+TooltipModel	afterClose	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+TooltipModel	afterOpen	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 TooltipModel	animation	door	LiveObject<AnimationModel>
-TooltipModel	beforeClose	skip	an event of a nested object: only the component's own events are listened to
-TooltipModel	beforeCollision	skip	an event of a nested object: only the component's own events are listened to
-TooltipModel	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
-TooltipModel	beforeRender	skip	an event of a nested object: only the component's own events are listened to
+TooltipModel	beforeClose	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+TooltipModel	beforeCollision	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+TooltipModel	beforeOpen	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
+TooltipModel	beforeRender	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 TooltipModel	closeDelay	door	Property<double>
 TooltipModel	container	door	Property<string>
 TooltipModel	container	door	LiveObject<HTMLElement>
 TooltipModel	content	door	WriteOnly<string>
 TooltipModel	content as a function	skip	a template the probe never saw called
-TooltipModel	created	skip	an event of a nested object: only the component's own events are listened to
+TooltipModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 TooltipModel	cssClass	door	Property<string?>
-TooltipModel	destroyed	skip	an event of a nested object: only the component's own events are listened to
+TooltipModel	destroyed	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 TooltipModel	enableHtmlParse	door	Property<bool>
 TooltipModel	enableHtmlSanitizer	door	Property<bool>
 TooltipModel	enablePersistence	door	Property<bool>

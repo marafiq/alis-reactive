@@ -1091,7 +1091,7 @@ KeyboardEvents	eventName	door	Property<string>
 KeyboardEvents	ignoreCollectionWatch	door	Property<bool>
 KeyboardEvents	isDestroyed	door	Property<bool>
 KeyboardEvents	isServerRendered	door	Property<bool>
-KeyboardEvents	keyAction	skip	an event of a nested object: only the component's own events are listened to
+KeyboardEvents	keyAction	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 KeyboardEvents	keyConfigs	door	Property<IReadOnlyDictionary<string, string>?>
 KeyboardEvents	removeEventListener	skip	parameter handler has no usable type
 KeyboardEvents	serverDataBind	door	1 overload
@@ -1472,7 +1472,7 @@ TimelineTemplateArgs	date	door	Property<string>
 TimelineTemplateArgs	tier	door	Property<string>
 TimelineTemplateArgs	value	door	Property<string>
 ItemModel	align	door	Property<FusionGanttItemAlign>
-ItemModel	click	skip	an event of a nested object: only the component's own events are listened to
+ItemModel	click	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ItemModel	cssClass	door	Property<string>
 ItemModel	disabled	door	Property<bool>
 ItemModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>?>
@@ -1990,23 +1990,23 @@ Dialog	allowDragging	door	Property<bool>
 Dialog	allowServerDataBinding	door	Property<bool>
 Dialog	animationSettings	door	LiveObject<AnimationSettingsModel>
 Dialog	appendTo	door	3 overloads
-Dialog	beforeClose	skip	an event of a nested object: only the component's own events are listened to
-Dialog	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
-Dialog	beforeSanitizeHtml	skip	an event of a nested object: only the component's own events are listened to
+Dialog	beforeClose	door	Event<BeforeCloseEventArgs>
+Dialog	beforeOpen	door	Event<BeforeOpenEventArgs>
+Dialog	beforeSanitizeHtml	door	Event<BeforeSanitizeHtmlArgs>
 Dialog	buttons	door	LiveObjects<ButtonPropsModel>
-Dialog	close	skip	an event of a nested object: only the component's own events are listened to
+Dialog	close	skip	its payload has no type and the probe saw none
 Dialog	closeOnEscape	door	Property<bool>
 Dialog	content	door	WriteOnly<string>
 Dialog	content as a function	skip	a template the probe never saw called
-Dialog	created	skip	an event of a nested object: only the component's own events are listened to
+Dialog	created	skip	EJ2 base plumbing
 Dialog	cssClass	door	Property<string>
 Dialog	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 Dialog	dataBind	door	1 overload
 Dialog	destroy	door	1 overload
-Dialog	destroyed	skip	an event of a nested object: only the component's own events are listened to
-Dialog	drag	skip	an event of a nested object: only the component's own events are listened to
-Dialog	dragStart	skip	an event of a nested object: only the component's own events are listened to
-Dialog	dragStop	skip	an event of a nested object: only the component's own events are listened to
+Dialog	destroyed	door	Event<EventObject>
+Dialog	drag	skip	its payload has no type and the probe saw none
+Dialog	dragStart	skip	its payload has no type and the probe saw none
+Dialog	dragStop	skip	its payload has no type and the probe saw none
 Dialog	ej2StatePersistenceVersion	door	Property<string>
 Dialog	element	door	LiveObject<HTMLElement>
 Dialog	enableHtmlSanitizer	door	Property<bool>
@@ -2033,17 +2033,17 @@ Dialog	isVue	door	Property<bool>
 Dialog	locale	door	Property<string>
 Dialog	minHeight	door	WriteOnly<double>
 Dialog	minHeight	door	WriteOnly<string>
-Dialog	open	skip	an event of a nested object: only the component's own events are listened to
-Dialog	overlayClick	skip	an event of a nested object: only the component's own events are listened to
+Dialog	open	skip	its payload has no type and the probe saw none
+Dialog	overlayClick	skip	its payload has no type and the probe saw none
 Dialog	portals	skip	untyped (any or Object), not observed by the probe
 Dialog	position	door	LiveObject<PositionDataModel>
 Dialog	refresh	door	1 overload
 Dialog	refreshPosition	door	1 overload
 Dialog	removeEventListener	skip	parameter handler has no usable type
 Dialog	resizeHandles	door	Property<IReadOnlyList<FusionGanttResizeHandles>>
-Dialog	resizeStart	skip	an event of a nested object: only the component's own events are listened to
-Dialog	resizeStop	skip	an event of a nested object: only the component's own events are listened to
-Dialog	resizing	skip	an event of a nested object: only the component's own events are listened to
+Dialog	resizeStart	skip	its payload has no type and the probe saw none
+Dialog	resizeStop	skip	its payload has no type and the probe saw none
+Dialog	resizing	skip	its payload has no type and the probe saw none
 Dialog	root	skip	untyped (any or Object), not observed by the probe
 Dialog	sanitizeHelper	door	1 overload
 Dialog	serverDataBind	door	1 overload
@@ -2410,8 +2410,26 @@ TemplateProps	enableAriaLabel	door	Property<bool>
 AnimationSettingsModel	delay	door	Property<double>
 AnimationSettingsModel	duration	door	Property<double>
 AnimationSettingsModel	effect	door	Property<FusionGanttDialogEffect>
+BeforeCloseEventArgs	cancel	door	Property<bool>
+BeforeCloseEventArgs	closedBy	door	Property<string>
+BeforeCloseEventArgs	container	door	LiveObject<HTMLElement>
+BeforeCloseEventArgs	element	door	LiveObject<ElementObject>
+BeforeCloseEventArgs	event	door	LiveObject<EventObject>
+BeforeCloseEventArgs	isInteracted	door	Property<bool>
+BeforeCloseEventArgs	preventFocus	door	Property<bool>
+BeforeCloseEventArgs	target	door	Property<string>
+BeforeCloseEventArgs	target	door	LiveObject<HTMLElement>
+BeforeOpenEventArgs	cancel	door	Property<bool>
+BeforeOpenEventArgs	container	door	LiveObject<HTMLElement>
+BeforeOpenEventArgs	element	door	LiveObject<ElementObject>
+BeforeOpenEventArgs	maxHeight	door	Property<string>
+BeforeOpenEventArgs	target	door	Property<string>
+BeforeOpenEventArgs	target	door	LiveObject<HTMLElement>
+BeforeSanitizeHtmlArgs	cancel	door	Property<bool>
+BeforeSanitizeHtmlArgs	helper	skip	a Function EJ2 gives no signature
+BeforeSanitizeHtmlArgs	selectors	door	LiveObject<SanitizeSelectors>
 ButtonPropsModel	buttonModel	door	LiveObject<ButtonModel>
-ButtonPropsModel	click	skip	an event of a nested object: only the component's own events are listened to
+ButtonPropsModel	click	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ButtonPropsModel	isFlat	door	Property<bool>
 ButtonPropsModel	type	door	Property<string>
 PositionDataModel	X	door	WriteOnly<double>
@@ -2504,9 +2522,9 @@ PdfPaddings	hasTopPad	skip	@private
 PdfPaddings	left	skip	@private
 PdfPaddings	right	skip	@private
 PdfPaddings	top	skip	@private
-CommandButtonOptions	click	skip	an event of a nested object: only the component's own events are listened to
+CommandButtonOptions	click	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 CommandButtonOptions	content	door	Property<string>
-CommandButtonOptions	created	skip	an event of a nested object: only the component's own events are listened to
+CommandButtonOptions	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 CommandButtonOptions	cssClass	door	Property<string>
 CommandButtonOptions	disabled	door	Property<bool>
 CommandButtonOptions	enableHtmlSanitizer	door	Property<bool>
@@ -2517,8 +2535,10 @@ CommandButtonOptions	iconPosition	door	Property<FusionGanttIconPosition>
 CommandButtonOptions	isPrimary	door	Property<bool>
 CommandButtonOptions	isToggle	door	Property<bool>
 CommandButtonOptions	locale	skip	@private
+SanitizeSelectors	attributes	door	LiveObjects<SanitizeRemoveAttrs>
+SanitizeSelectors	tags	door	Property<IReadOnlyList<string>>
 ButtonModel	content	door	Property<string>
-ButtonModel	created	skip	an event of a nested object: only the component's own events are listened to
+ButtonModel	created	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ButtonModel	cssClass	door	Property<string>
 ButtonModel	disabled	door	Property<bool>
 ButtonModel	enableHtmlSanitizer	door	Property<bool>
@@ -2529,6 +2549,8 @@ ButtonModel	iconPosition	door	Property<FusionGanttIconPosition>
 ButtonModel	isPrimary	door	Property<bool>
 ButtonModel	isToggle	door	Property<bool>
 ButtonModel	locale	skip	@private
+SanitizeRemoveAttrs	attribute	door	Property<string>
+SanitizeRemoveAttrs	selector	door	Property<string>
 FusionGantt	element	door	ReadOnly<HTMLElement>
 ActionBeginEventArgs	cell	door	ReadOnly<HTMLElement?>
 ActionBeginEventArgs	row	door	ReadOnly<HTMLElement?>
@@ -2605,3 +2627,10 @@ Dialog	element	door	ReadOnly<HTMLElement>
 Dialog	target	door	ReadOnly<HTMLElement?>
 RowDragEventArgsOriginalEvent	element	door	ReadOnly<HTMLElement>
 RowDragEventArgsOriginalEvent	target	door	ReadOnly<HTMLElement>
+BeforeCloseEventArgs	container	door	ReadOnly<HTMLElement>
+BeforeCloseEventArgs	element	door	ReadOnly<ElementObject>
+BeforeCloseEventArgs	event	door	ReadOnly<EventObject>
+BeforeCloseEventArgs	target	door	ReadOnly<HTMLElement?>
+BeforeOpenEventArgs	container	door	ReadOnly<HTMLElement>
+BeforeOpenEventArgs	element	door	ReadOnly<ElementObject>
+BeforeOpenEventArgs	target	door	ReadOnly<HTMLElement?>

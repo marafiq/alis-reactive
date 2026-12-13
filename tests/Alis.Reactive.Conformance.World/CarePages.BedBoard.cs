@@ -18,6 +18,8 @@ public static partial class CarePages
 
     public const string StatusCorrectionDialog = BedBoard + "status-correction-dialog";
 
+    public const string ResidentRemovals = BedBoard + "resident-removals";
+
     public const string RoomBeds = BedBoard + "room-beds";
 
     public const string RoomBedsByTheBuilder = RoomBeds + "/by-the-builder";

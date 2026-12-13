@@ -5875,8 +5875,11 @@ public sealed class FusionGantt : FusionComponent
 
     /// <summary>Represents the dialog component that displays the information and get input from the user.</summary>
     [Mirrors("@syncfusion/ej2-popups", "Dialog")]
-    public sealed class Dialog : JsObject
+    public sealed class Dialog : EventedObject
     {
+        /// <inheritdoc />
+        protected override EventListening Listening => EventListening.CallbackProperties;
+
         /// <summary>Specifies the value whether the dialog component can be dragged by the end-user.</summary>
         public Property<bool> AllowDragging => Property<bool>();
 
@@ -5895,6 +5898,15 @@ public sealed class FusionGantt : FusionComponent
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo() => Method();
 
+        /// <summary>Event triggers before the dialog is closed.</summary>
+        public Event<BeforeCloseEventArgs> BeforeClose => Event<BeforeCloseEventArgs>();
+
+        /// <summary>Event triggers when the dialog is being opened.</summary>
+        public Event<BeforeOpenEventArgs> BeforeOpen => Event<BeforeOpenEventArgs>();
+
+        /// <summary>Event triggers before sanitize the value.</summary>
+        public Event<BeforeSanitizeHtmlArgs> BeforeSanitizeHtml => Event<BeforeSanitizeHtmlArgs>();
+
         /// <summary>Configures the action buttons that contains button properties with primary attributes and click events.</summary>
         public LiveObjects<ButtonPropsModel> Buttons => LiveObjects<ButtonPropsModel>();
 
@@ -5912,6 +5924,9 @@ public sealed class FusionGantt : FusionComponent
 
         /// <summary>To destroy the widget.</summary>
         public void Destroy() => Method();
+
+        /// <summary>Event triggers when the dialog is destroyed.</summary>
+        public Event<EventObject> Destroyed => Event<EventObject>();
 
         /// <summary>Mirrors EJ2's ej2StatePersistenceVersion.</summary>
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
@@ -7146,6 +7161,93 @@ public sealed class FusionGantt : FusionComponent
         public Property<FusionGanttDialogEffect> Effect => Property<FusionGanttDialogEffect>(optional: true);
     }
 
+    /// <summary>Provides information about a BeforeClose event.</summary>
+    [Mirrors("@syncfusion/ej2-popups", "BeforeCloseEventArgs")]
+    public sealed class BeforeCloseEventArgs : JsObject
+    {
+        /// <summary>Defines whether the current action can be prevented.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Returns whether the dialog, is closed by "close icon", "overlayClick", "escape" and "user action".</summary>
+        public Property<string> ClosedBy => Property<string>(optional: true);
+
+        /// <summary>Returns the root container element of the dialog.</summary>
+        public HTMLElement Container => LiveObject<HTMLElement>();
+
+        /// <summary>Returns the element of the dialog.</summary>
+        public ElementObject Element => LiveObject<ElementObject>();
+
+        /// <summary>Returns the original event arguments.</summary>
+        public EventObject EventValue => LiveObject<EventObject>(name: "event");
+
+        /// <summary>Determines whether the event is triggered by interaction.</summary>
+        public Property<bool> IsInteracted => Property<bool>();
+
+        /// <summary>Gets or sets a value indicating Whether to prevent focus from returning to the previously active element after dialog closure.</summary>
+        public Property<bool> PreventFocus => Property<bool>(optional: true);
+
+        /// <summary>Returns the target element of the dialog.</summary>
+        public Property<string> Target => Property<string>(optional: true);
+
+        /// <summary>Returns the target element of the dialog.</summary>
+        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true);
+
+        /// <summary>Returns the root container element of the dialog.</summary>
+        public ReadOnly<HTMLElement> ContainerSource => ReadOnly<HTMLElement>(name: "container");
+
+        /// <summary>Returns the element of the dialog.</summary>
+        public ReadOnly<ElementObject> ElementSource => ReadOnly<ElementObject>(name: "element");
+
+        /// <summary>Returns the original event arguments.</summary>
+        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
+
+        /// <summary>Returns the target element of the dialog.</summary>
+        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
+    }
+
+    /// <summary>Provides information about a BeforeOpen event.</summary>
+    [Mirrors("@syncfusion/ej2-popups", "BeforeOpenEventArgs")]
+    public sealed class BeforeOpenEventArgs : JsObject
+    {
+        /// <summary>Defines whether the current action can be prevented.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Returns the root container element of the dialog.</summary>
+        public HTMLElement Container => LiveObject<HTMLElement>();
+
+        /// <summary>Returns the element of the dialog.</summary>
+        public ElementObject Element => LiveObject<ElementObject>();
+
+        /// <summary>Specify the value to override max-height value of dialog.</summary>
+        public Property<string> MaxHeight => Property<string>();
+
+        /// <summary>Returns the target element of the dialog.</summary>
+        public Property<string> Target => Property<string>(optional: true);
+
+        /// <summary>Returns the target element of the dialog.</summary>
+        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true);
+
+        /// <summary>Returns the root container element of the dialog.</summary>
+        public ReadOnly<HTMLElement> ContainerSource => ReadOnly<HTMLElement>(name: "container");
+
+        /// <summary>Returns the element of the dialog.</summary>
+        public ReadOnly<ElementObject> ElementSource => ReadOnly<ElementObject>(name: "element");
+
+        /// <summary>Returns the target element of the dialog.</summary>
+        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
+    }
+
+    /// <summary>Provides information about a BeforeSanitizeHtml event.</summary>
+    [Mirrors("@syncfusion/ej2-popups", "BeforeSanitizeHtmlArgs")]
+    public sealed class BeforeSanitizeHtmlArgs : JsObject
+    {
+        /// <summary>Illustrates whether the current action needs to be prevented or not.</summary>
+        public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Returns the selectors object which carrying both tags and attributes selectors to block list of cross-site scripting attack.</summary>
+        public SanitizeSelectors Selectors => LiveObject<SanitizeSelectors>(optional: true);
+    }
+
     /// <summary>Interface for a class ButtonProps.</summary>
     [Mirrors("@syncfusion/ej2-popups", "ButtonPropsModel")]
     public sealed class ButtonPropsModel : JsObject
@@ -7616,6 +7718,17 @@ public sealed class FusionGantt : FusionComponent
         public Property<bool> IsToggle => Property<bool>(optional: true);
     }
 
+    /// <summary>Provides information about a SanitizeSelectors.</summary>
+    [Mirrors("@syncfusion/ej2-popups", "SanitizeSelectors")]
+    public sealed class SanitizeSelectors : JsObject
+    {
+        /// <summary>Returns the attributes.</summary>
+        public LiveObjects<SanitizeRemoveAttrs> Attributes => LiveObjects<SanitizeRemoveAttrs>(optional: true);
+
+        /// <summary>Returns the tags.</summary>
+        public Property<IReadOnlyList<string>> Tags => Property<IReadOnlyList<string>>(optional: true);
+    }
+
     /// <summary>Interface for a class Button.</summary>
     [Mirrors("@syncfusion/ej2-buttons", "ButtonModel")]
     public sealed class ButtonModel : JsObject
@@ -7649,6 +7762,17 @@ public sealed class FusionGantt : FusionComponent
 
         /// <summary>Makes the Button toggle, when set to true.</summary>
         public Property<bool> IsToggle => Property<bool>(optional: true);
+    }
+
+    /// <summary>Provides information about a SanitizeRemoveAttributes.</summary>
+    [Mirrors("@syncfusion/ej2-popups", "SanitizeRemoveAttrs")]
+    public sealed class SanitizeRemoveAttrs : JsObject
+    {
+        /// <summary>Defines the attribute name to sanitize.</summary>
+        public Property<string> Attribute => Property<string>(optional: true);
+
+        /// <summary>Defines the selector that sanitize the specified attributes within the selector.</summary>
+        public Property<string> Selector => Property<string>(optional: true);
     }
 }
 

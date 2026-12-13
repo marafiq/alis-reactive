@@ -78,7 +78,7 @@ CloseEventArgs	event	door	LiveObject<EventObject>
 CloseEventArgs	isInteracted	door	Property<bool>
 CloseEventArgs	name	door	Property<string>
 CommandSettingsModel	commands	door	LiveObjects<CommandItemModel>
-CommandSettingsModel	itemSelect	skip	an event of a nested object: only the component's own events are listened to
+CommandSettingsModel	itemSelect	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 CommandSettingsModel	popupHeight	door	Property<string>
 CommandSettingsModel	popupWidth	door	Property<string>
 HTMLElement	blur	door	1 overload
@@ -104,7 +104,7 @@ HTMLElement	scrollWidth	door	ReadOnly<double>
 HTMLElement	tagName	door	ReadOnly<string>
 HTMLElement	textContent	door	Property<string>
 HTMLElement	title	door	Property<string>
-InlineToolbarSettingsModel	itemClick	skip	an event of a nested object: only the component's own events are listened to
+InlineToolbarSettingsModel	itemClick	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 InlineToolbarSettingsModel	items	door	LiveObjects<ToolbarItemModel>
 InlineToolbarSettingsModel	toolbarPosition	door	Property<FusionInlineAIAssistToolbarPosition>
 OpenEventArgs	cancel	door	Property<bool>
@@ -117,7 +117,7 @@ InlinePromptRequestEventArgs	name	door	Property<string>
 InlinePromptRequestEventArgs	prompt	door	Property<string>
 PromptResponseModel	prompt	door	Property<string>
 PromptResponseModel	response	door	Property<string>
-ResponseSettingsModel	itemSelect	skip	an event of a nested object: only the component's own events are listened to
+ResponseSettingsModel	itemSelect	skip	an event of a nested object that is no EJ2 component: a page listens to a component's events alone
 ResponseSettingsModel	items	door	LiveObjects<ResponseItemModel>
 ResponseTemplateArgs	response	door	Property<string>
 ResponseTemplateArgs	responseItems	skip	the probe saw array

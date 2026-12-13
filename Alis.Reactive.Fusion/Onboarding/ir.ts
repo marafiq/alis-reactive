@@ -151,6 +151,7 @@ export interface Owner {
   readonly mirror: string;
   readonly doc: string;
   readonly valueBound: boolean;
+  readonly evented: boolean;
   readonly doors: readonly Door[];
 }
 
