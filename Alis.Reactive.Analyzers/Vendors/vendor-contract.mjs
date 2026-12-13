@@ -227,7 +227,7 @@ const emitHolds = (ownerKind, ownerId, slot, types, context, addNull = false) =>
       }
     } else if (checker.isTupleType(type)) entries.push(["other", "", textOf(type)]);
     else if ((type.flags & (ts.TypeFlags.Object | ts.TypeFlags.Intersection)) !== 0) entries.push(["object", refOf(type, context), ""]);
-    else entries.push(["other", enumOf(type), textOf(type)]);
+    else entries.push(["other", enumOf(type), !onboarding && (type.flags & ts.TypeFlags.EnumLiteral) !== 0 && type.isLiteral() ? JSON.stringify(type.value) : textOf(type)]);
   }
   for (const [ordinal, entry] of entries.entries()) write("holds", ownerId + "/" + slot + "/" + ordinal, ownerKind, ownerId, slot, ordinal, ...entry);
   for (const [ordinal, constraint] of constraints) emitHolds("holds", ownerId + "/" + slot + "/" + ordinal, "constraint", parts(constraint), context);
@@ -352,7 +352,11 @@ const namedBy = (typeNode) => {
 };
 const emitMember = (symbol, context, resolved) => {
   const nodes = symbol.declarations ?? [];
-  if (nodes.length === 0 || nodes.some(concealed)) return;
+  if (nodes.length === 0) return;
+  if (nodes.some(concealed)) {
+    if (!onboarding) write("concealed", context.id + "." + encodeURIComponent(memberName(symbol)), context.id, memberName(symbol));
+    return;
+  }
   const node = nodes[0];
   const getter = nodes.find(ts.isGetAccessorDeclaration);
   const setter = nodes.find(ts.isSetAccessorDeclaration);
@@ -361,7 +365,7 @@ const emitMember = (symbol, context, resolved) => {
   const name = memberName(symbol);
   const id = context.id + "." + encodeURIComponent(name);
   if (nodes.some(markedPrivate)) {
-    if (onboarding) write("private", id, context.id, name);
+    write(onboarding ? "private" : "concealed", id, context.id, name);
     return;
   }
   const readonly = (ts.getCombinedModifierFlags(node) & ts.ModifierFlags.Readonly) !== 0;

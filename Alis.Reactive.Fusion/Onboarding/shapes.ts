@@ -81,7 +81,10 @@ function written(table: ContractTable, text: string, rootId: string, declaredBy:
 
 function declared(table: ContractTable, hold: TableHold, rootId: string): Part | null {
   const items = hold.kind === "items";
-  if (hold.ref.length === 0 || hold.text.length > 0) return listed(written(table, hold.text, rootId, hold.ref), items);
+  if (hold.ref.length === 0 || hold.text.length > 0) {
+    const inner = written(table, hold.text, rootId, hold.ref);
+    return items && inner?.items === true ? { kind: "other", text: hold.text + listEnding, items: false } : listed(inner, items);
+  }
   if (hold.ref === rootId) return { kind: "self", items };
   const type = table.types.get(hold.ref);
   const name = type?.bare ?? "";

@@ -379,18 +379,18 @@ EventClickArgs	event	door	Property<TRow>
 EventClickArgs	name	door	Property<string>
 EventClickArgs	originalEvent	door	LiveObject<MouseEvent>
 IRenderer	addEventListener	door	1 overload
-IRenderer	colLevels	door	LiveObjects<TdData>
+IRenderer	colLevels	skip	holds other TdData[][]
 IRenderer	createTableLayout	door	2 overloads
 IRenderer	destroy	door	1 overload
 IRenderer	element	door	LiveObject<HTMLElement>
 IRenderer	endDate	door	1 overload
-FusionScheduleTdData	resourceData	skip	holds weak
-FusionScheduleTdData	template	skip	a union of elements lib.dom:Element@1, other NodeList
 IRenderer	generateColumnLevels	door	1 overload
 IRenderer	getAdjustedDate	door	1 overload
 IRenderer	getColumnLevels	door	1 overload
 IRenderer	getContentRows	door	1 overload
 IRenderer	getDateRangeText	door	3 overloads
+FusionScheduleTdData	resourceData	skip	holds weak
+FusionScheduleTdData	template	skip	a union of elements lib.dom:Element@1, other NodeList
 IRenderer	getDateSlots	door	1 overload
 IRenderer	getEndDate	door	1 overload
 IRenderer	getEndDateFromStartDate	door	1 overload
@@ -480,7 +480,7 @@ Agenda	addAutoHeightClass	door	1 overload
 Agenda	addEventListener	door	1 overload
 Agenda	agendaDates	skip	untyped (any or Object), not observed by the probe
 Agenda	calculateResourceTableElement	door	2 overloads
-Agenda	colLevels	door	LiveObjects<TdData>
+Agenda	colLevels	skip	holds other TdData[][]
 Agenda	collapseRows	door	1 overload
 Agenda	createAgendaContentElement	skip	parameter listData has no usable type
 Agenda	createAppointment	skip	parameter event has no usable type
@@ -634,7 +634,7 @@ Day	addAutoHeightClass	door	1 overload
 Day	addEventListener	door	1 overload
 Day	baseCssClass	door	Property<string>
 Day	changeCurrentTimePosition	door	1 overload
-Day	colLevels	door	LiveObjects<TdData>
+Day	colLevels	skip	holds other TdData[][]
 Day	collapseRows	door	1 overload
 Day	createAllDayRow	door	1 overload
 Day	createColGroup	door	1 overload
@@ -1040,7 +1040,7 @@ MonthAgenda	addAttributes	door	1 overload
 MonthAgenda	addAutoHeightClass	door	1 overload
 MonthAgenda	addEventListener	door	1 overload
 MonthAgenda	agendaBase	door	LiveObject<AgendaBase>
-MonthAgenda	colLevels	door	LiveObjects<TdData>
+MonthAgenda	colLevels	skip	holds other TdData[][]
 MonthAgenda	collapseRows	door	1 overload
 MonthAgenda	createColGroup	door	1 overload
 MonthAgenda	createContentTd	door	1 overload
@@ -1142,7 +1142,7 @@ MonthHeaderTemplateArgs	type	door	Property<string>
 Month	addAttributes	door	1 overload
 Month	addAutoHeightClass	door	1 overload
 Month	addEventListener	door	1 overload
-Month	colLevels	door	LiveObjects<TdData>
+Month	colLevels	skip	holds other TdData[][]
 Month	collapseRows	door	1 overload
 Month	createColGroup	door	1 overload
 Month	createContentTd	door	1 overload
@@ -1489,7 +1489,7 @@ ResourceBaseObject	renderResourceHeaderIndent	door	1 overload
 ResourceBaseObject	renderResourceTree	door	1 overload
 ResourceBaseObject	renderedResources	door	LiveObjects<TdData>
 ResourceBaseObject	resourceCollection	door	LiveObjects<ResourcesModel>
-ResourceBaseObject	resourceDateTree	door	LiveObjects<TdData>
+ResourceBaseObject	resourceDateTree	skip	holds other TdData[][]
 ResourceBaseObject	resourceExpand	door	2 overloads
 ResourceBaseObject	resourceScroll	door	2 overloads
 ResourceBaseObject	selectResourceByIndex	door	1 overload
@@ -1605,7 +1605,7 @@ TimeScaleModel	slotCount	door	Property<int>
 TimelineMonth	addAttributes	door	1 overload
 TimelineMonth	addAutoHeightClass	door	1 overload
 TimelineMonth	addEventListener	door	1 overload
-TimelineMonth	colLevels	door	LiveObjects<TdData>
+TimelineMonth	colLevels	skip	holds other TdData[][]
 TimelineMonth	collapseRows	door	1 overload
 TimelineMonth	createColGroup	door	1 overload
 TimelineMonth	createContentTd	door	1 overload
@@ -1704,7 +1704,7 @@ TimelineViews	addAutoHeightClass	door	1 overload
 TimelineViews	addEventListener	door	1 overload
 TimelineViews	baseCssClass	door	Property<string>
 TimelineViews	changeCurrentTimePosition	door	1 overload
-TimelineViews	colLevels	door	LiveObjects<TdData>
+TimelineViews	colLevels	skip	holds other TdData[][]
 TimelineViews	collapseRows	door	1 overload
 TimelineViews	createAllDayRow	door	1 overload
 TimelineViews	createColGroup	door	1 overload
@@ -1800,7 +1800,7 @@ TimelineViews	wireExpandCollapseIconEvents	door	1 overload
 TimelineYear	addAttributes	door	1 overload
 TimelineYear	addAutoHeightClass	door	1 overload
 TimelineYear	addEventListener	door	1 overload
-TimelineYear	colLevels	door	LiveObjects<TdData>
+TimelineYear	colLevels	skip	holds other TdData[][]
 TimelineYear	collapseRows	door	1 overload
 TimelineYear	columnCount	door	Property<int>
 TimelineYear	createColGroup	door	1 overload
@@ -2012,7 +2012,7 @@ Week	addAutoHeightClass	door	1 overload
 Week	addEventListener	door	1 overload
 Week	baseCssClass	door	Property<string>
 Week	changeCurrentTimePosition	door	1 overload
-Week	colLevels	door	LiveObjects<TdData>
+Week	colLevels	skip	holds other TdData[][]
 Week	collapseRows	door	1 overload
 Week	createAllDayRow	door	1 overload
 Week	createColGroup	door	1 overload
@@ -2117,7 +2117,7 @@ WorkWeek	addAutoHeightClass	door	1 overload
 WorkWeek	addEventListener	door	1 overload
 WorkWeek	baseCssClass	door	Property<string>
 WorkWeek	changeCurrentTimePosition	door	1 overload
-WorkWeek	colLevels	door	LiveObjects<TdData>
+WorkWeek	colLevels	skip	holds other TdData[][]
 WorkWeek	collapseRows	door	1 overload
 WorkWeek	createAllDayRow	door	1 overload
 WorkWeek	createColGroup	door	1 overload
@@ -2213,7 +2213,7 @@ WorkWeek	wireExpandCollapseIconEvents	door	1 overload
 Year	addAttributes	door	1 overload
 Year	addAutoHeightClass	door	1 overload
 Year	addEventListener	door	1 overload
-Year	colLevels	door	LiveObjects<TdData>
+Year	colLevels	skip	holds other TdData[][]
 Year	collapseRows	door	1 overload
 Year	columnCount	door	Property<int>
 Year	createColGroup	door	1 overload
@@ -2336,22 +2336,6 @@ MouseEvent	preventDefault	door	1 overload
 MouseEvent	shiftKey	door	ReadOnly<bool>
 MouseEvent	stopPropagation	door	1 overload
 MouseEvent	type	door	ReadOnly<string>
-TdData	className	door	Property<IReadOnlyList<string>>
-TdData	colSpan	door	Property<double>
-TdData	cssClass	door	Property<string>
-TdData	date	door	Property<DateTime>
-TdData	endHour	door	Property<DateTime>
-TdData	groupIndex	door	Property<int>
-TdData	groupOrder	door	Property<IReadOnlyList<string>>
-TdData	renderDates	door	Property<IReadOnlyList<DateTime>>
-TdData	resource	door	LiveObject<ResourcesModel>
-TdData	resourceData	skip	untyped (any or Object), not observed by the probe
-TdData	resourceLevelIndex	door	Property<int>
-TdData	rowSpan	door	Property<double>
-TdData	startHour	door	Property<DateTime>
-TdData	template	skip	a union of elements lib.dom:Element@1, other NodeList
-TdData	type	door	Property<string>
-TdData	workDays	door	Property<IReadOnlyList<double>>
 CrudAction	isCrudAction	door	Property<bool>
 CrudAction	sourceEvent	door	LiveObjects<TdData>
 CrudAction	targetEvent	door	LiveObjects<TdData>
@@ -2539,7 +2523,7 @@ VerticalEvent	createAppointmentElement	door	1 overload
 VerticalEvent	createBlockAppointmentElement	door	1 overload
 VerticalEvent	createEventWrapper	door	3 overloads
 VerticalEvent	cssClass	door	Property<string>
-VerticalEvent	dateRender	door	Property<IReadOnlyList<DateTime>>
+VerticalEvent	dateRender	skip	holds other Date[][]
 VerticalEvent	destroy	door	1 overload
 VerticalEvent	fields	door	LiveObject<EventFieldsMapping>
 VerticalEvent	filterBlockEvents	skip	parameter eventObj has no usable type
@@ -3021,7 +3005,7 @@ KeyboardEventArgs	which	skip	@deprecated
 AgendaBase	addAttributes	door	1 overload
 AgendaBase	addAutoHeightClass	door	1 overload
 AgendaBase	calculateResourceTableElement	door	2 overloads
-AgendaBase	colLevels	door	LiveObjects<TdData>
+AgendaBase	colLevels	skip	holds other TdData[][]
 AgendaBase	collapseRows	door	1 overload
 AgendaBase	createAgendaContentElement	skip	parameter listData has no usable type
 AgendaBase	createAppointment	skip	parameter event has no usable type
@@ -3162,6 +3146,22 @@ Popup	render	skip	@private
 Popup	setProperties	skip	@private
 Popup	trigger	skip	@private
 Popup	triggerStateChange	skip	@private
+TdData	className	door	Property<IReadOnlyList<string>>
+TdData	colSpan	door	Property<double>
+TdData	cssClass	door	Property<string>
+TdData	date	door	Property<DateTime>
+TdData	endHour	door	Property<DateTime>
+TdData	groupIndex	door	Property<int>
+TdData	groupOrder	door	Property<IReadOnlyList<string>>
+TdData	renderDates	door	Property<IReadOnlyList<DateTime>>
+TdData	resource	door	LiveObject<ResourcesModel>
+TdData	resourceData	skip	untyped (any or Object), not observed by the probe
+TdData	resourceLevelIndex	door	Property<int>
+TdData	rowSpan	door	Property<double>
+TdData	startHour	door	Property<DateTime>
+TdData	template	skip	a union of elements lib.dom:Element@1, other NodeList
+TdData	type	door	Property<string>
+TdData	workDays	door	Property<IReadOnlyList<double>>
 ResourceHeaderTemplateArgsResource	allowMultiple	door	Property<bool>
 ResourceHeaderTemplateArgsResource	colorField	door	Property<string>
 ResourceHeaderTemplateArgsResource	cssClassField	door	Property<string>

@@ -408,9 +408,6 @@ public sealed class FusionHeatMap : FusionComponent
 
         /// <summary>Mirrors EJ2's hoverYAxisValue.</summary>
         public WriteOnly<string> HoverYAxisValue => WriteOnly<string>();
-
-        /// <summary>Mirrors EJ2's rectPositionCollection.</summary>
-        public LiveObjects<CurrentRect> RectPositionCollection => LiveObjects<CurrentRect>();
     }
 
     /// <summary>Specifies the event arguments for the legend render event.</summary>
@@ -838,56 +835,6 @@ public sealed class FusionHeatMap : FusionComponent
 
         /// <summary>Specifies the mapping value to set size from the data source.</summary>
         public Property<string?> Size => Property<string?>(optional: true);
-    }
-
-    /// <summary>Class to define currentRect private property.</summary>
-    [Mirrors("@syncfusion/ej2-heatmap", "CurrentRect")]
-    public sealed class CurrentRect : JsObject
-    {
-        /// <summary>Mirrors EJ2's allowCollection.</summary>
-        public Property<bool> AllowCollection => Property<bool>();
-
-        /// <summary>Mirrors EJ2's displayText.</summary>
-        public Property<string> DisplayText => Property<string>();
-
-        /// <summary>Mirrors EJ2's height.</summary>
-        public Property<double> Height => Property<double>();
-
-        /// <summary>Mirrors EJ2's id.</summary>
-        public Property<string> Id => Property<string>();
-
-        /// <summary>Mirrors EJ2's textId.</summary>
-        public Property<string> TextId => Property<string>();
-
-        /// <summary>Mirrors EJ2's value.</summary>
-        public Property<double> Value => Property<double>();
-
-        /// <summary>Mirrors EJ2's value.</summary>
-        public LiveObjects<BubbleTooltipData> ValueObjects => LiveObjects<BubbleTooltipData>(name: "value");
-
-        /// <summary>Mirrors EJ2's visible.</summary>
-        public Property<bool> Visible => Property<bool>();
-
-        /// <summary>Mirrors EJ2's width.</summary>
-        public Property<double> Width => Property<double>();
-
-        /// <summary>Mirrors EJ2's x.</summary>
-        public Property<double> X => Property<double>();
-
-        /// <summary>Mirrors EJ2's xIndex.</summary>
-        public Property<int> XIndex => Property<int>();
-
-        /// <summary>Mirrors EJ2's xValue.</summary>
-        public Property<double> XValue => Property<double>();
-
-        /// <summary>Mirrors EJ2's y.</summary>
-        public Property<double> Y => Property<double>();
-
-        /// <summary>Mirrors EJ2's yIndex.</summary>
-        public Property<int> YIndex => Property<int>();
-
-        /// <summary>Mirrors EJ2's yValue.</summary>
-        public Property<double> YValue => Property<double>();
     }
 
     /// <summary>Interface for a class FillColor.</summary>

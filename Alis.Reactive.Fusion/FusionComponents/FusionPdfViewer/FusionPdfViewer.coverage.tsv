@@ -980,7 +980,7 @@ ExportSuccessEventArgs	exportData	door	Property<string?>
 ExportSuccessEventArgs	fileName	door	Property<string>
 ExportSuccessEventArgs	formFieldData	skip	the probe saw null
 ExportSuccessEventArgs	name	door	Property<string>
-ExtractTextCompletedEventArgs	documentTextCollection	door	LiveObjects<DocumentTextCollectionSettingsModel>
+ExtractTextCompletedEventArgs	documentTextCollection	skip	holds other DocumentTextCollectionSettingsModel[][]
 ExtractTextCompletedEventArgs	name	door	Property<string>
 FormDesignerObject	addFieldCollection	skip	parameter node has no usable type
 FormDesignerObject	addFormField	door	25 overloads
@@ -2904,9 +2904,6 @@ ExportStartEventArgsExportData	textMarkupAnnotations	door	Property<string>
 ExportStartEventArgsExportData	uniqueId	door	Property<string>
 ExportStartEventArgsFormFieldData	formDesigner	door	Property<string>
 ExportStartEventArgsFormFieldData	formFieldDataFormat	door	Property<string>
-DocumentTextCollectionSettingsModel	pageSize	door	Property<int>
-DocumentTextCollectionSettingsModel	pageText	door	Property<string>
-DocumentTextCollectionSettingsModel	textData	door	LiveObjects<TextDataSettingsModel>
 CheckBoxFieldSettingsObject	backgroundColor	door	Property<string>
 CheckBoxFieldSettingsObject	borderColor	door	Property<string>
 CheckBoxFieldSettingsObject	bounds	door	LiveObject<IFormFieldBound>
@@ -3442,8 +3439,6 @@ IAnnotationPoint	x	door	Property<double>
 IAnnotationPoint	y	door	Property<double>
 KeyGestureModel	modifierKeys	door	Property<FusionPdfViewerModifierKeys>
 KeyGestureModel	pdfKeys	skip	a union of value FusionPdfViewerPdfKeys, other PdfKeys.F1, other PdfKeys.F10, other PdfKeys.F11, other PdfKeys.F12, other PdfKeys.F2, other PdfKeys.F3, other PdfKeys.F4, other PdfKeys.F5, other PdfKeys.F6, other PdfKeys.F7, other PdfKeys.F8, other PdfKeys.F9, other PdfKeys.N0, other PdfKeys.N1, other PdfKeys.N2, other PdfKeys.N3, other PdfKeys.N4, other PdfKeys.N5, other PdfKeys.N6, other PdfKeys.N7, other PdfKeys.N8, other PdfKeys.N9, other PdfKeys.None, other PdfKeys.Number0, other PdfKeys.Number1, other PdfKeys.Number2, other PdfKeys.Number3, other PdfKeys.Number4, other PdfKeys.Number5, other PdfKeys.Number6, other PdfKeys.Number7, other PdfKeys.Number8, other PdfKeys.Number9
-TextDataSettingsModel	bounds	door	LiveObject<RectangleBoundsModel>
-TextDataSettingsModel	text	door	Property<string>
 PdfFontModel	isBold	door	Property<bool>
 PdfFontModel	isItalic	door	Property<bool>
 PdfFontModel	isStrikeout	door	Property<bool>

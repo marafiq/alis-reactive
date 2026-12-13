@@ -253,7 +253,7 @@ HTMLElement	textContent	door	Property<string>
 HTMLElement	title	door	Property<string>
 EnginePopulatedEventArgs	dataSourceSettings	door	LiveObject<IDataOptions>
 EnginePopulatedEventArgs	pivotFieldList	door	LiveObject<IFieldListOptions>
-EnginePopulatedEventArgs	pivotValues	door	LiveObjects<IAxisSet>
+EnginePopulatedEventArgs	pivotValues	skip	holds other IAxisSet[][]
 EnginePopulatedEventArgs	name	door	Property<string>
 EnginePopulatingEventArgs	dataSourceSettings	door	LiveObject<IDataOptions>
 EnginePopulatingEventArgs	name	door	Property<string>
@@ -524,7 +524,7 @@ PivotView	pivotColumns	skip	@hidden
 PivotView	pivotCommon	skip	@hidden
 PivotView	pivotDeferLayoutUpdate	skip	@hidden
 PivotView	pivotFieldListModule	skip	@hidden
-PivotView	pivotValues	door	LiveObjects<IAxisSet>
+PivotView	pivotValues	skip	holds other IAxisSet[][]
 PivotView	pivotView	door	LiveObject<PivotView>
 PivotView	portals	skip	untyped (any or Object), not observed by the probe
 PivotView	posCount	skip	@hidden

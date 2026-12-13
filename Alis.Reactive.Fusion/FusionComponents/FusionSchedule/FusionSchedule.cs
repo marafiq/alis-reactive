@@ -928,9 +928,6 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>Mirrors EJ2's addEventListener.</summary>
         public void AddEventListener() => Method();
 
-        /// <summary>Mirrors EJ2's colLevels.</summary>
-        public LiveObjects<TdData> ColLevels => LiveObjects<TdData>();
-
         /// <summary>Mirrors EJ2's createTableLayout.</summary>
         public ElementObject CreateTableLayout(Arg<string> className) => ReturnedObject<ElementObject>([className]);
 
@@ -947,13 +944,13 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<DateTime> EndDate() => Method<DateTime>();
 
         /// <summary>Mirrors EJ2's generateColumnLevels.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GenerateColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GenerateColumnLevels() => Method();
 
         /// <summary>Mirrors EJ2's getAdjustedDate.</summary>
         public MethodResult<DateTime> GetAdjustedDate(Arg<DateTime> date) => Method<DateTime>([date], optional: true);
 
         /// <summary>Mirrors EJ2's getColumnLevels.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GetColumnLevels() => Method();
 
         /// <summary>Mirrors EJ2's getContentRows.</summary>
         public LiveObjects<ElementObject> GetContentRows() => ReturnedObjects<ElementObject>();
@@ -1259,9 +1256,6 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>Mirrors EJ2's calculateResourceTableElement.</summary>
         public void CalculateResourceTableElement(TypedSource<ElementObject> tBody, Arg<double> noOfDays, Arg<DateTime> agendaDate) => Method([(Arg<ElementObject>)tBody, noOfDays, agendaDate]);
 
-        /// <summary>Mirrors EJ2's colLevels.</summary>
-        public LiveObjects<TdData> ColLevels => LiveObjects<TdData>();
-
         /// <summary>Mirrors EJ2's collapseRows.</summary>
         public void CollapseRows(TypedSource<ElementObject> wrap) => Method([(Arg<ElementObject>)wrap]);
 
@@ -1311,13 +1305,13 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<string> FormatViewLabel(Arg<string> view, Arg<DateTime> startDate, Arg<DateTime> endDate) => Method<string>([view, startDate, endDate]);
 
         /// <summary>Mirrors EJ2's generateColumnLevels.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GenerateColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GenerateColumnLevels() => Method();
 
         /// <summary>Mirrors EJ2's getAdjustedDate.</summary>
         public MethodResult<DateTime> GetAdjustedDate(Arg<DateTime> startTime) => Method<DateTime>([startTime]);
 
         /// <summary>Mirrors EJ2's getColumnLevels.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GetColumnLevels() => Method();
 
         /// <summary>Mirrors EJ2's getContentAreaElement.</summary>
         public HTMLElement GetContentAreaElement() => ReturnedObject<HTMLElement>();
@@ -1800,9 +1794,6 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>Mirrors EJ2's changeCurrentTimePosition.</summary>
         public void ChangeCurrentTimePosition() => Method();
 
-        /// <summary>Mirrors EJ2's colLevels.</summary>
-        public LiveObjects<TdData> ColLevels => LiveObjects<TdData>();
-
         /// <summary>Mirrors EJ2's collapseRows.</summary>
         public void CollapseRows(TypedSource<ElementObject> wrap) => Method([(Arg<ElementObject>)wrap]);
 
@@ -1849,13 +1840,13 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<string> FormatViewLabel(Arg<string> view, Arg<DateTime> startDate, Arg<DateTime> endDate) => Method<string>([view, startDate, endDate]);
 
         /// <summary>Mirrors EJ2's generateColumnLevels.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GenerateColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GenerateColumnLevels() => Method();
 
         /// <summary>Mirrors EJ2's getAdjustedDate.</summary>
         public MethodResult<DateTime> GetAdjustedDate(Arg<DateTime> startTime) => Method<DateTime>([startTime]);
 
         /// <summary>Mirrors EJ2's getColumnLevels.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GetColumnLevels() => Method();
 
         /// <summary>Mirrors EJ2's getContentAreaElement.</summary>
         public HTMLElement GetContentAreaElement() => ReturnedObject<HTMLElement>();
@@ -3154,9 +3145,6 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>Mirrors EJ2's agendaBase.</summary>
         public AgendaBase AgendaBase => LiveObject<AgendaBase>();
 
-        /// <summary>Mirrors EJ2's colLevels.</summary>
-        public LiveObjects<TdData> ColLevels => LiveObjects<TdData>();
-
         /// <summary>Mirrors EJ2's collapseRows.</summary>
         public void CollapseRows(TypedSource<ElementObject> wrap) => Method([(Arg<ElementObject>)wrap]);
 
@@ -3197,13 +3185,13 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<string> FormatViewLabel(Arg<string> view, Arg<DateTime> startDate, Arg<DateTime> endDate) => Method<string>([view, startDate, endDate]);
 
         /// <summary>Mirrors EJ2's generateColumnLevels.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GenerateColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GenerateColumnLevels() => Method();
 
         /// <summary>Mirrors EJ2's getAdjustedDate.</summary>
         public MethodResult<DateTime> GetAdjustedDate(Arg<DateTime> startTime) => Method<DateTime>([startTime]);
 
         /// <summary>Mirrors EJ2's getColumnLevels.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GetColumnLevels() => Method();
 
         /// <summary>Mirrors EJ2's getContentAreaElement.</summary>
         public HTMLElement GetContentAreaElement() => ReturnedObject<HTMLElement>();
@@ -3212,7 +3200,7 @@ public sealed class FusionSchedule : FusionComponent
         public LiveObjects<ElementObject> GetContentRows() => ReturnedObjects<ElementObject>();
 
         /// <summary>Mirrors EJ2's getContentSlots.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetContentSlots<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GetContentSlots() => Method();
 
         /// <summary>Mirrors EJ2's getDate.</summary>
         public MethodResult<string> GetDate(Arg<DateTime> date) => Method<string>([date]);
@@ -3500,9 +3488,6 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>Mirrors EJ2's addEventListener.</summary>
         public void AddEventListener() => Method();
 
-        /// <summary>Mirrors EJ2's colLevels.</summary>
-        public LiveObjects<TdData> ColLevels => LiveObjects<TdData>();
-
         /// <summary>Mirrors EJ2's collapseRows.</summary>
         public void CollapseRows(TypedSource<ElementObject> wrap) => Method([(Arg<ElementObject>)wrap]);
 
@@ -3543,13 +3528,13 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<string> FormatViewLabel(Arg<string> view, Arg<DateTime> startDate, Arg<DateTime> endDate) => Method<string>([view, startDate, endDate]);
 
         /// <summary>Mirrors EJ2's generateColumnLevels.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GenerateColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GenerateColumnLevels() => Method();
 
         /// <summary>Mirrors EJ2's getAdjustedDate.</summary>
         public MethodResult<DateTime> GetAdjustedDate(Arg<DateTime> startTime) => Method<DateTime>([startTime]);
 
         /// <summary>Mirrors EJ2's getColumnLevels.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GetColumnLevels() => Method();
 
         /// <summary>Mirrors EJ2's getContentAreaElement.</summary>
         public HTMLElement GetContentAreaElement() => ReturnedObject<HTMLElement>();
@@ -3558,7 +3543,7 @@ public sealed class FusionSchedule : FusionComponent
         public LiveObjects<ElementObject> GetContentRows() => ReturnedObjects<ElementObject>();
 
         /// <summary>Mirrors EJ2's getContentSlots.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetContentSlots<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GetContentSlots() => Method();
 
         /// <summary>Mirrors EJ2's getDate.</summary>
         public MethodResult<string> GetDate(Arg<DateTime> date) => Method<string>([date]);
@@ -4517,10 +4502,10 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GenerateCustomHours<TRow>(Arg<IReadOnlyList<FusionScheduleTdData<TRow>>> renderDates, Arg<string> startHour, Arg<string> endHour) => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>([renderDates, startHour, endHour]);
 
         /// <summary>Mirrors EJ2's generateResourceLevels.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GenerateResourceLevels<TRow>(Arg<IReadOnlyList<FusionScheduleTdData<TRow>>> innerDates, Arg<bool> isTimeLine) => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>([innerDates, isTimeLine]);
+        public void GenerateResourceLevels<TRow>(Arg<IReadOnlyList<FusionScheduleTdData<TRow>>> innerDates, Arg<bool> isTimeLine) => Method([innerDates, isTimeLine]);
 
         /// <summary>Mirrors EJ2's generateResourceLevels.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GenerateResourceLevels<TRow>(Arg<IReadOnlyList<FusionScheduleTdData<TRow>>> innerDates) => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>([innerDates]);
+        public void GenerateResourceLevels<TRow>(Arg<IReadOnlyList<FusionScheduleTdData<TRow>>> innerDates) => Method([innerDates]);
 
         /// <summary>Mirrors EJ2's getContentRows.</summary>
         public LiveObjects<ElementObject> GetContentRows<TRow>(Arg<IReadOnlyList<FusionScheduleTdData<TRow>>> resData, Arg<bool> isVirtualScroll) => ReturnedObjects<ElementObject>([resData, isVirtualScroll]);
@@ -4587,9 +4572,6 @@ public sealed class FusionSchedule : FusionComponent
 
         /// <summary>Mirrors EJ2's resourceCollection.</summary>
         public LiveObjects<ResourcesModel> ResourceCollection => LiveObjects<ResourcesModel>();
-
-        /// <summary>Mirrors EJ2's resourceDateTree.</summary>
-        public LiveObjects<TdData> ResourceDateTree => LiveObjects<TdData>();
 
         /// <summary>Mirrors EJ2's resourceExpand.</summary>
         public void ResourceExpand(Arg<double> id, Arg<string> name, Arg<bool> hide) => Method([id, name, hide]);
@@ -4917,9 +4899,6 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>Mirrors EJ2's addEventListener.</summary>
         public void AddEventListener() => Method();
 
-        /// <summary>Mirrors EJ2's colLevels.</summary>
-        public LiveObjects<TdData> ColLevels => LiveObjects<TdData>();
-
         /// <summary>Mirrors EJ2's collapseRows.</summary>
         public void CollapseRows(TypedSource<ElementObject> wrap) => Method([(Arg<ElementObject>)wrap]);
 
@@ -4960,13 +4939,13 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<string> FormatViewLabel(Arg<string> view, Arg<DateTime> startDate, Arg<DateTime> endDate) => Method<string>([view, startDate, endDate]);
 
         /// <summary>Mirrors EJ2's generateColumnLevels.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GenerateColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GenerateColumnLevels() => Method();
 
         /// <summary>Mirrors EJ2's getAdjustedDate.</summary>
         public MethodResult<DateTime> GetAdjustedDate(Arg<DateTime> startTime) => Method<DateTime>([startTime]);
 
         /// <summary>Mirrors EJ2's getColumnLevels.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GetColumnLevels() => Method();
 
         /// <summary>Mirrors EJ2's getContentAreaElement.</summary>
         public HTMLElement GetContentAreaElement() => ReturnedObject<HTMLElement>();
@@ -4975,7 +4954,7 @@ public sealed class FusionSchedule : FusionComponent
         public LiveObjects<ElementObject> GetContentRows() => ReturnedObjects<ElementObject>();
 
         /// <summary>Mirrors EJ2's getContentSlots.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetContentSlots<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GetContentSlots() => Method();
 
         /// <summary>Mirrors EJ2's getDate.</summary>
         public MethodResult<string> GetDate(Arg<DateTime> date) => Method<string>([date]);
@@ -5252,9 +5231,6 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>Mirrors EJ2's changeCurrentTimePosition.</summary>
         public void ChangeCurrentTimePosition() => Method();
 
-        /// <summary>Mirrors EJ2's colLevels.</summary>
-        public LiveObjects<TdData> ColLevels => LiveObjects<TdData>();
-
         /// <summary>Mirrors EJ2's collapseRows.</summary>
         public void CollapseRows(TypedSource<ElementObject> wrap) => Method([(Arg<ElementObject>)wrap]);
 
@@ -5301,13 +5277,13 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<string> FormatViewLabel(Arg<string> view, Arg<DateTime> startDate, Arg<DateTime> endDate) => Method<string>([view, startDate, endDate]);
 
         /// <summary>Mirrors EJ2's generateColumnLevels.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GenerateColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GenerateColumnLevels() => Method();
 
         /// <summary>Mirrors EJ2's getAdjustedDate.</summary>
         public MethodResult<DateTime> GetAdjustedDate(Arg<DateTime> date) => Method<DateTime>([date]);
 
         /// <summary>Mirrors EJ2's getColumnLevels.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GetColumnLevels() => Method();
 
         /// <summary>Mirrors EJ2's getContentAreaElement.</summary>
         public HTMLElement GetContentAreaElement() => ReturnedObject<HTMLElement>();
@@ -5587,9 +5563,6 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>Mirrors EJ2's addEventListener.</summary>
         public void AddEventListener() => Method();
 
-        /// <summary>Mirrors EJ2's colLevels.</summary>
-        public LiveObjects<TdData> ColLevels => LiveObjects<TdData>();
-
         /// <summary>Mirrors EJ2's collapseRows.</summary>
         public void CollapseRows(TypedSource<ElementObject> wrap) => Method([(Arg<ElementObject>)wrap]);
 
@@ -5630,13 +5603,13 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<string> FormatViewLabel(Arg<string> view, Arg<DateTime> startDate, Arg<DateTime> endDate) => Method<string>([view, startDate, endDate]);
 
         /// <summary>Mirrors EJ2's generateColumnLevels.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GenerateColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GenerateColumnLevels() => Method();
 
         /// <summary>Mirrors EJ2's getAdjustedDate.</summary>
         public MethodResult<DateTime> GetAdjustedDate(Arg<DateTime> startTime) => Method<DateTime>([startTime]);
 
         /// <summary>Mirrors EJ2's getColumnLevels.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GetColumnLevels() => Method();
 
         /// <summary>Mirrors EJ2's getContentAreaElement.</summary>
         public HTMLElement GetContentAreaElement() => ReturnedObject<HTMLElement>();
@@ -6307,9 +6280,6 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>Mirrors EJ2's changeCurrentTimePosition.</summary>
         public void ChangeCurrentTimePosition() => Method();
 
-        /// <summary>Mirrors EJ2's colLevels.</summary>
-        public LiveObjects<TdData> ColLevels => LiveObjects<TdData>();
-
         /// <summary>Mirrors EJ2's collapseRows.</summary>
         public void CollapseRows(TypedSource<ElementObject> wrap) => Method([(Arg<ElementObject>)wrap]);
 
@@ -6356,13 +6326,13 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<string> FormatViewLabel(Arg<string> view, Arg<DateTime> startDate, Arg<DateTime> endDate) => Method<string>([view, startDate, endDate]);
 
         /// <summary>Mirrors EJ2's generateColumnLevels.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GenerateColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GenerateColumnLevels() => Method();
 
         /// <summary>Mirrors EJ2's getAdjustedDate.</summary>
         public MethodResult<DateTime> GetAdjustedDate(Arg<DateTime> startTime) => Method<DateTime>([startTime]);
 
         /// <summary>Mirrors EJ2's getColumnLevels.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GetColumnLevels() => Method();
 
         /// <summary>Mirrors EJ2's getContentAreaElement.</summary>
         public HTMLElement GetContentAreaElement() => ReturnedObject<HTMLElement>();
@@ -6679,9 +6649,6 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>Mirrors EJ2's changeCurrentTimePosition.</summary>
         public void ChangeCurrentTimePosition() => Method();
 
-        /// <summary>Mirrors EJ2's colLevels.</summary>
-        public LiveObjects<TdData> ColLevels => LiveObjects<TdData>();
-
         /// <summary>Mirrors EJ2's collapseRows.</summary>
         public void CollapseRows(TypedSource<ElementObject> wrap) => Method([(Arg<ElementObject>)wrap]);
 
@@ -6728,13 +6695,13 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<string> FormatViewLabel(Arg<string> view, Arg<DateTime> startDate, Arg<DateTime> endDate) => Method<string>([view, startDate, endDate]);
 
         /// <summary>Mirrors EJ2's generateColumnLevels.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GenerateColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GenerateColumnLevels() => Method();
 
         /// <summary>Mirrors EJ2's getAdjustedDate.</summary>
         public MethodResult<DateTime> GetAdjustedDate(Arg<DateTime> startTime) => Method<DateTime>([startTime]);
 
         /// <summary>Mirrors EJ2's getColumnLevels.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GetColumnLevels() => Method();
 
         /// <summary>Mirrors EJ2's getContentAreaElement.</summary>
         public HTMLElement GetContentAreaElement() => ReturnedObject<HTMLElement>();
@@ -7017,9 +6984,6 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>Mirrors EJ2's addEventListener.</summary>
         public void AddEventListener() => Method();
 
-        /// <summary>Mirrors EJ2's colLevels.</summary>
-        public LiveObjects<TdData> ColLevels => LiveObjects<TdData>();
-
         /// <summary>Mirrors EJ2's collapseRows.</summary>
         public void CollapseRows(TypedSource<ElementObject> wrap) => Method([(Arg<ElementObject>)wrap]);
 
@@ -7060,13 +7024,13 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<string> FormatViewLabel(Arg<string> view, Arg<DateTime> startDate, Arg<DateTime> endDate) => Method<string>([view, startDate, endDate]);
 
         /// <summary>Mirrors EJ2's generateColumnLevels.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GenerateColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GenerateColumnLevels() => Method();
 
         /// <summary>Mirrors EJ2's getAdjustedDate.</summary>
         public MethodResult<DateTime> GetAdjustedDate(Arg<DateTime> startTime) => Method<DateTime>([startTime]);
 
         /// <summary>Mirrors EJ2's getColumnLevels.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GetColumnLevels() => Method();
 
         /// <summary>Mirrors EJ2's getContentAreaElement.</summary>
         public HTMLElement GetContentAreaElement() => ReturnedObject<HTMLElement>();
@@ -7433,53 +7397,6 @@ public sealed class FusionSchedule : FusionComponent
 
         /// <summary>The type read-only property of the Event interface returns a string containing the event's type.</summary>
         public ReadOnly<string> Type => ReadOnly<string>();
-    }
-
-    /// <summary>What EJ2 passes or holds as TdData.</summary>
-    [Mirrors("@syncfusion/ej2-schedule", "TdData")]
-    public sealed class TdData : JsObject
-    {
-        /// <summary>Mirrors EJ2's className.</summary>
-        public Property<IReadOnlyList<string>> ClassName => Property<IReadOnlyList<string>>(optional: true);
-
-        /// <summary>Mirrors EJ2's colSpan.</summary>
-        public Property<double> ColSpan => Property<double>(optional: true);
-
-        /// <summary>Mirrors EJ2's cssClass.</summary>
-        public Property<string> CssClass => Property<string>(optional: true);
-
-        /// <summary>Mirrors EJ2's date.</summary>
-        public Property<DateTime> Date => Property<DateTime>(optional: true);
-
-        /// <summary>Mirrors EJ2's endHour.</summary>
-        public Property<DateTime> EndHour => Property<DateTime>(optional: true);
-
-        /// <summary>Mirrors EJ2's groupIndex.</summary>
-        public Property<int> GroupIndex => Property<int>(optional: true);
-
-        /// <summary>Mirrors EJ2's groupOrder.</summary>
-        public Property<IReadOnlyList<string>> GroupOrder => Property<IReadOnlyList<string>>(optional: true);
-
-        /// <summary>Mirrors EJ2's renderDates.</summary>
-        public Property<IReadOnlyList<DateTime>> RenderDates => Property<IReadOnlyList<DateTime>>(optional: true);
-
-        /// <summary>Mirrors EJ2's resource.</summary>
-        public ResourcesModel Resource => LiveObject<ResourcesModel>(optional: true);
-
-        /// <summary>Mirrors EJ2's resourceLevelIndex.</summary>
-        public Property<int> ResourceLevelIndex => Property<int>(optional: true);
-
-        /// <summary>Mirrors EJ2's rowSpan.</summary>
-        public Property<double> RowSpan => Property<double>(optional: true);
-
-        /// <summary>Mirrors EJ2's startHour.</summary>
-        public Property<DateTime> StartHour => Property<DateTime>(optional: true);
-
-        /// <summary>Mirrors EJ2's type.</summary>
-        public Property<string> Type => Property<string>();
-
-        /// <summary>Mirrors EJ2's workDays.</summary>
-        public Property<IReadOnlyList<double>> WorkDays => Property<IReadOnlyList<double>>(optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as CrudAction.</summary>
@@ -7949,9 +7866,6 @@ public sealed class FusionSchedule : FusionComponent
 
         /// <summary>Mirrors EJ2's cssClass.</summary>
         public Property<string> CssClass => Property<string>();
-
-        /// <summary>Mirrors EJ2's dateRender.</summary>
-        public Property<IReadOnlyList<DateTime>> DateRender => Property<IReadOnlyList<DateTime>>();
 
         /// <summary>Mirrors EJ2's destroy.</summary>
         public void Destroy() => Method();
@@ -9481,9 +9395,6 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>Mirrors EJ2's calculateResourceTableElement.</summary>
         public void CalculateResourceTableElement(TypedSource<ElementObject> tBody, Arg<double> noOfDays, Arg<DateTime> agendaDate) => Method([(Arg<ElementObject>)tBody, noOfDays, agendaDate]);
 
-        /// <summary>Mirrors EJ2's colLevels.</summary>
-        public LiveObjects<TdData> ColLevels => LiveObjects<TdData>();
-
         /// <summary>Mirrors EJ2's collapseRows.</summary>
         public void CollapseRows(TypedSource<ElementObject> wrap) => Method([(Arg<ElementObject>)wrap]);
 
@@ -9527,13 +9438,13 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<string> FormatViewLabel(Arg<string> view, Arg<DateTime> startDate, Arg<DateTime> endDate) => Method<string>([view, startDate, endDate]);
 
         /// <summary>Mirrors EJ2's generateColumnLevels.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GenerateColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GenerateColumnLevels() => Method();
 
         /// <summary>Mirrors EJ2's getAdjustedDate.</summary>
         public MethodResult<DateTime> GetAdjustedDate(Arg<DateTime> startTime) => Method<DateTime>([startTime]);
 
         /// <summary>Mirrors EJ2's getColumnLevels.</summary>
-        public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
+        public void GetColumnLevels() => Method();
 
         /// <summary>Mirrors EJ2's getContentAreaElement.</summary>
         public HTMLElement GetContentAreaElement() => ReturnedObject<HTMLElement>();
@@ -9905,6 +9816,53 @@ public sealed class FusionSchedule : FusionComponent
 
         /// <summary>Specifies the collision detectable container element of the component.</summary>
         public ReadOnly<HTMLElement?> ViewPortElementSource => ReadOnly<HTMLElement?>(name: "viewPortElement");
+    }
+
+    /// <summary>What EJ2 passes or holds as TdData.</summary>
+    [Mirrors("@syncfusion/ej2-schedule", "TdData")]
+    public sealed class TdData : JsObject
+    {
+        /// <summary>Mirrors EJ2's className.</summary>
+        public Property<IReadOnlyList<string>> ClassName => Property<IReadOnlyList<string>>(optional: true);
+
+        /// <summary>Mirrors EJ2's colSpan.</summary>
+        public Property<double> ColSpan => Property<double>(optional: true);
+
+        /// <summary>Mirrors EJ2's cssClass.</summary>
+        public Property<string> CssClass => Property<string>(optional: true);
+
+        /// <summary>Mirrors EJ2's date.</summary>
+        public Property<DateTime> Date => Property<DateTime>(optional: true);
+
+        /// <summary>Mirrors EJ2's endHour.</summary>
+        public Property<DateTime> EndHour => Property<DateTime>(optional: true);
+
+        /// <summary>Mirrors EJ2's groupIndex.</summary>
+        public Property<int> GroupIndex => Property<int>(optional: true);
+
+        /// <summary>Mirrors EJ2's groupOrder.</summary>
+        public Property<IReadOnlyList<string>> GroupOrder => Property<IReadOnlyList<string>>(optional: true);
+
+        /// <summary>Mirrors EJ2's renderDates.</summary>
+        public Property<IReadOnlyList<DateTime>> RenderDates => Property<IReadOnlyList<DateTime>>(optional: true);
+
+        /// <summary>Mirrors EJ2's resource.</summary>
+        public ResourcesModel Resource => LiveObject<ResourcesModel>(optional: true);
+
+        /// <summary>Mirrors EJ2's resourceLevelIndex.</summary>
+        public Property<int> ResourceLevelIndex => Property<int>(optional: true);
+
+        /// <summary>Mirrors EJ2's rowSpan.</summary>
+        public Property<double> RowSpan => Property<double>(optional: true);
+
+        /// <summary>Mirrors EJ2's startHour.</summary>
+        public Property<DateTime> StartHour => Property<DateTime>(optional: true);
+
+        /// <summary>Mirrors EJ2's type.</summary>
+        public Property<string> Type => Property<string>();
+
+        /// <summary>Mirrors EJ2's workDays.</summary>
+        public Property<IReadOnlyList<double>> WorkDays => Property<IReadOnlyList<double>>(optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as Schedule.resourceHeaderTemplate.resource.</summary>

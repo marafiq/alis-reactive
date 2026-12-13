@@ -154,9 +154,6 @@ leaves this file with the unit that closes it, or with the owner's decision that
 
 ## The onboarding tool (module 21)
 
-4. **The analyzers for value types, Argument doors and members only the probe saw are not built.** The owner's
-   decision of 2026-12-02 puts them in an analyzer unit after the tool; the
-   analyzers check each door's member, kind, promise, null and event.
 5. **A move to EJ2 35.2.17 waits on two facts.** EJ2 stays at 33.1.47. The decision of 2026-12-02 regenerates
    every slice on a new version through `scripts/pin-syncfusion.mjs`, then "npm ci", which the pin script prints as
    its next step, then `Alis.Reactive.Fusion/Onboarding/onboard-all.ts`, which refuses each slice while the EJ2

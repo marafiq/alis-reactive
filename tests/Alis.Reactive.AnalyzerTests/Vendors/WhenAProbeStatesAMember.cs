@@ -90,6 +90,22 @@ public sealed class WhenAProbeStatesAMember
     public Task a_null_another_slice_saw_does_not_reach_this_one()
         => Check<ALIS019ValueNullability>("public Property<string?> Value => Property<{|#0:string?|}>();", Type + "member\tapi:Gauge@1.value\tapi:Gauge@1\tvalue\tproperty\tfalse\tfalse\tfalse\tfalse\n", "probe\t1\t33.1.47\n", Report(ALIS019ValueNullability.Id, "Declaration member 'Gauge.Value' writes null to vendor member 'value', which does not take null; declare a non-nullable C# type"), other: "probe\t1\t33.1.47\ntakes-null\tapi\tGauge\tvalue\n");
 
+    [RefusedCase]
+    public Task a_member_the_probe_saw_that_its_vendor_keeps_private_is_refused()
+        => Check<ALIS016PublicMemberExists>("public Property<int> {|#0:Value|} => Property<int>();", Type + "concealed\tapi:Gauge@1.value\tapi:Gauge@1\tvalue\n", Probe, Report(ALIS016PublicMemberExists.Id, "Declaration member 'Gauge.Value' names 'value', which the probe saw and type 'Gauge' in module 'api' or a base declares private or protected; a member its vendor keeps private is a gap to name, never a door"));
+
+    [AcceptedCase]
+    public Task a_member_the_probe_saw_beside_another_its_vendor_keeps_private_is_accepted()
+        => Check<ALIS016PublicMemberExists>("public Property<int> Value => Property<int>();", Type + "concealed\tapi:Gauge@1.other\tapi:Gauge@1\tother\n", Probe);
+
+    [RefusedCase]
+    public Task a_member_the_probe_saw_hold_a_promise_has_no_door()
+        => Check<ALIS018DoorMatchesMemberKind>("public Property<int> Value => {|#0:Property|}<int>();", Type, Probe.Replace("\tfalse\tfalse\tfalse\n", "\tfalse\tfalse\tfalse\tpromise\n"), Report(ALIS018DoorMatchesMemberKind.Id, "Declaration member 'Gauge.Value' uses Property for vendor member 'value', which holds a promise; a member that holds a promise is not supported"));
+
+    [AcceptedCase]
+    public Task a_member_the_probe_saw_hold_a_number_keeps_its_door()
+        => Check<ALIS018DoorMatchesMemberKind>("public Property<int> Value => Property<int>();", Type, Probe.Replace("\tfalse\tfalse\tfalse\n", "\tfalse\tfalse\tfalse\tnumber\n"));
+
     private static DiagnosticResult Report(string id, string message) => new DiagnosticResult(id, DiagnosticSeverity.Error).WithLocation(0).WithMessage(message);
 
     private static Task Check<TAnalyzer>(string members, string? table, string probe, DiagnosticResult? report = null, bool atTheType = false, string? other = null)

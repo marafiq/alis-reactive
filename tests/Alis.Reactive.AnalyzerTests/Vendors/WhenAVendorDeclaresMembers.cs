@@ -7,7 +7,7 @@ namespace Alis.Reactive.AnalyzerTests.Vendors;
 public sealed class WhenAVendorDeclaresMembers
 {
     [RefusedCase]
-    public async Task private_protected_hash_private_and_documented_private_members_are_left_out()
+    public async Task private_protected_hash_private_and_documented_private_members_are_concealed_with_no_member_row()
     {
         using var program = new VendorProgram("""
             export declare class Gauge {
@@ -23,6 +23,10 @@ public sealed class WhenAVendorDeclaresMembers
         Assert.That(table, Is.EqualTo(new[]
         {
             "format\t1",
+            "concealed\tapi:Gauge@1.%23hidden\tapi:Gauge@1\t#hidden",
+            "concealed\tapi:Gauge@1.inherited\tapi:Gauge@1\tinherited",
+            "concealed\tapi:Gauge@1.internal\tapi:Gauge@1\tinternal",
+            "concealed\tapi:Gauge@1.secret\tapi:Gauge@1\tsecret",
             "holds\tapi:Gauge@1.value/read/0\tmember\tapi:Gauge@1.value\tread\t0\tother\t\tnumber",
             "holds\tapi:Gauge@1.value/write/0\tmember\tapi:Gauge@1.value\twrite\t0\tother\t\tnumber",
             "member\tapi:Gauge@1.value\tapi:Gauge@1\tvalue\tproperty\tfalse\tfalse\tfalse\tfalse",

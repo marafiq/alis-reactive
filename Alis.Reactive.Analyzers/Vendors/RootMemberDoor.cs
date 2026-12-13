@@ -46,6 +46,9 @@ internal sealed class RootMemberDoor
     internal INamedTypeSymbol Owner { get; }
     internal bool IsMethod => Door is "Method" or "MethodAsync" or "ReturnedObject" or "ReturnedObjects";
     internal ITypeSymbol? ValueType => _call.TargetMethod.TypeArguments.LastOrDefault();
+    internal ITypeSymbol? ArgumentsType => _call.TargetMethod.TypeArguments.FirstOrDefault();
+    internal SyntaxNode Syntax => _call.Syntax;
+    internal string Path => _call.Syntax.SyntaxTree.FilePath;
     internal Location ValueLocation => !_partial && _genericName is not null ? _genericName.TypeArgumentList.Arguments.Last().GetLocation() : _memberLocation;
 
     internal (bool? Value, Location Location) Flag(string name)

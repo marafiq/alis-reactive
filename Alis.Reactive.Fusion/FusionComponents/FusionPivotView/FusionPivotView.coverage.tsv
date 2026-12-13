@@ -227,7 +227,7 @@ FusionPivotView	pivotColumns	skip	@hidden
 FusionPivotView	pivotCommon	skip	@hidden
 FusionPivotView	pivotDeferLayoutUpdate	skip	@hidden
 FusionPivotView	pivotFieldListModule	skip	@hidden
-FusionPivotView	pivotValues	door	LiveObjects<IAxisSet>
+FusionPivotView	pivotValues	skip	holds other IAxisSet[][]
 FusionPivotView	pivotView	skip	the component itself
 FusionPivotView	portals	skip	EJ2 base plumbing
 FusionPivotView	posCount	skip	@hidden
@@ -339,7 +339,7 @@ AggregateMenuOpenEventArgs	name	door	Property<string>
 BeforeExportEventArgs	allowRepeatHeader	door	Property<bool>
 BeforeExportEventArgs	columnSize	door	Property<double>
 BeforeExportEventArgs	currentExportView	door	Property<FusionPivotViewExportView>
-BeforeExportEventArgs	dataCollections	door	LiveObjects<IAxisSet>
+BeforeExportEventArgs	dataCollections	skip	holds other IAxisSet[][]
 BeforeExportEventArgs	excelExportProperties	door	LiveObject<ExcelExportProperties>
 BeforeExportEventArgs	fileName	door	Property<string>
 BeforeExportEventArgs	footer	door	Property<string>
@@ -398,7 +398,7 @@ PivotCellSelectedEventArgs	data	door	LiveObject<IAxisSet>
 PivotCellSelectedEventArgs	isCellClick	door	Property<bool>
 PivotCellSelectedEventArgs	isCtrlPressed	door	Property<bool>
 PivotCellSelectedEventArgs	isShiftPressed	door	Property<bool>
-PivotCellSelectedEventArgs	pivotValues	door	LiveObjects<IAxisSet>
+PivotCellSelectedEventArgs	pivotValues	skip	holds other IAxisSet[][]
 PivotCellSelectedEventArgs	previousRowCell	door	LiveObject<ElementObject>
 PivotCellSelectedEventArgs	previousRowCellIndex	door	Property<int>
 PivotCellSelectedEventArgs	selectedCellsInfo	door	LiveObjects<CellSelectedObject>
@@ -592,7 +592,7 @@ HTMLElement	textContent	door	Property<string>
 HTMLElement	title	door	Property<string>
 EnginePopulatedEventArgs	dataSourceSettings	door	LiveObject<IDataOptions>
 EnginePopulatedEventArgs	pivotFieldList	door	LiveObject<IFieldListOptions>
-EnginePopulatedEventArgs	pivotValues	door	LiveObjects<IAxisSet>
+EnginePopulatedEventArgs	pivotValues	skip	holds other IAxisSet[][]
 EnginePopulatedEventArgs	name	door	Property<string>
 EnginePopulatingEventArgs	dataSourceSettings	door	LiveObject<IDataOptions>
 EnginePopulatingEventArgs	name	door	Property<string>
@@ -616,7 +616,7 @@ FieldDropEventArgs	dropPosition	door	Property<double>
 FieldDropEventArgs	fieldName	door	Property<string>
 FieldDropEventArgs	name	door	Property<string>
 FieldListRefreshedEventArgs	dataSourceSettings	door	LiveObject<IDataOptions>
-FieldListRefreshedEventArgs	pivotValues	door	LiveObjects<IAxisSet>
+FieldListRefreshedEventArgs	pivotValues	skip	holds other IAxisSet[][]
 FieldListRefreshedEventArgs	name	door	Property<string>
 FieldRemoveEventArgs	axis	door	Property<string>
 FieldRemoveEventArgs	cancel	door	Property<bool>
@@ -743,49 +743,6 @@ PagerSettingsModel	showRowPageSize	door	Property<bool>
 PagerSettingsModel	showRowPager	door	Property<bool>
 PagerSettingsModel	template	door	WriteOnly<string>
 PagerSettingsModel	template as a function	skip	a template the probe never saw called
-IAxisSet	actualText	door	WriteOnly<double>
-IAxisSet	actualText	door	WriteOnly<string>
-IAxisSet	actualValue	door	Property<double>
-IAxisSet	axis	door	Property<string>
-IAxisSet	colIndex	door	Property<int>
-IAxisSet	colOrdinal	door	Property<double>
-IAxisSet	colSpan	door	Property<double>
-IAxisSet	columnHeaders	door	WriteOnly<DateTime>
-IAxisSet	columnHeaders	door	WriteOnly<double>
-IAxisSet	columnHeaders	door	WriteOnly<string>
-IAxisSet	cssClass	door	Property<string>
-IAxisSet	dateText	door	WriteOnly<double>
-IAxisSet	dateText	door	WriteOnly<string>
-IAxisSet	depth	door	Property<double>
-IAxisSet	enableHyperlink	door	Property<bool>
-IAxisSet	formattedText	door	Property<string>
-IAxisSet	hasChild	door	Property<bool>
-IAxisSet	hierarchy	door	Property<string>
-IAxisSet	hierarchyName	skip	@hidden
-IAxisSet	index	door	Property<IReadOnlyList<int>>
-IAxisSet	indexObject	door	LiveObject<INumberIndex>
-IAxisSet	isDrilled	door	Property<bool>
-IAxisSet	isGrandSum	door	Property<bool>
-IAxisSet	isLevelFiltered	door	Property<bool>
-IAxisSet	isNamedSet	door	Property<bool>
-IAxisSet	isSum	door	Property<bool>
-IAxisSet	level	door	Property<double>
-IAxisSet	levelUniqueName	door	Property<string>
-IAxisSet	memberType	door	Property<double>
-IAxisSet	members	skip	holds other this[]
-IAxisSet	ordinal	door	Property<double>
-IAxisSet	parentUniqueName	door	Property<string>
-IAxisSet	rowHeaders	door	WriteOnly<DateTime>
-IAxisSet	rowHeaders	door	WriteOnly<double>
-IAxisSet	rowHeaders	door	WriteOnly<string>
-IAxisSet	rowIndex	door	Property<int>
-IAxisSet	rowOrdinal	door	Property<double>
-IAxisSet	rowSpan	door	Property<double>
-IAxisSet	showSubTotals	door	Property<bool>
-IAxisSet	style	door	LiveObject<IStyle>
-IAxisSet	type	door	Property<string>
-IAxisSet	value	door	Property<double>
-IAxisSet	valueSort	door	LiveObject<IDataSet>
 RemoveReportArgs	report	door	Property<string>
 RemoveReportArgs	reportName	door	Property<string>
 RemoveReportArgs	name	door	Property<string>
@@ -891,6 +848,49 @@ PivotActionInfo	sortInfo	door	LiveObject<ISort>
 PivotActionInfo	toolbarInfo	door	LiveObject<PivotToolbarInfo>
 PivotActionInfo	valueSortInfo	door	LiveObject<IValueSortSettings>
 IDataSet	[index]	skip	not a C# identifier
+IAxisSet	actualText	door	WriteOnly<double>
+IAxisSet	actualText	door	WriteOnly<string>
+IAxisSet	actualValue	door	Property<double>
+IAxisSet	axis	door	Property<string>
+IAxisSet	colIndex	door	Property<int>
+IAxisSet	colOrdinal	door	Property<double>
+IAxisSet	colSpan	door	Property<double>
+IAxisSet	columnHeaders	door	WriteOnly<DateTime>
+IAxisSet	columnHeaders	door	WriteOnly<double>
+IAxisSet	columnHeaders	door	WriteOnly<string>
+IAxisSet	cssClass	door	Property<string>
+IAxisSet	dateText	door	WriteOnly<double>
+IAxisSet	dateText	door	WriteOnly<string>
+IAxisSet	depth	door	Property<double>
+IAxisSet	enableHyperlink	door	Property<bool>
+IAxisSet	formattedText	door	Property<string>
+IAxisSet	hasChild	door	Property<bool>
+IAxisSet	hierarchy	door	Property<string>
+IAxisSet	hierarchyName	skip	@hidden
+IAxisSet	index	door	Property<IReadOnlyList<int>>
+IAxisSet	indexObject	door	LiveObject<INumberIndex>
+IAxisSet	isDrilled	door	Property<bool>
+IAxisSet	isGrandSum	door	Property<bool>
+IAxisSet	isLevelFiltered	door	Property<bool>
+IAxisSet	isNamedSet	door	Property<bool>
+IAxisSet	isSum	door	Property<bool>
+IAxisSet	level	door	Property<double>
+IAxisSet	levelUniqueName	door	Property<string>
+IAxisSet	memberType	door	Property<double>
+IAxisSet	members	skip	holds other this[]
+IAxisSet	ordinal	door	Property<double>
+IAxisSet	parentUniqueName	door	Property<string>
+IAxisSet	rowHeaders	door	WriteOnly<DateTime>
+IAxisSet	rowHeaders	door	WriteOnly<double>
+IAxisSet	rowHeaders	door	WriteOnly<string>
+IAxisSet	rowIndex	door	Property<int>
+IAxisSet	rowOrdinal	door	Property<double>
+IAxisSet	rowSpan	door	Property<double>
+IAxisSet	showSubTotals	door	Property<bool>
+IAxisSet	style	door	LiveObject<IStyle>
+IAxisSet	type	door	Property<string>
+IAxisSet	value	door	Property<double>
+IAxisSet	valueSort	door	LiveObject<IDataSet>
 ExcelExportProperties	columns	door	LiveObjects<Column>
 ExcelExportProperties	dataSource	door	Property<IReadOnlyList<TRow>>
 ExcelExportProperties	enableFilter	door	Property<bool>
@@ -2125,7 +2125,6 @@ PdfStyle	strikeout	door	Property<bool>
 PdfStyle	textBrushColor	door	Property<string>
 PdfStyle	textPenColor	door	Property<string>
 PdfStyle	underline	door	Property<bool>
-INumberIndex	[index]	skip	not a C# identifier
 EventObject	isTrusted	door	ReadOnly<bool>
 EventObject	preventDefault	door	1 overload
 EventObject	stopPropagation	door	1 overload
@@ -2168,6 +2167,7 @@ PivotExportInfo	type	door	Property<string>
 PivotToolbarInfo	chartSettings	door	LiveObject<ChartSettingsObject>
 PivotToolbarInfo	displayOption	door	LiveObject<DisplayOptionObject>
 PivotToolbarInfo	gridSettings	door	LiveObject<GridSettingsObject>
+INumberIndex	[index]	skip	not a C# identifier
 Column	allowEditing	door	Property<bool>
 Column	allowFiltering	door	Property<bool>
 Column	allowGrouping	door	Property<bool>

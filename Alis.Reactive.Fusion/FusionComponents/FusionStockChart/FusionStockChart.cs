@@ -2627,7 +2627,7 @@ public sealed class FusionStockChart : FusionComponent
         public DateTimeCategory DateTimeCategoryModule => LiveObject<DateTimeCategory>();
 
         /// <summary>dateTimeModule is used to manipulate and add date time axis to the chart.</summary>
-        public DateTime DateTimeModule => LiveObject<DateTime>();
+        public DateTimeObject DateTimeModule => LiveObject<DateTimeObject>();
 
         /// <summary>A description for the chart that provides additional information about its content for screen readers.</summary>
         public Property<string?> Description => Property<string?>();
@@ -5146,7 +5146,7 @@ public sealed class FusionStockChart : FusionComponent
 
     /// <summary>The DateTime module is used to render the datetime axis in charts.</summary>
     [Mirrors("@syncfusion/ej2-charts", "DateTime")]
-    public sealed class DateTime : JsObject
+    public sealed class DateTimeObject : JsObject
     {
         /// <summary>Method to calculate numeric datetime interval.</summary>
         public MethodResult<double> CalculateDateTimeNiceInterval(TypedSource<Axis> axis, TypedSource<Size> size, Arg<double> start, Arg<double> end, Arg<bool> isChart) => Method<double>([(Arg<Axis>)axis, (Arg<Size>)size, start, end, isChart]);
@@ -5332,9 +5332,6 @@ public sealed class FusionStockChart : FusionComponent
 
         /// <summary>Handles the mouse move event.</summary>
         public void MouseMove(TypedSource<EventObject> @event) => Method([(Arg<EventObject>)@event]);
-
-        /// <summary>Mirrors EJ2's multiDataIndexes.</summary>
-        public LiveObjects<Points> MultiDataIndexes => LiveObjects<Points>();
 
         /// <summary>Mirrors EJ2's pathIndex.</summary>
         public Property<int> PathIndex => Property<int>();
@@ -6226,9 +6223,6 @@ public sealed class FusionStockChart : FusionComponent
 
         /// <summary>Handles the mouse move event.</summary>
         public void MouseMove(TypedSource<EventObject> @event) => Method([(Arg<EventObject>)@event]);
-
-        /// <summary>Mirrors EJ2's multiDataIndexes.</summary>
-        public LiveObjects<Points> MultiDataIndexes => LiveObjects<Points>();
 
         /// <summary>Mirrors EJ2's pathIndex.</summary>
         public Property<int> PathIndex => Property<int>();

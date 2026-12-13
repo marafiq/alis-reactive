@@ -561,9 +561,6 @@ public sealed class FusionPivotFieldList : FusionComponent
         /// <summary>Defines the updated field list information from the populated engine to update the field list.</summary>
         public IFieldListOptions PivotFieldList => LiveObject<IFieldListOptions>(optional: true, nullable: true);
 
-        /// <summary>Defines the updated pivot table cell information from the populated engine to update the pivot table.</summary>
-        public LiveObjects<IAxisSet> PivotValues => LiveObjects<IAxisSet>(optional: true);
-
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
     }
@@ -956,9 +953,6 @@ public sealed class FusionPivotFieldList : FusionComponent
 
         /// <summary>Exports the current Pivot Table view to a PDF document.</summary>
         public void PdfExport() => MethodAsync();
-
-        /// <summary>It holds the collection of cell information that has been populated from the engine on the basis of the given pivot report to render the component as table and chart.</summary>
-        public LiveObjects<IAxisSet> PivotValues => LiveObjects<IAxisSet>();
 
         /// <summary>Mirrors EJ2's pivotView.</summary>
         public PivotView PivotViewValue => LiveObject<PivotView>(name: "pivotView");

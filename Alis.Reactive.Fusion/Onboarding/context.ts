@@ -1,6 +1,6 @@
 import type { GenerateConfig, InPlace, Literal } from "./facts.ts";
 import type { CsType, DataRecord, Door, Skip, Verdict } from "./ir.ts";
-import { modulePascal, pascal, reserved } from "./names.ts";
+import { modulePascal, pascal, reserved, writtenType } from "./names.ts";
 import { refusal } from "./reasons.ts";
 import type { ProbeRecord } from "./record.ts";
 import { declaredTwice, documentedOf, holdsOf, membersOf, parametersOf, pathType, signaturesOf, typeId, walkedPath, type ContractTable } from "./table.ts";
@@ -147,7 +147,7 @@ export function skip(context: Context, skipped: Skip): readonly Door[] {
 }
 
 function className(context: Context, candidates: readonly string[]): string {
-  const name = candidates.find((candidate) => !context.taken.has(candidate) && !context.classNames.has(candidate) && !reserved(candidate));
+  const name = candidates.find((candidate) => !context.taken.has(candidate) && !context.classNames.has(candidate) && !reserved(candidate) && !writtenType(candidate));
   if (name === undefined) throw refusal("noClassName", candidates);
   context.classNames.add(name);
   return name;

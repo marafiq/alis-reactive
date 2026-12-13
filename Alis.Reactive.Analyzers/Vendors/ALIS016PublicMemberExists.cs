@@ -25,7 +25,24 @@ public sealed class ALIS016PublicMemberExists : DiagnosticAnalyzer
         DiagnosticSeverity.Error,
         isEnabledByDefault: true);
 
-    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(Missing, MissingListening);
+    private static readonly DiagnosticDescriptor Concealed = new(
+        Id,
+        "A member the probe saw is public on its vendor type",
+        "Declaration member '{0}' names '{1}', which the probe saw and type '{2}' in module '{3}' or a base declares private or protected; a member its vendor keeps private is a gap to name, never a door",
+        "Alis.Reactive.Analyzers",
+        DiagnosticSeverity.Error,
+        isEnabledByDefault: true);
+
+    private static readonly DiagnosticDescriptor ArgumentNotHanded = new(
+        Id,
+        "An argument is read at a position its vendor passes",
+        "Declaration member '{0}' reads argument {1}, which no listener or callback that receives '{2}' is handed; read a position its vendor passes",
+        "Alis.Reactive.Analyzers",
+        DiagnosticSeverity.Error,
+        isEnabledByDefault: true,
+        customTags: WellKnownDiagnosticTags.CompilationEnd);
+
+    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(Missing, MissingListening, Concealed, ArgumentNotHanded);
 
     public override void Initialize(AnalysisContext context)
     {
@@ -35,7 +52,14 @@ public sealed class ALIS016PublicMemberExists : DiagnosticAnalyzer
         {
             RootMemberDoor.Register(start, Read);
             RootListening.Register(start, ReadListening);
+            ArgumentDoor.Register(start, ReadArgument);
         });
+    }
+
+    private static void ReadArgument(CompilationAnalysisContext context, ArgumentDoor argument)
+    {
+        if (!argument.Handed)
+            context.ReportDiagnostic(Diagnostic.Create(ArgumentNotHanded, argument.PositionLocation, argument.Member, argument.Position, argument.Receiver));
     }
 
     private static void ReadListening(SymbolAnalysisContext context, RootListening listening)
@@ -49,5 +73,7 @@ public sealed class ALIS016PublicMemberExists : DiagnosticAnalyzer
         if (door.IsEvent) return;
         if (door.Vendor is null)
             context.ReportDiagnostic(Diagnostic.Create(Missing, door.NameLocation, door.Member, door.Name, door.Type, door.Module));
+        else if (door.Vendor.Concealed)
+            context.ReportDiagnostic(Diagnostic.Create(Concealed, door.NameLocation, door.Member, door.Name, door.Type, door.Module));
     }
 }

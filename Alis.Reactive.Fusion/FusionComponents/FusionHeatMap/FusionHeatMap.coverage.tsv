@@ -239,7 +239,7 @@ Series	hoverYAxisLabel	door	WriteOnly<string>
 Series	hoverYAxisValue	door	WriteOnly<DateTime>
 Series	hoverYAxisValue	door	WriteOnly<double>
 Series	hoverYAxisValue	door	WriteOnly<string>
-Series	rectPositionCollection	door	LiveObjects<CurrentRect>
+Series	rectPositionCollection	skip	holds other CurrentRect[][]
 Series	cellRendering	skip	@private
 Series	containerRectObject	skip	@private
 Series	containerTextObject	skip	@private
@@ -375,21 +375,6 @@ FontModel	textAlignment	door	Property<FusionHeatMapAlignment>
 FontModel	textOverflow	door	Property<FusionHeatMapTextOverflow>
 BubbleDataModel	color	door	Property<string?>
 BubbleDataModel	size	door	Property<string?>
-CurrentRect	allowCollection	door	Property<bool>
-CurrentRect	displayText	door	Property<string>
-CurrentRect	height	door	Property<double>
-CurrentRect	id	door	Property<string>
-CurrentRect	textId	door	Property<string>
-CurrentRect	value	door	Property<double>
-CurrentRect	value	door	LiveObjects<BubbleTooltipData>
-CurrentRect	visible	door	Property<bool>
-CurrentRect	width	door	Property<double>
-CurrentRect	x	door	Property<double>
-CurrentRect	xIndex	door	Property<int>
-CurrentRect	xValue	door	Property<double>
-CurrentRect	y	door	Property<double>
-CurrentRect	yIndex	door	Property<int>
-CurrentRect	yValue	door	Property<double>
 FillColorModel	maxColor	door	Property<string>
 FillColorModel	minColor	door	Property<string>
 PaletteCollectionModel	color	door	Property<string>

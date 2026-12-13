@@ -55,7 +55,7 @@ FusionChart	dataEditingModule	door	LiveObject<DataEditing>
 FusionChart	dataLabelModule	door	LiveObject<DataLabel>
 FusionChart	dataSource	door	Property<IReadOnlyList<TRow>>
 FusionChart	dateTimeCategoryModule	door	LiveObject<DateTimeCategory>
-FusionChart	dateTimeModule	door	LiveObject<DateTime>
+FusionChart	dateTimeModule	door	LiveObject<DateTimeObject>
 FusionChart	description	door	Property<string?>
 FusionChart	destroy	door	1 overload
 FusionChart	drag	door	Event<IDataEditingEventArgs>
@@ -688,23 +688,23 @@ DateTimeCategory	isMaximum	skip	@private
 DateTimeCategory	max	skip	@private
 DateTimeCategory	min	skip	@private
 DateTimeCategory	sameInterval	skip	@private
-DateTime	calculateDateTimeNiceInterval	door	2 overloads
-DateTime	max	door	Property<double>
-DateTime	min	door	Property<double>
-DateTime	startValue	door	Property<double>
-DateTime	updateActualRange	door	1 overload
-DateTime	applyRangePadding	skip	@private
-DateTime	calculateRangeAndInterval	skip	@private
-DateTime	calculateVisibleLabels	skip	@private
-DateTime	chart	skip	@private
-DateTime	destroy	skip	@private
-DateTime	findCustomFormats	skip	@private
-DateTime	formatValue	skip	@private
-DateTime	getActualRange	skip	@private
-DateTime	getSkeleton	skip	@private
-DateTime	increaseDateTimeInterval	skip	@private
-DateTime	initializeDoubleRange	skip	@private
-DateTime	isAutoIntervalOnBothAxis	skip	@private
+DateTimeObject	calculateDateTimeNiceInterval	door	2 overloads
+DateTimeObject	max	door	Property<double>
+DateTimeObject	min	door	Property<double>
+DateTimeObject	startValue	door	Property<double>
+DateTimeObject	updateActualRange	door	1 overload
+DateTimeObject	applyRangePadding	skip	@private
+DateTimeObject	calculateRangeAndInterval	skip	@private
+DateTimeObject	calculateVisibleLabels	skip	@private
+DateTimeObject	chart	skip	@private
+DateTimeObject	destroy	skip	@private
+DateTimeObject	findCustomFormats	skip	@private
+DateTimeObject	formatValue	skip	@private
+DateTimeObject	getActualRange	skip	@private
+DateTimeObject	getSkeleton	skip	@private
+DateTimeObject	increaseDateTimeInterval	skip	@private
+DateTimeObject	initializeDoubleRange	skip	@private
+DateTimeObject	isAutoIntervalOnBothAxis	skip	@private
 IDataEditingEventArgs	newValue	door	Property<double>
 IDataEditingEventArgs	oldValue	door	Property<double>
 IDataEditingEventArgs	point	door	LiveObject<Points>
@@ -795,7 +795,7 @@ Highlight	invokeSelection	skip	parameter chart has no usable type
 Highlight	isAlreadySelected	door	1 overload
 Highlight	legendSelection	skip	parameter chart has no usable type
 Highlight	mouseMove	door	1 overload
-Highlight	multiDataIndexes	door	LiveObjects<Points>
+Highlight	multiDataIndexes	skip	holds other Points[][]
 Highlight	pathIndex	door	Property<int>
 Highlight	pattern	door	3 overloads
 Highlight	performSelection	skip	parameter chart has no usable type
@@ -1577,7 +1577,7 @@ Selection	invokeSelection	skip	parameter chart has no usable type
 Selection	isAlreadySelected	door	1 overload
 Selection	legendSelection	skip	parameter chart has no usable type
 Selection	mouseMove	door	1 overload
-Selection	multiDataIndexes	door	LiveObjects<Points>
+Selection	multiDataIndexes	skip	holds other Points[][]
 Selection	pathIndex	door	Property<int>
 Selection	pattern	door	3 overloads
 Selection	performSelection	skip	parameter chart has no usable type

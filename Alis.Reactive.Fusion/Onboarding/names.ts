@@ -114,6 +114,35 @@ const doorNames: ReadonlySet<string> = new Set([
   "Input",
 ]);
 
+const writtenTypes: ReadonlySet<string> = new Set([
+  "Arg",
+  "BrowserFile",
+  "Callback",
+  "ComponentInput",
+  "DateTime",
+  "Event",
+  "Field",
+  "FluentMethod",
+  "IInputComponent",
+  "IReadOnlyDictionary",
+  "IReadOnlyList",
+  "JsObject",
+  "LiveObject",
+  "LiveObjects",
+  "LiveSource",
+  "MethodResult",
+  "MethodResultAsync",
+  "Mirrors",
+  "Property",
+  "ReadOnly",
+  "ReturnedObject",
+  "ReturnedObjects",
+  "TRow",
+  "TValue",
+  "TypedSource",
+  "WriteOnly",
+]);
+
 const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const letters = upper + "abcdefghijklmnopqrstuvwxyz";
 const digits = "0123456789";
@@ -152,6 +181,10 @@ export function parameter(name: string): string {
 
 export function reserved(name: string): boolean {
   return doorNames.has(name);
+}
+
+export function writtenType(name: string): boolean {
+  return writtenTypes.has(name);
 }
 
 export function csName(js: string, owner: string): string {

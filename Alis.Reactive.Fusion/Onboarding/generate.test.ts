@@ -1118,6 +1118,18 @@ invariant("A list EJ2 writes as text is a list of its type.", () => {
   assert.deepEqual(lines(result), ["public LiveObjects<Cell> Cells => LiveObjects<Cell>();", "public Property<IReadOnlyList<DateTime>> Dates => Property<IReadOnlyList<DateTime>>();", "public Property<string> Label => Property<string>();"]);
 });
 
+invariant("A list of lists has no door, and its coverage line names it.", () => {
+  const result = gauge((t) => {
+    t.type("api:Cell", "Cell");
+    t.holds(t.member("api:Cell", "label"), "read", "other", "", "string");
+    t.holds(t.member("api:Gauge", "cells"), "read", "items", "api:Cell");
+    t.holds(t.member("api:Gauge", "levels"), "read", "items", "", "Cell[]");
+    t.holds(t.member("api:Gauge", "dates"), "read", "other", "", "Date[]");
+    t.holds(t.member("api:Gauge", "spans"), "read", "items", "", "Date[]");
+  });
+  assert.deepEqual([lines(result), skipped(result, "levels"), skipped(result, "spans")], [["public LiveObjects<Cell> Cells => LiveObjects<Cell>();", "public Property<IReadOnlyList<DateTime>> Dates => Property<IReadOnlyList<DateTime>>();", "public Property<string> Label => Property<string>();"], "holds other Cell[][]", "holds other Date[][]"]);
+});
+
 invariant("A union of two forms is a door for each, the second named by its form: Number, Boolean, Date, List, Element, Elements, Object or Objects.", () => {
   const result = gauge((t) => {
     t.row("type", "lib.dom:HTMLElement", "lib.dom", "HTMLElement", "interface", "HTMLElement");
@@ -1729,6 +1741,21 @@ invariant("A class name that clashes takes Object, then its EJ2 module, never a 
   assert.deepEqual(
     result.classes.map((entry) => entry.name),
     ["ToolbarObject", "GridsToolbar"],
+  );
+});
+
+invariant("A class name that names a type a slice writes takes Object, as a clash does.", () => {
+  const result = gauge((t) => {
+    t.type("api:DateTime", "DateTime");
+    t.holds(t.member("api:DateTime", "interval"), "read", "other", "", "number");
+    t.type("api:Range", "Range");
+    t.holds(t.member("api:Range", "start"), "read", "other", "", "number");
+    t.holds(t.member("api:Gauge", "axis"), "read", "object", "api:DateTime");
+    t.holds(t.member("api:Gauge", "scale"), "read", "object", "api:Range");
+  });
+  assert.deepEqual(
+    result.classes.map((entry) => entry.name),
+    ["DateTimeObject", "Range"],
   );
 });
 

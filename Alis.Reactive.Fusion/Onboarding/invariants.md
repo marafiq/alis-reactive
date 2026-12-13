@@ -41,6 +41,7 @@ when a line here and a test there differ. The lines under the last heading are h
 - A union of one enum's members is that enum, and a list of string literals a list of an enum.
 - A written enum member resolves through the enum its own type refers to, so two packages that each declare an enum of one name each keep their own.
 - A list EJ2 writes as text is a list of its type.
+- A list of lists has no door, and its coverage line names it.
 - A union of two forms is a door for each, the second named by its form: Number, Boolean, Date, List, Element, Elements, Object or Objects.
 - A union of two forms the probe saw hold one of, on its class or along a payload path that reaches its class, reads that form alone where what it saw names one form: the other is written only, or has no door where it cannot be written.
 - A nested object is mirrored at any depth, each type once.
@@ -76,6 +77,7 @@ when a line here and a test there differ. The lines under the last heading are h
 - A DOM element is a mirror of its DOM type holding only the closed list.
 - A member EJ2 types as a union of DOM elements is one mirror of HTMLElement holding the closed list.
 - A class name that clashes takes `Object`, then its EJ2 module, never a number.
+- A class name that names a type a slice writes takes `Object`, as a clash does.
 - A record name that clashes takes its EJ2 module, never a number.
 - A plain-data argument or return is a record the page builds, and a member of that type stays a live mirror.
 - An object argument that is not plain data is a typed source, never a live handle.

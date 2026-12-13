@@ -2361,9 +2361,6 @@ public sealed class FusionPdfViewer : FusionComponent
     [Mirrors("@syncfusion/ej2-pdfviewer", "ExtractTextCompletedEventArgs")]
     public sealed class ExtractTextCompletedEventArgs : JsObject
     {
-        /// <summary>Returns the extracted text collection.</summary>
-        public LiveObjects<DocumentTextCollectionSettingsModel> DocumentTextCollection => LiveObjects<DocumentTextCollectionSettingsModel>();
-
         /// <summary>Specifies name of the event.</summary>
         public Property<string> Name => Property<string>(optional: true);
     }
@@ -7379,20 +7376,6 @@ public sealed class FusionPdfViewer : FusionComponent
         public Property<string> FormFieldDataFormat => Property<string>();
     }
 
-    /// <summary>Interface for a class DocumentTextCollectionSettings.</summary>
-    [Mirrors("@syncfusion/ej2-pdfviewer", "DocumentTextCollectionSettingsModel")]
-    public sealed class DocumentTextCollectionSettingsModel : JsObject
-    {
-        /// <summary>specifies the page size of the document.</summary>
-        public Property<int> PageSize => Property<int>(optional: true);
-
-        /// <summary>specifies the page text of the document.</summary>
-        public Property<string> PageText => Property<string>(optional: true);
-
-        /// <summary>specifies the text data of the document.</summary>
-        public LiveObjects<TextDataSettingsModel> TextData => LiveObjects<TextDataSettingsModel>(optional: true);
-    }
-
     /// <summary>The CheckBoxFieldSettings is used to to show and customize the appearance of check box element.</summary>
     [Mirrors("@syncfusion/ej2-pdfviewer", "CheckBoxFieldSettings")]
     public sealed class CheckBoxFieldSettingsObject : JsObject
@@ -9068,17 +9051,6 @@ public sealed class FusionPdfViewer : FusionComponent
     [Mirrors("@syncfusion/ej2-pdfviewer", "PdfViewer.CommentEventArgs.annotation.wrapper")]
     public sealed class CommentEventArgsAnnotationWrapper : JsObject
     {
-    }
-
-    /// <summary>Interface for a class TextDataSettings.</summary>
-    [Mirrors("@syncfusion/ej2-pdfviewer", "TextDataSettingsModel")]
-    public sealed class TextDataSettingsModel : JsObject
-    {
-        /// <summary>specifies the bounds of the rectangle.</summary>
-        public RectangleBoundsModel Bounds => LiveObject<RectangleBoundsModel>(optional: true);
-
-        /// <summary>specifies the text of the document.</summary>
-        public Property<string> Text => Property<string>(optional: true);
     }
 
     /// <summary>Interface for a class PdfFont.</summary>

@@ -65,7 +65,16 @@ public sealed class ALIS019ValueNullability : DiagnosticAnalyzer
         DiagnosticSeverity.Error,
         isEnabledByDefault: true);
 
-    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(ReadNull, WriteNull, LiveNull, AnswerNull, DocumentedReadNull, DocumentedLiveNull, NullableRemover);
+    private static readonly DiagnosticDescriptor ArgumentNull = new(
+        Id,
+        "An argument read admits the null its vendor passes",
+        "Declaration member '{0}' reads argument {1}, which a listener or callback that receives '{2}' can be handed as null or undefined; declare a nullable C# type",
+        "Alis.Reactive.Analyzers",
+        DiagnosticSeverity.Error,
+        isEnabledByDefault: true,
+        customTags: WellKnownDiagnosticTags.CompilationEnd);
+
+    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(ReadNull, WriteNull, LiveNull, AnswerNull, DocumentedReadNull, DocumentedLiveNull, NullableRemover, ArgumentNull);
 
     public override void Initialize(AnalysisContext context)
     {
@@ -75,7 +84,20 @@ public sealed class ALIS019ValueNullability : DiagnosticAnalyzer
         {
             RootMemberDoor.Register(start, Read);
             RootListening.Register(start, ReadListening);
+            ArgumentDoor.Register(start, ReadArgument);
         });
+    }
+
+    private static void ReadArgument(CompilationAnalysisContext context, ArgumentDoor argument)
+    {
+        var type = argument.Value;
+        var admitsNull = type.TypeKind == TypeKind.TypeParameter ? (bool?)null
+            : type.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T ? true
+            : type.IsValueType ? false
+            : type.NullableAnnotation == NullableAnnotation.Annotated ? true
+            : type.NullableAnnotation == NullableAnnotation.NotAnnotated ? false : (bool?)null;
+        if (argument.Handed && argument.ReadsNull && admitsNull == false)
+            context.ReportDiagnostic(Diagnostic.Create(ArgumentNull, argument.ValueLocation, argument.Member, argument.Position, argument.Receiver));
     }
 
     private static void ReadListening(SymbolAnalysisContext context, RootListening listening)

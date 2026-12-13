@@ -657,7 +657,7 @@ Chart	dataEditingModule	door	LiveObject<DataEditing>
 Chart	dataLabelModule	door	LiveObject<DataLabel>
 Chart	dataSource	door	Property<IReadOnlyList<TRow>>
 Chart	dateTimeCategoryModule	door	LiveObject<DateTimeCategory>
-Chart	dateTimeModule	door	LiveObject<DateTime>
+Chart	dateTimeModule	door	LiveObject<DateTimeObject>
 Chart	description	door	Property<string?>
 Chart	destroy	door	1 overload
 Chart	drag	skip	an event of a nested object: only the component's own events are listened to
@@ -2347,23 +2347,23 @@ DateTimeCategory	isMaximum	skip	@private
 DateTimeCategory	max	skip	@private
 DateTimeCategory	min	skip	@private
 DateTimeCategory	sameInterval	skip	@private
-DateTime	calculateDateTimeNiceInterval	door	2 overloads
-DateTime	max	door	Property<double>
-DateTime	min	door	Property<double>
-DateTime	startValue	door	Property<double>
-DateTime	updateActualRange	door	1 overload
-DateTime	applyRangePadding	skip	@private
-DateTime	calculateRangeAndInterval	skip	@private
-DateTime	calculateVisibleLabels	skip	@private
-DateTime	chart	skip	@private
-DateTime	destroy	skip	@private
-DateTime	findCustomFormats	skip	@private
-DateTime	formatValue	skip	@private
-DateTime	getActualRange	skip	@private
-DateTime	getSkeleton	skip	@private
-DateTime	increaseDateTimeInterval	skip	@private
-DateTime	initializeDoubleRange	skip	@private
-DateTime	isAutoIntervalOnBothAxis	skip	@private
+DateTimeObject	calculateDateTimeNiceInterval	door	2 overloads
+DateTimeObject	max	door	Property<double>
+DateTimeObject	min	door	Property<double>
+DateTimeObject	startValue	door	Property<double>
+DateTimeObject	updateActualRange	door	1 overload
+DateTimeObject	applyRangePadding	skip	@private
+DateTimeObject	calculateRangeAndInterval	skip	@private
+DateTimeObject	calculateVisibleLabels	skip	@private
+DateTimeObject	chart	skip	@private
+DateTimeObject	destroy	skip	@private
+DateTimeObject	findCustomFormats	skip	@private
+DateTimeObject	formatValue	skip	@private
+DateTimeObject	getActualRange	skip	@private
+DateTimeObject	getSkeleton	skip	@private
+DateTimeObject	increaseDateTimeInterval	skip	@private
+DateTimeObject	initializeDoubleRange	skip	@private
+DateTimeObject	isAutoIntervalOnBothAxis	skip	@private
 EmaIndicator	GetStepLineDirection	door	2 overloads
 EmaIndicator	appendPathElement	door	2 overloads
 EmaIndicator	chart	door	LiveObject<Chart>
@@ -2418,7 +2418,7 @@ Highlight	invokeSelection	door	1 overload
 Highlight	isAlreadySelected	door	1 overload
 Highlight	legendSelection	door	1 overload
 Highlight	mouseMove	door	1 overload
-Highlight	multiDataIndexes	door	LiveObjects<Points>
+Highlight	multiDataIndexes	skip	holds other Points[][]
 Highlight	pathIndex	door	Property<int>
 Highlight	pattern	door	3 overloads
 Highlight	performSelection	door	3 overloads
@@ -3070,7 +3070,7 @@ Selection	invokeSelection	door	1 overload
 Selection	isAlreadySelected	door	1 overload
 Selection	legendSelection	door	1 overload
 Selection	mouseMove	door	1 overload
-Selection	multiDataIndexes	door	LiveObjects<Points>
+Selection	multiDataIndexes	skip	holds other Points[][]
 Selection	pathIndex	door	Property<int>
 Selection	pattern	door	3 overloads
 Selection	performSelection	door	3 overloads
