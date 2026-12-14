@@ -9,7 +9,8 @@ Usage:
   scripts/check.sh --no-spec
 
 Runs every check that needs no browser, the independent ones at once, in four rounds; a round starts when the one
-before it passed:
+before it passed. check.py --ci, whose fluent check builds spec/api, starts when the build is done and runs on to the end
+of the third:
   1. the plan contract, generated from the grammar and compared with the tracked plan.ts and plan.schema.json;
      the net48 time zone table, written by scripts/windows-zones.cs from CLDR's windowsZones.xml at its pin and
      compared with the tracked Alis.Reactive/PathsAndWire/WindowsZones.g.Net48.cs; npm ci when node_modules is
@@ -18,11 +19,12 @@ before it passed:
   2. the browser bundle, dotnet restore in locked mode and dotnet build -c Release; tsc -b over the runtime, the
      OpenTelemetry adapter, the Native components, the Fusion components and templates and conformance app, then eslint
      with --max-warnings 0; vitest over the runtime's pure tests; the onboarding tool's rules and every onboarded
-     Fusion slice
-  3. on that build: the doors each browser test's pages call, written by scripts/page-doors.cs and compared with the
-     tracked spec/Reference/page-doors.json; dotnet format --verify-no-changes over the solution in the Release
-     configuration; the architecture tests but WhenAConsumerAppIsBuilt; the analyzer cases; the test rules' cases; the
-     module tests; python3 spec/tools/check.py --ci, with recorded TLC outcomes from spec/STATE.json
+     Fusion slice, which need no build and run on beside round 3
+  3. on that build, the doors each browser test's pages call, written by scripts/page-doors.cs and compared with the
+     tracked spec/Reference/page-doors.json, alone, since an architecture test runs the same script; then dotnet format
+     --verify-no-changes over the solution in the Release configuration; the architecture tests but
+     WhenAConsumerAppIsBuilt; the analyzer cases; the test rules' cases; the module tests; python3 spec/tools/check.py
+     --ci, with recorded TLC outcomes from spec/STATE.json
   4. scripts/delivery.sh --no-browser: the six packages packed, the net48 twin built on them with warnings as errors,
      and WhenAConsumerAppIsBuilt on them
 Each check prints one line with its seconds; a failed check prints the end of its log. The logs are under
@@ -57,13 +59,14 @@ start() {
     "$@" > "$logs/$name.log" 2>&1 < /dev/null
     printf '%s %s\n' "$?" "$((SECONDS - from))" > "$logs/$name.done"
   ) &
+  printf '%s\n' "$!" > "$logs/$name.pid"
 }
 
 settle() {
-  wait
-  local name code took failed=0
-  while IFS= read -r name; do
-    grep -q -x "$name" "$logs/checked" && continue
+  local names name code took failed=0
+  if [ "$#" -gt 0 ]; then names="$*"; else names="$(grep -v -x -F -f "$logs/checked" "$logs/started")"; fi
+  for name in $names; do
+    wait "$(cat "$logs/$name.pid")"
     printf '%s\n' "$name" >> "$logs/checked"
     read -r code took < "$logs/$name.done"
     if [ "$code" -eq 0 ]; then
@@ -73,8 +76,8 @@ settle() {
       echo "[check] $name: failed with exit $code (${took}s); the end of $logs/$name.log:"
       tail -40 "$logs/$name.log"
     fi
-  done < "$logs/started"
-  [ "$failed" -eq 0 ] || { echo "[check] a check failed; the rounds after it did not run."; exit 1; }
+  done
+  [ "$failed" -eq 0 ] || { echo "[check] a check failed; the rounds after it did not run."; wait; exit 1; }
 }
 
 unchanged() {
@@ -129,15 +132,16 @@ start build build
 start typescript typescript
 start vitest node node_modules/vitest/vitest.mjs run
 start onboarding bash -c 'node --test Alis.Reactive.Fusion/Onboarding/*.test.ts'
-settle
-
+settle build typescript vitest
+[ "$spec" -eq 0 ] || start spec python3 spec/tools/check.py --ci
 start doors doors
+settle doors
+
 start format env Configuration=Release dotnet format Alis.Reactive.slnx --verify-no-changes --severity warn --no-restore
 start architecture dotnet test tests/Alis.Reactive.ArchitectureTests -c Release --no-build --filter "FullyQualifiedName!~WhenAConsumerAppIsBuilt"
 start analyzers dotnet test tests/Alis.Reactive.AnalyzerTests -c Release --no-build
 start rules dotnet test tests/Alis.Reactive.TestRules.AnalyzerTests -c Release --no-build
 start modules dotnet test tests/Alis.Reactive.ModuleTests -c Release --no-build
-[ "$spec" -eq 0 ] || start spec python3 spec/tools/check.py --ci
 settle
 
 start delivery scripts/delivery.sh --no-browser

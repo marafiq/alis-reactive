@@ -190,7 +190,8 @@ tests/
                                               helpers Repository, Hosts, Scripts and read-scripts
                                               and its packages.lock.json; LintCases holds the lint's refused and
                                               accepted files; RefusedCaseAttribute and AcceptedCaseAttribute are
-                                              its two case marks, and WrittenFolder holds the files a case writes
+                                              its two case marks, WrittenFolder holds the files a case writes,
+                                              and Run runs the fixtures at once
 spec/                                         the design source: BRIEF.md, REWRITE.md (this file),
                                               NOTES.md, STATE.json, history.tsv, Core/, Fluent/, api/, inventory/,
                                               plants/, probes/, Reference/, tools/, one folder per module
@@ -534,12 +535,14 @@ Scripts: `scripts/check.sh` (four rounds, the checks of a round at once, a round
 the contract regenerated and diffed, from U3 on, the net48 time zone table written by `scripts/windows-zones.cs` from
 CLDR's windowsZones.xml at its pin and diffed, from U6 on, and `npm audit` then the Syncfusion pin's agreement in NuGet,
 npm and the lock; the browser bundle, `node build.mjs`, a locked `dotnet restore` and `dotnet build -c Release`, `tsc -b`
-then eslint, vitest over the runtime's pure tests, and the onboarding tool's tests; on that build, the doors each browser
-test's pages call, written by `scripts/page-doors.cs` and diffed with the tracked table, `dotnet format
---verify-no-changes` over the solution, the architecture tests but WhenAConsumerAppIsBuilt, the analyzer cases, the test
-rules' cases, the module tests and `check.py --ci`, which its `--no-spec` leaves to CI's own job and to
-`scripts/land.sh`; then `scripts/delivery.sh --no-browser`; each check prints a line with its seconds, and the last
-line is "[check] every check passed in <s>s."); `scripts/playwright.sh` (the bundle and the build, then run, with the selectors
+then eslint, vitest over the runtime's pure tests, and the onboarding tool's tests, which run on through the third round;
+on that build, the doors each browser test's pages call, written by `scripts/page-doors.cs` and diffed with the tracked
+table, alone, since an architecture test runs the same script, then `dotnet format --verify-no-changes` over the
+solution, the architecture tests but WhenAConsumerAppIsBuilt, the analyzer cases, the test rules' cases and the module
+tests, the architecture and analyzer tests each running their fixtures at once, beside `check.py --ci`, started when
+the build is done, which its `--no-spec` leaves to CI's own job and to `scripts/land.sh`; then `scripts/delivery.sh
+--no-browser`; each check prints a line with its seconds, and the last line is "[check] every check passed in <s>s.");
+`scripts/playwright.sh` (the bundle and the build, then run, with the selectors
 below, the result line and the leftover-server check), with `scripts/list-tests.cs`, `scripts/playwright-select.mjs`
 and `scripts/playwright-result.mjs`, which list the built tests, select a run's cases and read its result;
 `scripts/playwright-windows.ps1` launches IIS Express for an MVC 5 selection and checks the servers the Windows run started;
