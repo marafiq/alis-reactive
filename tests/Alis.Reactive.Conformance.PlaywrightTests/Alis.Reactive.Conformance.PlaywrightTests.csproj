@@ -22,7 +22,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <None Update="Harness\measured.json" CopyToOutputDirectory="PreserveNewest" />
         <None Update="Harness\speech.js" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 

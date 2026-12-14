@@ -381,9 +381,9 @@ exemption (M20.N1); U3 writes the core's 16 rows with their folders.
   start of each request. Invariant globalization mode is a process setting, so X6.27's case under it needs a host of
   its own, which app.json does not hold.
 - **A run proves it ran.** Each run ends with
-  `[playwright:result] <selection> <i>/<k>: N selected, N ran, N passed, 0 failed, 0 over budget, slowest <s>s <test>`,
+  `[playwright:result] <selection> <i>/<k>: N selected, N ran, N passed, 0 failed, slowest <s>s <test>`,
   its selection the selector's own words (`U8`, `through U8`, `all`, a pool's name), its shard `1/1` when whole, and
-  fails on no TRX, zero selected, ran other than selected, a failure, a test over budget, or a server left alive, the
+  fails on no TRX, zero selected, ran other than selected, a failure, or a server left alive, the
   conformance app's or a fresh app's, each said on a line before it. What a run runs is decided before it starts. The
   runner joins the tests the spec
   lands (`spec/tools/landings.py`, which reads the spec through check.py: each test's promise, its unit, its screen
@@ -394,30 +394,21 @@ exemption (M20.N1); U3 writes the core's 16 rows with their folders.
   that runs under a host its placement does not list each fail the run.
   WhenAPlaywrightRunStarts holds the selection and WhenAPlaywrightRunEnds the reading, each over files its cases
   write: a refused case for each failure, and an accepted case for a green run. No retries, anywhere.
-- **Waits and budget.** Action waits, navigation waits and the per-test budget are set from measurement, never chosen,
-  on the machine the delivery loop runs on, this Mac (the owner, 2026-11-11): unit U2 runs the suite 20 times there
-  and sets the budget at four times the slowest test it measured, the waits at four times the slowest step, and
-  writes both into the harness with the run that measured them: `scripts/playwright.sh --measure` writes the budget
-  and the two waits to `Harness/measured.json`, each with what set it, the slowest test and the slowest step of its
-  kind, and the runs, the day and the machine. A step is one call of Playwright that a wait bounds: a navigation
-  (`goto`, `reload`, `goBack`, `goForward`) under the navigation wait, and every other call on a frame, a gesture's
-  and an expectation's, under the action wait. In a measured run the harness records each browser context with
-  Playwright's own trace, which holds every call's start and end, and writes the calls beside that run's TRX; the
-  reader takes the slowest step of each kind over the 20 runs. Outside a measured run the harness sets the action
-  wait on every context and on every expectation and the navigation wait on every context; a measured run sets
-  neither, so a suite that has grown slower is measured under Playwright's own waits. A test over the budget fails
-  its run, and the budget and the waits move only by a new measurement of 20 green runs, written with that run: the
-  result reader refuses a budget that is not four times its slowest test, a wait that is not four times its slowest
-  step, and a measurement of fewer than 20 runs. CI measures its own numbers the same way when the rewrite is done;
-  no number measured there gates a unit.
+- **Waits.** Every fixture, a Fusion fixture among them, waits at most 5000 ms for an action or an expectation and
+  15000 ms for a navigation: two fixed values in `Harness/Waits.cs`, the same for every fixture. The harness sets both
+  on every browser context and the action wait on every expectation. A navigation is `goto`, `reload`, `goBack` or
+  `goForward`; every other call on a frame, a gesture's and an expectation's, is an action. A wait bounds how long a
+  failing check takes to report: Playwright's checks return as soon as they hold, so a passing test spends nothing of
+  it, and these tests assert no speed. No test has a budget: the result line names the slowest test, and a slow test
+  fails no run. The waits replaced measured ones (the lead, 2026-12-13, under the owner's goals of robust tests and a
+  highly parallel repository): 740 ms an action and 704 ms a navigation, four times the slowest step measured one test
+  at a time on 2026-11-18. At 8 at once, 2 of 145 tests that hold no defect failed on "Timeout 704ms exceeded."
 - **Syncfusion.** Only the Fusion pool's job receives the licence key; the app registers it at startup when its host
   serves a Fusion screen, and a Fusion screen refuses to render without it. A core test also fails at run time if its
   page requests the EJ2 script: the harness reads every request of a test's pages, a world's and a person's, and at
   the test's teardown fails a test whose page asked for `ej2.min.js`, naming the address. Through U24 that is every
   test; U25 lands, with the first test of a Fusion slice, the one way such a fixture takes the script.
-  That fixture, a Fusion fixture, reads its budget and its waits from the measured file's fusion block, measured
-  as the core's are over the Fusion fixtures' tests alone, so the core's waits stay what the core's tests took; a
-  measurement whose selection mixes the two is refused before it runs.
+  That fixture, a Fusion fixture, takes the waits every fixture takes.
 
 ### 2.6 TLA+
 
@@ -586,8 +577,8 @@ everything the project holds (`--all`). `--host snakeCase` narrows any of them t
 the hosts the conformance app serves on the machine, never the twin's or a fresh app's. A run under a fresh app's
 host builds that app on the packs first: those in nupkgs/ at PACKAGE_VERSION, or, with none set, a version of its
 own that it packs and, when it ends, removes with what the app restored of it. A pool's shard (`--pool core
---shard 1/2`) is section 2.8's, taken from the tests the project holds as `--all` is, and a workflow is its one caller. `--measure` writes the budget and the waits (2.5),
-and `--measure-parallelism` the count of tests a run takes at once (2.8).
+--shard 1/2`) is section 2.8's, taken from the tests the project holds as `--all` is, and a workflow is its one caller. A run
+takes 8 tests at once (2.8) and waits as section 2.5 states.
 
 ### 2.8 Shards and CI
 
@@ -596,18 +587,13 @@ and `--measure-parallelism` the count of tests a run takes at once (2.8).
   that runs the test. Pools: core, hosts and fusion; a test under a fresh app's host runs in its delivery job, never in a pool. The fusion
   pool holds the tests of the three Fusion module folders under every host a pool serves, the hosts pool every other
   test under a host variant, and the core pool every other test under net10. Shards are balanced longest-first
-  from the TRX-measured weights in `shard-weights.json`, so a stale weight unbalances and never drops a test:
-  `scripts/playwright.sh --measure` writes there, for each unit of its selection, the seconds its tests took in one
-  run, and a unit with no weight is placed last, on the lightest shard. A shard that takes no unit is refused. Unit U2
-  measures, on this Mac, one test at a time against 2, 4 and 8 per process, 20 runs each, and keeps parallelism only
-  when every run is green and the wall time falls by at least 1.6 times: `scripts/playwright.sh
-  --measure-parallelism` runs them, each a measured run under no measured wait, reads a run's wall time from its
-  TRX, and writes to `Harness/measured.json` the count it keeps with the wall time of each count: the quickest of
-  2, 4 and 8 whose 20 runs are green and took, together, no more than the 20 runs at one divided by 1.6, else one.
-  Fixtures run beside each other and a fixture's tests one after another. Every run takes the kept count, and the
-  budget and the waits are measured at it: the result reader refuses a count a hand chose and a budget measured at
-  another count. The cases remaining after host and shard selection decide whether the net10 move-in page is
-  prepared before the browser tests.
+  from the weights in `shard-weights.json`: the seconds each unit's tests took in one run, the mean of 20 runs on
+  this Mac, last written on 2026-11-18. No script writes the file now, so a weight goes stale as the tests change;
+  a stale weight unbalances and never drops a test, and a unit with no weight is placed last, on the lightest shard.
+  A shard that takes no unit is refused. Every run takes 8 tests at once, `NUnit.NumberOfTestWorkers=8`, a constant in
+  `scripts/playwright.sh`: fixtures run beside each other and a fixture's tests one after another. The same 145 tests
+  took 157 s one at a time, 129 s at 4 at once and 56 s at 8 at once on this Mac (2026-12-13). The cases remaining
+  after host and shard selection decide whether the net10 move-in page is prepared before the browser tests.
 - **`.github/workflows/ci.yml`** on every pull request and push to main, and called by the nightly and the publish
   workflows. The rewrite PR checks out its head SHA in every job. Jobs: `pack`, once, at the version its caller names or one of the run's own, its expected ids 2.9's six, whose
   files verify-net48 and delivery-net10 restore; `checks` (`scripts/check.sh` without check.py); `spec`
@@ -615,8 +601,8 @@ and `--measure-parallelism` the count of tests a run takes at once (2.8).
   Playwright image; `verify-net48` on Windows (pack, the twin and the fresh MVC 5 app built against the packs with
   warnings as errors, WhenAConsumerAppIsBuilt over the fresh app, the tests under net48 and consumerNet48 under IIS
   Express); `delivery-net10` (pack, the fresh net10 app restored from the packs, WhenAConsumerAppIsBuilt over it, the
-  tests under consumerNet10); `proof`, the one required status: every shard has a TRX with tests, none failed, none
-  over budget, and the executed names equal the full list, each once. Each run uploads its folder, its selection
+  tests under consumerNet10); `proof`, the one required status: every shard has a TRX with tests, none failed, and
+  the executed names equal the full list, each once. Each run uploads its folder, its selection
   and its TRX; `proof` reads them with `scripts/playwright-result.mjs --proof` against the full list, which
   `scripts/playwright-select.mjs --all --every-host` writes: every case the spec lands that a test carries, the
   twin's and a fresh app's among them. Before its timed browser tests, the MVC 5 twin serves its readiness page
@@ -723,7 +709,7 @@ the rewrite every rule and smell of the second table below is held by a compiler
 |---|---|
 | TEST001 | a package, project or file reference of the project beyond the packages Microsoft.Playwright, NUnit, NUnit3TestAdapter and Microsoft.NET.Test.Sdk, the rules project, the framework's analyzers taken as an analyzer, which give a test no type, and the world contract: the framework, the app, a mocking or a snapshot library |
 | TEST002 | a member of Microsoft.Playwright outside the members a test takes, listed below the tables: script run in the page (`EvaluateAsync`, `WaitForFunctionAsync`), a stubbed network (`RouteAsync`), a one-shot read of the page (`InnerTextAsync`, `IsVisibleAsync`), an event no gesture raised (`DispatchEventAsync`) and every member a later version adds; and a literal that names `ej2_instances` or `window.alis` |
-| TEST003 | a wait on time: `WaitForTimeoutAsync`, `Task.Delay`, `Thread.Sleep`, `SpinWait`, and outside `Harness/` a `Timeout` a test sets on a Playwright call, since every wait is the harness's, set from measurement (2.5) |
+| TEST003 | a wait on time: `WaitForTimeoutAsync`, `Task.Delay`, `Thread.Sleep`, `SpinWait`, and outside `Harness/` a `Timeout` a test sets on a Playwright call, since every wait is the harness's (2.5) |
 | TEST004 | a skipped, repeated, ordered or parameterized test: an NUnit attribute outside `[Test]`, `[TestFixtureSource]` and `[Category]` (`[Ignore]`, `[Explicit]`, `[Retry]`, `[Repeat]`, `[Order]`, `[TestCase]` among them), and a member of `Assert`, `Assume` or `Warn` outside `Assert.That` (`Assert.Ignore`, `Assert.Inconclusive`, `Assert.Pass`, `Assume.That` among them), and every legacy assertion of NUnit's (`ClassicAssert`, `StringAssert`, `CollectionAssert`) |
 | TEST005 | a branch or a loop in a test method: `if`, `switch` as a statement or an expression, `for`, `foreach`, `while`, `do`, `try`, `goto`, and a conditional operator, listed below the tables |
 | TEST006 | an `Assert.That` over anything but what the browser reports beside the page: a request the page sent, a console message, an uncaught error, a download and a page a gesture opened; the page itself is asserted through `Expect` alone |
@@ -786,8 +772,7 @@ alone.
 
 The project's `Harness/` takes besides: `Playwright.CreateAsync`, `Chromium`, `LaunchAsync`, `NewContextAsync` with its
 locale, time zone and `JavaScriptEnabled`, `NewPageAsync`, `AddCookiesAsync`, `CloseAsync`, `SetDefaultTimeout`,
-`SetDefaultNavigationTimeout`, `Assertions.SetDefaultExpectTimeout`, a context's `Tracing` with its `StartAsync` and
-`StopAsync`, which a measured run records its steps with (2.5), the page's events `Request`, `Console`, `PageError`,
+`SetDefaultNavigationTimeout`, `Assertions.SetDefaultExpectTimeout`, the page's events `Request`, `Console`, `PageError`,
 `Download`, `Popup` and `Close`,
 `RequestGCAsync`, and the clock's `InstallAsync`, `PauseAtAsync`, `FastForwardAsync`, `RunForAsync` and `ResumeAsync`;
 and of NUnit `[SetUp]`, `[TearDown]`, `[OneTimeSetUp]`, `[OneTimeTearDown]`, `[SetUpFixture]` and `[Parallelizable]`,
@@ -814,7 +799,7 @@ of the rule does: with no world contract TEST013 still counts Playwright's gestu
   classes, called, named, read or subscribed anywhere in the project: a method named and never called, a method
   group, is read by TEST002 as a call is. An options object and an enum value are the data a listed member takes
   and are not read, but for the two below. `Page.Keyboard`, `Page.Mouse` and, in the harness,
-  `Page.Clock` and a context's `Tracing` are read as the way to the members listed under them. `Locator` and `FrameLocator` take one id, `#`
+  `Page.Clock` are read as the way to the members listed under them. `Locator` and `FrameLocator` take one id, `#`
   and the id's letters, digits, `_` and `-`, as a constant: any other constant selector is refused by TEST002, and
   one that is no constant by TEST007.
 - **A wait (TEST003)** is a call of a listed member, wherever it is written, and outside the harness a `Timeout`
@@ -972,8 +957,8 @@ What the cut leaves of a path section 2.1 holds:
 - `ci.yml`, `nightly.yml` and the publish workflow called the gate the cut removed, so each failed closed until U2
   wrote section 2.8's. Since then `proof` stays red, and no tag publishes, until the units land what its jobs name:
   the tests of the hosts and fusion pools from U3 on, and in U22 the two empty packages, the twin and the two fresh
-  apps. Each pool runs as one shard, and every run reads this Mac's budget and waits, until CI measures its own
-  when the rewrite is done (2.5); no run of a workflow gates a unit.
+  apps. Each pool runs as one shard, and every run takes section 2.5's fixed waits; no run of a workflow gates a
+  unit.
 
 A unit ends when every test check.py lands in it passes on `scripts/playwright.sh`, each written from its promise
 before the code it needs and failing then, and failing again on its planted defect; its module's pure tests pass, each

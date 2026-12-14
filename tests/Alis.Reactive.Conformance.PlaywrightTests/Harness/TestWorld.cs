@@ -129,17 +129,17 @@ public sealed class TestWorld
         if (message.Type == "error") _consoleErrors.Enqueue(message.Text);
     }
 
-    internal static async Task<TestWorld> Open(ConformanceHost host, string zone, bool ofAFusionFixture, bool clipboard, Speech? speech)
+    internal static async Task<TestWorld> Open(ConformanceHost host, string zone, bool clipboard, Speech? speech)
     {
         var key = Guid.NewGuid().ToString("N");
         var harness = new HttpClient { BaseAddress = host.Address };
         harness.DefaultRequestHeaders.Add("Cookie", $"{WorldKey.Cookie}={key}");
-        var context = await NewContext(host, zone, javaScriptEnabled: true, ofAFusionFixture, clipboard, speech);
+        var context = await NewContext(host, zone, javaScriptEnabled: true, clipboard, speech);
         await context.AddCookiesAsync([new Cookie { Name = WorldKey.Cookie, Value = key, Url = host.Address.ToString() }]);
         return new TestWorld(harness, context, await context.NewPageAsync());
     }
 
-    internal static async Task<IBrowserContext> NewContext(ConformanceHost host, string zone, bool javaScriptEnabled, bool ofAFusionFixture, bool clipboard = false, Speech? speech = null)
+    internal static async Task<IBrowserContext> NewContext(ConformanceHost host, string zone, bool javaScriptEnabled, bool clipboard = false, Speech? speech = null)
     {
         var context = await Run.Browser.NewContextAsync(new BrowserNewContextOptions
         {
@@ -150,13 +150,13 @@ public sealed class TestWorld
             Permissions = clipboard ? ["clipboard-read"] : null,
         });
         if (speech is not null) await context.AddInitScriptAsync(speech.InitScript);
-        await Waits.Open(context, ofAFusionFixture);
+        Waits.SetOn(context);
         return context;
     }
 
     internal async Task<IList<string>> End()
     {
-        await Waits.Close(_context);
+        await _context.CloseAsync();
         using var answer = await _harness.PostAsync(WorldEndpoints.End, content: null);
         answer.EnsureSuccessStatusCode();
         var end = await answer.Content.ReadFromJsonAsync<WorldEnd>();

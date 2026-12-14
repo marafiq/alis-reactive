@@ -27,11 +27,11 @@ public abstract class ConformanceFixture(string host)
     private bool IsAFusionFixture => this is FusionFixture;
 
     [SetUp]
-    public void SetTheExpectationWait() => Waits.SetOnEveryExpectation(IsAFusionFixture);
+    public void SetTheExpectationWait() => Waits.SetOnEveryExpectation();
 
     private async Task<TestWorld> OpenWorld(string under, string zone, bool clipboard = false, Speech? speech = null)
     {
-        var world = await TestWorld.Open(await ConformanceHost.Of(under), zone, IsAFusionFixture, clipboard, speech);
+        var world = await TestWorld.Open(await ConformanceHost.Of(under), zone, clipboard, speech);
         _worlds.GetOrAdd(TestContext.CurrentContext.Test.ID, _ => []).Add(world);
         Watch(world.Page);
         return world;
@@ -43,7 +43,7 @@ public abstract class ConformanceFixture(string host)
 
     private async Task<IPage> OpenPerson(bool javaScriptEnabled)
     {
-        var context = await TestWorld.NewContext(await ConformanceHost.Of(host), Zones.LosAngeles, javaScriptEnabled, IsAFusionFixture);
+        var context = await TestWorld.NewContext(await ConformanceHost.Of(host), Zones.LosAngeles, javaScriptEnabled);
         _people.GetOrAdd(TestContext.CurrentContext.Test.ID, _ => []).Add(context);
         var page = await context.NewPageAsync();
         Watch(page);
@@ -56,7 +56,7 @@ public abstract class ConformanceFixture(string host)
         var test = TestContext.CurrentContext.Test.ID;
         if (_people.TryRemove(test, out var people))
         {
-            foreach (var person in people) await Waits.Close(person);
+            foreach (var person in people) await person.CloseAsync();
         }
 
         var parked = new List<string>();

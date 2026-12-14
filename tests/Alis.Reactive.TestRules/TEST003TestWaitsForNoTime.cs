@@ -28,7 +28,7 @@ public sealed class TEST003TestWaitsForNoTime : DiagnosticAnalyzer
     private static readonly DiagnosticDescriptor ChosenWait = new(
         Id,
         Title,
-        "'{0}' sets its own Timeout; every wait is the harness's, set from measurement, so remove it",
+        "'{0}' sets its own Timeout; every wait is the harness's, so remove it",
         TestCode.Category,
         DiagnosticSeverity.Error,
         isEnabledByDefault: true);

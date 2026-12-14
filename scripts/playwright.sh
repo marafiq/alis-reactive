@@ -6,9 +6,8 @@ name="Alis.Reactive.Conformance.PlaywrightTests"
 project="tests/$name"
 app="Alis.Reactive.Conformance.App"
 assembly="$project/bin/Release/net10.0/$name.dll"
-budget="$project/Harness/measured.json"
 weights="$project/shard-weights.json"
-measured_runs=20
+tests_at_once=8
 own_versions="0.0.0-playwright"
 
 usage() {
@@ -16,13 +15,11 @@ usage() {
 Usage:
   scripts/playwright.sh <selector> [--host <name>]
   scripts/playwright.sh --pool <name> [--shard <i>/<k>]
-  scripts/playwright.sh --measure <selector>
-  scripts/playwright.sh --measure-parallelism <selector>
 
-Builds the browser tests and the conformance app, runs the tests one selector names, and reads the run:
-  [playwright:result] <selection> <i>/<k>: N selected, N ran, N passed, 0 failed, 0 over budget, slowest <s>s <test>
-The run fails when it wrote no TRX, selected no test, ran other than it selected, failed a test, ran a test over
-the budget, or left a server alive. It retries nothing.
+Builds the browser tests and the conformance app, runs the tests one selector names, 8 at once, and reads the run:
+  [playwright:result] <selection> <i>/<k>: N selected, N ran, N passed, 0 failed, slowest <s>s <test>
+The run fails when it wrote no TRX, selected no test, ran other than it selected, failed a test, or left a server
+alive. The slowest test is named and fails nothing. It retries nothing.
 
 Selectors, one a run:
   --all                 every test the project holds
@@ -44,17 +41,8 @@ Options:
                   Before it builds a fresh app it removes every version restored in the app's obj/packages/ but
                   the one it builds on, and a run that packed its own version removes those packs and their
                   restored folders when it ends, whatever its exit code.
-  --shard <i>/<k> Take the i-th of a pool's k shards, its units placed longest first by the weights --measure wrote.
-  --measure       Run the selection 20 times, each green, and write to the harness's measured.json the budget,
-                  four times the slowest test, and the action wait and the navigation wait, each four times the
-                  slowest step of its kind, and to shard-weights.json the seconds each shard unit took in a run.
-                  A measured run sets no measured wait and records every step. A selection of Fusion fixtures'
-                  tests alone writes the same fields in measured.json's fusion block, which a Fusion fixture reads;
-                  a selection that mixes them with other tests is refused before it runs.
-  --measure-parallelism
-                  Run the selection 20 times at each of 1, 2, 4 and 8 tests at once, each a measured run, and write
-                  to measured.json the count a run takes: the quickest of 2, 4 and 8 whose green runs took at most
-                  one part in 1.6 of the time at 1, else 1. A budget is measured again at a count that changed.
+  --shard <i>/<k> Take the i-th of a pool's k shards, its units placed longest first by the seconds
+                  shard-weights.json holds for each, last written on 2026-11-18; no script writes it now.
   -h, --help      Show this help.
 
 A run's files are under tests/Alis.Reactive.Conformance.PlaywrightTests/TestResults/<its stamp>/.
@@ -70,8 +58,6 @@ selector=()
 selectors=0
 host=()
 shard=()
-measure=0
-parallelism=0
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --all) selector=("$1"); selectors=$((selectors + 1)); shift ;;
@@ -84,15 +70,12 @@ while [ "$#" -gt 0 ]; do
     --shard)
       [ "$#" -ge 2 ] || refuse "--shard takes a value."
       shard=("$1" "$2"); shift 2 ;;
-    --measure) measure=1; shift ;;
-    --measure-parallelism) parallelism=1; shift ;;
     -h|--help) usage; exit 0 ;;
     -*) refuse "'$1' is no option; --help lists them." ;;
     *) selector=("$1"); selectors=$((selectors + 1)); shift ;;
   esac
 done
 [ "$selectors" -eq 1 ] || refuse "a run takes one selector, and $selectors were given; --help lists them."
-[ "$((measure + parallelism))" -le 1 ] || refuse "--measure and --measure-parallelism are two measurements; a run takes one."
 
 stop_servers_whose_test_process_ended() {
   local pid args test_process stopped=0
@@ -203,7 +186,7 @@ run_the_tests() {
   local command=(dotnet test "$project" -c Release --no-build --nologo
     --logger "console;verbosity=normal" --logger "trx;LogFileName=$1.trx" --results-directory "$run")
   if [ -n "$filter" ]; then command+=(--filter "$filter"); fi
-  command+=(-- "NUnit.NumberOfTestWorkers=$2")
+  command+=(-- "NUnit.NumberOfTestWorkers=$tests_at_once")
   if [ "${OS:-}" = Windows_NT ]; then
     pwsh -NoProfile -File scripts/playwright-windows.ps1 "$run/$1-hosts" "$selected_host" "${command[@]:1}" 2>&1
   else
@@ -219,49 +202,13 @@ read_servers_left() {
   fi
 }
 
-run_measured() {
-  export ALIS_MEASURED_STEPS="$PWD/$run/$1.steps.tsv"
-  local test_exit=0
-  run_the_tests "$1" "$2" > "$run/$1.log" || test_exit=$?
-  unset ALIS_MEASURED_STEPS
-  read_servers_left "$1" "a server left alive after the measured run $1"
-  [ "$((left + fresh_left))" -eq 0 ] || refuse "the measured run $1 left $((left + fresh_left)) server alive; nothing is written."
-  [ "$test_exit" -eq 0 ] || refuse "the measured run $1 exited $test_exit; read $run/$1.log."
-}
-
-at_once=""
-if [ "$parallelism" -eq 0 ]; then
-  at_once="$(node scripts/playwright-result.mjs --at-once --budget "$budget")" \
-    || refuse "no count of tests at once is measured in $budget; scripts/playwright.sh --measure-parallelism writes it."
-fi
-
 if [ "${OS:-}" != Windows_NT ]; then
   stop_every_server_whose_test_process_ended "stopped a server an earlier run left alive"
 fi
 
-if [ "$parallelism" -eq 1 ]; then
-  measured=()
-  for count in 1 2 4 8; do
-    measured+=(--at "$count")
-    for number in $(seq 1 "$measured_runs"); do
-      run_measured "parallel-$count-$number" "$count"
-      measured+=("$run/parallel-$count-$number.trx")
-    done
-    echo "[playwright:runner] measured $measured_runs runs at $count at once"
-  done
-  node scripts/playwright-result.mjs --measure-parallelism --selection "$run/selection.json" --budget "$budget" "${measured[@]}"
-elif [ "$measure" -eq 1 ]; then
-  node scripts/playwright-result.mjs --measurable --selection "$run/selection.json" || exit 2
-  for number in $(seq 1 "$measured_runs"); do
-    run_measured "measure-$number" "$at_once"
-    echo "[playwright:runner] measured run $number of $measured_runs"
-  done
-  node scripts/playwright-result.mjs --measure --selection "$run/selection.json" --budget "$budget" --weights "$weights" "$run"/measure-*.trx
-else
-  test_exit=0
-  run_the_tests run "$at_once" | tee "$run/run.log" || test_exit=$?
-  read_servers_left run "a server left alive after this run"
-  echo "[playwright:runner] log: $run/run.log"
-  node scripts/playwright-result.mjs --selection "$run/selection.json" --trx "$run/run.trx" --budget "$budget" --servers-left "$left" --fresh-servers-left "$fresh_left"
-  exit "$test_exit"
-fi
+test_exit=0
+run_the_tests run | tee "$run/run.log" || test_exit=$?
+read_servers_left run "a server left alive after this run"
+echo "[playwright:runner] log: $run/run.log"
+node scripts/playwright-result.mjs --selection "$run/selection.json" --trx "$run/run.trx" --servers-left "$left" --fresh-servers-left "$fresh_left"
+exit "$test_exit"

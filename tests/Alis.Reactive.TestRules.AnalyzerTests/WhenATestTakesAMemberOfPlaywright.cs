@@ -152,8 +152,6 @@ public sealed class WhenATestTakesAMemberOfPlaywright
                 + "        await _page.{|#2:Clock|}.{|#3:InstallAsync|}();\n"
                 + "        await _page.{|#4:RequestGCAsync|}();\n"
                 + "        IBrowserContext context = null!;\n"
-                + "        await context.{|#5:Tracing|}.{|#6:StartAsync|}();\n"
-                + "        await context.{|#7:Tracing|}.{|#8:StopAsync|}();\n"
                 + "        await context.{|#9:AddInitScriptAsync|}(\"window.round = 1\");"
                 + Closing)
             .Expecting(
@@ -162,10 +160,6 @@ public sealed class WhenATestTakesAMemberOfPlaywright
                 TheHarnesss(2, "IPage.Clock"),
                 TheHarnesss(3, "IClock.InstallAsync"),
                 TheHarnesss(4, "IPage.RequestGCAsync"),
-                TheHarnesss(5, "IBrowserContext.Tracing"),
-                TheHarnesss(6, "ITracing.StartAsync"),
-                TheHarnesss(7, "IBrowserContext.Tracing"),
-                TheHarnesss(8, "ITracing.StopAsync"),
                 TheHarnesss(9, "IBrowserContext.AddInitScriptAsync"))
             .RunAsync();
 
@@ -183,8 +177,6 @@ public sealed class WhenATestTakesAMemberOfPlaywright
                 + "        context.SetDefaultTimeout(1000);\n"
                 + "        context.SetDefaultNavigationTimeout(1000);\n"
                 + "        Assertions.SetDefaultExpectTimeout(1000);\n"
-                + "        await context.Tracing.StartAsync();\n"
-                + "        await context.Tracing.StopAsync(new() { Path = \"steps.zip\" });\n"
                 + "        var page = await context.NewPageAsync();\n"
                 + "        page.SetDefaultTimeout(1000);\n"
                 + "        page.SetDefaultNavigationTimeout(1000);\n"

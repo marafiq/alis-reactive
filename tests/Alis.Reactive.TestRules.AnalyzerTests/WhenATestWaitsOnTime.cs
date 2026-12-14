@@ -115,5 +115,5 @@ public sealed class WhenATestWaitsOnTime
 
     private static DiagnosticResult ChosenWait(int at, string options)
         => new DiagnosticResult(TEST003TestWaitsForNoTime.Id, DiagnosticSeverity.Error).WithLocation(at)
-            .WithMessage($"'{options}' sets its own Timeout; every wait is the harness's, set from measurement, so remove it");
+            .WithMessage($"'{options}' sets its own Timeout; every wait is the harness's, so remove it");
 }
