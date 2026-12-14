@@ -26,7 +26,7 @@ esac
 if [ -f "$(git rev-parse --show-toplevel)/scripts/land.sh" ] && [ "$ALIS_LANDING" != "1" ]; then
   echo "" >&2
   echo "  LANDING GUARD — refusing a commit the landing script did not make." >&2
-  echo "  A unit lands by scripts/land-unit.sh and a push by scripts/push.sh (CLAUDE.md, How you work)." >&2
+  echo "  A change lands by scripts/land.sh <message file>, which commits and pushes (CLAUDE.md, How you work)." >&2
   echo "  Override once:   ALIS_ALLOW_COMMIT=1 git commit ..." >&2
   echo "" >&2
   [ "$ALIS_ALLOW_COMMIT" = "1" ] || exit 1

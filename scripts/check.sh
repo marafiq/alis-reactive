@@ -27,7 +27,7 @@ Runs every check that needs no browser, in order, and stops at the first that fa
  10. python3 spec/tools/check.py --ci, with recorded TLC outcomes from spec/STATE.json
 
 Options:
-  --no-spec   Leave step 10 out: scripts/full-check.sh runs it before a push.
+  --no-spec   Leave step 10 out: scripts/land.sh runs it beside this script.
   -h, --help  Show this help.
 USAGE
 }

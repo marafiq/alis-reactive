@@ -69,6 +69,7 @@ one.
 | verify-net48 | CI's Windows job (2.8) | each test whose placement lists the twin, on MVC 5, and the packed packages on a fresh MVC 5 app | a net48 host that compiles and does not run | section 2.8 | the workflow | when the rewrite is done; it gates no unit (the owner, 2026-11-11) |
 
 `scripts/check.sh` runs every row that needs no browser, in one command; `scripts/test.sh` adds the browser tests.
+`scripts/land.sh` runs the rows a staged change reaches, the independent ones at once, and lands it.
 The confidence of a piece of work is the line its row's command printed, read when it printed; root CLAUDE.md says
 how a unit collects those lines.
 
@@ -80,7 +81,7 @@ how a unit collects those lines.
 | The order it is built in, and when a unit is done | section 4 |
 | What proves a piece of work, by what command | 1.2 |
 | What is open now | `scripts/open.py` |
-| How a unit lands and is pushed | `scripts/land-unit.sh`, `scripts/full-check.sh`, `scripts/push.sh` |
+| How a change lands and is pushed | `scripts/land.sh <message file>`; `scripts/affected.mjs` prints what the change reaches |
 | What governs what; how a unit is worked; how confidence is determined; when a session starts, how to begin and how to reorient; how a mistake is fixed | root CLAUDE.md |
 | The owner's decisions, in the owner's words | `spec/NOTES.md` |
 | A module's doors, features, defects and tests | `spec/<Module>/module.md` and `features.json` |
@@ -112,16 +113,12 @@ README.md                             every package's readme (Directory.Build.pr
 .github/                              the toolchain action, Dependabot, the release notes and section 2.8's workflows
 scripts/                              section 2.7's scripts
 scripts/toolchain-env.sh              the sourced toolchain environment from ALIS_TOOLCHAIN or the home folder
-scripts/gate.sh                       the staged unit's checks, refusing main; for a unit of Markdown alone, the tests and checks that read Markdown; for a change to the onboarding tool or a slice script, scripts/onboard-fresh.sh over the staged tree
-scripts/land.sh                       pause TLC, gate, run every browser test, compare regressions, stamp and commit, resume TLC; a unit of Markdown alone takes the gate's Markdown path and no browser run
-scripts/land-unit.sh                  merge a worktree's landing folders, apply their spec edits, refuse a kind of mistake grown while its holder stood, and land one commit
-scripts/full-check.sh                 the full spec check at HEAD, its log under .work/logs/
-scripts/push.sh                       publish the scoped Fusion landing, or the full-checked branch then its STATE
-scripts/regressions.py                compare a browser run with the last landed run
-scripts/stamp.py                      stamp a commit message with what the land ran: the browser run and regression result, or the Markdown path's checks
+scripts/land.sh                       stage the work tree, run the checks and browser tests the change reaches, the independent ones at once,
+                                      commit with each one's result line, push, and read the remote back equal to HEAD
+scripts/affected.mjs                  read a staged change and write what its landing runs: its checks and the promises of the browser tests it reaches
+scripts/spec-checks.py                every check of check.py --ci but the plants, each in a process of its own, at once
 scripts/tlc.sh                        pause or resume TLC processes
 scripts/open.py                       list unwritten promises, runtime cases not built and doors not implemented
-scripts/state.py                      answer push.sh whether the scoped Fusion landing is ready to publish
 scripts/ci.py                         read the remote jobs; --require-proof gates the rewrite merge on CI proof at that exact head
 scripts/onboard-fresh.sh              onboard every Fusion slice twice in a fresh checkout of a commit, refusing a refused slice or a changed file
 

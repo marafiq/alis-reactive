@@ -14,6 +14,7 @@ Selectors, one a run:
   --feature M<n>.F<n>   the tests of that feature
   --screen <id>         the tests app.json places on that screen
   --test <constant>     one test, by its promise constant as a test writes it after Promises. (M3_F1.X8_27_2)
+  --promises <file>     the tests of the promises a file lists, one a line, as scripts/affected.mjs writes them
   --pool <name>         one pool of the tests the assembly holds: fusion, the Fusion module folders; hosts, every
                         other test under a host variant; core, every other test under net10
   <name>                a folder or a fixture of the test project, by its name
@@ -25,7 +26,7 @@ The selection names, as freshApps, the folder of each fresh app its cases run on
 --shard <i>/<k> takes the i-th of a pool's k shards. A shard unit is a module folder, a slice's folder under FusionComponents,
 and the hosts pool whole; units go longest first, each onto the lightest shard, by the seconds --weights holds.`;
 
-const selectorsWithAValue = ["--unit", "--through", "--feature", "--screen", "--test", "--pool"];
+const selectorsWithAValue = ["--unit", "--through", "--feature", "--screen", "--test", "--promises", "--pool"];
 const pools = ["core", "hosts", "fusion"];
 const fusionFolders = ["FusionComponents", "FusionTemplates", "FusionAppLevelObjects"];
 const folderPartedBySlice = "FusionComponents";
@@ -121,6 +122,14 @@ function wanted(selector, landed, written) {
       if (named.length === 0) refuseAConstantOfNoPromise(selector.value, landed);
       return new Set(named.map(row => row.promise));
     }
+    case "promises": {
+      if (!existsSync(selector.value)) refuse(`'${selector.value}' is no file of promises.`);
+      const listed = readFileSync(selector.value, "utf8").split("\n").filter(line => line !== "");
+      const ofTheSpec = new Set(landed.map(row => row.promise));
+      const foreign = listed.filter(promise => !ofTheSpec.has(promise));
+      if (foreign.length > 0) refuse(`'${selector.value}' lists '${foreign[0]}', no promise of the spec, ${foreign.length} such in all.`);
+      return new Set(listed);
+    }
     case "pool":
       if (!pools.includes(selector.value)) refuse(`'${selector.value}' is no pool; the pools are ${pools.join(", ")}.`);
       return new Set(written.keys());
@@ -196,7 +205,7 @@ const hosts = options.host === undefined ? otherHosts.map(host => `TestCategory!
 const tests = everyTest ? [] : [clauses.length === 1 ? clauses[0] : `(${clauses.join("|")})`];
 const filter = [...tests, ...hosts].join("&");
 
-const selection = selector.kind === "through" ? `through ${selector.value}` : selector.value;
+const selection = selector.kind === "through" ? `through ${selector.value}` : selector.kind === "promises" ? `${selected.size} promises` : selector.value;
 const label = options.everyHost === true ? `${selection}@every host` : options.host === undefined ? selection : `${selection}@${options.host}`;
 const units = Object.fromEntries(cases.map(one => [one.id, one.unit]).sort(([one], [other]) => (one < other ? -1 : 1)));
 const freshApps = [...new Set(taken.filter(row => row.served === "fresh").map(row => freshAppOf[row.host]))].sort();

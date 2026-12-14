@@ -142,6 +142,30 @@ public class WhenAPlaywrightRunStarts
     }
 
     [AcceptedCase]
+    public void a_file_of_promises_takes_the_tests_of_the_promises_it_lists()
+    {
+        using var written = new WrittenFolder();
+        var listed = written.Write("promises.txt", "M1.F1 X1.1 0\nM2.F1 X2.1 0\n");
+
+        var selected = Select(written, TheSpec, TheAssembly, "--promises", listed);
+
+        Assert.That(selected.Errors, Is.Empty);
+        Assert.That(selected.Cases, Is.EqualTo(new[] { $"{Residents}(\"net10\").the_resident_is_listed", $"{Rounds}(\"snakeCase\").the_round_is_listed" }));
+        Assert.That(selected.Label, Is.EqualTo("2 promises"));
+    }
+
+    [RefusedCase]
+    public void a_file_of_promises_that_lists_a_promise_the_spec_does_not_hold_is_refused()
+    {
+        using var written = new WrittenFolder();
+        var listed = written.Write("promises.txt", "M1.F1 X1.1 0\nM1.F1 X1.9 0\n");
+
+        var selected = Select(written, TheSpec, TheAssembly, "--promises", listed);
+
+        Assert.That(selected.Errors.Trim(), Is.EqualTo($"[playwright:select] '{listed}' lists 'M1.F1 X1.9 0', no promise of the spec, 1 such in all."));
+    }
+
+    [AcceptedCase]
     public void a_fixture_whose_name_opens_another_fixtures_name_is_taken_without_the_other()
     {
         using var written = new WrittenFolder();

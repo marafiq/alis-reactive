@@ -22,8 +22,11 @@ scripts/doctor.sh
 python3 scripts/open.py
 ```
 Builds run one at a time, with a read-only consult beside the build (the owner, 2026-11-17).
-A fix proves itself by its own tests; finished fixes land together as one batch through one gate run, never one gate per fix (the owner, 2026-12-13: "kill that loop and get it together").
-CI's jobs run on this Mac and a push spends no GitHub minutes: each landing and STATE commit carries [skip ci] (the owner, 2026-12-13: "run full ci local..donot waste gh buld mins").
+A change lands by `scripts/land.sh <message file>`: it stages the work tree, runs the checks and browser tests the
+change reaches (`scripts/affected.mjs` prints them), the independent ones at once, then commits, pushes and reads the
+remote back. A file no map narrows, the framework among them, takes every check and every browser test.
+A fix proves itself by its own tests; finished fixes land together as one batch, never one landing per fix (the owner, 2026-12-13: "kill that loop and get it together").
+CI's jobs run on this Mac and a push spends no GitHub minutes: each landing carries [skip ci] (the owner, 2026-12-13: "run full ci local..donot waste gh buld mins").
 Commands on this Mac: zsh stops a command whose glob matches no file; BSD sed's in-place edit takes ''; a tool that reads its input is started with < /dev/null.
 A script bash is running is never edited; a planted file is restored by cp and touch, since mv keeps the old time.
 

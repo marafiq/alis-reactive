@@ -31,6 +31,7 @@ Selectors, one a run:
   --feature M<n>.F<n>   the tests of that feature
   --screen <id>         the tests app.json places on that screen
   --test <constant>     one test, by its promise constant as a test writes it after Promises. (M3_F1.X8_27_2)
+  --promises <file>     the tests of the promises a file lists, one a line, as scripts/affected.mjs writes them
   --pool <name>         one pool of the tests the project holds: core, hosts or fusion
   <name>                a folder or a fixture of the test project, by its name (RequestsAndResponses)
 
@@ -74,7 +75,7 @@ parallelism=0
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --all) selector=("$1"); selectors=$((selectors + 1)); shift ;;
-    --unit|--through|--feature|--screen|--test|--pool)
+    --unit|--through|--feature|--screen|--test|--promises|--pool)
       [ "$#" -ge 2 ] || refuse "$1 takes a value."
       selector=("$1" "$2"); selectors=$((selectors + 1)); shift 2 ;;
     --host)
