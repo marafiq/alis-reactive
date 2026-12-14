@@ -19,7 +19,7 @@ public sealed class WhenStaffConfirmAResidentsDischarge(string host) : FusionFix
         await world.Page.GetByLabel("Question").FillAsync("<b>Discharge Ada?</b>");
         await world.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Discharge", Exact = true }).ClickAsync();
         var asking = world.Page.GetByRole(AriaRole.Dialog, new PageGetByRoleOptions { Name = "Confirm", Exact = true });
-        await Expect(asking.Locator("#alisConfirmDialog_dialog-content")).ToHaveTextAsync("<b>Discharge Ada?</b>");
+        await Expect(asking.GetByText("<b>Discharge Ada?</b>", new LocatorGetByTextOptions { Exact = true })).ToBeVisibleAsync();
         await asking.GetByRole(AriaRole.Button, new LocatorGetByRoleOptions { Name = "OK", Exact = true }).ClickAsync();
         await Expect(world.Page.Locator("#discharge-decision")).ToHaveTextAsync("Discharged");
 
@@ -28,7 +28,7 @@ public sealed class WhenStaffConfirmAResidentsDischarge(string host) : FusionFix
         await plain.Page.GetByLabel("Question").FillAsync("Discharge Bo?");
         await plain.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Discharge", Exact = true }).ClickAsync();
         var asked = plain.Page.GetByRole(AriaRole.Dialog, new PageGetByRoleOptions { Name = "Confirm", Exact = true });
-        await Expect(asked.Locator("#alisConfirmDialog_dialog-content")).ToHaveTextAsync("Discharge Bo?");
+        await Expect(asked.GetByText("Discharge Bo?", new LocatorGetByTextOptions { Exact = true })).ToBeVisibleAsync();
         await asked.GetByRole(AriaRole.Button, new LocatorGetByRoleOptions { Name = "OK", Exact = true }).ClickAsync();
         await Expect(plain.Page.Locator("#discharge-decision")).ToHaveTextAsync("Discharged");
     }

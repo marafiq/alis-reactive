@@ -19,7 +19,7 @@ public sealed class WhenATreeMapsItemIsClicked(string host) : FusionFixture(host
         await Expect(ward.Page.Locator("#beds-by-ward").GetByText("North", new LocatorGetByTextOptions { Exact = true })).ToBeVisibleAsync();
         await Expect(ward.Page.Locator("#beds-by-ward-note")).ToHaveTextAsync("-");
 
-        await ward.Page.Locator("#beds-by-ward_Level_Index_0_Item_Index_0_RectPath").ClickAsync(new LocatorClickOptions { Force = true });
+        await ward.Page.Locator("#beds-by-ward").GetByRole(AriaRole.Region, new LocatorGetByRoleOptions { Name = "North", Exact = true }).ClickAsync();
 
         await Expect(ward.Page.Locator("#beds-by-ward-note")).ToHaveTextAsync("Ward read");
     }

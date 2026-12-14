@@ -15,8 +15,9 @@
 @(Html.InputField(plan, m => m.Safeguards, options => options.Label("Keep confirmed transfer safeguards")).NativeCheckBox())
 <fieldset>
     <legend>Route amendment</legend>
-    @(Html.InputField(plan, m => m.Route, options => options.Label("Booked travel route"))
-        .FusionDropDownList(new[] { "Lift", "Courtyard" }, build => build.ShowClearButton(false))
+    @{ var route = Html.InputField(plan, m => m.Route, options => options.Label("Booked travel route")); }
+    @(route
+        .FusionDropDownList(new[] { "Lift", "Courtyard" }, build => build.ShowClearButton(false).HtmlAttributes(new Dictionary<string, object> { ["name"] = route.Name, ["aria-label"] = "Booked travel route" }))
         .Reactive(list => list.Select, (selection, pipeline) =>
         {
             var proposed = selection.ItemData<TransferChoice<string>>();
@@ -41,8 +42,9 @@
 </fieldset>
 <fieldset>
     <legend>Notice amendment</legend>
-    @(Html.InputField(plan, m => m.NoticeMinutes, options => options.Label("Booked notice in minutes"))
-        .FusionDropDownList(new[] { 0, 30 }, build => build.ShowClearButton(false))
+    @{ var notice = Html.InputField(plan, m => m.NoticeMinutes, options => options.Label("Booked notice in minutes")); }
+    @(notice
+        .FusionDropDownList(new[] { 0, 30 }, build => build.ShowClearButton(false).HtmlAttributes(new Dictionary<string, object> { ["name"] = notice.Name, ["aria-label"] = "Booked notice in minutes" }))
         .Reactive(list => list.Select, (selection, pipeline) =>
         {
             var proposed = selection.ItemData<TransferChoice<int>>();
@@ -67,8 +69,9 @@
 </fieldset>
 <fieldset>
     <legend>Escort amendment</legend>
-    @(Html.InputField(plan, m => m.Escort, options => options.Label("Booked escort requirement"))
-        .FusionDropDownList(new[] { false, true }, build => build.ShowClearButton(false))
+    @{ var escort = Html.InputField(plan, m => m.Escort, options => options.Label("Booked escort requirement")); }
+    @(escort
+        .FusionDropDownList(new[] { false, true }, build => build.ShowClearButton(false).HtmlAttributes(new Dictionary<string, object> { ["name"] = escort.Name, ["aria-label"] = "Booked escort requirement" }))
         .Reactive(list => list.Select, (selection, pipeline) =>
         {
             var proposed = selection.ItemData<TransferChoice<bool>>();

@@ -16,10 +16,11 @@ public sealed class WhenARangeNavigatorsThumbIsDragged(string host) : FusionFixt
     {
         var ward = await NewWorld();
         await ward.Page.GotoAsync(CarePages.WeightRange);
-        await Expect(ward.Page.Locator("#weight-range_RightSlider_ThumpSymbol")).ToBeVisibleAsync();
+        var thumb = ward.Page.Locator("#weight-range_RightSlider");
+        await Expect(thumb).ToBeVisibleAsync();
         await Expect(ward.Page.Locator("#weight-range-note")).ToHaveTextAsync("-");
 
-        await ward.Page.Locator("#weight-range_RightSlider_ThumpSymbol").DragToAsync(ward.Page.Locator("#weight-range"), new LocatorDragToOptions { TargetPosition = new TargetPosition { X = 300, Y = 20 }, Force = true });
+        await thumb.DragToAsync(ward.Page.Locator("#weight-range"), new LocatorDragToOptions { TargetPosition = new TargetPosition { X = 300, Y = 20 } });
 
         await Expect(ward.Page.Locator("#weight-range-note")).ToHaveTextAsync("Range chosen");
     }

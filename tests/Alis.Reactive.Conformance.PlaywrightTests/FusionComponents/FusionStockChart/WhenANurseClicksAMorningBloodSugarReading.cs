@@ -19,7 +19,7 @@ public sealed class WhenANurseClicksAMorningBloodSugarReading(string host) : Fus
         await Expect(ward.Page.Locator("#blood-sugar").GetByText("Blood sugar over the week", new LocatorGetByTextOptions { Exact = true })).ToBeVisibleAsync();
         await Expect(ward.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Reading", Exact = true })).ToHaveTextAsync("No reading");
 
-        await ward.Page.GetByRole(AriaRole.Img, new PageGetByRoleOptions { Name = "Tue Jan 06 2026", Exact = false }).ClickAsync(new LocatorClickOptions { Force = true });
+        await ward.Page.Locator("#blood-sugar").GetByRole(AriaRole.Img, new LocatorGetByRoleOptions { Name = "Tue Jan 06 2026 00:00:00 GMT-0800 (Pacific Standard Time): 135, Morning", Exact = true }).ClickAsync();
 
         await Expect(ward.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Reading", Exact = true })).ToHaveTextAsync("135");
     }

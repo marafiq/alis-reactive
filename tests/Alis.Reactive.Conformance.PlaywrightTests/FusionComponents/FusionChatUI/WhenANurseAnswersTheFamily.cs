@@ -20,7 +20,7 @@ public sealed class WhenANurseAnswersTheFamily(string host) : FusionFixture(host
         var sent = chat.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Last message sent", Exact = true });
         await Expect(sent).ToHaveTextAsync("Nothing sent");
 
-        await chat.Page.GetByRole(AriaRole.Textbox).First.PressSequentiallyAsync("She ate well today");
+        await chat.Page.Locator("#family-chat").GetByRole(AriaRole.Textbox).PressSequentiallyAsync("She ate well today");
         await chat.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Submit", Exact = true }).ClickAsync();
 
         await Expect(sent).ToHaveTextAsync("She ate well today");

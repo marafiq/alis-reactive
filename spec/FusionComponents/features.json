@@ -30162,7 +30162,7 @@
     {
      "for": "M21.X71007",
      "page": "A visits page whose FusionHeatMap is rendered by Html.FusionHeatMap(plan, \"visit-hours\", b => b.TitleSettings(new HeatMapTitle { Text = \"Visits by day\" }).DataSource(..)), two rows of three counts, and whose CellClick sets the note under it to Visits read.",
-     "gesture": "Click the heat map's second cell.",
+     "gesture": "Click the heat map's cell that reads 5.",
      "outcome": "The note under the heat map reads Visits read.",
      "opposite": "Before the gesture the note reads -, and it reads Visits read only once the heat map raises cellClick.",
      "defect": "The helper renders the heat map at an id the plan does not name, so the plan's listen to CellClick reaches no heat map and the note keeps its dash."

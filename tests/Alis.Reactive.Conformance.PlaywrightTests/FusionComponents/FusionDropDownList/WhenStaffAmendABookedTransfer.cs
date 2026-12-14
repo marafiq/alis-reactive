@@ -16,26 +16,27 @@ public sealed class WhenStaffAmendABookedTransfer(string host) : FusionFixture(h
     {
         var world = await NewWorld();
         await world.Page.GotoAsync(CarePages.TransferAmendment);
-        var booking = world.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Route amendment", Exact = true }).GetByRole(AriaRole.Combobox);
+        var routeList = world.Page.GetByRole(AriaRole.Combobox).Filter(new LocatorFilterOptions { Has = world.Page.GetByRole(AriaRole.Combobox, new PageGetByRoleOptions { Name = "Booked travel route", Exact = true }) });
+        var route = routeList.GetByRole(AriaRole.Combobox);
         await world.Page.GetByLabel("Keep confirmed transfer safeguards").CheckAsync();
-        await booking.First.PressAsync("Home");
-        await Expect(booking.Last).ToHaveValueAsync("Lift");
+        await routeList.PressAsync("Home");
+        await Expect(route).ToHaveValueAsync("Lift");
         await Expect(world.Page.Locator("#route-approval")).ToHaveTextAsync("Travel route accepted.");
         await Expect(world.Page.Locator("#route-release")).ToHaveTextAsync("There is no prior travel route to cancel.");
 
-        await booking.First.PressAsync("End");
+        await routeList.PressAsync("End");
         await Expect(world.Page.Locator("#route-approval")).ToHaveTextAsync("Keep the lift booking until an outdoor escort is available.");
-        await Expect(booking.Last).ToHaveValueAsync("Lift");
+        await Expect(route).ToHaveValueAsync("Lift");
         await Expect(world.Page.Locator("#route-release")).ToHaveTextAsync("There is no prior travel route to cancel.");
 
         await world.Page.GetByLabel("Keep confirmed transfer safeguards").UncheckAsync();
-        await booking.First.PressAsync("End");
-        await Expect(booking.Last).ToHaveValueAsync("Courtyard");
+        await routeList.PressAsync("End");
+        await Expect(route).ToHaveValueAsync("Courtyard");
         await Expect(world.Page.Locator("#route-approval")).ToHaveTextAsync("Travel route accepted.");
         await Expect(world.Page.Locator("#route-release")).ToHaveTextAsync("Cancel the lift booking.");
 
-        await booking.First.PressAsync("Home");
-        await Expect(booking.Last).ToHaveValueAsync("Lift");
+        await routeList.PressAsync("Home");
+        await Expect(route).ToHaveValueAsync("Lift");
         await Expect(world.Page.Locator("#route-release")).ToHaveTextAsync("Release the outdoor escort.");
     }
 
@@ -45,26 +46,27 @@ public sealed class WhenStaffAmendABookedTransfer(string host) : FusionFixture(h
     {
         var world = await NewWorld();
         await world.Page.GotoAsync(CarePages.TransferAmendment);
-        var booking = world.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Notice amendment", Exact = true }).GetByRole(AriaRole.Combobox);
+        var noticeList = world.Page.GetByRole(AriaRole.Combobox).Filter(new LocatorFilterOptions { Has = world.Page.GetByRole(AriaRole.Combobox, new PageGetByRoleOptions { Name = "Booked notice in minutes", Exact = true }) });
+        var notice = noticeList.GetByRole(AriaRole.Combobox);
         await world.Page.GetByLabel("Keep confirmed transfer safeguards").CheckAsync();
-        await booking.First.PressAsync("End");
-        await Expect(booking.Last).ToHaveValueAsync("30");
+        await noticeList.PressAsync("End");
+        await Expect(notice).ToHaveValueAsync("30");
         await Expect(world.Page.Locator("#notice-approval")).ToHaveTextAsync("Notice interval accepted.");
         await Expect(world.Page.Locator("#notice-release")).ToHaveTextAsync("There is no earlier notice to withdraw.");
 
-        await booking.First.PressAsync("Home");
+        await noticeList.PressAsync("Home");
         await Expect(world.Page.Locator("#notice-approval")).ToHaveTextAsync("Keep thirty minutes while the advance-notice requirement is active.");
-        await Expect(booking.Last).ToHaveValueAsync("30");
+        await Expect(notice).ToHaveValueAsync("30");
         await Expect(world.Page.Locator("#notice-release")).ToHaveTextAsync("There is no earlier notice to withdraw.");
 
         await world.Page.GetByLabel("Keep confirmed transfer safeguards").UncheckAsync();
-        await booking.First.PressAsync("Home");
-        await Expect(booking.Last).ToHaveValueAsync("0");
+        await noticeList.PressAsync("Home");
+        await Expect(notice).ToHaveValueAsync("0");
         await Expect(world.Page.Locator("#notice-approval")).ToHaveTextAsync("Notice interval accepted.");
         await Expect(world.Page.Locator("#notice-release")).ToHaveTextAsync("Withdraw the thirty-minute notice.");
 
-        await booking.First.PressAsync("End");
-        await Expect(booking.Last).ToHaveValueAsync("30");
+        await noticeList.PressAsync("End");
+        await Expect(notice).ToHaveValueAsync("30");
         await Expect(world.Page.Locator("#notice-release")).ToHaveTextAsync("Withdraw the immediate departure.");
     }
 
@@ -74,26 +76,27 @@ public sealed class WhenStaffAmendABookedTransfer(string host) : FusionFixture(h
     {
         var world = await NewWorld();
         await world.Page.GotoAsync(CarePages.TransferAmendment);
-        var booking = world.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Escort amendment", Exact = true }).GetByRole(AriaRole.Combobox);
+        var escortList = world.Page.GetByRole(AriaRole.Combobox).Filter(new LocatorFilterOptions { Has = world.Page.GetByRole(AriaRole.Combobox, new PageGetByRoleOptions { Name = "Booked escort requirement", Exact = true }) });
+        var escort = escortList.GetByRole(AriaRole.Combobox);
         await world.Page.GetByLabel("Keep confirmed transfer safeguards").CheckAsync();
-        await booking.First.PressAsync("End");
-        await Expect(booking.Last).ToHaveValueAsync("true");
+        await escortList.PressAsync("End");
+        await Expect(escort).ToHaveValueAsync("true");
         await Expect(world.Page.Locator("#escort-approval")).ToHaveTextAsync("Escort arrangement accepted.");
         await Expect(world.Page.Locator("#escort-release")).ToHaveTextAsync("There is no earlier escort arrangement.");
 
-        await booking.First.PressAsync("Home");
+        await escortList.PressAsync("Home");
         await Expect(world.Page.Locator("#escort-approval")).ToHaveTextAsync("Keep the bedside escort while the escort requirement is active.");
-        await Expect(booking.Last).ToHaveValueAsync("true");
+        await Expect(escort).ToHaveValueAsync("true");
         await Expect(world.Page.Locator("#escort-release")).ToHaveTextAsync("There is no earlier escort arrangement.");
 
         await world.Page.GetByLabel("Keep confirmed transfer safeguards").UncheckAsync();
-        await booking.First.PressAsync("Home");
-        await Expect(booking.Last).ToHaveValueAsync("false");
+        await escortList.PressAsync("Home");
+        await Expect(escort).ToHaveValueAsync("false");
         await Expect(world.Page.Locator("#escort-approval")).ToHaveTextAsync("Escort arrangement accepted.");
         await Expect(world.Page.Locator("#escort-release")).ToHaveTextAsync("Release the previously reserved escort.");
 
-        await booking.First.PressAsync("End");
-        await Expect(booking.Last).ToHaveValueAsync("true");
+        await escortList.PressAsync("End");
+        await Expect(escort).ToHaveValueAsync("true");
         await Expect(world.Page.Locator("#escort-release")).ToHaveTextAsync("Update the prior independent departure.");
     }
 }

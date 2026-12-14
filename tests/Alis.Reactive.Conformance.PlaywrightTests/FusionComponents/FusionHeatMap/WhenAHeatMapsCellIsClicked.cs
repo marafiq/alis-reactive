@@ -19,7 +19,7 @@ public sealed class WhenAHeatMapsCellIsClicked(string host) : FusionFixture(host
         await Expect(ward.Page.Locator("#visit-hours").GetByText("Visits by day", new LocatorGetByTextOptions { Exact = true })).ToBeVisibleAsync();
         await Expect(ward.Page.Locator("#visit-hours-note")).ToHaveTextAsync("-");
 
-        await ward.Page.Locator("#visit-hours_HeatMapRect_1").ClickAsync(new LocatorClickOptions { Position = new Position { X = 4, Y = 4 }, Force = true });
+        await ward.Page.Locator("#visit-hours").GetByRole(AriaRole.Region, new LocatorGetByRoleOptions { Name = "5", Exact = true }).ClickAsync();
 
         await Expect(ward.Page.Locator("#visit-hours-note")).ToHaveTextAsync("Visits read");
     }
