@@ -26,7 +26,7 @@ public sealed class WhenAPayloadsObjectIsHandedOverAgain(string host) : Conforma
         await Expect(bench.Page.Locator("#changed-count")).ToHaveTextAsync("2");
         await bench.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Raise with a new peer", Exact = true }).ClickAsync();
         await Expect(bench.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Raises", Exact = true })).ToHaveTextAsync("Raised 3");
-        await bench.Page.GetByRole(AriaRole.Region, new PageGetByRoleOptions { Name = "Peer", Exact = true }).Last.GetByRole(AriaRole.Button, new LocatorGetByRoleOptions { Name = "Change", Exact = true }).ClickAsync();
+        await bench.Page.GetByRole(AriaRole.Region, new PageGetByRoleOptions { Name = "Peer", Exact = true }).GetByRole(AriaRole.Button, new LocatorGetByRoleOptions { Name = "Change", Exact = true }).ClickAsync();
         await Expect(bench.Page.Locator("#changed-count")).ToHaveTextAsync("3");
     }
 }
