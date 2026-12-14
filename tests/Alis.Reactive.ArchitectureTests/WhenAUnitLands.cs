@@ -115,6 +115,16 @@ public class WhenAUnitLands
         Assert.That(mapped.Said[^1], Is.EqualTo("[affected] runs: build, spec checks (fast), the tests that read Markdown, page doors, architecture tests, no browser test"));
     }
 
+    [AcceptedCase]
+    public void a_change_to_a_file_a_plant_edits_runs_the_plants_of_the_checks()
+    {
+        using var written = new WrittenFolder();
+
+        var mapped = Map(written, ("spec/Reference/app.json", "{ \"screens\": [] }\n"));
+
+        Assert.That(mapped.Said[^1], Is.EqualTo("[affected] runs: build, spec checks (fast), the plants of the checks, page doors, architecture tests, no browser test"));
+    }
+
     [RefusedCase]
     public void a_change_with_nothing_staged_is_refused()
     {
@@ -144,7 +154,9 @@ public class WhenAUnitLands
             (Tests + "FusionComponents/FusionRating/WhenARatingIsPicked.cs", TestOn("M21_F37.M21_X613_0")),
             (Rating, "namespace Alis.Reactive.Fusion;\n"),
             ("Alis.Reactive/Plan.cs", "namespace Alis.Reactive;\n\ninternal sealed class Plan;\n"),
-            ("spec/Residents/module.md", "# The residents\n"));
+            ("spec/Residents/module.md", "# The residents\n"),
+            ("spec/Reference/app.json", "{ \"screens\": [{ \"id\": \"residents\" }] }\n"),
+            ("spec/plants/app.json", "[{ \"name\": \"a screen with no id\", \"file\": \"spec/Reference/app.json\" }]\n"));
         foreach (var (file, text) in staged)
         {
             written.Write(file, text);

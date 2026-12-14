@@ -11,7 +11,8 @@ land.sh adds what ran, [skip ci] and the two lines of .work/attribution.txt.
   1. git add -A; main, an empty change and a cut to spec/NOTES.md are refused
   2. scripts/affected.mjs reads the change and prints what it reaches
   3. check.py --generate writes the promise constants and gates from the spec, staged
-  4. at once: the Release build, the spec checks, tsc and eslint when a .ts file changed, the slice tests when a Fusion
+  4. at once: the Release build, the spec checks, their plants when a file a plant edits changed, tsc and eslint
+     when a .ts file changed, the slice tests when a Fusion
      file changed, the tests that read Markdown when a .md file changed, every slice onboarded fresh when the
      onboarding tool or its pins changed
   5. at once, on the build: the page doors, staged; then dotnet format of the changed C# files, the architecture tests
@@ -96,6 +97,7 @@ result_of() {
   case "$name" in
     build) printf 'Release build: %s' "$(grep -E '^ +[0-9]+ Warning\(s\)' "$log" | tail -1 | sed -E 's/^ +//; s/Warning\(s\)/warnings/')" ;;
     spec) head -1 "$log" ;;
+    plants) tail -1 "$log" ;;
     spec-ci) grep -E '^spec check at ' "$log" | tail -1 ;;
     spec-full) grep -E '^spec check at ' "$log" | tail -1 ;;
     typescript) printf 'tsc -b and eslint over %s changed .ts files: clean' "$(printf '%s\n' "$typescript_files" | grep -c .)" ;;
@@ -119,7 +121,7 @@ wait_steps() {
     printf '%s\n' "$name" >> "$W/checked"
     read -r code took < "$W/$name.done"
     if [ "$code" -eq 0 ]; then
-      printf '%s in %ss\n' "$(result_of "$name")" "$took" | tee -a "$W/ran"
+      printf '%s (%ss)\n' "$(result_of "$name")" "$took" | tee -a "$W/ran"
     else
       failed=1
       echo "[land] $name failed with exit $code in ${took}s; its log is $W/$name.log:"
@@ -209,6 +211,7 @@ browser_tests() {
 
 start_step build build
 start_step spec spec_checks
+test "$(field plants)" != true || start_step plants python3 -B spec/tools/check.py --plants
 test -z "$typescript_files" || start_step typescript typescript
 test "$(field slices)" != true || start_step slices node --test Alis.Reactive.Fusion/Onboarding/slices.test.ts
 test "$(field markdown)" != true || start_step markdown markdown_readers
