@@ -11,12 +11,12 @@ land.sh adds what ran, [skip ci] and the two lines of .work/attribution.txt.
   1. git add -A; main, an empty change and a cut to spec/NOTES.md are refused
   2. scripts/affected.mjs reads the change and prints what it reaches
   3. check.py --generate writes the promise constants and gates from the spec, staged
-  4. at once: the Release build, the spec checks, the plants of each check whose plants edit a changed file, tsc and eslint
-     when a .ts file changed, the slice tests when a Fusion
-     file changed, the tests that read Markdown when a .md file changed, every slice onboarded fresh when the
-     onboarding tool or its pins changed
-  5. at once, on the build: the page doors, staged; then dotnet format of the changed C# files, the architecture tests
-     and the test rules' cases when they changed, or scripts/check.sh --no-spec when the change reaches every test
+  4. at once: the Release build, tsc and eslint when a .ts file changed, the slice tests when a Fusion file changed,
+     the tests that read Markdown when a .md file changed, every slice onboarded fresh when the onboarding tool or its
+     pins changed
+  5. on the build, the page doors, staged; then at once the spec checks, the plants of each check whose plants edit a
+     changed file, dotnet format of the changed C# files, the architecture tests and the test rules' cases when they
+     changed, or scripts/check.sh when the change reaches every test, check.py --ci among its checks
   6. the browser tests the change reaches, or every one
   7. the commit, the push, and the remote read back equal to HEAD
 A failed step stops the landing before the commit, prints the tail of its log and leaves the change staged.
@@ -96,10 +96,8 @@ result_of() {
   local name="$1" log="$W/$1.log"
   case "$name" in
     build) printf 'Release build: %s' "$(grep -E '^ +[0-9]+ Warning\(s\)' "$log" | tail -1 | sed -E 's/^ +//; s/Warning\(s\)/warnings/')" ;;
-    spec) head -1 "$log" ;;
+    spec) case "$spec" in fast|fluent) head -1 "$log" ;; *) grep -E '^spec check at ' "$log" | tail -1 ;; esac ;;
     plants) tail -1 "$log" ;;
-    spec-ci) grep -E '^spec check at ' "$log" | tail -1 ;;
-    spec-full) grep -E '^spec check at ' "$log" | tail -1 ;;
     typescript) printf 'tsc -b and eslint over %s changed .ts files: clean' "$(printf '%s\n' "$typescript_files" | grep -c .)" ;;
     slices) printf 'node --test slices.test.ts: %s' "$(awk '/^[^ ]+ (tests|pass|fail) [0-9]+$/ { printf "%s%s %s", sep, $2, $3; sep = ", " }' "$log")" ;;
     markdown) grep -E '^(vitest|node --test|the tests that read)' "$log" | paste -s -d ';' - | sed 's/;/; /g' ;;
@@ -210,9 +208,6 @@ browser_tests() {
 }
 
 start_step build build
-start_step spec spec_checks
-plant_sets="$(field plants)"
-test -z "$plant_sets" || start_step plants python3 -B spec/tools/check.py --plants $plant_sets
 test -z "$typescript_files" || start_step typescript typescript
 test "$(field slices)" != true || start_step slices node --test Alis.Reactive.Fusion/Onboarding/slices.test.ts
 test "$(field markdown)" != true || start_step markdown markdown_readers
@@ -221,9 +216,16 @@ wait_steps
 
 start_step doors page_doors
 wait_steps
-if [ "$every_test" -gt 0 ]; then
+plant_sets="$(field plants)"
+test -z "$plant_sets" || start_step plants python3 -B spec/tools/check.py --plants $plant_sets
+if [ "$every_test" -gt 0 ] && [ "$spec" = ci ]; then
+  start_step check scripts/check.sh
+elif [ "$every_test" -gt 0 ]; then
+  start_step spec spec_checks
   start_step check scripts/check.sh --no-spec
 else
+  start_step spec spec_checks
+
   test -z "$format_files" || start_step format format
   start_step architecture architecture
   test "$(field ruleCases)" != true || start_step rules rules

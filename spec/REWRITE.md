@@ -197,7 +197,8 @@ spec/                                         the design source: BRIEF.md, REWRI
 ```
 
 Beside the tree the repository keeps `.claude/settings.json`, `.claude/hooks/protect-generated.mjs` and
-`.claude/hooks/refuse-known-traps.mjs`, which the cut rewrites for the new tree, and `.github/actions`,
+`.claude/hooks/refuse-known-traps.mjs`, which the cut rewrites for the new tree, `.claude/agents/`, which holds
+lane-worker.md, the agent the lead briefs for one scoped change, and `.github/actions`,
 `.github/dependabot.yml` and `.github/release.yml`.
 
 The Playwright project keeps the `PlaywrightTests` suffix, so the deny rule on a raw `dotnet test` of a Playwright

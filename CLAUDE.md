@@ -130,7 +130,8 @@ a mistake, never a softer word (the owner, 2026-11-13).
 ## The team
 
 The lead plans, briefs, reads every change at its source and lands it; an agent's or Codex's answer is a lead, read at
-the source.
+the source. An agent works as lane-worker (`.claude/agents/lane-worker.md`, its standing limits and reply), in a
+worktree of its own, and its brief carries the task, the files, what it may run and the reply the lead needs.
 
 ## Workflow
 
