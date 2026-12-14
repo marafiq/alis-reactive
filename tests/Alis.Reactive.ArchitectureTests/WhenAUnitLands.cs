@@ -12,6 +12,7 @@ public class WhenAUnitLands
     private const string App = "tests/Alis.Reactive.Conformance.App/";
     private const string Tests = "tests/Alis.Reactive.Conformance.PlaywrightTests/";
     private const string Rating = "Alis.Reactive.Fusion/FusionComponents/FusionRating/FusionRating.cs";
+    private const string RowActions = "Alis.Reactive.Native/NativeAppLevelObjects/NativeRowActions/NativeRowActions.cs";
 
     private static readonly string[] TheSpec =
     [
@@ -94,6 +95,29 @@ public class WhenAUnitLands
     }
 
     [AcceptedCase]
+    public void a_native_slices_file_reaches_the_pages_whose_views_call_a_method_it_declares()
+    {
+        using var written = new WrittenFolder();
+
+        var mapped = Map(written, (RowActions, "namespace Alis.Reactive.Native;\n\npublic static class NativeRowActions\n{\n    public static string NativeActionButton(this object row) => \"\";\n}\n"));
+
+        Assert.That(mapped.Reached, Is.EqualTo(new[] { "M21.F1 M21.X2 0" }));
+        Assert.That(mapped.Said[^1], Is.EqualTo("[affected] runs: build, spec checks (fast), page doors, format of 1 C# files, architecture tests, the 1 browser test it reaches"));
+    }
+
+    [AcceptedCase]
+    public void a_slice_an_app_file_outside_an_area_names_reaches_what_its_package_reaches()
+    {
+        using var written = new WrittenFolder();
+
+        var mapped = MapWith(written,
+            [(App + "Startup/Rows.cs", "namespace App;\n\ninternal static class Rows { internal const string Kind = nameof(NativeRowActions); }\n")],
+            [(RowActions, "namespace Alis.Reactive.Native;\n\npublic static class NativeRowActions;\n")]);
+
+        Assert.That(mapped.Said[1], Is.EqualTo("[affected] the full check and every browser test, since Alis.Reactive.Native/NativeAppLevelObjects/NativeRowActions/ reaches every test"));
+    }
+
+    [AcceptedCase]
     public void a_framework_file_reaches_every_test_and_the_full_check()
     {
         using var written = new WrittenFolder();
@@ -145,19 +169,23 @@ public class WhenAUnitLands
     }
 
     private static (IReadOnlyList<string> Said, string Errors, int ExitCode, IReadOnlyList<string> Reached) Map(WrittenFolder written, params (string File, string Text)[] staged)
+        => MapWith(written, [], staged);
+
+    private static (IReadOnlyList<string> Said, string Errors, int ExitCode, IReadOnlyList<string> Reached) MapWith(WrittenFolder written, (string File, string Text)[] alsoCommitted, (string File, string Text)[] staged)
     {
-        var root = Committed(written, Mapper,
+        var root = Committed(written, Mapper, [.. alsoCommitted,
             ("spec/Reference/page-doors.json", PageDoors),
             (App + "Care/Residents/List.cshtml", "<h1>Residents</h1>\n"),
             (App + "Care/RecordContacts/LunchFeedback.cshtml", "@(Html.InputField(plan, m => m.LunchRating).FusionRating())\n"),
-            (App + "Care/RecordContacts/Contacts.cshtml", "<h1>Contacts</h1>\n"),
+            (App + "Care/RecordContacts/Contacts.cshtml", "<h1>Contacts</h1>\n@NativeRowActions.NativeActionButton(Model)\n"),
+            (RowActions, "namespace Alis.Reactive.Native;\n"),
             (Tests + "FusionComponents/FusionRating/WhenARatingIsPicked.cs", TestOn("M21_F37.M21_X613_0")),
             (Rating, "namespace Alis.Reactive.Fusion;\n"),
             ("Alis.Reactive/Plan.cs", "namespace Alis.Reactive;\n\ninternal sealed class Plan;\n"),
             ("spec/Residents/module.md", "# The residents\n"),
             ("spec/Reference/app.json", "{ \"screens\": [{ \"id\": \"residents\" }] }\n"),
             ("spec/plants/app.json", "[{ \"name\": \"a screen with no id\", \"file\": \"spec/Reference/app.json\" }]\n"),
-            ("spec/plants/names.json", "[{ \"name\": \"a module named twice\", \"file\": \"spec/REWRITE.md\" }]\n"));
+            ("spec/plants/names.json", "[{ \"name\": \"a module named twice\", \"file\": \"spec/REWRITE.md\" }]\n")]);
         foreach (var (file, text) in staged)
         {
             written.Write(file, text);

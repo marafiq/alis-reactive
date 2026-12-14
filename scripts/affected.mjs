@@ -8,8 +8,11 @@ Reads the change staged against HEAD and writes what its landing runs. Every lan
 tests and the spec checks. A file no map narrows (the framework, Native, the onboarding tool, the harness, the world
 contract, a build file) adds the full check and every browser test. Else a test file reaches its own tests, a view the
 tests whose pages render it (spec/Reference/page-doors.json), a file of an app area the tests whose pages lie in that
-area, a Fusion component's file the tests of its folder and of every page whose views name it, and any other Fusion
-file every Fusion test; --promises lists them. --landings reads the spec's tests from a file instead
+area, a file of a Fusion or Native slice the tests of its own test folder and of every page whose views name a type or
+a public static method the slice declares under its package's prefix (Fusion, Native), a slice named by another file of
+an app area the tests whose pages lie in that area, and any other Fusion file every Fusion test; --promises lists them.
+A slice named by an app file outside an area reaches what its package reaches: every Fusion test, or for Native every
+test. --landings reads the spec's tests from a file instead
 of python3 spec/tools/landings.py.`;
 
 const testsRoot = "tests/Alis.Reactive.Conformance.PlaywrightTests/";
@@ -24,7 +27,8 @@ const everyTestFiles = /^(Directory\.[A-Za-z.]+|global\.json|Alis\.Reactive\.sln
 const onboardingCode = /^(Alis\.Reactive\.Fusion\/Onboarding\/|scripts\/onboard-fresh\.sh$)|\.onboard\.ts$/;
 const onboardingPins = /^(Directory\.Packages\.props|package(-lock)?\.json)$/;
 const appArea = /^(Care|Bench|Refusals)\/[^/]+\//;
-const fusionComponent = /^Alis\.Reactive\.Fusion\/FusionComponents\/(Fusion[A-Za-z0-9]+)\//;
+const sliceFolder = /^Alis\.Reactive\.(Fusion|Native)\/((?:Fusion|Native)(?:Components|AppLevelObjects|Templates))\/([A-Za-z0-9]+)\//;
+const declaredName = /\b(?:class|record|struct|interface|enum)\s+([A-Z][A-Za-z0-9]*)|\bpublic\s+static\s+[^=;{(]*?\b([A-Z][A-Za-z0-9]*)\s*(?:<[^>()]*>)?\s*\(/g;
 const publicSurface = /\/PublicAPI\/[^/]+\/PublicAPI\.(Shipped|Unshipped)\.txt$/;
 
 function plantSetsEditing(changed) {
@@ -79,7 +83,7 @@ const areas = new Map();
 const views = new Set();
 const prefixes = new Set();
 const testFiles = [];
-const components = new Set();
+const slices = new Map();
 let runner = false;
 
 function count(area) {
@@ -94,15 +98,16 @@ for (const { file, kept } of changes) {
   if (kept && file.endsWith(".ts") && !file.endsWith(".d.ts")) plan.typescript.push(file);
   if (publicSurface.test(file) && plan.spec === "fast") plan.spec = "fluent";
   if (file.endsWith(".md")) plan.markdown = true;
-  if (everyTestRoots.some(root => file.startsWith(root)) || everyTestFiles.test(file)) { count("shared"); plan.everyTest.push(file); continue; }
-  if (file.startsWith("Alis.Reactive.Fusion/")) {
-    count("Fusion");
-    plan.slices = true;
-    const component = fusionComponent.exec(file);
-    if (component === null) plan.fusion = true;
-    else components.add(component[1]);
+  if (/^Alis\.Reactive\.(Fusion|Native)\//.test(file) && publicSurface.test(file)) { count("public surface"); continue; }
+  const slice = sliceFolder.exec(file);
+  if (slice !== null) {
+    count(slice[1]);
+    if (slice[1] === "Fusion") plan.slices = true;
+    slices.set(slice[0], { owner: slice[1], group: slice[2], name: slice[3] });
     continue;
   }
+  if (everyTestRoots.some(root => file.startsWith(root)) || everyTestFiles.test(file)) { count("shared"); plan.everyTest.push(file); continue; }
+  if (file.startsWith("Alis.Reactive.Fusion/")) { count("Fusion"); plan.slices = plan.fusion = true; continue; }
   if (file.startsWith(testsRoot)) {
     count("browser tests");
     if (kept && file.endsWith(".cs")) testFiles.push(file);
@@ -138,6 +143,28 @@ plan.areas = Object.fromEntries([...areas].sort());
 plan.plants = plantSetsEditing(changes.map(({ file }) => file));
 
 const reached = new Set();
+if (plan.everyTest.length === 0 && slices.size > 0) {
+  const appFiles = git("ls-files", "--", appRoot).split("\n").filter(line => line !== "");
+  for (const [folder, { owner, group, name }] of slices) {
+    const declared = git("ls-files", "--", folder).split("\n").filter(line => line.endsWith(".cs") && existsSync(line));
+    const terms = new Set([name]);
+    for (const source of declared) {
+      for (const found of readFileSync(source, "utf8").matchAll(declaredName)) if ((found[1] ?? found[2]).startsWith(owner)) terms.add(found[1] ?? found[2]);
+    }
+    const named = new RegExp(`\\b(${[...terms].join("|")})\\b`);
+    const wide = () => (owner === "Fusion" ? (plan.fusion = true) : plan.everyTest.push(folder));
+    if (declared.length === 0) { wide(); continue; }
+    for (const file of appFiles) {
+      if (!named.test(readFileSync(file, "utf8"))) continue;
+      const inside = file.slice(appRoot.length);
+      const area = appArea.exec(inside);
+      if (file.endsWith(".cshtml")) views.add("/" + inside);
+      else if (area !== null) prefixes.add("/" + area[0]);
+      else wide();
+    }
+    for (const file of git("ls-files", "--", `${testsRoot}${group}/${name}/`).split("\n")) if (file.endsWith(".cs")) testFiles.push(file);
+  }
+}
 if (plan.everyTest.length > 0) {
   plan.lint = plan.pages = plan.ruleCases = true;
   plan.format = [];
@@ -145,16 +172,7 @@ if (plan.everyTest.length > 0) {
   plan.markdown = plan.slices = false;
   if (plan.spec !== "full") plan.spec = "ci";
   plan.browser = "all";
-} else if (plan.fusion || components.size > 0 || testFiles.length > 0 || views.size > 0 || prefixes.size > 0) {
-  for (const component of components) {
-    const named = new RegExp(`\\b${component}\\b`);
-    for (const file of git("ls-files", "--", appRoot, testsRoot + "FusionComponents/" + component + "/").split("\n").filter(line => line !== "")) {
-      if (!named.test(readFileSync(file, "utf8")) && !file.startsWith(testsRoot)) continue;
-      if (file.startsWith(testsRoot)) { if (file.endsWith(".cs")) testFiles.push(file); }
-      else if (file.endsWith(".cshtml")) views.add("/" + file.slice(appRoot.length));
-      else plan.fusion = true;
-    }
-  }
+} else if (plan.fusion || testFiles.length > 0 || views.size > 0 || prefixes.size > 0) {
   const landingsText = landingsFile === undefined
     ? execFileSync("python3", ["-B", "spec/tools/landings.py"], { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] })
     : readFileSync(landingsFile, "utf8");
@@ -190,8 +208,9 @@ writeFileSync(out, JSON.stringify(plan, null, 2) + "\n");
 
 console.log(`[affected] ${plan.files} ${plan.files === 1 ? "file" : "files"}: ${[...areas].map(([area, n]) => `${area} ${n}`).join(", ")}`);
 if (plan.everyTest.length > 0) {
-  const named = plan.everyTest.slice(0, 2).join(", ") + (plan.everyTest.length > 2 ? ` and ${plan.everyTest.length - 2} more` : "");
-  console.log(`[affected] the full check and every browser test, since ${named} ${plan.everyTest.length > 1 ? "reach" : "reaches"} every test`);
+  const distinct = [...new Set(plan.everyTest)];
+  const named = distinct.slice(0, 2).join(", ") + (distinct.length > 2 ? ` and ${distinct.length - 2} more` : "");
+  console.log(`[affected] the full check and every browser test, since ${named} ${distinct.length > 1 ? "reach" : "reaches"} every test`);
 }
 const browser = { none: "no browser test", all: "every browser test", harness: "the harness's browser tests", listed: `the ${plan.reached} browser ${plan.reached === 1 ? "test" : "tests"} it reaches` }[plan.browser];
 const steps = [
