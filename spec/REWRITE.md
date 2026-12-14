@@ -529,14 +529,16 @@ runtime, and landed in U3: the import rows with the runtime's first row, and the
 that finds a root's plans, `runtime/Execution/plan-scripts.ts`, the one file it is lifted in. The pure tests' import rule
 is landed with its refused and accepted files, before U3 writes the first of them.
 
-Scripts: `scripts/check.sh` (the contract regenerated and diffed, from U3 on; the net48 time zone table written by
-`scripts/windows-zones.cs` from CLDR's windowsZones.xml at its pin and diffed, from U6 on; `npm audit`; the Syncfusion pin's
-agreement in NuGet, npm and the lock; `tsc -b`; eslint; vitest over the runtime's pure tests; the browser bundle, `node build.mjs`; a locked `dotnet restore`; `dotnet build -c Release`;
-the doors each browser test's pages call, written from that build by `scripts/page-doors.cs` and diffed with the
-tracked table;
-`dotnet format --verify-no-changes` over the solution; the architecture tests but WhenAConsumerAppIsBuilt, the
-analyzer cases, the test rules' cases and the module tests; `check.py --ci`, which
-its `--no-spec` leaves to CI's own job; its last line is "[check] every check passed."); `scripts/playwright.sh` (the bundle and the build, then run, with the selectors
+Scripts: `scripts/check.sh` (four rounds, the checks of a round at once, a round only after the one before it passed:
+the contract regenerated and diffed, from U3 on, the net48 time zone table written by `scripts/windows-zones.cs` from
+CLDR's windowsZones.xml at its pin and diffed, from U6 on, and `npm audit` then the Syncfusion pin's agreement in NuGet,
+npm and the lock; the browser bundle, `node build.mjs`, a locked `dotnet restore` and `dotnet build -c Release`, `tsc -b`
+then eslint, vitest over the runtime's pure tests, and the onboarding tool's tests; on that build, the doors each browser
+test's pages call, written by `scripts/page-doors.cs` and diffed with the tracked table, `dotnet format
+--verify-no-changes` over the solution, the architecture tests but WhenAConsumerAppIsBuilt, the analyzer cases, the test
+rules' cases, the module tests and `check.py --ci`, which its `--no-spec` leaves to CI's own job and to
+`scripts/land.sh`; then `scripts/delivery.sh --no-browser`; each check prints a line with its seconds, and the last
+line is "[check] every check passed in <s>s."); `scripts/playwright.sh` (the bundle and the build, then run, with the selectors
 below, the result line and the leftover-server check), with `scripts/list-tests.cs`, `scripts/playwright-select.mjs`
 and `scripts/playwright-result.mjs`, which list the built tests, select a run's cases and read its result;
 `scripts/playwright-windows.ps1` launches IIS Express for an MVC 5 selection and checks the servers the Windows run started;

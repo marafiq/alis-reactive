@@ -23,7 +23,7 @@ const everyTestRoots = [
   "Alis.Reactive/", "Alis.Reactive.Assets/", "Alis.Reactive.Analyzers/", "Alis.Reactive.Native/", "Alis.Reactive.OpenTelemetry/",
   "Alis.Reactive.Fusion/Onboarding/", "tools/", "build/", testsRoot + "Harness/", "tests/Alis.Reactive.Conformance.World/", "tests/Alis.Reactive.Consumer.",
 ];
-const everyTestFiles = /^(Directory\.[A-Za-z.]+|global\.json|Alis\.Reactive\.slnx|build\.mjs|package(-lock)?\.json|tsconfig[A-Za-z.]*\.json|eslint\.config\.js|vitest\.config\.[a-z]+|nuget\.config|\.editorconfig)$/;
+const everyTestFiles = /^(Directory\.[A-Za-z.]+|global\.json|Alis\.Reactive\.slnx|build\.mjs|package(-lock)?\.json|tsconfig[A-Za-z.]*\.json|eslint\.config\.js|vitest\.config\.[a-z]+|nuget\.config|\.editorconfig|scripts\/(check|delivery|pack)\.sh)$/;
 const onboardingCode = /^(Alis\.Reactive\.Fusion\/Onboarding\/|scripts\/onboard-fresh\.sh$)|\.onboard\.ts$/;
 const onboardingPins = /^(Directory\.Packages\.props|package(-lock)?\.json)$/;
 const appArea = /^(Care|Bench|Refusals)\/[^/]+\//;
