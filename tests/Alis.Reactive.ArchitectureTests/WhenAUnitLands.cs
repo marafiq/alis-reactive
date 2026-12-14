@@ -116,13 +116,13 @@ public class WhenAUnitLands
     }
 
     [AcceptedCase]
-    public void a_change_to_a_file_a_plant_edits_runs_the_plants_of_the_checks()
+    public void a_change_to_a_file_a_plant_edits_runs_the_plants_of_that_check()
     {
         using var written = new WrittenFolder();
 
         var mapped = Map(written, ("spec/Reference/app.json", "{ \"screens\": [] }\n"));
 
-        Assert.That(mapped.Said[^1], Is.EqualTo("[affected] runs: build, spec checks (fast), the plants of the checks, page doors, architecture tests, no browser test"));
+        Assert.That(mapped.Said[^1], Is.EqualTo("[affected] runs: build, spec checks (fast), the plants of app, page doors, architecture tests, no browser test"));
     }
 
     [RefusedCase]
@@ -156,7 +156,8 @@ public class WhenAUnitLands
             ("Alis.Reactive/Plan.cs", "namespace Alis.Reactive;\n\ninternal sealed class Plan;\n"),
             ("spec/Residents/module.md", "# The residents\n"),
             ("spec/Reference/app.json", "{ \"screens\": [{ \"id\": \"residents\" }] }\n"),
-            ("spec/plants/app.json", "[{ \"name\": \"a screen with no id\", \"file\": \"spec/Reference/app.json\" }]\n"));
+            ("spec/plants/app.json", "[{ \"name\": \"a screen with no id\", \"file\": \"spec/Reference/app.json\" }]\n"),
+            ("spec/plants/names.json", "[{ \"name\": \"a module named twice\", \"file\": \"spec/REWRITE.md\" }]\n"));
         foreach (var (file, text) in staged)
         {
             written.Write(file, text);

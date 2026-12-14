@@ -27,21 +27,23 @@ const appArea = /^(Care|Bench|Refusals)\/[^/]+\//;
 const fusionComponent = /^Alis\.Reactive\.Fusion\/FusionComponents\/(Fusion[A-Za-z0-9]+)\//;
 const publicSurface = /\/PublicAPI\/[^/]+\/PublicAPI\.(Shipped|Unshipped)\.txt$/;
 
-function plantAnchors() {
-  const anchors = new Set();
-  const walk = value => {
-    if (Array.isArray(value)) value.forEach(walk);
-    else if (value !== null && typeof value === "object") {
-      for (const [key, inner] of Object.entries(value)) {
-        if (key === "file" && typeof inner === "string") anchors.add(inner);
-        else walk(inner);
+function plantSetsEditing(changed) {
+  const sets = [];
+  for (const path of git("ls-files", "--", "spec/plants/*.json").split("\n").filter(line => line !== "")) {
+    const edited = new Set();
+    const walk = value => {
+      if (Array.isArray(value)) value.forEach(walk);
+      else if (value !== null && typeof value === "object") {
+        for (const [key, inner] of Object.entries(value)) {
+          if (key === "file" && typeof inner === "string") edited.add(inner);
+          else walk(inner);
+        }
       }
-    }
-  };
-  for (const name of existsSync("spec/plants") ? git("ls-files", "--", "spec/plants/*.json").split("\n").filter(line => line !== "") : []) {
-    walk(JSON.parse(readFileSync(name, "utf8")));
+    };
+    walk(JSON.parse(readFileSync(path, "utf8")));
+    if (changed.some(file => edited.has(file))) sets.push(path.slice("spec/plants/".length, -".json".length));
   }
-  return anchors;
+  return sets.sort();
 }
 
 function refuse(message) {
@@ -70,7 +72,7 @@ const changes = git("diff", "--cached", "--name-status", "--no-renames", "HEAD")
 if (changes.length === 0) refuse("nothing is staged.");
 
 const plan = {
-  files: changes.length, areas: {}, everyTest: [], format: [], typescript: [], markdown: false, fusion: false, slices: false, plants: false,
+  files: changes.length, areas: {}, everyTest: [], format: [], typescript: [], markdown: false, fusion: false, slices: false, plants: [],
   lint: false, pages: false, ruleCases: false, onboardFresh: false, spec: "fast", browser: "none", reached: 0, twin: false,
 };
 const areas = new Map();
@@ -133,8 +135,7 @@ for (const { file, kept } of changes) {
   plan.everyTest.push(file);
 }
 plan.areas = Object.fromEntries([...areas].sort());
-const anchors = plantAnchors();
-plan.plants = changes.some(({ file }) => anchors.has(file));
+plan.plants = plantSetsEditing(changes.map(({ file }) => file));
 
 const reached = new Set();
 if (plan.everyTest.length > 0) {
@@ -182,7 +183,7 @@ if (plan.everyTest.length > 0) {
   if (reached.size > 0) plan.browser = "listed";
 }
 if (plan.browser === "none" && runner) plan.browser = "harness";
-if (plan.spec === "ci" || plan.spec === "full") plan.plants = false;
+if (plan.spec === "ci" || plan.spec === "full") plan.plants = [];
 plan.reached = reached.size;
 writeFileSync(promisesFile, [...reached].sort().map(promise => promise + "\n").join(""));
 writeFileSync(out, JSON.stringify(plan, null, 2) + "\n");
@@ -196,7 +197,7 @@ const browser = { none: "no browser test", all: "every browser test", harness: "
 const steps = [
   "build",
   `spec checks (${plan.spec})`,
-  plan.plants ? "the plants of the checks" : "",
+  plan.plants.length > 0 ? `the plants of ${plan.plants.join(", ")}` : "",
   plan.typescript.length > 0 ? `tsc and eslint of ${plan.typescript.length} .ts files` : "",
   plan.slices ? "the slice tests" : "",
   plan.markdown ? "the tests that read Markdown" : "",

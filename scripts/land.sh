@@ -11,7 +11,7 @@ land.sh adds what ran, [skip ci] and the two lines of .work/attribution.txt.
   1. git add -A; main, an empty change and a cut to spec/NOTES.md are refused
   2. scripts/affected.mjs reads the change and prints what it reaches
   3. check.py --generate writes the promise constants and gates from the spec, staged
-  4. at once: the Release build, the spec checks, their plants when a file a plant edits changed, tsc and eslint
+  4. at once: the Release build, the spec checks, the plants of each check whose plants edit a changed file, tsc and eslint
      when a .ts file changed, the slice tests when a Fusion
      file changed, the tests that read Markdown when a .md file changed, every slice onboarded fresh when the
      onboarding tool or its pins changed
@@ -211,7 +211,8 @@ browser_tests() {
 
 start_step build build
 start_step spec spec_checks
-test "$(field plants)" != true || start_step plants python3 -B spec/tools/check.py --plants
+plant_sets="$(field plants)"
+test -z "$plant_sets" || start_step plants python3 -B spec/tools/check.py --plants $plant_sets
 test -z "$typescript_files" || start_step typescript typescript
 test "$(field slices)" != true || start_step slices node --test Alis.Reactive.Fusion/Onboarding/slices.test.ts
 test "$(field markdown)" != true || start_step markdown markdown_readers
