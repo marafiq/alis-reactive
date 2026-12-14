@@ -126,6 +126,21 @@ public sealed class WhenStaffConfigureNightAlerts(string host) : FusionFixture(h
     }
 
     [Test]
+    [FailsFor(Promises.M21_F46.M21_X1127_0)]
+    public async Task the_night_display_labels_follow_the_alert_preference()
+    {
+        var enabled = await NewWorld();
+        await enabled.Page.GotoAsync(CarePages.AlertPreferencesEnabled);
+        await enabled.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Use night display", Exact = true }).ClickAsync();
+        await Expect(enabled.Page.GetByText("Night dispatch on", new PageGetByTextOptions { Exact = true })).ToHaveClassAsync("e-switch-on");
+
+        var paused = await NewWorld();
+        await paused.Page.GotoAsync(CarePages.AlertPreferences);
+        await paused.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Use night display", Exact = true }).ClickAsync();
+        await Expect(paused.Page.GetByText("Night dispatch paused", new PageGetByTextOptions { Exact = true })).ToHaveClassAsync("e-switch-off");
+    }
+
+    [Test]
     [FailsFor(Promises.M21_F46.M21_X1128_0)]
     public async Task switching_between_compact_and_wide_displays_replaces_the_control_style()
     {

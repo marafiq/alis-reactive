@@ -742,6 +742,11 @@
           "role": "the visitor sign-in at the reception desk: the view's own form, posted natively, around the reception container"
         },
         {
+          "id": "receptionReceipt",
+          "kind": "slot",
+          "role": "the visitor receipt the reactive sign-in loads beside its status message"
+        },
+        {
           "id": "receptionValidator",
           "kind": "validator",
           "role": "the visitor name and badge copy rules checked on the reception form"
@@ -751,6 +756,11 @@
           "kind": "nativeSlice",
           "module": "NativeComponents",
           "role": "the native visitor, badge and identity controls beside the independent sign-in button"
+        },
+        {
+          "id": "receptionDocuments",
+          "kind": "form",
+          "role": "the native reception intake for an admission document"
         },
         {
           "id": "receptionRoom",
@@ -1766,6 +1776,25 @@
           "id": "handoff",
           "kind": "endpoint",
           "role": "the directory handoff receipt for the current page and sort"
+        }
+      ]
+    },
+    {
+      "id": "remote-resident-directory",
+      "area": "care",
+      "under": "residents",
+      "title": "Resident directory",
+      "user": "finds residents across rooms by paging or sorting a directory served one page at a time",
+      "parts": [
+        {
+          "id": "directoryGrid",
+          "kind": "fusion",
+          "role": "the resident directory, a FusionGrid with paging and sorting"
+        },
+        {
+          "id": "directoryPage",
+          "kind": "endpoint",
+          "role": "the directory page matching the requested offset, page size and sort"
         }
       ]
     },
@@ -4093,6 +4122,21 @@
       ]
     },
     {
+      "feature": "M23.F2",
+      "for": "M23.X3",
+      "index": 0,
+      "screen": "fusion-layout",
+      "hosts": [
+        "fusionShell"
+      ],
+      "parts": [
+        "fusionObjects"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
       "feature": "M21.F1",
       "for": "M21.X2",
       "index": 0,
@@ -4478,7 +4522,301 @@
     },
     {
       "feature": "M21.F20",
+      "for": "M21.X507",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward",
+        "clinicalForm",
+        "clinicalEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X507",
+      "index": 1,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward",
+        "clinicalEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1800",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1801",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward",
+        "clinicalForm",
+        "clinicalEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1802",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward",
+        "clinicalForm",
+        "clinicalEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1803",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward",
+        "clinicalForm",
+        "clinicalEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1804",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1805",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1806",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1807",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1808",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1809",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1810",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1811",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
       "for": "M21.X1812",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1813",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1814",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1815",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1816",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1817",
       "index": 0,
       "screen": "admission-clinical",
       "hosts": [
@@ -4508,6 +4846,150 @@
     },
     {
       "feature": "M21.F20",
+      "for": "M21.X1819",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1820",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1821",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1822",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1823",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1824",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward",
+        "clinicalEndpoint"
+      ],
+      "harness": [
+        "seed",
+        "gate"
+      ],
+      "held": [
+        {
+          "verb": "gate",
+          "action": "Lanes.tla:Respond",
+          "on": "GET /care/admission-clinical/ward-availability-bulletin/wards"
+        }
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1825",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1826",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1827",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
       "for": "M21.X1828",
       "index": 0,
       "screen": "admission-clinical",
@@ -4523,7 +5005,232 @@
     },
     {
       "feature": "M21.F20",
+      "for": "M21.X1829",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1830",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
       "for": "M21.X1831",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1832",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1833",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1834",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1835",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1836",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1837",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1838",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1839",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1840",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1841",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1842",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1843",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1844",
       "index": 0,
       "screen": "admission-clinical",
       "hosts": [
@@ -4569,6 +5276,66 @@
     {
       "feature": "M21.F20",
       "for": "M21.X1847",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1848",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1849",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X1850",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F20",
+      "for": "M21.X53001",
       "index": 0,
       "screen": "admission-clinical",
       "hosts": [
@@ -4844,6 +5611,38 @@
     },
     {
       "feature": "M21.F23",
+      "for": "M21.X41000",
+      "index": 0,
+      "screen": "remote-resident-directory",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "directoryGrid",
+        "directoryPage"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X212",
+      "index": 0,
+      "screen": "remote-resident-directory",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "directoryGrid",
+        "directoryPage"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
       "for": "M21.X241",
       "index": 0,
       "screen": "bed-board",
@@ -4975,6 +5774,21 @@
     },
     {
       "feature": "M21.F23",
+      "for": "M21.X291",
+      "index": 0,
+      "screen": "large-census",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
       "for": "M21.X292",
       "index": 0,
       "screen": "large-census",
@@ -5007,6 +5821,22 @@
     },
     {
       "feature": "M21.F23",
+      "for": "M21.X312",
+      "index": 0,
+      "screen": "grid-bulk-actions",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "transportGrid",
+        "transportManifest"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
       "for": "M21.X313",
       "index": 0,
       "screen": "grid-bulk-actions",
@@ -5019,6 +5849,30 @@
       ],
       "harness": [
         "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X314",
+      "index": 0,
+      "screen": "grid-bulk-actions",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "transportGrid",
+        "transportManifest"
+      ],
+      "harness": [
+        "seed",
+        "gate"
+      ],
+      "held": [
+        {
+          "verb": "gate",
+          "action": "Composition.tla:Answer",
+          "on": "the transport manifests endpoint"
+        }
       ]
     },
     {
@@ -5296,6 +6150,21 @@
       "parts": [
         "schedule",
         "handover"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X41003",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid"
       ],
       "harness": [
         "seed"
@@ -5673,6 +6542,21 @@
     },
     {
       "feature": "M21.F42",
+      "for": "M21.X42001",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "smartPaste"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F42",
       "for": "M21.X42002",
       "index": 0,
       "screen": "admission-clinical",
@@ -5931,6 +6815,36 @@
       ],
       "parts": [
         "roomPicker"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M22.F3",
+      "for": "X15.4",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M22.F3",
+      "for": "M22.X14",
+      "index": 0,
+      "screen": "fusion-refusals",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "refusalFusion"
       ],
       "harness": [
         "seed"
@@ -6663,6 +7577,21 @@
     {
       "feature": "M25.F4",
       "for": "M25.X6",
+      "index": 0,
+      "screen": "shell",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "confirm"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M25.F4",
+      "for": "M25.X7",
       "index": 0,
       "screen": "shell",
       "hosts": [
@@ -7602,6 +8531,29 @@
         "moveInEndpoint",
         "moveInValidator",
         "receiptSlots"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M9.F2",
+      "for": "M9.X21",
+      "index": 0,
+      "screen": "moveIn",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "moveInForm",
+        "residentPartials",
+        "residentInputs",
+        "dayPickers",
+        "deskSlots",
+        "moveInEndpoint",
+        "moveInValidator",
+        "locationInputs",
+        "lookupSlots"
       ],
       "harness": [
         "seed"
@@ -13195,6 +14147,36 @@
     },
     {
       "feature": "M21.F10",
+      "for": "M21.X1306",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "consent"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F10",
+      "for": "M21.X1307",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "consent"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F10",
       "for": "M21.X1308",
       "index": 0,
       "screen": "admission-clinical",
@@ -13396,6 +14378,21 @@
     },
     {
       "feature": "M21.F15",
+      "for": "M21.X1702",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "arrival"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
       "for": "M21.X1703",
       "index": 0,
       "screen": "admission-clinical",
@@ -13546,6 +14543,51 @@
     },
     {
       "feature": "M21.F15",
+      "for": "M21.X1713",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "arrival"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
+      "for": "M21.X1714",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "arrival"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
+      "for": "M21.X1715",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "arrival"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
       "for": "M21.X1716",
       "index": 0,
       "screen": "admission-clinical",
@@ -13621,6 +14663,66 @@
     },
     {
       "feature": "M21.F15",
+      "for": "M21.X1721",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "arrival"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
+      "for": "M21.X1722",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "arrival"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
+      "for": "M21.X1723",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "arrival"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
+      "for": "M21.X1724",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "arrival"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
       "for": "M21.X1725",
       "index": 0,
       "screen": "admission-clinical",
@@ -13637,6 +14739,21 @@
     {
       "feature": "M21.F15",
       "for": "M21.X1726",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "arrival"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
+      "for": "M21.X1727",
       "index": 0,
       "screen": "admission-clinical",
       "hosts": [
@@ -13683,6 +14800,21 @@
     {
       "feature": "M21.F15",
       "for": "M21.X1730",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "arrival"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
+      "for": "M21.X1731",
       "index": 0,
       "screen": "admission-clinical",
       "hosts": [
@@ -13818,6 +14950,21 @@
     {
       "feature": "M21.F15",
       "for": "M21.X1740",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "arrival"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
+      "for": "M21.X1741",
       "index": 0,
       "screen": "admission-clinical",
       "hosts": [
@@ -13969,6 +15116,51 @@
     },
     {
       "feature": "M21.F15",
+      "for": "M21.X1751",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "arrival"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
+      "for": "M21.X1752",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "arrival"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
+      "for": "M21.X1753",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "arrival"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
       "for": "M21.X1754",
       "index": 0,
       "screen": "admission-clinical",
@@ -14014,7 +15206,187 @@
     },
     {
       "feature": "M21.F15",
+      "for": "M21.X1757",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "arrival"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
+      "for": "M21.X1758",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "arrival"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
+      "for": "M21.X1759",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "arrival"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
+      "for": "M21.X1760",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "arrival"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
+      "for": "M21.X1761",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "arrival"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
+      "for": "M21.X1762",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "arrival"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
       "for": "M21.X1763",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "arrival"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
+      "for": "M21.X1764",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "arrival"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
+      "for": "M21.X1765",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "arrival"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
+      "for": "M21.X1766",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "arrival"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
+      "for": "M21.X1767",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "arrival"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
+      "for": "M21.X1768",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "arrival"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
+      "for": "M21.X1769",
       "index": 0,
       "screen": "admission-clinical",
       "hosts": [
@@ -14619,7 +15991,37 @@
     },
     {
       "feature": "M21.F32",
+      "for": "M21.X1618",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "linenCount"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F32",
       "for": "M21.X1619",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "linenCount"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F32",
+      "for": "M21.X1620",
       "index": 0,
       "screen": "bed-board",
       "hosts": [
@@ -14650,6 +16052,36 @@
     {
       "feature": "M21.F32",
       "for": "M21.X1622",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "linenCount"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F32",
+      "for": "M21.X1623",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "linenCount"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F32",
+      "for": "M21.X1624",
       "index": 0,
       "screen": "bed-board",
       "hosts": [
@@ -15420,6 +16852,21 @@
     },
     {
       "feature": "M21.F46",
+      "for": "M21.X1127",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "alertSwitch"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F46",
       "for": "M21.X1128",
       "index": 0,
       "screen": "record-contacts",
@@ -15648,6 +17095,21 @@
     {
       "feature": "M21.F46",
       "for": "M21.X1143",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "alertSwitch"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F46",
+      "for": "M21.X1144",
       "index": 0,
       "screen": "record-contacts",
       "hosts": [
@@ -15934,7 +17396,52 @@
     },
     {
       "feature": "M21.F49",
+      "for": "M21.X1507",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "profile"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F49",
+      "for": "M21.X1508",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "profile"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F49",
       "for": "M21.X1509",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "profile"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F49",
+      "for": "M21.X1510",
       "index": 0,
       "screen": "record-contacts",
       "hosts": [
@@ -16130,6 +17637,21 @@
     },
     {
       "feature": "M21.F49",
+      "for": "M21.X1523",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "profile"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F49",
       "for": "M21.X1524",
       "index": 0,
       "screen": "record-contacts",
@@ -16145,7 +17667,37 @@
     },
     {
       "feature": "M21.F49",
+      "for": "M21.X1525",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "profile"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F49",
       "for": "M21.X1526",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "profile"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F49",
+      "for": "M21.X1527",
       "index": 0,
       "screen": "record-contacts",
       "hosts": [
@@ -16933,7 +18485,70 @@
     },
     {
       "feature": "M9.F2",
+      "for": "M9.X24",
+      "index": 0,
+      "screen": "moveIn",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "moveInForm",
+        "verification",
+        "moveInEndpoint",
+        "allocationPanel",
+        "coverageDrawer",
+        "payerInputs",
+        "notice"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M9.F2",
       "for": "M9.X115",
+      "index": 0,
+      "screen": "moveIn",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "moveInForm",
+        "payer",
+        "moveInEndpoint",
+        "allocationPanel",
+        "payerInputs",
+        "moveInValidator",
+        "dayPickers"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M9.F2",
+      "for": "M9.X116",
+      "index": 0,
+      "screen": "moveIn",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "moveInForm",
+        "payer",
+        "moveInEndpoint",
+        "allocationPanel",
+        "payerInputs",
+        "moveInValidator",
+        "dayPickers"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M9.F2",
+      "for": "M9.X117",
       "index": 0,
       "screen": "moveIn",
       "hosts": [
@@ -17008,6 +18623,48 @@
           "action": "Lanes.tla:Respond",
           "on": "the secondary coverage response"
         }
+      ]
+    },
+    {
+      "feature": "M9.F2",
+      "for": "M9.X120",
+      "index": 0,
+      "screen": "moveIn",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "moveInForm",
+        "verification",
+        "moveInEndpoint",
+        "allocationPanel",
+        "coverageDrawer",
+        "payerInputs",
+        "notice"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M9.F2",
+      "for": "M9.X121",
+      "index": 0,
+      "screen": "moveIn",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "moveInForm",
+        "verification",
+        "moveInEndpoint",
+        "allocationPanel",
+        "coverageDrawer",
+        "payerInputs",
+        "notice"
+      ],
+      "harness": [
+        "seed"
       ]
     },
     {
@@ -17674,6 +19331,38 @@
     },
     {
       "feature": "M9.F2",
+      "for": "M9.X191",
+      "index": 0,
+      "screen": "moveIn",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "moveInForm",
+        "moveInEndpoint",
+        "medicationRows"
+      ],
+      "harness": []
+    },
+    {
+      "feature": "M9.F2",
+      "for": "M9.X192",
+      "index": 0,
+      "screen": "moveIn",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "moveInForm",
+        "moveInEndpoint",
+        "medicationRows"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M9.F2",
       "for": "M9.X193",
       "index": 0,
       "screen": "moveIn",
@@ -17691,7 +19380,49 @@
     },
     {
       "feature": "M9.F2",
+      "for": "M9.X194",
+      "index": 0,
+      "screen": "moveIn",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "moveInForm",
+        "moveInEndpoint",
+        "medicationRows",
+        "pharmacyPanel"
+      ],
+      "harness": [
+        "seed",
+        "gate"
+      ],
+      "held": [
+        {
+          "verb": "gate",
+          "action": "Ownership.tla:ShowsFailures",
+          "on": "the pharmacy review of the originally submitted medication rows"
+        }
+      ]
+    },
+    {
+      "feature": "M9.F2",
       "for": "M9.X195",
+      "index": 0,
+      "screen": "moveIn",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "moveInForm",
+        "moveInEndpoint",
+        "medicationRows",
+        "pharmacyPanel"
+      ],
+      "harness": []
+    },
+    {
+      "feature": "M9.F2",
+      "for": "M9.X196",
       "index": 0,
       "screen": "moveIn",
       "hosts": [
@@ -17783,6 +19514,84 @@
     },
     {
       "feature": "M9.F2",
+      "for": "M9.X200",
+      "index": 0,
+      "screen": "moveIn",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "moveInForm",
+        "moveInEndpoint",
+        "medicationRows",
+        "pharmacyPanel"
+      ],
+      "harness": [
+        "seed",
+        "gate"
+      ],
+      "held": [
+        {
+          "verb": "gate",
+          "action": "Ownership.tla:ShowsFailures",
+          "on": "the pharmacy review of the originally submitted medication rows"
+        }
+      ]
+    },
+    {
+      "feature": "M9.F2",
+      "for": "M9.X201",
+      "index": 0,
+      "screen": "moveIn",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "moveInForm",
+        "moveInEndpoint",
+        "medicationRows",
+        "pharmacyPanel"
+      ],
+      "harness": [
+        "seed",
+        "gate"
+      ],
+      "held": [
+        {
+          "verb": "gate",
+          "action": "Ownership.tla:ShowsFailures",
+          "on": "the pharmacy review of the originally submitted medication rows"
+        }
+      ]
+    },
+    {
+      "feature": "M9.F2",
+      "for": "M9.X202",
+      "index": 0,
+      "screen": "moveIn",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "moveInForm",
+        "moveInEndpoint",
+        "medicationRows",
+        "pharmacyPanel"
+      ],
+      "harness": [
+        "seed",
+        "gate"
+      ],
+      "held": [
+        {
+          "verb": "gate",
+          "action": "Ownership.tla:ShowsFailures",
+          "on": "the pharmacy review of the originally submitted medication rows"
+        }
+      ]
+    },
+    {
+      "feature": "M9.F2",
       "for": "M9.X203",
       "index": 0,
       "screen": "moveIn",
@@ -17809,6 +19618,32 @@
     },
     {
       "feature": "M9.F2",
+      "for": "M9.X204",
+      "index": 0,
+      "screen": "moveIn",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "moveInForm",
+        "moveInEndpoint",
+        "medicationRows",
+        "pharmacyPanel"
+      ],
+      "harness": [
+        "seed",
+        "gate"
+      ],
+      "held": [
+        {
+          "verb": "gate",
+          "action": "Ownership.tla:ShowsFailures",
+          "on": "the pharmacy review of the originally submitted medication rows"
+        }
+      ]
+    },
+    {
+      "feature": "M9.F2",
       "index": 0,
       "screen": "moveIn",
       "hosts": [
@@ -17822,6 +19657,22 @@
         "receiptSlots"
       ],
       "for": "M9.X215",
+      "harness": []
+    },
+    {
+      "feature": "M9.F2",
+      "index": 0,
+      "screen": "moveIn",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "moveInForm",
+        "moveInEndpoint",
+        "moveInValidator",
+        "medicationRows"
+      ],
+      "for": "M9.X216",
       "harness": []
     },
     {
@@ -17899,6 +19750,24 @@
         "pharmacyPanel"
       ],
       "for": "M9.X220",
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M9.F2",
+      "index": 0,
+      "screen": "moveIn",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "moveInForm",
+        "moveInEndpoint",
+        "locationInputs",
+        "moveInValidator"
+      ],
+      "for": "M9.X221",
       "harness": [
         "seed"
       ]
@@ -18189,9 +20058,53 @@
         "admissionDocuments",
         "documentInputs"
       ],
+      "for": "M9.X235",
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M9.F2",
+      "index": 0,
+      "screen": "moveIn",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "moveInForm",
+        "moveInEndpoint",
+        "admissionDocuments",
+        "documentInputs"
+      ],
       "for": "M9.X236",
       "harness": [
         "seed"
+      ]
+    },
+    {
+      "feature": "M9.F2",
+      "index": 0,
+      "screen": "moveIn",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "moveInForm",
+        "moveInEndpoint",
+        "admissionDocuments",
+        "documentInputs"
+      ],
+      "for": "M9.X237",
+      "harness": [
+        "seed",
+        "gate"
+      ],
+      "held": [
+        {
+          "verb": "gate",
+          "action": "Request.tla:Attempt",
+          "on": "the signature PUT before comparing the document revision"
+        }
       ]
     },
     {
@@ -18455,6 +20368,42 @@
     },
     {
       "feature": "M9.F2",
+      "for": "M9.X250",
+      "index": 0,
+      "screen": "moveIn",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "moveInForm",
+        "moveInEndpoint",
+        "receptionForm",
+        "admissionHistory",
+        "receptionInputs",
+        "receptionValidator"
+      ],
+      "harness": []
+    },
+    {
+      "feature": "M9.F2",
+      "for": "M9.X251",
+      "index": 0,
+      "screen": "moveIn",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "moveInForm",
+        "moveInEndpoint",
+        "receptionForm",
+        "admissionHistory",
+        "receptionInputs",
+        "receptionValidator"
+      ],
+      "harness": []
+    },
+    {
+      "feature": "M9.F2",
       "for": "M9.X252",
       "index": 0,
       "screen": "moveIn",
@@ -18496,6 +20445,28 @@
     },
     {
       "feature": "M9.F2",
+      "for": "M9.X254",
+      "index": 0,
+      "screen": "moveIn",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "moveInForm",
+        "moveInEndpoint",
+        "receptionForm",
+        "admissionHistory",
+        "receptionInputs",
+        "receptionValidator",
+        "medicationRows",
+        "receptionDocuments",
+        "receptionRoom",
+        "receptionReceipt"
+      ],
+      "harness": []
+    },
+    {
+      "feature": "M9.F2",
       "for": "M9.X255",
       "index": 0,
       "screen": "moveIn",
@@ -18524,6 +20495,31 @@
           "verb": "gate",
           "action": "Composition.tla:Answer",
           "on": "the draft write before it commits"
+        }
+      ]
+    },
+    {
+      "feature": "M9.F2",
+      "for": "M9.X256",
+      "index": 0,
+      "screen": "moveIn",
+      "hosts": [
+        "admissions"
+      ],
+      "parts": [
+        "moveInForm",
+        "moveInValidator",
+        "medicationRows",
+        "session"
+      ],
+      "harness": [
+        "gate"
+      ],
+      "held": [
+        {
+          "verb": "gate",
+          "action": "Run.tla:Settle",
+          "on": "the five original draft lookups completing their session flushes"
         }
       ]
     },
@@ -18639,6 +20635,22 @@
           "on": "the session renewal and cleanup after the filing tray closes"
         }
       ]
+    },
+    {
+      "feature": "M9.F2",
+      "for": "M9.X261",
+      "index": 0,
+      "screen": "moveIn",
+      "hosts": [
+        "antiforgeryField"
+      ],
+      "parts": [
+        "receptionForm",
+        "receptionReceipt",
+        "receptionInputs",
+        "admissionHistory"
+      ],
+      "harness": []
     },
     {
       "feature": "M9.F2",
@@ -19765,6 +21777,23 @@
       ],
       "parts": [
         "refusalFusion"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F2",
+      "for": "M21.X52003",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward",
+        "clinicalForm",
+        "clinicalEndpoint"
       ],
       "harness": [
         "seed"
@@ -22173,6 +24202,21 @@
     {
       "feature": "M21.F71001",
       "for": "M21.X71001",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "intakeLine"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F71001",
+      "for": "M21.X74003",
       "index": 0,
       "screen": "record-contacts",
       "hosts": [

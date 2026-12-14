@@ -62,6 +62,26 @@ public sealed class WhenACoordinatorSubmitsAdmission(string host) : ConformanceF
     }
 
     [Test]
+    [FailsFor(Promises.M9_F2.M9_X221_0)]
+    public async Task a_missing_bed_stops_submission_before_sending()
+    {
+        var world = await NewWorld();
+        await world.Seed(MoveInChanges.TheDraftIsReadyForAdmission());
+        await world.Page.GotoAsync(CarePages.MoveIn);
+        await world.Page.GetByRole(AriaRole.Combobox, new PageGetByRoleOptions { Name = "Building", Exact = true }).SelectOptionAsync("B1");
+        await world.Page.GetByRole(AriaRole.Combobox, new PageGetByRoleOptions { Name = "Apartment", Exact = true }).SelectOptionAsync("A7");
+        await world.Page.GetByRole(AriaRole.Combobox, new PageGetByRoleOptions { Name = "Bed", Exact = true }).SelectOptionAsync("BED4");
+        await world.Page.GetByRole(AriaRole.Combobox, new PageGetByRoleOptions { Name = "Bed", Exact = true }).SelectOptionAsync("");
+        await world.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Submit admission", Exact = true }).ClickAsync();
+        await Expect(world.Page.Locator("#move-in_summary")).ToHaveTextAsync("Choose a bed.");
+        Assert.That(world.SentTo(CareEndpoints.MoveInAdmissions), Is.EqualTo(0));
+        await world.Page.GotoAsync(CarePages.MoveIn);
+        await Expect(world.Page.Locator("#admission-on-file")).ToHaveTextAsync("No admission on file.");
+        await Expect(world.Page.Locator("#waitlist-draft")).ToHaveTextAsync("Open");
+        await Expect(world.Page.Locator("#saved-location")).ToHaveTextAsync("C1 / B1 / A7 / BED4 revision 12");
+    }
+
+    [Test]
     [FailsFor(Promises.M9_F2.M9_X222_0)]
     public async Task a_bed_taken_after_selection_offers_the_current_holders_waitlist()
     {

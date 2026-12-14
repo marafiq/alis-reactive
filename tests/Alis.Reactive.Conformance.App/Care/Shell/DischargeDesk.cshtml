@@ -9,10 +9,16 @@
     var plan = Html.ReactivePlan<DischargeDesk>();
 }
 <h1>Discharge desk</h1>
-<button type="button" @Html.Raises(plan, DischargeDeskButtons.Discharge)>Discharge</button>
-<button type="button" @Html.Raises(plan, DischargeDeskButtons.AddNote)>Add note</button>
+<div class="desk-actions">
+    <button type="button" @Html.Raises(plan, DischargeDeskButtons.Discharge)>Discharge</button>
+    <button type="button" @Html.Raises(plan, DischargeDeskButtons.AddNote)>Add note</button>
+</div>
 <p>Decision: <output id="decision"></output></p>
 <p>Notes: <output id="notes"></output></p>
+<style>
+    .desk-actions { display: flex; gap: 1rem; }
+    .desk-actions button { min-width: 12rem; min-height: 4rem; font-size: 1.25rem; }
+</style>
 @{
     Html.On(plan, trigger => trigger
         .CustomEvent(DischargeDeskButtons.Discharge, pipeline =>

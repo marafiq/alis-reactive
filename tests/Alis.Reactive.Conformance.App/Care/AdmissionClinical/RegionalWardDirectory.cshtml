@@ -20,8 +20,9 @@
         <button type="button" @Html.Raises(plan, RegionalWardActions.Full)>Use full directory</button>
     </div>
     <a id="district-change" href="@CarePages.RegionalWardDirectory" hidden>Choose another directory format</a>
-    @(Html.InputField(plan, m => m.RegionalWard, options => options.Label("District transfer ward"))
-        .FusionDropDownList(Model.Wards, build => build.AllowFiltering(true).DebounceDelay(0).PopupHeight("200px").FilterBarPlaceholder("Search the district directory"))
+    @{ var regional = Html.InputField(plan, m => m.RegionalWard, options => options.Label("District transfer ward")); }
+    @(regional
+        .FusionDropDownList(Model.Wards, build => build.AllowFiltering(true).DebounceDelay(0).PopupHeight("200px").FilterBarPlaceholder("Search the district directory").HtmlAttributes(new Dictionary<string, object> { ["name"] = regional.Name, ["aria-label"] = "District transfer ward" }))
         .Reactive(list => list.Change, (change, pipeline) => pipeline
             .When(change.Value.NotEmpty())
             .Then(pipeline =>
@@ -39,13 +40,15 @@
     <button type="button" @Html.Raises(plan, RegionalWardActions.Isolate)>Isolation hold</button>
     <button type="button" @Html.Raises(plan, RegionalWardActions.Normal)>Resume normal service</button>
     <template id="regional-isolation-contact"><p>Call the district isolation coordinator.</p></template>
-    @(Html.InputField(plan, m => m.EmergencyWard, options => options.Label("Emergency receiving ward"))
-        .FusionDropDownList(Array.Empty<string>(), build => build.NoRecordsTemplate("Check the posted duty notice.")))
+    @{ var emergency = Html.InputField(plan, m => m.EmergencyWard, options => options.Label("Emergency receiving ward")); }
+    @(emergency
+        .FusionDropDownList(Array.Empty<string>(), build => build.NoRecordsTemplate("Check the posted duty notice.").HtmlAttributes(new Dictionary<string, object> { ["name"] = emergency.Name, ["aria-label"] = "Emergency receiving ward" })))
 </fieldset>
 <fieldset>
     <legend>Travel route policy</legend>
-    @(Html.InputField(plan, m => m.PolicyRoute, options => options.Label("Search regional routes"))
-        .FusionDropDownList(new[] { "Original route" }, build => build.AllowFiltering(true).DebounceDelay(0).FilterBarPlaceholder("All, priority or standby choices"))
+    @{ var policyRoute = Html.InputField(plan, m => m.PolicyRoute, options => options.Label("Search regional routes")); }
+    @(policyRoute
+        .FusionDropDownList(new[] { "Original route" }, build => build.AllowFiltering(true).DebounceDelay(0).FilterBarPlaceholder("All, priority or standby choices").HtmlAttributes(new Dictionary<string, object> { ["name"] = policyRoute.Name, ["aria-label"] = "Search regional routes" }))
         .Reactive(list => list.Filtering, (search, pipeline) =>
         {
             var directory = pipeline.Input(m => m.PolicyRoute).Component<FusionDropDownList<string?>>();
@@ -60,8 +63,9 @@
 </fieldset>
 <fieldset>
     <legend>Notice policy</legend>
-    @(Html.InputField(plan, m => m.PolicyNotice, options => options.Label("Search notice intervals"))
-        .FusionDropDownList(new[] { 15d }, build => build.AllowFiltering(true).DebounceDelay(0).FilterBarPlaceholder("All, priority or standby choices"))
+    @{ var policyNotice = Html.InputField(plan, m => m.PolicyNotice, options => options.Label("Search notice intervals")); }
+    @(policyNotice
+        .FusionDropDownList(new[] { 15d }, build => build.AllowFiltering(true).DebounceDelay(0).FilterBarPlaceholder("All, priority or standby choices").HtmlAttributes(new Dictionary<string, object> { ["name"] = policyNotice.Name, ["aria-label"] = "Search notice intervals" }))
         .Reactive(list => list.Filtering, (search, pipeline) =>
         {
             var directory = pipeline.Input(m => m.PolicyNotice).Component<FusionDropDownList<double?>>();
@@ -76,8 +80,9 @@
 </fieldset>
 <fieldset>
     <legend>Escort policy</legend>
-    @(Html.InputField(plan, m => m.PolicyEscort, options => options.Label("Search escort choices"))
-        .FusionDropDownList(new[] { true }, build => build.AllowFiltering(true).DebounceDelay(0).FilterBarPlaceholder("All, priority or standby choices"))
+    @{ var policyEscort = Html.InputField(plan, m => m.PolicyEscort, options => options.Label("Search escort choices")); }
+    @(policyEscort
+        .FusionDropDownList(new[] { true }, build => build.AllowFiltering(true).DebounceDelay(0).FilterBarPlaceholder("All, priority or standby choices").HtmlAttributes(new Dictionary<string, object> { ["name"] = policyEscort.Name, ["aria-label"] = "Search escort choices" }))
         .Reactive(list => list.Filtering, (search, pipeline) =>
         {
             var directory = pipeline.Input(m => m.PolicyEscort).Component<FusionDropDownList<bool?>>();
@@ -95,18 +100,21 @@
 <button type="button" @Html.Raises(plan, RegionalWardActions.Prioritize)>Prioritize released transport</button>
 <fieldset>
     <legend>Released travel routes</legend>
-    @(Html.InputField(plan, m => m.ReleasedRoute, options => options.Label("District travel route"))
-        .FusionDropDownList(new[] { "Lift" }, build => build.ShowClearButton(false)))
+    @{ var releasedRoute = Html.InputField(plan, m => m.ReleasedRoute, options => options.Label("District travel route")); }
+    @(releasedRoute
+        .FusionDropDownList(new[] { "Lift" }, build => build.ShowClearButton(false).HtmlAttributes(new Dictionary<string, object> { ["name"] = releasedRoute.Name, ["aria-label"] = "District travel route" })))
 </fieldset>
 <fieldset>
     <legend>Released notice intervals</legend>
-    @(Html.InputField(plan, m => m.ReleasedNotice, options => options.Label("District notice interval"))
-        .FusionDropDownList(new[] { 15d }, build => build.ShowClearButton(false)))
+    @{ var releasedNotice = Html.InputField(plan, m => m.ReleasedNotice, options => options.Label("District notice interval")); }
+    @(releasedNotice
+        .FusionDropDownList(new[] { 15d }, build => build.ShowClearButton(false).HtmlAttributes(new Dictionary<string, object> { ["name"] = releasedNotice.Name, ["aria-label"] = "District notice interval" })))
 </fieldset>
 <fieldset>
     <legend>Released escort choices</legend>
-    @(Html.InputField(plan, m => m.ReleasedEscort, options => options.Label("District escort choice"))
-        .FusionDropDownList(new[] { false }, build => build.ShowClearButton(false)))
+    @{ var releasedEscort = Html.InputField(plan, m => m.ReleasedEscort, options => options.Label("District escort choice")); }
+    @(releasedEscort
+        .FusionDropDownList(new[] { false }, build => build.ShowClearButton(false).HtmlAttributes(new Dictionary<string, object> { ["name"] = releasedEscort.Name, ["aria-label"] = "District escort choice" })))
 </fieldset>
 @{
     void DescribeNavigation(Pipeline<RegionalWardDirectory> pipeline, FusionDropDownList<string?> ward)

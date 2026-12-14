@@ -19,8 +19,9 @@
 <h1>Ward transfer</h1>
 <fieldset>
     <legend>Transfer destination</legend>
-    @(Html.InputField(plan, m => m.Destination, options => options.Label("Destination"))
-        .FusionDropDownList(Model.Wards, build => build.Fields((TransferWard ward) => ward.Label, ward => ward.Code))
+    @{ var destination = Html.InputField(plan, m => m.Destination, options => options.Label("Destination")); }
+    @(destination
+        .FusionDropDownList(Model.Wards, build => build.Fields((TransferWard ward) => ward.Label, ward => ward.Code).HtmlAttributes(new Dictionary<string, object> { ["name"] = destination.Name, ["aria-label"] = "Destination" }))
         .Reactive(list => list.Change, (changed, pipeline) =>
         {
             var current = changed.ItemData<TransferWard>();
@@ -40,7 +41,8 @@
 {
     <fieldset>
         <legend>Travel route</legend>
-        @(Html.InputField(plan, m => m.Route, options => options.Label("Travel route")).FusionDropDownList(new[] { "Lift", "Courtyard" }, build => build.ShowClearButton(false))
+        @{ var route = Html.InputField(plan, m => m.Route, options => options.Label("Travel route")); }
+        @(route.FusionDropDownList(new[] { "Lift", "Courtyard" }, build => build.ShowClearButton(false).HtmlAttributes(new Dictionary<string, object> { ["name"] = route.Name, ["aria-label"] = "Travel route" }))
             .Reactive(list => list.Change, (changed, pipeline) =>
             {
                 var choice = changed.ItemData<TransferChoice<string>>();
@@ -52,7 +54,8 @@
     </fieldset>
     <fieldset>
         <legend>Advance notice</legend>
-        @(Html.InputField(plan, m => m.NoticeMinutes, options => options.Label("Minutes of notice")).FusionDropDownList(new[] { 0, 30 }, build => build.ShowClearButton(false))
+        @{ var notice = Html.InputField(plan, m => m.NoticeMinutes, options => options.Label("Minutes of notice")); }
+        @(notice.FusionDropDownList(new[] { 0, 30 }, build => build.ShowClearButton(false).HtmlAttributes(new Dictionary<string, object> { ["name"] = notice.Name, ["aria-label"] = "Minutes of notice" }))
             .Reactive(list => list.Change, (changed, pipeline) =>
             {
                 var choice = changed.ItemData<TransferChoice<int>>();
@@ -64,7 +67,8 @@
     </fieldset>
     <fieldset>
         <legend>Bedside escort</legend>
-        @(Html.InputField(plan, m => m.Escort, options => options.Label("Escort required")).FusionDropDownList(new[] { false, true }, build => build.ShowClearButton(false))
+        @{ var escort = Html.InputField(plan, m => m.Escort, options => options.Label("Escort required")); }
+        @(escort.FusionDropDownList(new[] { false, true }, build => build.ShowClearButton(false).HtmlAttributes(new Dictionary<string, object> { ["name"] = escort.Name, ["aria-label"] = "Escort required" }))
             .Reactive(list => list.Change, (changed, pipeline) =>
             {
                 var choice = changed.ItemData<TransferChoice<bool>>();
@@ -86,7 +90,7 @@
     @(plan.Render<FusionDropDownList<ReceivingTeam?>>("transfer-team", Html.EJS().DropDownList("transfer-team")
         .DataSource(new JRaw(plan.Json(Model.Teams)))
         .Fields(new DropDownListFieldSettings { Text = plan.JsonPath((ReceivingTeam team) => team.Label).Single(), Value = plan.JsonPath((ReceivingTeam team) => team.Code).Single() })
-        .AllowObjectBinding(true).Render())
+        .AllowObjectBinding(true).HtmlAttributes(new Dictionary<string, object> { ["aria-label"] = "Receiving team" }).Render())
         .Reactive(list => list.Change, (changed, pipeline) => pipeline.Element("receiving-team").Text.Set(changed.Value.Read(team => team!.Contact.Handover))))
     <p id="receiving-team">Choose the receiving team.</p>
 </fieldset>
@@ -99,8 +103,9 @@
 </fieldset>
 <fieldset>
     <legend>Overflow wards</legend>
-    @(Html.InputField(plan, m => m.Overflow, options => options.Label("Overflow ward"))
-        .FusionDropDownList(Model.Wards, build => build.Fields((TransferWard ward) => ward.Label, ward => ward.Code)))
+    @{ var overflow = Html.InputField(plan, m => m.Overflow, options => options.Label("Overflow ward")); }
+    @(overflow
+        .FusionDropDownList(Model.Wards, build => build.Fields((TransferWard ward) => ward.Label, ward => ward.Code).HtmlAttributes(new Dictionary<string, object> { ["name"] = overflow.Name, ["aria-label"] = "Overflow ward" })))
     <button type="button" @Html.Raises(plan, WardTransferDeskActions.ReleaseOak)>Release Oak</button>
     <button type="button" @Html.Raises(plan, WardTransferDeskActions.PrioritizeOak)>Prioritize Oak</button>
     <button type="button" @Html.Raises(plan, WardTransferDeskActions.ReleaseBoth)>Release both wards</button>
@@ -108,9 +113,10 @@
 </fieldset>
 <fieldset>
     <legend>Ward directory</legend>
-    @(Html.InputField(plan, m => m.Directory, options => options.Label("Search the ward directory"))
+    @{ var directory = Html.InputField(plan, m => m.Directory, options => options.Label("Search the ward directory")); }
+    @(directory
         .FusionDropDownList(Model.Wards, build => build.Fields((TransferWard ward) => ward.Label, ward => ward.Code)
-            .AllowFiltering(true).DebounceDelay(0).FilterBarPlaceholder("Search by service").NoRecordsTemplate("No wards provide this service."))
+            .AllowFiltering(true).DebounceDelay(0).FilterBarPlaceholder("Search by service").NoRecordsTemplate("No wards provide this service.").HtmlAttributes(new Dictionary<string, object> { ["name"] = directory.Name, ["aria-label"] = "Search the ward directory" }))
         .Reactive(list => list.Filtering, (filtering, pipeline) =>
         {
             filtering.PreventDefaultAction.Set(true);
@@ -123,8 +129,9 @@
 </fieldset>
 <fieldset>
     <legend>Bed assignment</legend>
-    @(Html.InputField(plan, m => m.BedAssignment, options => options.Label("Bed assignment"))
-        .FusionDropDownList(Model.Wards.Concat(Model.ReleasedWards).ToArray(), build => build.Fields((TransferWard ward) => ward.Label, ward => ward.Code))
+    @{ var bed = Html.InputField(plan, m => m.BedAssignment, options => options.Label("Bed assignment")); }
+    @(bed
+        .FusionDropDownList(Model.Wards.Concat(Model.ReleasedWards).ToArray(), build => build.Fields((TransferWard ward) => ward.Label, ward => ward.Code).HtmlAttributes(new Dictionary<string, object> { ["name"] = bed.Name, ["aria-label"] = "Bed assignment" }))
         .Reactive(list => list.Select, (selected, pipeline) =>
         {
             var candidate = selected.ItemData<TransferWard>();
@@ -148,8 +155,9 @@
     @(Html.InputField(plan, m => m.KeepOpen, options => options.Label("Keep choices for confirmation")).NativeCheckBox())
     <button type="button" @Html.Raises(plan, WardTransferDeskActions.OpenConfirmation)>Review placement choices</button>
     <button type="button" @Html.Raises(plan, WardTransferDeskActions.CloseConfirmation)>Return to transfer form</button>
-    @(Html.InputField(plan, m => m.Confirmation, options => options.Label("Confirm destination"))
-        .FusionDropDownList(Model.Wards, build => build.Fields((TransferWard ward) => ward.Label, ward => ward.Code).AllowFiltering(true))
+    @{ var confirmation = Html.InputField(plan, m => m.Confirmation, options => options.Label("Confirm destination")); }
+    @(confirmation
+        .FusionDropDownList(Model.Wards, build => build.Fields((TransferWard ward) => ward.Label, ward => ward.Code).AllowFiltering(true).FilterBarPlaceholder("Find a destination").HtmlAttributes(new Dictionary<string, object> { ["name"] = confirmation.Name, ["aria-label"] = "Confirm destination" }))
         .Reactive(list => list.BeforeOpen, (opening, pipeline) => pipeline
             .When(pipeline.Input(m => m.OpeningHeld).Component<NativeCheckBox>().Checked)
             .Then(pipeline =>

@@ -35,6 +35,41 @@ public sealed class WhenACoordinatorChecksAResidentsDetails(string host) : Confo
     }
 
     [Test]
+    [FailsFor(Promises.M9_F2.M9_X21_0)]
+    public async Task an_email_confirmation_that_differs_is_refused_in_the_browser_and_no_review_leaves()
+    {
+        var mismatched = await NewWorld();
+        await mismatched.Page.GotoAsync(CarePages.MoveIn);
+        await mismatched.Page.GetByRole(AriaRole.Combobox, new PageGetByRoleOptions { Name = "Building", Exact = true }).SelectOptionAsync("B1");
+        await mismatched.Page.GetByRole(AriaRole.Combobox, new PageGetByRoleOptions { Name = "Apartment", Exact = true }).SelectOptionAsync("A7");
+        await mismatched.Page.GetByRole(AriaRole.Combobox, new PageGetByRoleOptions { Name = "Bed", Exact = true }).SelectOptionAsync("BED4");
+        await Expect(mismatched.Page.Locator("#bed-status")).ToHaveTextAsync("Window bed available");
+        await mismatched.Page.GetByRole(AriaRole.Textbox, new PageGetByRoleOptions { Name = "Email confirmation", Exact = true }).FillAsync("helen@example.org");
+        await mismatched.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Review resident details", Exact = true }).ClickAsync();
+        await Expect(mismatched.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Email confirmation", Exact = true })
+            .GetByText("The email addresses must match.", new LocatorGetByTextOptions { Exact = true })).ToBeVisibleAsync();
+        await Expect(mismatched.Page.Locator("#move-in_summary").GetByRole(AriaRole.Listitem)).ToHaveTextAsync(new[] { "The email addresses must match." });
+        await Expect(mismatched.Page.Locator("#resident-status")).ToHaveTextAsync("");
+        await mismatched.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Verify identity", Exact = true }).ClickAsync();
+        await Expect(mismatched.Page.Locator("#move-in_summary").GetByRole(AriaRole.Listitem)).ToHaveTextAsync(new[] { "The email addresses must match." });
+        Assert.That(mismatched.SentTo(CareEndpoints.MoveInIdentityReview), Is.EqualTo(0));
+        await mismatched.Page.GotoAsync(CarePages.MoveIn);
+        await Expect(mismatched.Page.Locator("#identity-review")).ToHaveTextAsync("none");
+
+        var matching = await NewWorld();
+        await matching.Page.GotoAsync(CarePages.MoveIn);
+        await matching.Page.GetByRole(AriaRole.Combobox, new PageGetByRoleOptions { Name = "Building", Exact = true }).SelectOptionAsync("B1");
+        await matching.Page.GetByRole(AriaRole.Combobox, new PageGetByRoleOptions { Name = "Apartment", Exact = true }).SelectOptionAsync("A7");
+        await matching.Page.GetByRole(AriaRole.Combobox, new PageGetByRoleOptions { Name = "Bed", Exact = true }).SelectOptionAsync("BED4");
+        await Expect(matching.Page.Locator("#bed-status")).ToHaveTextAsync("Window bed available");
+        await matching.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Review resident details", Exact = true }).ClickAsync();
+        await Expect(matching.Page.Locator("#resident-status")).ToHaveTextAsync("Resident details ready");
+        await matching.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Verify identity", Exact = true }).ClickAsync();
+        await Expect(matching.Page.Locator("#identity-status")).ToHaveTextAsync("Identity checked by Maya Chen");
+        Assert.That(matching.SentTo(CareEndpoints.MoveInIdentityReview), Is.EqualTo(1));
+    }
+
+    [Test]
     [FailsFor(Promises.M9_F2.M9_X22_0)]
     public async Task a_resident_who_already_holds_an_admission_is_refused_by_the_server_with_its_reason()
     {

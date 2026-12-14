@@ -11,6 +11,11 @@
     Layout = "/Shared/_FusionLayout.cshtml";
     ViewData["Title"] = "Placement review";
     var plan = Html.ReactivePlan<WardPlacementReview>();
+    var assignmentField = Html.InputField(plan, m => m.Assignment, options => options.Label("Transfer history"));
+    var editableField = Html.InputField(plan, m => m.Editable, options => options.Label("Confirmed destination"));
+    var keysField = Html.InputField(plan, m => m.Keys, options => options.Label("Keyboard placement"));
+    var displayField = Html.InputField(plan, m => m.Display, options => options.Label("Placement list"));
+    var previewField = Html.InputField(plan, m => m.Preview, options => options.Label("Placement preview"));
     var richItem = FusionTemplate.Create<PlacementWard>().Span(ward => ward.Label).Text(" · ").Span(ward => ward.Wing).Render(plan);
     var shortItem = FusionTemplate.Create<PlacementWard>().Span(ward => ward.Label).Render(plan);
     var richGroup = FusionTemplate.Create<PlacementWard>().Text("Clinical floor: ").Span(ward => ward.Wing).Render(plan);
@@ -23,8 +28,8 @@
     <legend>Transfer history</legend>
     <button type="button" @Html.Raises(plan, PlacementReviewActions.Apply)>Apply Maple referral</button>
     <button type="button" @Html.Raises(plan, PlacementReviewActions.Clear)>Remove assignment</button>
-    @(Html.InputField(plan, m => m.Assignment, options => options.Label("Transfer history"))
-        .FusionDropDownList(Model.Wards, build => build.Fields((PlacementWard ward) => ward.Label, ward => ward.Code))
+    @(assignmentField
+        .FusionDropDownList(Model.Wards, build => build.Fields((PlacementWard ward) => ward.Label, ward => ward.Code).HtmlAttributes(new Dictionary<string, object> { ["name"] = assignmentField.Name, ["aria-label"] = "Transfer history" }))
         .Reactive(list => list.Change, (changed, pipeline) =>
         {
             pipeline.When(changed.Value.NotNull())
@@ -50,8 +55,9 @@
 </fieldset>
 <fieldset>
     <legend>Ward handover</legend>
-    @(Html.InputField(plan, m => m.Handover, options => options.Label("Ward handover"))
-        .FusionDropDownList(Model.Wards, build => build.Fields((PlacementWard ward) => ward.Label, ward => ward.Code))
+    @{ var handover = Html.InputField(plan, m => m.Handover, options => options.Label("Ward handover")); }
+    @(handover
+        .FusionDropDownList(Model.Wards, build => build.Fields((PlacementWard ward) => ward.Label, ward => ward.Code).HtmlAttributes(new Dictionary<string, object> { ["name"] = handover.Name, ["aria-label"] = "Ward handover" }))
         .Reactive(list => list.Change, (changed, pipeline) =>
         {
             pipeline.Element("handover-from").Text.Set(changed.PreviousItem.TextContent);
@@ -78,16 +84,16 @@
     <button type="button" @Html.Raises(plan, PlacementReviewActions.Hold)>Block assignment changes</button>
     <button type="button" @Html.Raises(plan, PlacementReviewActions.ReadOnly)>Lock confirmed assignment</button>
     <button type="button" @Html.Raises(plan, PlacementReviewActions.Release)>Release assignment</button>
-    @(Html.InputField(plan, m => m.Editable, options => options.Label("Confirmed destination"))
-        .FusionDropDownList(Model.Wards, build => build.Fields((PlacementWard ward) => ward.Label, ward => ward.Code)))
+    @(editableField
+        .FusionDropDownList(Model.Wards, build => build.Fields((PlacementWard ward) => ward.Label, ward => ward.Code).HtmlAttributes(new Dictionary<string, object> { ["name"] = editableField.Name, ["aria-label"] = "Confirmed destination" })))
     <p id="edit-policy">Changes are available.</p>
 </fieldset>
 <fieldset>
     <legend>Keyboard placement</legend>
     <button type="button" @Html.Raises(plan, PlacementReviewActions.Focus)>Start keyboard review</button>
     <button type="button" @Html.Raises(plan, PlacementReviewActions.Blur)>Finish keyboard review</button>
-    @(Html.InputField(plan, m => m.Keys, options => options.Label("Keyboard placement"))
-        .FusionDropDownList(Model.Wards, build => build.Fields((PlacementWard ward) => ward.Label, ward => ward.Code))
+    @(keysField
+        .FusionDropDownList(Model.Wards, build => build.Fields((PlacementWard ward) => ward.Label, ward => ward.Code).HtmlAttributes(new Dictionary<string, object> { ["name"] = keysField.Name, ["aria-label"] = "Keyboard placement" }))
         .Reactive(list => list.Focus, (_, pipeline) => pipeline.Element("keyboard-instruction").Text.Set("Use the arrow keys to choose a receiving ward."))
         .Reactive(list => list.Blur, (_, pipeline) => pipeline.Element("keyboard-instruction").Text.Set("Return to the transfer handover."))
         .Reactive(list => list.Change, (chosen, pipeline) => pipeline
@@ -99,8 +105,8 @@
     <legend>Placement list</legend>
     <button type="button" @Html.Raises(plan, PlacementReviewActions.Detail)>Detailed placement list</button>
     <button type="button" @Html.Raises(plan, PlacementReviewActions.Concise)>Concise placement list</button>
-    @(Html.InputField(plan, m => m.Display, options => options.Label("Placement list"))
-        .FusionDropDownList(Model.Wards, build => build.Fields((PlacementWard ward) => ward.Label, ward => ward.Code, ward => ward.Wing)))
+    @(displayField
+        .FusionDropDownList(Model.Wards, build => build.Fields((PlacementWard ward) => ward.Label, ward => ward.Code, ward => ward.Wing).HtmlAttributes(new Dictionary<string, object> { ["name"] = displayField.Name, ["aria-label"] = "Placement list" })))
 </fieldset>
 <fieldset>
     <legend>Placement instructions</legend>
@@ -116,8 +122,8 @@
     <legend>Placement preview</legend>
     <button type="button" @Html.Raises(plan, PlacementReviewActions.Close)>Close placement preview</button>
     <button type="button" @Html.Raises(plan, PlacementReviewActions.Keep)>Keep preview open</button>
-    @(Html.InputField(plan, m => m.Preview, options => options.Label("Placement preview"))
-        .FusionDropDownList(Model.Wards, build => build.Fields((PlacementWard ward) => ward.Label, ward => ward.Code))
+    @(previewField
+        .FusionDropDownList(Model.Wards, build => build.Fields((PlacementWard ward) => ward.Label, ward => ward.Code).HtmlAttributes(new Dictionary<string, object> { ["name"] = previewField.Name, ["aria-label"] = "Placement preview" }))
         .Reactive(list => list.Destroyed, (closed, pipeline) => pipeline
             .When(closed.Name.Eq("destroyed").And(closed.Cancel.Not()))
             .Then(pipeline => pipeline.Element("preview-notice").Text.Set("The temporary placement preview has closed."))))

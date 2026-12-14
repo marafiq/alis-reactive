@@ -31,8 +31,9 @@
     <p id="station-priority">No competing arrival.</p>
     <p id="station-assignment">No ward assigned.</p>
     <div class="ward-board-field">
-        @(Html.InputField(plan, m => m.Ward, options => options.Label("Station ward"))
-            .FusionDropDownList(Model.Wards, build => build.Fields((StationWard ward) => ward.Name, ward => ward.Name).PopupHeight("180px").AllowResize(false))
+        @{ var stationWard = Html.InputField(plan, m => m.Ward, options => options.Label("Station ward")); }
+        @(stationWard
+            .FusionDropDownList(Model.Wards, build => build.Fields((StationWard ward) => ward.Name, ward => ward.Name).PopupHeight("180px").AllowResize(false).HtmlAttributes(new Dictionary<string, object> { ["name"] = stationWard.Name, ["aria-label"] = "Station ward" }))
             .Reactive(list => list.Change, (change, pipeline) => pipeline
                 .When(change.Value.NotEmpty())
                 .Then(pipeline =>

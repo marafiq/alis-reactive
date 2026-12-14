@@ -45,6 +45,29 @@ public sealed class WhenStaffReviewAssistedIntake(string host) : FusionFixture(h
     }
 
     [Test]
+    [FailsFor(Promises.M21_F42.M21_X42001_0)]
+    public async Task bedside_and_desk_staff_get_their_own_referral_controls()
+    {
+        var intake = await NewWorld();
+        await intake.Page.GotoAsync(CarePages.SmartPasteReferral);
+        var paste = intake.Page.Locator("#intake-paste");
+        var bedsideGuide = intake.Page.GetByText("انسخ نص الإحالة ثم الصقه في استمارة القبول.", new PageGetByTextOptions { Exact = true });
+        var deskGuide = intake.Page.GetByText("Copy the referral note, then paste it into the intake form.", new PageGetByTextOptions { Exact = true });
+
+        await intake.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Arabic bedside layout", Exact = true }).ClickAsync();
+        await Expect(paste).ToHaveTextAsync("لصق الإحالة");
+        await Expect(intake.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "حافظة لصق الإحالة", Exact = true })).ToBeFocusedAsync();
+        await Expect(bedsideGuide).ToBeVisibleAsync();
+        await Expect(paste).ToHaveClassAsync("referral-paste e-control e-btn e-lib e-primary bedside-paste e-rtl e-top-icon-btn");
+
+        await intake.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "English desk layout", Exact = true }).ClickAsync();
+        await Expect(paste).ToHaveTextAsync("Paste referral");
+        await Expect(intake.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Document Paste referral", Exact = true })).ToBeFocusedAsync();
+        await Expect(deskGuide).ToBeVisibleAsync();
+        await Expect(paste).ToHaveClassAsync("referral-paste e-control e-btn e-lib e-primary desk-paste");
+    }
+
+    [Test]
     [FailsFor(Promises.M21_F42.M21_X42002_0)]
     public async Task staff_can_acknowledge_a_marked_paste_without_losing_the_given_name()
     {

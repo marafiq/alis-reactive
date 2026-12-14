@@ -47,6 +47,22 @@ public sealed class WhenTheAdmissionDeskSchedulesArrivals(string host) : FusionF
     }
 
     [Test]
+    [FailsFor(Promises.M21_F15.M21_X1702_0)]
+    public async Task placement_history_distinguishes_a_resident_choice_from_the_referral()
+    {
+        var resident = await NewWorld();
+        await resident.Page.GotoAsync(CarePages.ArrivalBooking);
+        await resident.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Alt+ArrowDown");
+        await resident.Page.GetByRole(AriaRole.Dialog).GetByRole(AriaRole.Gridcell, new LocatorGetByRoleOptions { Name = "16", Exact = true }).ClickAsync();
+        await Expect(resident.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Placement history", Exact = true })).ToHaveTextAsync("Resident chose 16 July");
+
+        var referral = await NewWorld();
+        await referral.Page.GotoAsync(CarePages.ArrivalBooking);
+        await referral.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Apply transfer referral", Exact = true }).ClickAsync();
+        await Expect(referral.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Placement history", Exact = true })).ToHaveTextAsync("Referral assigned 16 July");
+    }
+
+    [Test]
     [FailsFor(Promises.M21_F15.M21_X1703_0)]
     public async Task the_desk_opens_the_calendar_and_returns_to_the_intake_form()
     {
@@ -230,5 +246,22 @@ public sealed class WhenTheAdmissionDeskSchedulesArrivals(string host) : FusionF
         await referral.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox).FillAsync("7/25/2026");
         await referral.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Tab");
         await Expect(referral.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("2026-07-20");
+    }
+
+    [Test]
+    [FailsFor(Promises.M21_F15.M21_X1713_0)]
+    public async Task the_admission_forecast_offers_months_while_a_transfer_offers_days()
+    {
+        var resident = await NewWorld();
+        await resident.Page.GotoAsync(CarePages.ArrivalCalendarReview);
+        await resident.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Plan by month", Exact = true }).ClickAsync();
+        await Expect(resident.Page.GetByRole(AriaRole.Dialog).GetByRole(AriaRole.Gridcell)).ToHaveTextAsync(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]);
+        await Expect(resident.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Calendar scope", Exact = true })).ToHaveTextAsync("Choose an admission month");
+
+        var referral = await NewWorld();
+        await referral.Page.GotoAsync(CarePages.ArrivalCalendarReview);
+        await referral.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Plan by day", Exact = true }).ClickAsync();
+        await Expect(referral.Page.GetByRole(AriaRole.Dialog).GetByRole(AriaRole.Gridcell, new LocatorGetByRoleOptions { Name = "16", Exact = true })).ToBeVisibleAsync();
+        await Expect(referral.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Calendar scope", Exact = true })).ToHaveTextAsync("Choose an arrival day");
     }
 }

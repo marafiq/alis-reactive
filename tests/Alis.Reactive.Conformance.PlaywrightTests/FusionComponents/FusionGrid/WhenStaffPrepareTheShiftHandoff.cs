@@ -49,4 +49,22 @@ public sealed class WhenStaffPrepareTheShiftHandoff(string host) : FusionFixture
         await preview.ClickAsync();
         await Expect(shift.Page.Locator("#handoff-preview")).ToHaveTextAsync("Helen Park");
     }
+
+    [Test]
+    [FailsFor(Promises.M21_F23.M21_X41003_0)]
+    public async Task overdue_reviews_are_highlighted_until_staff_clear_their_pins()
+    {
+        var shift = (await NewWorld()).Page;
+        await shift.GotoAsync(CarePages.GridSelection);
+        var helen = shift.GetByRole(AriaRole.Row).Filter(new() { Has = shift.GetByRole(AriaRole.Gridcell, new() { Name = "Helen Park", Exact = true }) });
+        var june = shift.GetByRole(AriaRole.Row).Filter(new() { Has = shift.GetByRole(AriaRole.Gridcell, new() { Name = "June Silva", Exact = true }) });
+        var milo = shift.GetByRole(AriaRole.Row).Filter(new() { Has = shift.GetByRole(AriaRole.Gridcell, new() { Name = "Milo Hart", Exact = true }) });
+        await shift.GetByRole(AriaRole.Button, new() { Name = "Pin overdue reviews" }).ClickAsync();
+        await Expect(helen).ToHaveClassAsync("e-row e-grid-pin-row");
+        await Expect(june).ToHaveClassAsync("e-row e-grid-pin-row");
+        await Expect(milo).ToHaveClassAsync("e-row e-altrow");
+        await shift.GetByRole(AriaRole.Button, new() { Name = "Clear review pins" }).ClickAsync();
+        await Expect(helen).ToHaveClassAsync("e-row");
+        await Expect(june).ToHaveClassAsync("e-row");
+    }
 }

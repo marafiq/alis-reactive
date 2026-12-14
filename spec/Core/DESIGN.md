@@ -4169,6 +4169,8 @@ and a request's state, which no node holds: it is its `request` statement's, in 
   the grid's other rows render.
 - `X15.3` behavior: a template condition on the item's status shows the badge for an active row and the other
   branch for an inactive one.
+- `X15.4` behavior: a template's event button raises its app event with the row's id, and the page's handler of
+  that event runs.
 - `X15.5` behavior (D15.4, M22.D3): with the app's JSON options naming members in Pascal case, a template reads `Name` from a
   row the server sent.
 

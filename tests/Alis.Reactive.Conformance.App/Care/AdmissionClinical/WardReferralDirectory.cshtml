@@ -12,6 +12,14 @@
     Layout = "/Care/AdmissionClinical/_WardRoundLayout.cshtml";
     ViewData["Title"] = "Ward referral directory";
     var plan = Html.ReactivePlan<WardReferralDirectory>();
+    var noticeField = Html.InputField(plan, m => m.Notice, options => options.Label("Ordered wards"));
+    var searchField = Html.InputField(plan, m => m.Search, options => options.Label("Referral search policy"));
+    var choiceField = Html.InputField(plan, m => m.Choice, options => options.Label("Receiving unit"));
+    var serviceField = Html.InputField(plan, m => m.Service, options => options.Label("Directory choices"));
+    var vacancyField = Html.InputField(plan, m => m.Vacancies, options => options.Label("Available referrals"));
+    var itineraryField = Html.InputField(plan, m => m.Itinerary, options => options.Label("Shortlist wards"));
+    var allStopsField = Html.InputField(plan, m => m.AllStops, options => options.Label("Every ward"));
+    var destinationField = Html.InputField(plan, m => m.Destination, options => options.Label("Placement destination"));
 }
 <h1>Ward referral directory</h1>
 <fieldset>
@@ -21,8 +29,8 @@
     <button type="button" @Html.Raises(plan, ReferralDirectoryActions.Reverse)>Reverse notice</button>
     <button type="button" @Html.Raises(plan, ReferralDirectoryActions.PrintOrder)>Print call order</button>
     <p id="printed-order">Instructions pending.</p>
-    @(Html.InputField(plan, m => m.Notice, options => options.Label("Ordered wards"))
-        .FusionDropDownList(Model.Wards.Take(3).ToArray(), build => build.Fields((ReferralWard ward) => ward.Name, ward => ward.Code).SortOrder("Descending")))
+    @(noticeField
+        .FusionDropDownList(Model.Wards.Take(3).ToArray(), build => build.Fields((ReferralWard ward) => ward.Name, ward => ward.Code).SortOrder("Descending").HtmlAttributes(new Dictionary<string, object> { ["name"] = noticeField.Name, ["aria-label"] = "Ordered wards" })))
 </fieldset>
 <fieldset>
     <legend>Referral search</legend>
@@ -31,14 +39,14 @@
     <button type="button" @Html.Raises(plan, ReferralDirectoryActions.Quick)>Quick ward choice</button>
     <button type="button" @Html.Raises(plan, ReferralDirectoryActions.SearchDirections)>Read referral instructions</button>
     <p id="directory-search-guide">Instructions pending.</p>
-    @(Html.InputField(plan, m => m.Search, options => options.Label("Referral search policy"))
-        .FusionDropDownList(Model.Wards, build => build.Fields((ReferralWard ward) => ward.Name, ward => ward.Code).AllowFiltering(true)))
+    @(searchField
+        .FusionDropDownList(Model.Wards, build => build.Fields((ReferralWard ward) => ward.Name, ward => ward.Code).AllowFiltering(true).HtmlAttributes(new Dictionary<string, object> { ["name"] = searchField.Name, ["aria-label"] = "Referral search policy" })))
 </fieldset>
 <fieldset>
     <legend>Destination hold</legend>
     @(Html.InputField(plan, m => m.Hold, options => options.Label("Withdraw the highlighted ward")).NativeCheckBox())
-    @(Html.InputField(plan, m => m.Choice, options => options.Label("Receiving unit"))
-        .FusionDropDownList(Model.Wards, build => build.Fields(new DropDownListFieldSettings { Text = plan.JsonPath((ReferralWard ward) => ward.Name).Single(), Value = plan.JsonPath((ReferralWard ward) => ward.Code).Single(), Disabled = plan.JsonPath((ReferralWard ward) => ward.Held).Single() }).AllowFiltering(true))
+    @(choiceField
+        .FusionDropDownList(Model.Wards, build => build.Fields(new DropDownListFieldSettings { Text = plan.JsonPath((ReferralWard ward) => ward.Name).Single(), Value = plan.JsonPath((ReferralWard ward) => ward.Code).Single(), Disabled = plan.JsonPath((ReferralWard ward) => ward.Held).Single() }).AllowFiltering(true).HtmlAttributes(new Dictionary<string, object> { ["name"] = choiceField.Name, ["aria-label"] = "Receiving unit" }))
         .Reactive(list => list.Select, (selected, pipeline) =>
         {
             var ward = selected.ItemData<ReferralWard>();
@@ -61,8 +69,8 @@
     <button type="button" @Html.Raises(plan, ReferralDirectoryActions.Urgent)>Urgent directory</button>
     <button type="button" @Html.Raises(plan, ReferralDirectoryActions.Routine)>Routine directory</button>
     <button type="button" @Html.Raises(plan, ReferralDirectoryActions.Closed)>Close service directory</button>
-    @(Html.InputField(plan, m => m.Service, options => options.Label("Directory choices"))
-        .FusionDropDownList(Model.Wards, build => build.Fields((ReferralWard ward) => ward.Name, ward => ward.Code, ward => ward.Unit)))
+    @(serviceField
+        .FusionDropDownList(Model.Wards, build => build.Fields((ReferralWard ward) => ward.Name, ward => ward.Code, ward => ward.Unit).HtmlAttributes(new Dictionary<string, object> { ["name"] = serviceField.Name, ["aria-label"] = "Directory choices" })))
 </fieldset>
 <fieldset>
     <legend>Vacancy language</legend>
@@ -70,13 +78,13 @@
     <button type="button" @Html.Raises(plan, ReferralDirectoryActions.English)>English notices</button>
     <button type="button" @Html.Raises(plan, ReferralDirectoryActions.PrintVacancy)>Print vacancy instructions</button>
     <p id="printed-vacancy">Instructions pending.</p>
-    @(Html.InputField(plan, m => m.Vacancies, options => options.Label("Available referrals"))
-        .FusionDropDownList(Array.Empty<ReferralWard>(), build => build.Fields((ReferralWard ward) => ward.Name, ward => ward.Code)))
+    @(vacancyField
+        .FusionDropDownList(Array.Empty<ReferralWard>(), build => build.Fields((ReferralWard ward) => ward.Name, ward => ward.Code).HtmlAttributes(new Dictionary<string, object> { ["name"] = vacancyField.Name, ["aria-label"] = "Available referrals" })))
 </fieldset>
 <fieldset>
     <legend>Ward itinerary</legend>
-    @(Html.InputField(plan, m => m.Itinerary, options => options.Label("Shortlist wards"))
-        .FusionDropDownList(Model.Wards, build => build.Fields((ReferralWard ward) => ward.Name, ward => ward.Code).AllowFiltering(true).DebounceDelay(0).FilterBarPlaceholder("Choose an itinerary"))
+    @(itineraryField
+        .FusionDropDownList(Model.Wards, build => build.Fields((ReferralWard ward) => ward.Name, ward => ward.Code).AllowFiltering(true).DebounceDelay(0).FilterBarPlaceholder("Choose an itinerary").HtmlAttributes(new Dictionary<string, object> { ["name"] = itineraryField.Name, ["aria-label"] = "Shortlist wards" }))
         .Reactive(list => list.Filtering, (search, pipeline) =>
         {
             var itinerary = pipeline.Plugin<WardRoundQueries>().Itinerary;
@@ -94,8 +102,8 @@
 </fieldset>
 <fieldset>
     <legend>Unrestricted itinerary</legend>
-    @(Html.InputField(plan, m => m.AllStops, options => options.Label("Every ward"))
-        .FusionDropDownList(Model.Wards, build => build.Fields((ReferralWard ward) => ward.Name, ward => ward.Code).AllowFiltering(true).DebounceDelay(0).FilterBarPlaceholder("Find any stop"))
+    @(allStopsField
+        .FusionDropDownList(Model.Wards, build => build.Fields((ReferralWard ward) => ward.Name, ward => ward.Code).AllowFiltering(true).DebounceDelay(0).FilterBarPlaceholder("Find any stop").HtmlAttributes(new Dictionary<string, object> { ["name"] = allStopsField.Name, ["aria-label"] = "Every ward" }))
         .Reactive(list => list.Filtering, (search, pipeline) => search.UpdateData<ReferralWard>(Model.Wards.ToArray())))
 </fieldset>
 <fieldset>
@@ -103,8 +111,8 @@
     <button type="button" @Html.Raises(plan, ReferralDirectoryActions.Always)>Always label destination</button>
     <button type="button" @Html.Raises(plan, ReferralDirectoryActions.Floating)>Float destination label</button>
     <button type="button" @Html.Raises(plan, ReferralDirectoryActions.Simple)>Use a simple field</button>
-    @(Html.InputField(plan, m => m.Destination, options => options.Label("Placement destination"))
-        .FusionDropDownList(Model.Wards, build => build.Fields((ReferralWard ward) => ward.Name, ward => ward.Code).Placeholder("Receiving ward").FloatLabelType(Syncfusion.EJ2.Inputs.FloatLabelType.Always)))
+    @(destinationField
+        .FusionDropDownList(Model.Wards, build => build.Fields((ReferralWard ward) => ward.Name, ward => ward.Code).Placeholder("Receiving ward").FloatLabelType(Syncfusion.EJ2.Inputs.FloatLabelType.Always).HtmlAttributes(new Dictionary<string, object> { ["name"] = destinationField.Name, ["aria-label"] = "Placement destination" })))
 </fieldset>
 @{
     Html.On(plan, trigger => trigger

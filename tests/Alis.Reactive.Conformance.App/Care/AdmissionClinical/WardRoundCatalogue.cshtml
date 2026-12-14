@@ -17,6 +17,14 @@
     var dayFields = directory.ListFields((RoundWard ward) => ward.Name, ward => ward.Code, ward => ward.Wing);
     var nightFields = directory.ListFields((RoundWard ward) => ward.NightName, ward => ward.NightCode, ward => ward.NightWing);
     var nightResults = searchField.ListFields((RoundWard ward) => ward.NightName, ward => ward.NightCode);
+    var bedsField = Html.InputField(plan, m => m.AvailabilityCode, options => options.Label("Available beds"));
+    var routeReleaseField = Html.InputField(plan, m => m.RouteRelease, options => options.Label("Travel routes"));
+    var intervalReleaseField = Html.InputField(plan, m => m.IntervalRelease, options => options.Label("Notice intervals"));
+    var escortReleaseField = Html.InputField(plan, m => m.EscortRelease, options => options.Label("Escort answers"));
+    var wardSearchField = Html.InputField(plan, m => m.WardSearch, options => options.Label("Search ward names"));
+    var routeSearchField = Html.InputField(plan, m => m.RouteSearch, options => options.Label("Route search"));
+    var intervalSearchField = Html.InputField(plan, m => m.IntervalSearch, options => options.Label("Notice search"));
+    var escortSearchField = Html.InputField(plan, m => m.EscortSearch, options => options.Label("Escort search"));
 }
 <h1>Ward round catalogue</h1>
 <fieldset>
@@ -27,15 +35,15 @@
     <button type="button" @Html.Raises(plan, WardRoundActions.Print)>Print round sheet</button>
     <button type="button" @Html.Raises(plan, WardRoundActions.SaveWard)>Record referral key</button>
     @(directory
-        .FusionDropDownList(Model.Day, build => build.Fields((RoundWard ward) => ward.Name, ward => ward.Code, ward => ward.Wing)))
+        .FusionDropDownList(Model.Day, build => build.Fields((RoundWard ward) => ward.Name, ward => ward.Code, ward => ward.Wing).HtmlAttributes(new Dictionary<string, object> { ["name"] = directory.Name, ["aria-label"] = "Round destination" })))
     <p id="round-sheet">Round sheet pending.</p>
     <p id="round-key">Referral pending.</p>
     <p id="round-desk">No destination instructions.</p>
 </fieldset>
 <fieldset>
     <legend>Bed availability</legend>
-    @(Html.InputField(plan, m => m.AvailabilityCode, options => options.Label("Available beds"))
-        .FusionDropDownList(Model.Directory, build => build.Fields(new DropDownListFieldSettings { Text = plan.JsonPath((RoundWard ward) => ward.Name).Single(), Value = plan.JsonPath((RoundWard ward) => ward.Code).Single(), Disabled = plan.JsonPath((RoundWard ward) => ward.Held).Single() })))
+    @(bedsField
+        .FusionDropDownList(Model.Directory, build => build.Fields(new DropDownListFieldSettings { Text = plan.JsonPath((RoundWard ward) => ward.Name).Single(), Value = plan.JsonPath((RoundWard ward) => ward.Code).Single(), Disabled = plan.JsonPath((RoundWard ward) => ward.Held).Single() }).HtmlAttributes(new Dictionary<string, object> { ["name"] = bedsField.Name, ["aria-label"] = "Available beds" })))
     <button type="button" @Html.Raises(plan, WardRoundActions.WithdrawCode)>Withdraw bed M1</button>
     <button type="button" @Html.Raises(plan, WardRoundActions.WithdrawIndex)>Withdraw the second bed</button>
     <button type="button" @Html.Raises(plan, WardRoundActions.WithdrawRow)>Withdraw the Oak referral</button>
@@ -58,22 +66,22 @@
 </fieldset>
 <fieldset>
     <legend>Route releases</legend>
-    @(Html.InputField(plan, m => m.RouteRelease, options => options.Label("Travel routes"))
-        .FusionDropDownList(new[] { "Lift" }, build => build.ShowClearButton(false)))
+    @(routeReleaseField
+        .FusionDropDownList(new[] { "Lift" }, build => build.ShowClearButton(false).HtmlAttributes(new Dictionary<string, object> { ["name"] = routeReleaseField.Name, ["aria-label"] = "Travel routes" })))
     <button type="button" @Html.Raises(plan, WardRoundActions.AppendRoutes)>Release transfer routes</button>
     <button type="button" @Html.Raises(plan, WardRoundActions.PriorityRoutes)>Prioritize transfer routes</button>
 </fieldset>
 <fieldset>
     <legend>Interval releases</legend>
-    @(Html.InputField(plan, m => m.IntervalRelease, options => options.Label("Notice intervals"))
-        .FusionDropDownList(new[] { 15d }, build => build.ShowClearButton(false)))
+    @(intervalReleaseField
+        .FusionDropDownList(new[] { 15d }, build => build.ShowClearButton(false).HtmlAttributes(new Dictionary<string, object> { ["name"] = intervalReleaseField.Name, ["aria-label"] = "Notice intervals" })))
     <button type="button" @Html.Raises(plan, WardRoundActions.AppendIntervals)>Release notice intervals</button>
     <button type="button" @Html.Raises(plan, WardRoundActions.PriorityIntervals)>Prioritize notice intervals</button>
 </fieldset>
 <fieldset>
     <legend>Escort releases</legend>
-    @(Html.InputField(plan, m => m.EscortRelease, options => options.Label("Escort answers"))
-        .FusionDropDownList(new[] { true }, build => build.ShowClearButton(false)))
+    @(escortReleaseField
+        .FusionDropDownList(new[] { true }, build => build.ShowClearButton(false).HtmlAttributes(new Dictionary<string, object> { ["name"] = escortReleaseField.Name, ["aria-label"] = "Escort answers" })))
     <button type="button" @Html.Raises(plan, WardRoundActions.AppendEscort)>Release independent travel</button>
     <button type="button" @Html.Raises(plan, WardRoundActions.PriorityEscort)>Prioritize independent travel</button>
 </fieldset>
@@ -81,8 +89,8 @@
     <legend>Ward name matching</legend>
     <button type="button" @Html.Raises(plan, WardRoundActions.SearchGuidance)>Read ward search guidance</button>
     <p id="name-guidance">Instructions pending.</p>
-    @(Html.InputField(plan, m => m.WardSearch, options => options.Label("Search ward names"))
-        .FusionDropDownList(new[] { "Élan", "North Élan", "Élan House", "ELAN", "Elan House", "élan" }, build => build.AllowFiltering(true).DebounceDelay(0).FilterBarPlaceholder("Search ward names")))
+    @(wardSearchField
+        .FusionDropDownList(new[] { "Élan", "North Élan", "Élan House", "ELAN", "Elan House", "élan" }, build => build.AllowFiltering(true).DebounceDelay(0).FilterBarPlaceholder("Search ward names").HtmlAttributes(new Dictionary<string, object> { ["name"] = wardSearchField.Name, ["aria-label"] = "Search ward names" })))
     <button type="button" @Html.Raises(plan, WardRoundActions.Exact)>Exact ward search</button>
     <button type="button" @Html.Raises(plan, WardRoundActions.Broad)>Broad ward search</button>
     <button type="button" @Html.Raises(plan, WardRoundActions.End)>Match name endings</button>
@@ -90,7 +98,7 @@
 <fieldset>
     <legend>Round query</legend>
     @(searchField
-        .FusionDropDownList(Model.Directory, build => build.Fields((RoundWard ward) => ward.Name, ward => ward.Code).AllowFiltering(true).DebounceDelay(0).FilterBarPlaceholder("Day, night or handover"))
+        .FusionDropDownList(Model.Directory, build => build.Fields((RoundWard ward) => ward.Name, ward => ward.Code).AllowFiltering(true).DebounceDelay(0).FilterBarPlaceholder("Day, night or handover").HtmlAttributes(new Dictionary<string, object> { ["name"] = searchField.Name, ["aria-label"] = "Find a ward on the round" }))
         .Reactive(list => list.Filtering, (filtering, pipeline) =>
         {
             var queries = pipeline.Plugin<WardRoundQueries>();
@@ -112,8 +120,8 @@
 </fieldset>
 <fieldset>
     <legend>Route directory</legend>
-    @(Html.InputField(plan, m => m.RouteSearch, options => options.Label("Route search"))
-        .FusionDropDownList(new[] { "Original route" }, build => build.AllowFiltering(true).DebounceDelay(0).NoRecordsTemplate("No matching transfer choices."))
+    @(routeSearchField
+        .FusionDropDownList(new[] { "Original route" }, build => build.AllowFiltering(true).DebounceDelay(0).NoRecordsTemplate("No matching transfer choices.").HtmlAttributes(new Dictionary<string, object> { ["name"] = routeSearchField.Name, ["aria-label"] = "Route search" }))
         .Reactive(list => list.Filtering, (filtering, pipeline) => pipeline
             .When(filtering.Text.Eq("r"))
             .Then(pipeline => filtering.UpdateData<string>(new[] { "Courtyard", "Tunnel" }))
@@ -121,8 +129,8 @@
 </fieldset>
 <fieldset>
     <legend>Notice directory</legend>
-    @(Html.InputField(plan, m => m.IntervalSearch, options => options.Label("Notice search"))
-        .FusionDropDownList(new[] { 15d }, build => build.AllowFiltering(true).DebounceDelay(0).NoRecordsTemplate("No matching transfer choices."))
+    @(intervalSearchField
+        .FusionDropDownList(new[] { 15d }, build => build.AllowFiltering(true).DebounceDelay(0).NoRecordsTemplate("No matching transfer choices.").HtmlAttributes(new Dictionary<string, object> { ["name"] = intervalSearchField.Name, ["aria-label"] = "Notice search" }))
         .Reactive(list => list.Filtering, (filtering, pipeline) => pipeline
             .When(filtering.Text.Eq("n"))
             .Then(pipeline => filtering.UpdateData<double>(new[] { 0d, 30d }))
@@ -130,8 +138,8 @@
 </fieldset>
 <fieldset>
     <legend>Escort directory</legend>
-    @(Html.InputField(plan, m => m.EscortSearch, options => options.Label("Escort search"))
-        .FusionDropDownList(new[] { true }, build => build.AllowFiltering(true).DebounceDelay(0).NoRecordsTemplate("No matching transfer choices."))
+    @(escortSearchField
+        .FusionDropDownList(new[] { true }, build => build.AllowFiltering(true).DebounceDelay(0).NoRecordsTemplate("No matching transfer choices.").HtmlAttributes(new Dictionary<string, object> { ["name"] = escortSearchField.Name, ["aria-label"] = "Escort search" }))
         .Reactive(list => list.Filtering, (filtering, pipeline) => pipeline
             .When(filtering.Text.Eq("i"))
             .Then(pipeline => filtering.UpdateData<bool>(new[] { false }))

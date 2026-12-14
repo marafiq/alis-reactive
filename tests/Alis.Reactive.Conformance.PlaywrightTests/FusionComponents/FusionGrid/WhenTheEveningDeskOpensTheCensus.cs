@@ -11,6 +11,27 @@ namespace Alis.Reactive.Conformance.PlaywrightTests.FusionComponents;
 public sealed class WhenTheEveningDeskOpensTheCensus(string host) : FusionFixture(host)
 {
     [Test]
+    [FailsFor(Promises.M21_F23.M21_X291_0)]
+    public async Task the_keyboard_reaches_the_last_resident_beyond_the_opening_window()
+    {
+        var desk = await NewWorld();
+        await desk.Page.GotoAsync(CarePages.LargeCensus);
+        var ada = desk.Page.GetByRole(AriaRole.Gridcell, new PageGetByRoleOptions { Name = "Ada A. Ahmed", Exact = true });
+        var zora = desk.Page.GetByRole(AriaRole.Gridcell, new PageGetByRoleOptions { Name = "Zora X. Tan", Exact = true });
+
+        var handover = desk.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Evening handover", Exact = true });
+        await ada.ClickAsync();
+        await Expect(handover).ToHaveTextAsync("Alder House, room 100 · Meet daughter at reception.");
+        await Expect(zora).ToHaveCountAsync(0);
+        await ada.PressAsync("Control+End");
+        await Expect(zora).ToBeVisibleAsync();
+        await Expect(ada).ToHaveCountAsync(0);
+
+        await zora.ClickAsync();
+        await Expect(handover).ToHaveTextAsync("Willow House, room 499 · Deliver the evening newspaper.");
+    }
+
+    [Test]
     [FailsFor(Promises.M21_F23.M21_X292_0)]
     public async Task finding_a_resident_opens_that_residents_evening_handover()
     {

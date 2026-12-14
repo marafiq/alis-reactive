@@ -14,8 +14,9 @@
 {
     <fieldset>
         <legend>Ward</legend>
-        @(Html.InputField(plan, m => m.WardCode, options => options.Label("Ward"))
-            .FusionDropDownList(Model.Wards, build => build.Fields((HomeWard w) => w.DisplayLabel, w => w.WardCode)))
+        @{ var ward = Html.InputField(plan, m => m.WardCode, options => options.Label("Ward")); }
+        @(ward
+            .FusionDropDownList(Model.Wards, build => build.Fields((HomeWard w) => w.DisplayLabel, w => w.WardCode).HtmlAttributes(new Dictionary<string, object> { ["name"] = ward.Name, ["aria-label"] = "Ward" })))
     </fieldset>
     <button type="button" @Html.Raises(plan, WardPlacements.Save)>Save</button>
     Html.On(plan, trigger => trigger.CustomEvent(WardPlacements.Save, pipeline => pipeline

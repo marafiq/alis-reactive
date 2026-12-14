@@ -86,7 +86,7 @@ The meanings `M22.D1` to `M22.D6` are in `spec/FusionTemplates/features.json`, e
   `@syncfusion/ej2-base/src/template.js:114`). The rewrite writes every text of the view a door takes through one
   writer, with `$` written `&#36;`, `\` written `&#92;` and the whitespace the engine deletes written as references.
   What is a name and not text is refused rather than written otherwise: an `Attr` name outside an attribute name's
-  characters where the view renders (M22.X13), and an event name that holds `$` or `\` where it is declared.
+  characters where the view renders (M22.X13), and an event name that holds `$` or `\` where it is declared (M22.X14).
 - A read past a missing holder shows nothing, and the component's other rows render (D15.3, X15.2). Neither line
   guards a holder, and the engine stops the grid at the first row that lacks one
   (`probe:ej2-grid-template-unguarded-holder`); the rewrite guards each holder of a read's path (M22.D2).
@@ -108,7 +108,7 @@ The meanings `M22.D1` to `M22.D6` are in `spec/FusionTemplates/features.json`, e
   `Expression.Compile` and call it with `DynamicInvoke`
   (`Alis.Reactive.Fusion/Templates/FusionTemplateExpression.cs:113-119` at 623dd4a27,
   `Alis.Reactive.Fusion/Templates/FusionTemplateExpression.cs:85-91` at 65fdf118d).
-- A template's button raises a declared app event and carries no JavaScript. Main writes the dispatch into
+- A template's button raises a declared app event and carries no JavaScript (X15.4). Main writes the dispatch into
   onclick with the item's id as bare code (`Alis.Reactive.Fusion/Templates/TemplateElements.cs:46-50` at 623dd4a27),
   so a text id throws a ReferenceError on a click, and its `Button` and `ButtonFor` write the view's own JavaScript
   (`Alis.Reactive.Fusion/Templates/TemplateElements.cs:36-39` at 623dd4a27,

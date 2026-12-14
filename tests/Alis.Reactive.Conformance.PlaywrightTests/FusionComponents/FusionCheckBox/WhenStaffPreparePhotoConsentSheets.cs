@@ -30,6 +30,49 @@ public sealed class WhenStaffPreparePhotoConsentSheets(string host) : FusionFixt
     }
 
     [Test]
+    [FailsFor(Promises.M21_F10.M21_X1306_0)]
+    public async Task the_print_order_matches_the_consent_sheet_size()
+    {
+        var large = await NewWorld();
+        await large.Page.GotoAsync(CarePages.PhotoConsentSheet);
+        await large.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Use large print", Exact = true }).ClickAsync();
+        await large.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Prepare print order", Exact = true }).ClickAsync();
+        await Expect(PhotoPermission(large.Page)).ToHaveClassAsync("e-checkbox-wrapper e-wrapper large-print");
+        await Expect(large.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Print size", Exact = true })).ToHaveTextAsync("Large-print consent packet");
+
+        var standard = await NewWorld();
+        await standard.Page.GotoAsync(CarePages.PhotoConsentSheetLarge);
+        await standard.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Use standard print", Exact = true }).ClickAsync();
+        await standard.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Prepare print order", Exact = true }).ClickAsync();
+        await Expect(PhotoPermission(standard.Page)).ToHaveClassAsync("e-checkbox-wrapper e-wrapper");
+        await Expect(standard.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Print size", Exact = true })).ToHaveTextAsync("Standard consent packet");
+    }
+
+    [Test]
+    [FailsFor(Promises.M21_F10.M21_X1307_0)]
+    public async Task the_printed_reading_guide_matches_the_caption_and_direction()
+    {
+        var arabic = await NewWorld();
+        await arabic.Page.GotoAsync(CarePages.PhotoConsentSheetFieldLabel);
+        await Expect(arabic.Page.GetByText("Photo permission", new PageGetByTextOptions { Exact = true })).ToBeVisibleAsync();
+        await Expect(PhotoPermission(arabic.Page).GetByText("I consent to a photo ID", new LocatorGetByTextOptions { Exact = true })).ToBeHiddenAsync();
+        await arabic.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Use Arabic layout", Exact = true }).ClickAsync();
+        await arabic.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Prepare print order", Exact = true }).ClickAsync();
+        await Expect(PhotoPermission(arabic.Page)).ToHaveClassAsync("e-checkbox-wrapper e-wrapper e-rtl");
+        await Expect(PhotoPermission(arabic.Page).GetByText("أوافق على استخدام صورتي للهوية", new LocatorGetByTextOptions { Exact = true })).ToBeVisibleAsync();
+        await Expect(arabic.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Reading layout", Exact = true })).ToHaveTextAsync("Arabic layout ready");
+
+        var english = await NewWorld();
+        await english.Page.GotoAsync(CarePages.PhotoConsentSheetArabic);
+        await Expect(PhotoPermission(english.Page).GetByText("أوافق على استخدام صورتي للهوية", new LocatorGetByTextOptions { Exact = true })).ToBeVisibleAsync();
+        await english.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Use English layout", Exact = true }).ClickAsync();
+        await english.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Prepare print order", Exact = true }).ClickAsync();
+        await Expect(PhotoPermission(english.Page)).ToHaveClassAsync("e-checkbox-wrapper e-wrapper");
+        await Expect(PhotoPermission(english.Page).GetByText("I consent to a photo ID", new LocatorGetByTextOptions { Exact = true })).ToBeVisibleAsync();
+        await Expect(english.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Reading layout", Exact = true })).ToHaveTextAsync("English layout ready");
+    }
+
+    [Test]
     [FailsFor(Promises.M21_F10.M21_X1308_0)]
     public async Task the_printed_caption_uses_the_selected_house_or_standard_format()
     {
@@ -68,4 +111,8 @@ public sealed class WhenStaffPreparePhotoConsentSheets(string host) : FusionFixt
         await Expect(restored.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Photo identification permission", Exact = true }).GetByText("I consent to a photo ID", new LocatorGetByTextOptions { Exact = true })).ToBeVisibleAsync();
         await Expect(restored.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Signature line", Exact = true })).ToHaveTextAsync("I consent to a photo ID");
     }
+
+    private static ILocator PhotoPermission(IPage page)
+        => page.GetByLabel("Photo identification permission", new PageGetByLabelOptions { Exact = true })
+            .Filter(new LocatorFilterOptions { Has = page.GetByRole(AriaRole.Checkbox) });
 }

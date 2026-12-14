@@ -32,4 +32,42 @@ public sealed class WhenStaffConfirmAResidentsDischarge(string host) : FusionFix
         await asked.GetByRole(AriaRole.Button, new LocatorGetByRoleOptions { Name = "OK", Exact = true }).ClickAsync();
         await Expect(plain.Page.Locator("#discharge-decision")).ToHaveTextAsync("Discharged");
     }
+
+    [Test]
+    [FailsFor(Promises.M23_F2.M23_X3_0)]
+    public async Task the_title_and_each_answer_use_the_layouts_language()
+    {
+        var world = await NewWorld();
+        await world.Page.GotoAsync(CarePages.FusionDischargeInSpanish);
+        var discharge = world.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Dar de alta", Exact = true });
+        var asking = world.Page.GetByRole(AriaRole.Dialog, new PageGetByRoleOptions { Name = "Confirmar", Exact = true });
+        var yes = asking.GetByRole(AriaRole.Button, new LocatorGetByRoleOptions { Name = "Sí", Exact = true });
+        var no = asking.GetByRole(AriaRole.Button, new LocatorGetByRoleOptions { Name = "Cancelar", Exact = true });
+        var decision = world.Page.Locator("#discharge-decision");
+
+        await discharge.ClickAsync();
+        await Expect(asking).ToBeVisibleAsync();
+        await Expect(yes).ToBeVisibleAsync();
+        await no.ClickAsync();
+        await Expect(decision).ToHaveTextAsync("Sigue");
+
+        await discharge.ClickAsync();
+        await Expect(asking.GetByText("¿Dar de alta a Ada?", new LocatorGetByTextOptions { Exact = true })).ToBeVisibleAsync();
+        await world.Page.Keyboard.PressAsync("Escape");
+        await Expect(asking).ToBeHiddenAsync();
+        await Expect(decision).ToHaveTextAsync("Sigue");
+
+        await discharge.ClickAsync();
+        await Expect(no).ToBeVisibleAsync();
+        await yes.ClickAsync();
+        await Expect(decision).ToHaveTextAsync("Alta");
+
+        var defaults = await NewWorld();
+        await defaults.Page.GotoAsync(CarePages.FusionDischarge);
+        await defaults.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Discharge", Exact = true }).ClickAsync();
+        var asked = defaults.Page.GetByRole(AriaRole.Dialog, new PageGetByRoleOptions { Name = "Confirm", Exact = true });
+        await Expect(asked.GetByRole(AriaRole.Button, new LocatorGetByRoleOptions { Name = "Cancel", Exact = true })).ToBeVisibleAsync();
+        await asked.GetByRole(AriaRole.Button, new LocatorGetByRoleOptions { Name = "OK", Exact = true }).ClickAsync();
+        await Expect(defaults.Page.Locator("#discharge-decision")).ToHaveTextAsync("Discharged");
+    }
 }

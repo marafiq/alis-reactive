@@ -31,6 +31,22 @@ public sealed class WhenACoordinatorSavesTheDraft(string host) : ConformanceFixt
     }
 
     [Test]
+    [FailsFor(Promises.M9_F2.M9_X216_0)]
+    public async Task a_malformed_dose_stops_the_draft_before_sending()
+    {
+        var world = await NewWorld();
+        await world.Page.GotoAsync(CarePages.MoveIn);
+        await world.Page.GetByRole(AriaRole.Textbox, new PageGetByRoleOptions { Name = "Dose", Exact = true }).FillAsync("75.123");
+        await world.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Save draft", Exact = true }).ClickAsync();
+        await Expect(world.Page.Locator("#move-in_summary")).ToHaveTextAsync("Use at most two decimal places for the dose.");
+        await Expect(world.Page.GetByRole(AriaRole.Textbox, new PageGetByRoleOptions { Name = "Dose", Exact = true })).ToHaveClassAsync("alis-has-error");
+        Assert.That(world.SentTo(CarePages.MoveIn), Is.EqualTo(1));
+        await world.Page.GotoAsync(CarePages.MoveIn);
+        await Expect(world.Page.Locator("#saved-version")).ToHaveTextAsync("7");
+        await Expect(world.Page.GetByRole(AriaRole.List, new PageGetByRoleOptions { Name = "Medication orders on file", Exact = true }).GetByRole(AriaRole.Listitem)).ToHaveTextAsync(new[] { "M1: Aspirin 75.00 mg (Morning)." });
+    }
+
+    [Test]
     [FailsFor(Promises.M9_F2.M9_X217_0)]
     public async Task the_comparison_reads_the_other_coordinators_version_without_replacing_live_notes()
     {

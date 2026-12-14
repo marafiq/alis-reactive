@@ -12,8 +12,9 @@
 <h1>Home wards</h1>
 <fieldset>
     <legend>Ward</legend>
-    @(Html.InputField(plan, m => m.WardCode, options => options.Label("Ward"))
-        .FusionDropDownList(build => build.Fields((HomeWard w) => w.DisplayLabel, w => w.WardCode)))
+    @{ var ward = Html.InputField(plan, m => m.WardCode, options => options.Label("Ward")); }
+    @(ward
+        .FusionDropDownList(build => build.Fields((HomeWard w) => w.DisplayLabel, w => w.WardCode).NoRecordsTemplate("No wards loaded yet.").HtmlAttributes(new Dictionary<string, object> { ["name"] = ward.Name, ["aria-label"] = "Ward" })))
 </fieldset>
 <button type="button" @Html.Raises(plan, HomeWardLists.Load)>Load wards</button>
 <p>The home's wards: <output id="ward-list">Not loaded</output></p>

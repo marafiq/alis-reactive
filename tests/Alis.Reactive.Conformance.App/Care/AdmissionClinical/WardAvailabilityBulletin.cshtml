@@ -13,13 +13,19 @@
     Layout = "/Shared/_FusionLayout.cshtml";
     ViewData["Title"] = "Ward availability bulletin";
     var plan = Html.ReactivePlan<WardAvailabilityBulletin>();
+    var onCallField = Html.InputField(plan, m => m.OnCallWard, options => options.Label("On-call ward"));
+    var publishedField = Html.InputField(plan, m => m.Published, options => options.Label("Published wards"));
+    var cardField = Html.InputField(plan, m => m.Card, options => options.Label("Ward on the card"));
+    var provisionalField = Html.InputField(plan, m => m.Provisional, options => options.Label("Provisional ward"));
+    var badgeField = Html.InputField(plan, m => m.Badge, options => options.Label("Available wards"));
+    var serviceField = Html.InputField(plan, m => m.Service, options => options.Label("Find ward service"));
 }
 <h1>Ward availability bulletin</h1>
 <fieldset>
     <legend>On-call availability</legend>
     <button type="button" @Html.Raises(plan, WardBulletinActions.Load)>Check on-call wards</button>
-    @(Html.InputField(plan, m => m.OnCallWard, options => options.Label("On-call ward"))
-        .FusionDropDownList(WardAvailabilityBulletin.PublishedWards, build => build.Fields((BulletinWard ward) => ward.Label, ward => ward.Code)))
+    @(onCallField
+        .FusionDropDownList(WardAvailabilityBulletin.PublishedWards, build => build.Fields((BulletinWard ward) => ward.Label, ward => ward.Code).HtmlAttributes(new Dictionary<string, object> { ["name"] = onCallField.Name, ["aria-label"] = "On-call ward" })))
     <p id="on-call-status">Current ward list.</p>
 </fieldset>
 <fieldset>
@@ -27,8 +33,8 @@
     @(Html.InputField(plan, m => m.Withhold, options => options.Label("Withhold publication")).NativeCheckBox())
     @(Html.InputField(plan, m => m.RequiresReview, options => options.Label("Require final review")).NativeCheckBox())
     <button type="button" @Html.Raises(plan, WardBulletinActions.Publish)>Publish on-call bulletin</button>
-    @(Html.InputField(plan, m => m.Published, options => options.Label("Published wards"))
-        .FusionDropDownList(WardAvailabilityBulletin.PublishedWards, build => build.Fields((BulletinWard ward) => ward.Label, ward => ward.Code))
+    @(publishedField
+        .FusionDropDownList(WardAvailabilityBulletin.PublishedWards, build => build.Fields((BulletinWard ward) => ward.Label, ward => ward.Code).HtmlAttributes(new Dictionary<string, object> { ["name"] = publishedField.Name, ["aria-label"] = "Published wards" }))
         .Reactive(list => list.ActionBegin, (starting, pipeline) => pipeline
             .When(starting.Data<BulletinWard>().Any(ward => ward.Code == "H5" && ward.Label == "Hazel").And(pipeline.Input(m => m.Withhold).Component<NativeCheckBox>().Checked))
             .Then(pipeline =>
@@ -62,8 +68,8 @@
     <button type="button" @Html.Raises(plan, WardBulletinActions.Compact)>Compact placement card</button>
     <button type="button" @Html.Raises(plan, WardBulletinActions.PrintCard)>Print placement card</button>
     <p id="printed-card-route">Instructions pending.</p>
-    @(Html.InputField(plan, m => m.Card, options => options.Label("Ward on the card"))
-        .FusionDropDownList(WardAvailabilityBulletin.PublishedWards, build => build.Fields((BulletinWard ward) => ward.Label, ward => ward.Code)))
+    @(cardField
+        .FusionDropDownList(WardAvailabilityBulletin.PublishedWards, build => build.Fields((BulletinWard ward) => ward.Label, ward => ward.Code).HtmlAttributes(new Dictionary<string, object> { ["name"] = cardField.Name, ["aria-label"] = "Ward on the card" })))
 </fieldset>
 <fieldset>
     <legend>Transfer panel</legend>
@@ -84,8 +90,8 @@
 <fieldset>
     <legend>Provisional destination</legend>
     <button type="button" @Html.Raises(plan, WardBulletinActions.Provisional)>Allow provisional changes</button>
-    @(Html.InputField(plan, m => m.Provisional, options => options.Label("Provisional ward"))
-        .FusionDropDownList(WardAvailabilityBulletin.PublishedWards, build => build.Fields((BulletinWard ward) => ward.Label, ward => ward.Code).ShowClearButton(false))
+    @(provisionalField
+        .FusionDropDownList(WardAvailabilityBulletin.PublishedWards, build => build.Fields((BulletinWard ward) => ward.Label, ward => ward.Code).ShowClearButton(false).HtmlAttributes(new Dictionary<string, object> { ["name"] = provisionalField.Name, ["aria-label"] = "Provisional ward" }))
         .Reactive(list => list.Change, (change, pipeline) => pipeline
             .When(change.Value.IsNull())
             .Then(pipeline => pipeline.Element("provisional-note").Text.Set("Choose a provisional destination."))
@@ -110,8 +116,8 @@
     <legend>Ward badges</legend>
     <button type="button" @Html.Raises(plan, WardBulletinActions.RichBadges)>Show clinical badges</button>
     <button type="button" @Html.Raises(plan, WardBulletinActions.ShortBadges)>Show short badges</button>
-    @(Html.InputField(plan, m => m.Badge, options => options.Label("Available wards"))
-        .FusionDropDownList(WardAvailabilityBulletin.PublishedWards, build => build.Fields((BulletinWard ward) => ward.Label, ward => ward.Code)))
+    @(badgeField
+        .FusionDropDownList(WardAvailabilityBulletin.PublishedWards, build => build.Fields((BulletinWard ward) => ward.Label, ward => ward.Code).HtmlAttributes(new Dictionary<string, object> { ["name"] = badgeField.Name, ["aria-label"] = "Available wards" })))
 </fieldset>
 <fieldset>
     <legend>Bed referral</legend>
@@ -127,8 +133,8 @@
 </fieldset>
 <fieldset>
     <legend>Service bulletin</legend>
-    @(Html.InputField(plan, m => m.Service, options => options.Label("Find ward service"))
-        .FusionDropDownList(WardAvailabilityBulletin.PublishedWards, build => build.Fields((BulletinWard ward) => ward.Label, ward => ward.Code).AllowFiltering(true).DebounceDelay(0).NoRecordsTemplate("No published matching wards."))
+    @(serviceField
+        .FusionDropDownList(WardAvailabilityBulletin.PublishedWards, build => build.Fields((BulletinWard ward) => ward.Label, ward => ward.Code).AllowFiltering(true).DebounceDelay(0).NoRecordsTemplate("No published matching wards.").HtmlAttributes(new Dictionary<string, object> { ["name"] = serviceField.Name, ["aria-label"] = "Find ward service" }))
         .Reactive(list => list.Filtering, (search, pipeline) => pipeline
             .When(search.Text.Eq("s"))
             .Then(pipeline =>
