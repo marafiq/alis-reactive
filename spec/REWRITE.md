@@ -79,7 +79,7 @@ how a unit collects those lines.
 | What is built, and where each piece lives | 1.1 and section 2 |
 | The order it is built in, and when a unit is done | section 4 |
 | What proves a piece of work, by what command | 1.2 |
-| What is open now | `scripts/open.py`, `spec/gaps.md` and `spec/HIGHEST-PRIORITY.md` |
+| What is open now | `scripts/open.py` |
 | How a unit lands and is pushed | `scripts/land-unit.sh`, `scripts/full-check.sh`, `scripts/push.sh` |
 | What governs what; how a unit is worked; how confidence is determined; when a session starts, how to begin and how to reorient; how a mistake is fixed | root CLAUDE.md |
 | The owner's decisions, in the owner's words | `spec/NOTES.md` |
@@ -195,7 +195,7 @@ tests/
                                               accepted files; RefusedCaseAttribute and AcceptedCaseAttribute are
                                               its two case marks, and WrittenFolder holds the files a case writes
 spec/                                         the design source: BRIEF.md, REWRITE.md (this file),
-                                              NOTES.md, gaps.md, HIGHEST-PRIORITY.md, STATE.json, history.tsv, Core/, Fluent/, api/, inventory/,
+                                              NOTES.md, STATE.json, history.tsv, Core/, Fluent/, api/, inventory/,
                                               plants/, probes/, Reference/, tools/, one folder per module
 ```
 
@@ -1431,14 +1431,6 @@ M21.F73007, M21.F73008, M21.F73009, M21.F73010, M21.F75001, M21.F75002, M21.F750
 M21.F75007, M21.F75008, M21.F75009, M21.F75010, M21.F75011
 
 One commit per slice, each with its own tests, which `slice_tests` holds.
-
-The full input onboarding wave covers the [CheckBox](FusionComponents/audit/checkbox-coverage.md), [RadioButton](FusionComponents/audit/radiobutton-coverage.md) and [TextBox](FusionComponents/audit/textbox-coverage.md) at the pinned vendor versions. Their net10 pages exercise photo consent, room allocation, wristband names and family contact cards. The operation records distinguish rendered behavior from vendor-only observations and name the remaining limits.
-
-Ward staff can now file an empty linen cart, book a calendar date in the receiving desk’s time zone and select a transfer ward from a locally filtered directory. The net10 pages exercise bound values, original vendor events, rendering and persistence. The [NumericTextBox](FusionComponents/audit/numerictextbox-coverage.md), [DatePicker](FusionComponents/audit/datepicker-coverage.md) and [DropDownList](FusionComponents/audit/dropdownlist-coverage.md) records give the pinned contracts, the typed operations the pages use and the exact limits each audit found.
-
-On the next-of-kin page, staff can prepare a formatted phone number for the contact slip or the digits for the dialer. The resident profile lets staff lock a care note for handover and reopen it for a correction. The first-visit page offers different start times for brief check-ins and admission assessments. The [MaskedTextBox](FusionComponents/audit/maskedtextbox-coverage.md), [TextArea](FusionComponents/audit/textarea-coverage.md) and [DateTimePicker](FusionComponents/audit/datetimepicker-coverage.md) records name the typed calls and their browser cases.
-
-Ward staff can transfer residents, prepare transport manifests from selected bookings, review service charges and export the evening handoff. The [Grid record](FusionComponents/audit/grid-coverage.md) maps those actions to the pinned calls and records the eight remaining Grid cases. The [Smart Paste record](FusionComponents/audit/smartpastebutton-coverage.md) covers the protected referral intake, its bedside controls and the outstanding MVC 5 browser case.
 
 ### U27. Fusion's app-level objects
 Features: M23.F1, M23.F2

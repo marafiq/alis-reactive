@@ -156,7 +156,7 @@ Each name is gate 2's; each door is the capability it carries.
   `Element` and `GetRootElement()`. `Refresh()` rebuilds the wrapper and `Destroy()` returns the native
   input to the form. A change supplies the optional vendor event name and the original activation's
   `IsTrusted`. The field keeps its model binding name. Buttons 33.1.44 declares the live properties
-  (`@syncfusion/ej2-buttons/src/check-box/check-box.d.ts:59`, `:79`, `:88`, `:102`, `:109`). The [operation record](audit/checkbox-coverage.md) names the supported forms and limits.
+  (`@syncfusion/ej2-buttons/src/check-box/check-box.d.ts:59`, `:79`, `:88`, `:102`, `:109`).
 - `M21.N11` kept: `FusionChipList`: `Add`; `Select(index)`, `Select(indexes)` and `Select(values, selectionType)` with
   `FusionChipList.SelectionType`; `Remove(index)` and `Remove(indexes)`; `Find` returning a
   `FusionChipList.ChipDataArgs`; `GetSelectedChips<TData>()` and `GetSelectedChip<TData>()` (`getSelectedChips`,
@@ -225,7 +225,7 @@ Each name is gate 2's; each door is the capability it carries.
   identifies the field and staff action. The open and close payloads can veto the popup, and the day-cell payload
   can disable a date. A form can position the live popup, change its scroll behavior and navigate the calendar.
   The Hijri module converts the chosen day to the Gregorian booking date. The receiving desk posts the original
-  offset-bearing value through the date wire contract (D3.8, D3.9). The [operation record](audit/datepicker-coverage.md) names the supported forms and limits.
+  offset-bearing value through the date wire contract (D3.8, D3.9).
 - `M21.N16` kept: `FusionDateRangePicker`: `StartDate` and `EndDate` as `Property<DateTime?>` and `Value` as
   `Property<DateTime[]?>` (M21.X703, M21.D702), `FocusIn`, `FocusOut` and `Change`, with `IInputComponent.Input`
   committed by `Change` (M7.N3); the payload `FusionDateRangePicker.RangeEventArgs` (`StartDate`, `EndDate`, `DaySpan`,
@@ -290,7 +290,6 @@ Each name is gate 2's; each door is the capability it carries.
   Item and value templates receive the actual row. The list supplies selection, filtering, popup and binding events.
   While the ward request is held at `Lanes.tla:Respond`, the page shows the list’s loading indicator. Success
   binds the returned wards and an HTTP error leaves the current list available (`Request.tla:OneRouteRuns`). `FusionDropDownList.coverage.tsv`, beside the declaration, names each EJ2 member's door or why it has none; the
-  [operation record](audit/dropdownlist-coverage.md) is the hand onboarding's, which the generated declaration replaced.
 - `M21.N21` kept: `FusionDropDownTree`: `Value` as `Property<string[]?>` and `Text` as `Property<string?>` (M21.X508),
   `DataBind`, `ShowPopup`, `HidePopup`, `Clear` and `Change`, with `IInputComponent.Input` committed by `Change`
   (M7.N3); the payload `FusionDropDownTree.DdtChangeEventArgs` (`Value`, `OldValue`, `IsInteracted`); and the render
@@ -343,7 +342,6 @@ Each name is gate 2's; each door is the capability it carries.
   The visit handover can mark nonadjacent cells with `SelectCells`, keep an existing mark with `SelectCell`,
   toggle a mark explicitly and clear the selected resident with `ClearRowSelection`. On a keyed roster
   `PinRows` and `UnpinRows` apply and clear EJ2’s visible emphasis on the selected residents.
-  The [Grid coverage record](audit/grid-coverage.md) links each care task to the vendor operation.
   A separate handoff button reads the current page, page size and sort descriptors from the live Grid and sends
   their values with the request. A filtered directory reads the live search key before offering another page
   (M21.X41004).
@@ -494,7 +492,7 @@ Each name is gate 2's; each door is the capability it carries.
   from a missing count, enforces a reserve, validates an emergency shortage and posts through the bound field.
   The billing desk reads the focused and formatted values, configures decimal precision, currency, width and
   labels, and renders unit templates on the scale. The ward can restore a saved count or release the electronic
-  editor for paper transcription. The [operation record](audit/numerictextbox-coverage.md) names the supported forms and limits.
+  editor for paper transcription.
 - `M21.N33` kept: `FusionOtpInput`: `Value` as `Property<string>`, the text the browser holds
   (`probe:ej2-otpinput-value-after-typing`), `DataBind`, `FocusIn`, `FocusOut`, `Input`, `ValueChanged`, `Focus` and
   `Blur`, with `IInputComponent.Input` committed by `ValueChanged` (M7.N3); the payloads
@@ -540,7 +538,7 @@ Each name is gate 2's; each door is the capability it carries.
   label sanitization and persistence setting. `Element` and `GetRootElement()` reach the native radio.
   `Refresh()` rebuilds its wrapper and `Destroy()` returns the native input. The change payload carries
   the vendor notification name and the original event's type. Buttons 33.1.44 declares the radio's
-  member and payload types (`@syncfusion/ej2-buttons/src/radio-button/radio-button.d.ts:11`, `:23`, `:200`). The [operation record](audit/radiobutton-coverage.md) names the supported forms and limits.
+  member and payload types (`@syncfusion/ej2-buttons/src/radio-button/radio-button.d.ts:11`, `:23`, `:200`).
 - `M21.N37` kept: `FusionRating`: `Value` as `Property<double>`, since EJ2's value starts at 0, `DataBind`, `Reset` and
   `ValueChanged`, with `IInputComponent.Input` committed by `ValueChanged` (M7.N3); the payload
   `FusionRating.RatingChangedEventArgs` (`Value`, `PreviousValue`, `IsInteracted`); and the render helpers
@@ -608,7 +606,6 @@ Each name is gate 2's; each door is the capability it carries.
   On the referral intake, staff can pause assisted entry and activate it again after verifying the patient.
   Live button settings change the caption, direction, styling and icon for the bedside workstation.
   The referral review uses the toggle state and refreshes the button after staff acknowledge the entry.
-  The [Smart Paste coverage record](audit/smartpastebutton-coverage.md) identifies the typed operations and host evidence.
 - `M21.N43` kept: `FusionSmartTextArea`: `Value` as `Property<string?>` (M21.X604), `FocusIn`, `Change`,
   `BeforeSuggestionInsert` and `AfterSuggestionInsert`, with `IInputComponent.Input` committed by `Change` (M7.N3); the
   payloads `FusionSmartTextArea.ChangedEventArgs` (`Value`, `PreviousValue`, `IsInteracted`),
@@ -660,7 +657,7 @@ Each name is gate 2's; each door is the capability it carries.
   `Name`. The activity receipt reads that name from the actual notification.
   The event's `IsTrusted` distinguishes direct activation from the panel's native click. The payload has no
   `IsInteracted` (M21.X711, `probe:ej2-payload-switch-change`). M21.X1120–X1145 and M21.X1149–X1153 prove
-  the live operations on net10. The [coverage record](audit/switch-coverage.md) holds the exact proof and open variants.
+  the live operations on net10.
   `field.FusionSwitch()` and `field.FusionSwitch(build => ..)` render the bound boolean for both hosts.
   It replaces main's six files (`Alis.Reactive.Fusion/Components/FusionSwitch/` at 623dd4a27).
   Both NuGet hosts and the umbrella pin 33.1.47. The installed Buttons package is 33.1.44
@@ -704,7 +701,7 @@ Each name is gate 2's; each door is the capability it carries.
   HTML and receive the template name at the vendor's third argument. A view can read the field it
   configured when producing that field's instructions.
   TextBox declares its payloads, optional initial hint and public operations
-  (`@syncfusion/ej2-inputs/src/textbox/textbox.d.ts:5-33`, `:104`, `:131`, `:277`, `:286`, `:292`, `:308`). The [operation record](audit/textbox-coverage.md) names the supported forms and limits.
+  (`@syncfusion/ej2-inputs/src/textbox/textbox.d.ts:5-33`, `:104`, `:131`, `:277`, `:286`, `:292`, `:308`).
 - `M21.N50` kept: `FusionTimePicker<TValue>`, TValue the type of the member it binds, as EJ2 marks the picker's value a
   generic type (`@syncfusion/ej2-calendars/src/timepicker/timepicker.d.ts:373-376`): `Value`, a `Property<TValue>` whose
   type argument admits null (M21.X712), `FocusIn`, `FocusOut` and `Change`, with `IInputComponent.Input` committed by

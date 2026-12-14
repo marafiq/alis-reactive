@@ -123,9 +123,6 @@ a mistake, never a softer word (the owner, 2026-11-13).
   owner, 2026-11-11, 2026-11-14 and 2026-11-15).
 - To begin, and after a compaction: `scripts/doctor.sh` and `spec/REWRITE.md` sections 1 and 4. A claim stands on
   what is run now.
-- A move-in unit reads its brief and `spec/Reference/move-in.md` first, uses the framework's landed typed doors and
-  MVC's `Html.*` partials, and records a missing door with its use in part 9 of the move-in spec; a framework change is
-  a unit of its own (the owner, 2026-11-19: "you can not change framework now while working in conformance").
 
 ## The team
 
