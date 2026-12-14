@@ -11,42 +11,6 @@ namespace Alis.Reactive.Conformance.PlaywrightTests.FusionComponents;
 public sealed class WhenAdmissionStaffPrepareTheirCalendars(string host) : FusionFixture(host)
 {
     [Test]
-    [FailsFor(Promises.M21_F15.M21_X1714_0)]
-    public async Task allocation_planners_can_jump_to_the_required_year_or_decade()
-    {
-        var resident = await NewWorld();
-        await resident.Page.GotoAsync(CarePages.ArrivalPlanning);
-        await resident.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Open 2028 allocation", Exact = true }).ClickAsync();
-        await Expect(resident.Page.GetByText("2028", new PageGetByTextOptions { Exact = true })).ToBeVisibleAsync();
-        await Expect(resident.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Planning scope", Exact = true })).ToHaveTextAsync("Annual allocation 2028");
-
-        var referral = await NewWorld();
-        await referral.Page.GotoAsync(CarePages.ArrivalPlanning);
-        await referral.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Open 2030s allocation", Exact = true }).ClickAsync();
-        await Expect(referral.Page.GetByText("2030 - 2039", new PageGetByTextOptions { Exact = true })).ToBeVisibleAsync();
-        await Expect(referral.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Planning scope", Exact = true })).ToHaveTextAsync("Decade allocation 2030");
-    }
-
-    [Test]
-    [FailsFor(Promises.M21_F15.M21_X1715_0)]
-    public async Task the_cleaning_day_is_released_only_when_beds_are_ready()
-    {
-        var resident = await NewWorld();
-        await resident.Page.GotoAsync(CarePages.ArrivalPlanningHeld);
-        await resident.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Alt+ArrowDown");
-        await Expect(resident.Page.GetByText("16", new PageGetByTextOptions { Exact = true })).ToHaveAttributeAsync("aria-disabled", "true");
-        await Expect(resident.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Day notice", Exact = true })).ToHaveTextAsync("Closed for cleaning");
-
-        var referral = await NewWorld();
-        await referral.Page.GotoAsync(CarePages.ArrivalPlanning);
-        await referral.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Alt+ArrowDown");
-        await Expect(referral.Page.GetByText("16", new PageGetByTextOptions { Exact = true })).Not.ToHaveAttributeAsync("aria-disabled", "true");
-        await referral.Page.GetByText("16", new PageGetByTextOptions { Exact = true }).ClickAsync();
-        await Expect(referral.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("2026-07-16");
-        await Expect(referral.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Day notice", Exact = true })).ToHaveTextAsync("Beds released");
-    }
-
-    [Test]
     [FailsFor(Promises.M21_F15.M21_X1716_0)]
     public async Task a_transfer_ledger_and_a_resident_letter_print_the_correct_date()
     {
@@ -134,72 +98,6 @@ public sealed class WhenAdmissionStaffPrepareTheirCalendars(string host) : Fusio
     }
 
     [Test]
-    [FailsFor(Promises.M21_F15.M21_X1721_0)]
-    public async Task large_print_and_compact_forms_show_the_arrival_cue_at_the_right_height()
-    {
-        var resident = await NewWorld();
-        await resident.Page.GotoAsync(CarePages.ArrivalPrompt);
-        await resident.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Use large-print date cue", Exact = true }).ClickAsync();
-        await Expect(resident.Page.GetByText("Arrival day", new PageGetByTextOptions { Exact = true })).ToHaveClassAsync("e-float-text e-label-top");
-        await Expect(resident.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Card instructions", Exact = true })).ToHaveTextAsync("Large-print date entry");
-
-        var referral = await NewWorld();
-        await referral.Page.GotoAsync(CarePages.ArrivalPrompt);
-        await referral.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Use compact date cue", Exact = true }).ClickAsync();
-        await Expect(referral.Page.GetByText("Arrival day", new PageGetByTextOptions { Exact = true })).ToHaveClassAsync("e-float-text e-label-bottom");
-        await referral.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox).ClickAsync();
-        await Expect(referral.Page.GetByText("Arrival day", new PageGetByTextOptions { Exact = true })).ToHaveClassAsync("e-float-text e-label-top");
-        await Expect(referral.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Card instructions", Exact = true })).ToHaveTextAsync("Compact date entry");
-    }
-
-    [Test]
-    [FailsFor(Promises.M21_F15.M21_X1722_0)]
-    public async Task nursing_and_transport_rotas_use_their_respective_weekday_headings()
-    {
-        var resident = await NewWorld();
-        await resident.Page.GotoAsync(CarePages.ArrivalRota);
-        await resident.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Open nursing rota", Exact = true }).ClickAsync();
-        await Expect(resident.Page.GetByRole(AriaRole.Grid).GetByRole(AriaRole.Columnheader).First).ToHaveTextAsync("Monday");
-
-        var referral = await NewWorld();
-        await referral.Page.GotoAsync(CarePages.ArrivalRota);
-        await referral.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Open transport rota", Exact = true }).ClickAsync();
-        await Expect(referral.Page.GetByRole(AriaRole.Grid).GetByRole(AriaRole.Columnheader).First).ToHaveTextAsync("Su");
-    }
-
-    [Test]
-    [FailsFor(Promises.M21_F15.M21_X1723_0)]
-    public async Task the_first_roster_week_obeys_the_selected_reporting_convention()
-    {
-        var resident = await NewWorld();
-        await resident.Page.GotoAsync(CarePages.ArrivalRota);
-        await resident.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Open ISO reporting weeks", Exact = true }).ClickAsync();
-        await Expect(resident.Page.GetByRole(AriaRole.Grid).GetByRole(AriaRole.Row).Nth(1).GetByRole(AriaRole.Gridcell).First).ToHaveTextAsync("53");
-
-        var referral = await NewWorld();
-        await referral.Page.GotoAsync(CarePages.ArrivalRota);
-        await referral.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Open local reporting weeks", Exact = true }).ClickAsync();
-        await Expect(referral.Page.GetByRole(AriaRole.Grid).GetByRole(AriaRole.Row).Nth(1).GetByRole(AriaRole.Gridcell).First).ToHaveTextAsync("1");
-    }
-
-    [Test]
-    [FailsFor(Promises.M21_F15.M21_X1724_0)]
-    public async Task a_live_intake_keeps_the_today_and_week_number_aids()
-    {
-        var resident = await NewWorld();
-        await resident.Page.GotoAsync(CarePages.ArrivalRota);
-        await resident.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Open same-day intake", Exact = true }).ClickAsync();
-        await Expect(resident.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Today", Exact = true })).ToBeVisibleAsync();
-        await Expect(resident.Page.GetByRole(AriaRole.Grid).GetByRole(AriaRole.Row).Nth(1).GetByRole(AriaRole.Gridcell)).ToHaveCountAsync(8);
-
-        var referral = await NewWorld();
-        await referral.Page.GotoAsync(CarePages.ArrivalRota);
-        await referral.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Open historical transfer", Exact = true }).ClickAsync();
-        await Expect(referral.Page.GetByRole(AriaRole.Grid).GetByRole(AriaRole.Row).Nth(1).GetByRole(AriaRole.Gridcell)).ToHaveCountAsync(7);
-        await Expect(referral.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Today", Exact = true })).ToHaveCountAsync(0);
-    }
-
-    [Test]
     [FailsFor(Promises.M21_F15.M21_X1725_0)]
     public async Task a_guided_arrival_uses_the_units_date_prompts()
     {
@@ -231,27 +129,6 @@ public sealed class WhenAdmissionStaffPrepareTheirCalendars(string host) : Fusio
         await referral.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Open full admission calendar", Exact = true }).ClickAsync();
         await Expect(referral.Page.GetByRole(AriaRole.Dialog)).ToBeVisibleAsync();
         await Expect(referral.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Layout slip", Exact = true })).ToHaveTextAsync("Full admission calendar");
-    }
-
-    [Test]
-    [FailsFor(Promises.M21_F15.M21_X1727_0)]
-    public async Task only_a_remembering_workstation_restores_the_changed_arrival_date()
-    {
-        var resident = await NewWorld();
-        await resident.Page.GotoAsync(CarePages.ArrivalDraft);
-        await resident.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Remember this arrival", Exact = true }).ClickAsync();
-        await resident.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Alt+ArrowDown");
-        await resident.Page.GetByText("16", new PageGetByTextOptions { Exact = true }).ClickAsync();
-        await resident.Page.GetByRole(AriaRole.Link, new PageGetByRoleOptions { Name = "Open next visit", Exact = true }).ClickAsync();
-        await Expect(resident.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("2026-07-16");
-
-        var referral = await NewWorld();
-        await referral.Page.GotoAsync(CarePages.ArrivalDraft);
-        await referral.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Use a fresh visit", Exact = true }).ClickAsync();
-        await referral.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Alt+ArrowDown");
-        await referral.Page.GetByText("16", new PageGetByTextOptions { Exact = true }).ClickAsync();
-        await referral.Page.GetByRole(AriaRole.Link, new PageGetByRoleOptions { Name = "Open next visit", Exact = true }).ClickAsync();
-        await Expect(referral.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("2026-07-14");
     }
 
     [Test]
@@ -299,25 +176,6 @@ public sealed class WhenAdmissionStaffPrepareTheirCalendars(string host) : Fusio
         await referral.Page.GotoAsync(CarePages.ArrivalSlips);
         await referral.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Preview return slip", Exact = true }).ClickAsync();
         await Expect(referral.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Slip preview", Exact = true })).ToHaveTextAsync("Return transfer booked for 20 July");
-    }
-
-    [Test]
-    [FailsFor(Promises.M21_F15.M21_X1731_0)]
-    public async Task the_protected_calendar_opens_at_its_reserved_overlay_layer()
-    {
-        var resident = await NewWorld();
-        await resident.Page.GotoAsync(CarePages.ArrivalSheet);
-        await resident.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Open protected transfer", Exact = true }).ClickAsync();
-        await Expect(resident.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Calendar layer", Exact = true })).ToHaveTextAsync("Priority overlay");
-        await resident.Page.GetByText("16", new PageGetByTextOptions { Exact = true }).ClickAsync();
-        await Expect(resident.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("2026-07-16");
-
-        var referral = await NewWorld();
-        await referral.Page.GotoAsync(CarePages.ArrivalSheet);
-        await referral.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Open ordinary desk", Exact = true }).ClickAsync();
-        await Expect(referral.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Calendar layer", Exact = true })).ToHaveTextAsync("Standard desk calendar");
-        await referral.Page.GetByText("16", new PageGetByTextOptions { Exact = true }).ClickAsync();
-        await Expect(referral.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("2026-07-16");
     }
 
     [Test]

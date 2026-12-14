@@ -97,7 +97,7 @@ The meanings `M23.D1` to `M23.D4` are in `spec/FusionAppLevelObjects/features.js
   (`@syncfusion/ej2-popups/src/dialog/dialog.js:815`, `:1230`; `probe:ej2-dialog-ask-text`). This fix is in the
   confirm code, which writes the Dialog's content itself; the toast's is in its `beforeSanitizeHtml` answer, since a
   view's pipeline writes the Toast's content.
-- The confirm's title and button texts are the app's (M23.D4, M23.X3). Both lines write "Confirm", "OK" and "Cancel"
+- The confirm's title and button texts are the app's (M23.D4). Both lines write "Confirm", "OK" and "Cancel"
   (`Alis.Reactive.Assets/runtime/components/fusion/confirm.ts:57`, `:62`, `:66` at 623dd4a27,
   `Alis.Reactive.Assets/components/fusion/confirm.ts:50`, `:55`, `:59` at 65fdf118d), so a page in another language
   asks in English.

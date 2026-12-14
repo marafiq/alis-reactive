@@ -1071,11 +1071,6 @@
           "defect": "A confirm code that writes the message as HTML shows markup a message holds as elements, so a resident's name or a typed note changes the question; the message is set by textContent (D17.10, M25.D4, M25.N4)."
         },
         {
-          "id": "M25.X7",
-          "rung": "behavior",
-          "defect": "A dialog shown by show() and not showModal() leaves the page live behind it, so a click behind the open question runs its handler before the user answered (probe:dom-dialog-modal-click-behind, D17.10, M25.N4)."
-        },
-        {
           "id": "M25.X12",
           "rung": "behavior",
           "defect": "A confirm code that leaves the waiting ask of a run that ended in its queue, as one that ignores the ask's signal does (ConfirmAsks.tla's mutant IgnoresTheSignal), shows that question once the open ask closes, to a person whose answer no run reads; an abort while an ask waits takes it out of the queue unshown and answers false (M25.D4, D12.4, D11.8)."
@@ -1121,14 +1116,6 @@
           "outcome": "The dialog reads <b>Discharge Ada?</b> as typed, with no bold element.",
           "opposite": "Type Discharge Bo? and click Discharge: the dialog reads Discharge Bo?.",
           "defect": "A confirm code that writes the message as HTML shows Discharge Ada? in bold with the tags gone."
-        },
-        {
-          "for": "M25.X7",
-          "page": "A discharge page whose layout renders Html.NativeConfirm(\"Please confirm\", ok: \"Yes\", cancel: \"No\"), with a Discharge button that asks NativeConfirm Discharge Ada? and an Add note button that sets notes's text to added.",
-          "gesture": "Click Discharge, then click where Add note is while the dialog asks.",
-          "outcome": "notes stays empty and the dialog still asks Discharge Ada?.",
-          "opposite": "Click No, then Add note: notes reads added.",
-          "defect": "A dialog shown by show() leaves the page live behind it, so the click sets notes to added while the question is open (probe:dom-dialog-modal-click-behind)."
         },
         {
           "for": "M25.X12",

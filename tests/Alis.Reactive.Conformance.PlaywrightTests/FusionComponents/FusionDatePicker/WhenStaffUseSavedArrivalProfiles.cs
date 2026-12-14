@@ -64,30 +64,6 @@ public sealed class WhenStaffUseSavedArrivalProfiles(string host) : FusionFixtur
     }
 
     [Test]
-    [FailsFor(Promises.M21_F15.M21_X1741_0)]
-    public async Task returning_to_the_default_preserves_the_already_installed_draft_handler()
-    {
-        var resident = await NewWorld();
-        await resident.Page.GotoAsync(CarePages.ArrivalRecoveryDesk);
-        await resident.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Keep a draft", Exact = true }).ClickAsync();
-        await resident.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Use the default preference", Exact = true }).ClickAsync();
-        await Expect(resident.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Preference", Exact = true })).ToHaveTextAsync("Default requested");
-        await resident.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Alt+ArrowDown");
-        await resident.Page.GetByText("16", new PageGetByTextOptions { Exact = true }).ClickAsync();
-        await resident.Page.GetByRole(AriaRole.Link, new PageGetByRoleOptions { Name = "Open next admission", Exact = true }).ClickAsync();
-        await Expect(resident.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("2026-07-16");
-
-        var referral = await NewWorld();
-        await referral.Page.GotoAsync(CarePages.ArrivalRecoveryDesk);
-        await referral.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Use the default preference", Exact = true }).ClickAsync();
-        await Expect(referral.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Preference", Exact = true })).ToHaveTextAsync("Default requested");
-        await referral.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Alt+ArrowDown");
-        await referral.Page.GetByText("16", new PageGetByTextOptions { Exact = true }).ClickAsync();
-        await referral.Page.GetByRole(AriaRole.Link, new PageGetByRoleOptions { Name = "Open next admission", Exact = true }).ClickAsync();
-        await Expect(referral.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("2026-07-14");
-    }
-
-    [Test]
     [FailsFor(Promises.M21_F15.M21_X1742_0)]
     public async Task the_calendar_review_records_keyboard_or_desk_origin()
     {

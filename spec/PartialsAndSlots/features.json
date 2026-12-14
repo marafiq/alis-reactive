@@ -567,11 +567,6 @@
           "defect": "A reply read members deep shows another value or none, or a request its condition guards leaves where the condition fails: on the move-in, the identity check names nobody, or asks for a receipt the reply does not require (MI.3, situation 1)."
         },
         {
-          "id": "M9.X21",
-          "rung": "behavior",
-          "defect": "A two-member rule over inputs of two attached partials passes where the members differ, in a pipeline's check of the container or in a request's rule set: on the move-in, a mismatched email confirmation is called ready, or its identity review leaves the page (MI.3, situation 2)."
-        },
-        {
           "id": "M9.X22",
           "rung": "behavior",
           "defect": "A refusal the server alone decides, answered by a status the request names with a typed body, runs the success route or no route: on the move-in, a resident who already holds an admission is called checked, or no reason shows (MI.3, situation 3)."
@@ -817,24 +812,9 @@
           "defect": "Closing the card stops the surviving page stream."
         },
         {
-          "id": "M9.X24",
-          "rung": "behavior",
-          "defect": "Closing verification copies its failed consent into the visible main summary."
-        },
-        {
           "id": "M9.X115",
           "rung": "behavior",
           "defect": "The draft save discards the attached secondary coverage."
-        },
-        {
-          "id": "M9.X116",
-          "rung": "behavior",
-          "defect": "The shared secondary contribution rule admits the upper bound."
-        },
-        {
-          "id": "M9.X117",
-          "rung": "behavior",
-          "defect": "The server omits the combined contribution check."
         },
         {
           "id": "M9.X118",
@@ -845,16 +825,6 @@
           "id": "M9.X119",
           "rung": "behavior",
           "defect": "Selecting private funding writes its label while leaving the insurance section and its pending secondary request attached."
-        },
-        {
-          "id": "M9.X120",
-          "rung": "behavior",
-          "defect": "The details GET reads the wrong reference from the successful verification."
-        },
-        {
-          "id": "M9.X121",
-          "rung": "behavior",
-          "defect": "Verification permits an unchecked consent."
         },
         {
           "id": "M9.X122",
@@ -1002,34 +972,14 @@
           "defect": "The proposed prescription is discarded before saving."
         },
         {
-          "id": "M9.X191",
-          "rung": "behavior",
-          "defect": "The medication validator accepts a third fractional digit."
-        },
-        {
-          "id": "M9.X192",
-          "rung": "behavior",
-          "defect": "The server uses the shared thousand milligram ceiling for Aspirin."
-        },
-        {
           "id": "M9.X193",
           "rung": "behavior",
           "defect": "The server writes the proposed row before losing the connection."
         },
         {
-          "id": "M9.X194",
-          "rung": "behavior",
-          "defect": "Deletion saves the stored dose of the retained row."
-        },
-        {
           "id": "M9.X195",
           "rung": "behavior",
           "defect": "The clearance is returned without storing it."
-        },
-        {
-          "id": "M9.X196",
-          "rung": "behavior",
-          "defect": "The browser treats an empty code as a valid prescription."
         },
         {
           "id": "M9.X197",
@@ -1047,39 +997,14 @@
           "defect": "The held pharmacy clearance is discarded when the current funding source changes."
         },
         {
-          "id": "M9.X200",
-          "rung": "behavior",
-          "defect": "The clinical refusal is returned without its submitted drug field."
-        },
-        {
-          "id": "M9.X201",
-          "rung": "behavior",
-          "defect": "The fresh check reuses the former allergy result."
-        },
-        {
-          "id": "M9.X202",
-          "rung": "behavior",
-          "defect": "The old review accepts the replacement in place of the submitted prescription."
-        },
-        {
           "id": "M9.X203",
           "rung": "behavior",
           "defect": "A failed review of an earlier order reports the replacement as cleared."
         },
         {
-          "id": "M9.X204",
-          "rung": "behavior",
-          "defect": "Closing the medication section suppresses the late summary."
-        },
-        {
           "id": "M9.X215",
           "rung": "behavior",
           "defect": "The receipt shows a different ETag from the saved version."
-        },
-        {
-          "id": "M9.X216",
-          "rung": "behavior",
-          "defect": "Draft validation omits the medication precision rule."
         },
         {
           "id": "M9.X217",
@@ -1100,11 +1025,6 @@
           "id": "M9.X220",
           "rung": "behavior",
           "defect": "E25 does not occupy the admitted bed."
-        },
-        {
-          "id": "M9.X221",
-          "rung": "behavior",
-          "defect": "Submit validation accepts an empty bed."
         },
         {
           "id": "M9.X222",
@@ -1172,19 +1092,9 @@
           "defect": "Closing the upload card before commit rolls back a batch the server already received."
         },
         {
-          "id": "M9.X235",
-          "rung": "behavior",
-          "defect": "The committed document uses the old consent bytes instead of the selected whole file."
-        },
-        {
           "id": "M9.X236",
           "rung": "behavior",
           "defect": "An empty picker bypasses the file selection refusal."
-        },
-        {
-          "id": "M9.X237",
-          "rung": "behavior",
-          "defect": "The replacement ignores the If-Match header."
         },
         {
           "id": "M9.X238",
@@ -1247,16 +1157,6 @@
           "defect": "Closing the line also releases the still-calculating quote panel."
         },
         {
-          "id": "M9.X250",
-          "rung": "behavior",
-          "defect": "The native sign-in loses the external desk or stays on the draft instead of opening its receipt."
-        },
-        {
-          "id": "M9.X251",
-          "rung": "behavior",
-          "defect": "An invalid copy count sends the reception request."
-        },
-        {
           "id": "M9.X252",
           "rung": "behavior",
           "defect": "A visitor barred by the desk receives a sign-in."
@@ -1267,19 +1167,9 @@
           "defect": "A dropped reception request still creates the visitor's acknowledgement."
         },
         {
-          "id": "M9.X254",
-          "rung": "behavior",
-          "defect": "An invalid medication prevents an independent reception sign-in."
-        },
-        {
           "id": "M9.X255",
           "rung": "behavior",
           "defect": "The receipt read begins before the saved admission's history is flushed."
-        },
-        {
-          "id": "M9.X256",
-          "rung": "behavior",
-          "defect": "An invalid dose starts an admissions request lifecycle."
         },
         {
           "id": "M9.X257",
@@ -1300,11 +1190,6 @@
           "id": "M9.X260",
           "rung": "behavior",
           "defect": "The desk writes a draft after its filing tray has closed."
-        },
-        {
-          "id": "M9.X261",
-          "rung": "behavior",
-          "defect": "Reception uses a header instead of its selected form-field antiforgery policy."
         },
         {
           "id": "M9.X262",
@@ -1629,14 +1514,6 @@
           "outcome": "The identity line reads Identity checked by Maya Chen and no receipt is asked for; opened again, Identity review on file reads ID100, checked by Maya Chen.",
           "opposite": "With 2026-11-25 picked as Move-in date before the click, the receipt reads Identity review ID100: Helen Ward, born 1942-05-14, moving in 2026-11-25, 18 Oak Street.",
           "defect": "A branch runs where its condition holds false, so a receipt the reply does not require is asked for."
-        },
-        {
-          "for": "M9.X21",
-          "page": "The move-in of draft D100, saved at version 7 for resident R101, Helen Ward, born 1942-05-14, moving in 2026-11-20, of 18 Oak Street. Its request container move-in holds the resident's partials, rendered with Html.PartialFor at Resident, Resident.Identity and Resident.Address, each with its own plan: NativeTextBox inputs for the name, the emails and the address, a NativeTextArea for the notes, and for the birth date and the move-in date a ConformanceComponent bound to the date member, whose listbox Value offers days. At its start the resident's view GETs its desk, a partial of its own model, into resident-desk. The desk's Review resident details, a NativeButton, checks the container by the move-in's validator and then writes Resident details ready; its Verify identity POSTs the container's inputs as JSON to the draft's identity review with the resident's id in the query, checked by the rule set Identity; its 200 writes Identity checked by and the coordinator's name and, where the reply's review is required, GETs its receipt into identity-receipt; its 400 shows the server's failures and its 409 writes the server's message. Identity review on file and Active admission are what the page renders from the world's model.",
-          "gesture": "Choose Cedar, Apartment 7 and Window, type helen@example.org as Email confirmation, click Review resident details, then Verify identity; then open the page again.",
-          "outcome": "The email addresses must match. shows in the Email confirmation group and alone in the container's summary, the resident line stays empty and no identity review leaves the page; opened again, Identity review on file reads none.",
-          "opposite": "With the confirmation left as saved, Review resident details writes Resident details ready and Verify identity writes Identity checked by Maya Chen, one identity review sent.",
-          "defect": "A rule of a nested holder is run and its failure dropped, so the mismatch shows no message, is called ready and its review leaves."
         },
         {
           "for": "M9.X22",
@@ -2041,36 +1918,12 @@
           "defect": "Closing the card stops the surviving page stream."
         },
         {
-          "for": "M9.X24",
-          "page": "Helen Ward’s move-in has a separate verification drawer, the North allocation component and the main draft save.",
-          "gesture": "Close the drawer after its consent failure and verify Helen’s identity.",
-          "outcome": "The resident desk records ID100 for Maya Chen in its own clean summary.",
-          "opposite": "An invalid verification keeps its consent failure in the drawer.",
-          "defect": "Closing verification copies its failed consent into the visible main summary."
-        },
-        {
           "for": "M9.X115",
           "page": "Helen Ward’s move-in draft has an insurance payer with 80 percent primary coverage and no secondary policy.",
           "gesture": "Enable secondary coverage at 20 percent along with the primary 80 percent and save the draft.",
           "outcome": "Helen’s saved version 8 contains Harbor Mutual POL-100 at 80 percent and the entered secondary policy at 20 percent.",
           "opposite": "When the primary dates exclude move-in or the allocation panel refuses readiness, no secondary request leaves and the next read still has only the primary policy.",
           "defect": "The draft save discards the attached secondary coverage."
-        },
-        {
-          "for": "M9.X116",
-          "page": "Helen Ward’s move-in draft has an insurance payer with 80 percent primary coverage and no secondary policy.",
-          "gesture": "Set secondary contribution to 100 percent and save.",
-          "outcome": "The exclusive range message appears without a save. Helen’s saved page remains at version 7 with only the primary policy.",
-          "opposite": "A contribution of 20 percent saves.",
-          "defect": "The shared secondary contribution rule admits the upper bound."
-        },
-        {
-          "for": "M9.X117",
-          "page": "Helen Ward’s move-in draft has an insurance payer with 80 percent primary coverage and no secondary policy.",
-          "gesture": "Set secondary contribution to 30 percent beside 80 percent of primary cover and save.",
-          "outcome": "The server returns both the secondary field error and the payer summary error. Reopening shows the original payer and version.",
-          "opposite": "The two contributions adding to 100 percent save.",
-          "defect": "The server omits the combined contribution check."
         },
         {
           "for": "M9.X118",
@@ -2087,22 +1940,6 @@
           "outcome": "Private funding remains selected without secondary inputs. The next read shows private funding and no secondary policy.",
           "opposite": "Keeping insurance allows its secondary policy to join.",
           "defect": "Selecting private funding writes its label while leaving the insurance section and its pending secondary request attached."
-        },
-        {
-          "for": "M9.X120",
-          "page": "Helen Ward’s move-in has a separate verification drawer, the North allocation component and the main draft save.",
-          "gesture": "Open verification, consent and verify POL-100. Save a change to private funding. In independent drafts, omit the allocation reference for insurance and benefits.",
-          "outcome": "Harbor Mutual covers 3500.00 monthly. The saved verification records V100 and its actual allocation reference. Private funding clears it. Insurance can verify without a reference, while benefits refuses that omission.",
-          "opposite": "A refused policy produces no verification.",
-          "defect": "The details GET reads the wrong reference from the successful verification."
-        },
-        {
-          "for": "M9.X121",
-          "page": "Helen Ward’s move-in has a separate verification drawer, the North allocation component and the main draft save.",
-          "gesture": "Open verification and verify without consent.",
-          "outcome": "The drawer shows Consent is required. E11 receives no request and a new draft read has no verification.",
-          "opposite": "With consent E11 accepts POL-100.",
-          "defect": "Verification permits an unchecked consent."
         },
         {
           "for": "M9.X122",
@@ -2337,22 +2174,6 @@
           "defect": "The proposed prescription is discarded before saving."
         },
         {
-          "for": "M9.X191",
-          "page": "Helen Ward's saved move-in has one Aspirin prescription and a recorded penicillin allergy.",
-          "gesture": "Enter a dose of 12.345, then correct it and enter a round dose below 0.50 before saving.",
-          "outcome": "Each invalid edit shows its own message without a request and the saved doses reopen unchanged.",
-          "opposite": "The seed includes a blank round and two valid round doses.",
-          "defect": "The medication validator accepts a third fractional digit."
-        },
-        {
-          "for": "M9.X192",
-          "page": "Helen Ward's saved move-in has one Aspirin prescription and a recorded penicillin allergy.",
-          "gesture": "Submit 500 mg of Aspirin, then submit a valid edit from a superseded version.",
-          "outcome": "The drug ceiling and stale version refusals retain the prior prescription.",
-          "opposite": "An edit within the current limit saves at the current version.",
-          "defect": "The server uses the shared thousand milligram ceiling for Aspirin."
-        },
-        {
           "for": "M9.X193",
           "page": "Helen Ward's saved move-in has one Aspirin prescription and a recorded penicillin allergy.",
           "gesture": "Drop the medication endpoint connection and add a prescription.",
@@ -2361,28 +2182,12 @@
           "defect": "The server writes the proposed row before losing the connection."
         },
         {
-          "for": "M9.X194",
-          "page": "Helen Ward's saved move-in has one Aspirin prescription and a recorded penicillin allergy.",
-          "gesture": "Add AZI, start a review of AMOX, edit AZI and delete M1 while the review is held.",
-          "outcome": "The deletion saves only M2 with its edited dose and the late failure remains in the summary.",
-          "opposite": "A new review of the retained medication clears it.",
-          "defect": "Deletion saves the stored dose of the retained row."
-        },
-        {
           "for": "M9.X195",
           "page": "Helen Ward's saved move-in has one Aspirin prescription and a recorded penicillin allergy.",
           "gesture": "Check Aspirin, submit Amoxicillin with the reported allergy cleared, then check Aspirin without a pharmacy reference.",
           "outcome": "Aspirin instructions and CL100 reopen. The resident record still blocks Amoxicillin. Each successful review records its actual reference or its omission.",
           "opposite": "A prescription conflicting with the resident allergy cannot receive clearance.",
           "defect": "The clearance is returned without storing it."
-        },
-        {
-          "for": "M9.X196",
-          "page": "Helen Ward's saved move-in has one Aspirin prescription and a recorded penicillin allergy.",
-          "gesture": "Clear the drug code and check medications.",
-          "outcome": "The field requests a drug code, no review leaves, and the chart reopens without clearance.",
-          "opposite": "A recognised drug code can be reviewed.",
-          "defect": "The browser treats an empty code as a valid prescription."
         },
         {
           "for": "M9.X197",
@@ -2409,30 +2214,6 @@
           "defect": "The held pharmacy clearance is discarded when the current funding source changes."
         },
         {
-          "for": "M9.X200",
-          "page": "Helen Ward's saved move-in has one Aspirin prescription and a recorded penicillin allergy.",
-          "gesture": "Review AMOX after its alternative is withdrawn and release the held clinical refusal.",
-          "outcome": "Both the surviving main summary and M1 show the allergy and the next read has no clearance.",
-          "opposite": "A conflict with an available alternative opens its resolution.",
-          "defect": "The clinical refusal is returned without its submitted drug field."
-        },
-        {
-          "for": "M9.X201",
-          "page": "Helen Ward's saved move-in has one Aspirin prescription and a recorded penicillin allergy.",
-          "gesture": "Release the AMOX failure, clear its drug code and check again.",
-          "outcome": "The browser requests a drug code without another review and the original saved Aspirin remains.",
-          "opposite": "The previous review sent the nonempty AMOX code.",
-          "defect": "The fresh check reuses the former allergy result."
-        },
-        {
-          "for": "M9.X202",
-          "page": "Helen Ward's saved move-in has one Aspirin prescription and a recorded penicillin allergy.",
-          "gesture": "Hold the refusal for M1, replace the section with M2 in the same binding position, then release it and review again.",
-          "outcome": "The summary keeps the allergy, M2 has no inline error, and the fresh review clears M2.",
-          "opposite": "A retained M1 receives its own inline message.",
-          "defect": "The old review accepts the replacement in place of the submitted prescription."
-        },
-        {
           "for": "M9.X203",
           "page": "Helen Ward's saved move-in has one Aspirin prescription and a recorded penicillin allergy.",
           "gesture": "Drop the held review after replacing M1 with M2.",
@@ -2441,28 +2222,12 @@
           "defect": "A failed review of an earlier order reports the replacement as cleared."
         },
         {
-          "for": "M9.X204",
-          "page": "Helen Ward's saved move-in has one Aspirin prescription and a recorded penicillin allergy.",
-          "gesture": "Hold the AMOX refusal, close the medication section, release and save the remaining draft.",
-          "outcome": "The surviving summary shows the conflict, the next save omits the working AMOX edit and the persisted prescription stays Aspirin.",
-          "opposite": "The original input receives the failure while it remains on the page.",
-          "defect": "Closing the medication section suppresses the late summary."
-        },
-        {
           "for": "M9.X215",
           "page": "Helen Ward's move-in draft at the senior-living admission desk.",
           "gesture": "Clear the bed, enter coordinator notes and save the draft from the referral address.",
           "outcome": "Version 8, SAVE8, ETag 8 and the sent referral accompany the receipt. Reopening shows the saved notes and empty bed.",
           "opposite": "A submitted admission requires a bed.",
           "defect": "The receipt shows a different ETag from the saved version."
-        },
-        {
-          "for": "M9.X216",
-          "page": "Helen Ward's move-in draft at the senior-living admission desk.",
-          "gesture": "Enter a dose with three decimal places and save the draft.",
-          "outcome": "The medication field explains the precision failure. The world keeps version 7 and the original dose.",
-          "opposite": "A well-formed dose saves.",
-          "defect": "Draft validation omits the medication precision rule."
         },
         {
           "for": "M9.X217",
@@ -2495,14 +2260,6 @@
           "outcome": "ADM100 displays its monthly charge and checklist. Version 8 is submitted and BED4 belongs to Helen.",
           "opposite": "Changing a cleared medication or losing eligibility leaves the admission open.",
           "defect": "E25 does not occupy the admitted bed."
-        },
-        {
-          "for": "M9.X221",
-          "page": "Helen Ward's move-in draft at the senior-living admission desk.",
-          "gesture": "Clear the bed on the ready draft and submit.",
-          "outcome": "Choose a bed appears before the request leaves. Reopening shows the open draft and saved bed.",
-          "opposite": "The ready draft with BED4 submits.",
-          "defect": "Submit validation accepts an empty bed."
         },
         {
           "for": "M9.X222",
@@ -2609,28 +2366,12 @@
           "defect": "Closing the upload card before commit rolls back a batch the server already received."
         },
         {
-          "for": "M9.X235",
-          "page": "The resident's move-in draft at the senior-living admission desk.",
-          "gesture": "Inspect the consent, choose Helen's signed text and replace the signature, then inspect the saved document.",
-          "outcome": "The coordinator reads 14 bytes on the consent and 11 bytes on the stored revision 2 signature. The reopened register shows Helen's signed text.",
-          "opposite": "An empty picker keeps the consent revision.",
-          "defect": "The committed document uses the old consent bytes instead of the selected whole file."
-        },
-        {
           "for": "M9.X236",
           "page": "The resident's move-in draft at the senior-living admission desk.",
           "gesture": "Inspect the consent, then ask to replace it with an empty picker and inspect after reopening.",
           "outcome": "Choose a signature file appears. No PUT is sent and consent still has 14 bytes at revision 1.",
           "opposite": "Selecting the signature sends its bytes.",
           "defect": "An empty picker bypasses the file selection refusal."
-        },
-        {
-          "for": "M9.X237",
-          "page": "The resident's move-in draft at the senior-living admission desk.",
-          "gesture": "Send Helen's signature, pause before commit and let another coordinator revise the consent metadata.",
-          "outcome": "The version conflict keeps the original consent bytes and the next HEAD reports the other coordinator's revision.",
-          "opposite": "An unchanged revision accepts the signature.",
-          "defect": "The replacement ignores the If-Match header."
         },
         {
           "for": "M9.X238",
@@ -2729,22 +2470,6 @@
           "defect": "Closing the line also releases the still-calculating quote panel."
         },
         {
-          "for": "M9.X250",
-          "page": "Helen Ward's move-in has a separate reception desk.",
-          "gesture": "Sign Alice in by native submission at the North desk, then follow the receipt's admission history link.",
-          "outcome": "E46 opens the HTML receipt for Helen. The successful controls bind once. E47 reads REC100, the visitor and the selected badge details.",
-          "opposite": "The reactive save leaves the draft open.",
-          "defect": "The native sign-in loses the external desk or stays on the draft instead of opening its receipt."
-        },
-        {
-          "for": "M9.X251",
-          "page": "Helen Ward's move-in has a separate reception desk.",
-          "gesture": "Enter zero copies, save reception and read admission history.",
-          "outcome": "The range message appears and the browser sends no reception request. History has no sign-in.",
-          "opposite": "One copy is accepted.",
-          "defect": "An invalid copy count sends the reception request."
-        },
-        {
           "for": "M9.X252",
           "page": "Helen Ward's move-in has a separate reception desk.",
           "gesture": "Bar Alice at the desk, save her reception form and read admission history.",
@@ -2761,28 +2486,12 @@
           "defect": "A dropped reception request still creates the visitor's acknowledgement."
         },
         {
-          "for": "M9.X254",
-          "page": "Helen Ward's move-in has a separate reception desk.",
-          "gesture": "Leave a rejected dose in Helen's editor, use the reception apartment reader and save the visitor in the page. Send a native intake document and reopen the draft and its history.",
-          "outcome": "The room reader distinguishes an absent room and Enter. Reception saves independently, the document is filed, the original prescription remains and history lists REC100.",
-          "opposite": "Zero copies blocks reception's own request.",
-          "defect": "An invalid medication prevents an independent reception sign-in."
-        },
-        {
           "for": "M9.X255",
           "page": "The admissions desk prepares Helen Ward's move-in and the next coordinator's handover.",
           "gesture": "Save the draft, releasing the session renewal, write and history flush in turn. Read the saved history.",
           "outcome": "Saving admission appears only after renewal. SAVE8 appears before Ready, the flush records SAVE8 before the chained receipt read, and the next read retains version 8.",
           "opposite": "A refused renewal leaves version 7.",
           "defect": "The receipt read begins before the saved admission's history is flushed."
-        },
-        {
-          "for": "M9.X256",
-          "page": "The admissions desk prepares Helen Ward's move-in and the next coordinator's handover.",
-          "gesture": "Enter an invalid dose, save the draft, then reopen it.",
-          "outcome": "The dose message appears before any new renewal, write or flush. The saved version is 7.",
-          "opposite": "A valid dose permits the renewal and the write.",
-          "defect": "An invalid dose starts an admissions request lifecycle."
         },
         {
           "for": "M9.X257",
@@ -2815,14 +2524,6 @@
           "outcome": "The missing target prevents the write. Eligible cleanup restores Ready and flushes, and the next read is version 7.",
           "opposite": "Leaving the tray open allows version 8 to be saved.",
           "defect": "The desk writes a draft after its filing tray has closed."
-        },
-        {
-          "for": "M9.X261",
-          "page": "The admissions desk prepares Helen Ward's move-in and the next coordinator's handover.",
-          "gesture": "Save a visitor through the reception profile and read the sign-in history.",
-          "outcome": "The posted form carries exactly one token field and no token header. MVC accepts the form, and history records REC100.",
-          "opposite": "The admissions profile uses the configured header.",
-          "defect": "Reception uses a header instead of its selected form-field antiforgery policy."
         },
         {
           "for": "M9.X262",

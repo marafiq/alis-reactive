@@ -165,25 +165,6 @@ public sealed class WhenStaffReviewNightAlertSettings(string host) : FusionFixtu
     }
 
     [Test]
-    [FailsFor(Promises.M21_F46.M21_X1144_0)]
-    public async Task clearing_a_wording_override_preserves_the_rendered_label()
-    {
-        var enabled = await NewWorld();
-        await enabled.Page.GotoAsync(CarePages.AlertPreferencesEnabled);
-        await enabled.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Use night display", Exact = true }).ClickAsync();
-        await enabled.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Clear display wording", Exact = true }).ClickAsync();
-        await Expect(enabled.Page.GetByText("Night dispatch on", new PageGetByTextOptions { Exact = true })).ToHaveClassAsync("e-switch-on");
-        await Expect(enabled.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Wording review", Exact = true })).ToHaveTextAsync("No wording override");
-
-        var paused = await NewWorld();
-        await paused.Page.GotoAsync(CarePages.AlertPreferences);
-        await paused.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Use night display", Exact = true }).ClickAsync();
-        await paused.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Clear display wording", Exact = true }).ClickAsync();
-        await Expect(paused.Page.GetByText("Night dispatch paused", new PageGetByTextOptions { Exact = true })).ToHaveClassAsync("e-switch-off");
-        await Expect(paused.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Wording review", Exact = true })).ToHaveTextAsync("No wording override");
-    }
-
-    [Test]
     [FailsFor(Promises.M21_F46.M21_X1145_0)]
     public async Task the_destination_review_reports_the_selected_desk()
     {

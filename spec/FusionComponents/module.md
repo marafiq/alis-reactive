@@ -280,7 +280,7 @@ Each name is gate 2's; each door is the capability it carries.
   `FusionDropDownList.BlurEventArgs`, which holds no member, as the probe saw the payloads EJ2 types as `Object`
   (`@syncfusion/ej2-dropdowns/src/drop-down-list/drop-down-list.d.ts:389`, `:395`). The render helpers `field.FusionDropDownList()`, `field.FusionDropDownList(build => ..)`
   and `field.FusionDropDownList(items, build => ..)` render it with the bound member's type and hand EJ2 the
-  items by M21.D1, with `Fields<TItem>(text, value)` and `Fields<TItem>(text, value, groupBy)` (M21.X507). It replaces
+  items by M21.D1, with `Fields<TItem>(text, value)` and `Fields<TItem>(text, value, groupBy)`. It replaces
   main's eight files (`Alis.Reactive.Fusion/Components/FusionDropDownList/` at 623dd4a27), whose doors carry their
   verdicts in `spec/FusionComponents/features.json`. Each JavaScript name is EJ2 33.1.47's public member
   (`@syncfusion/ej2-dropdowns/src/drop-down-list/drop-down-list.d.ts:301`, `:308`, `:365`, `:389`, `:395`, `:685`,
@@ -356,7 +356,7 @@ Each name is gate 2's; each door is the capability it carries.
   The morning schedule reads each field's current index before moving it and counts the visible columns
   after hide or show (M21.X251 and M21.X252, `@syncfusion/ej2-grids/src/grid/base/grid.d.ts:2478`,
   `:2884`, `:3627`).
-  In M21.X311–M21.X314 the transport desk renders a local collection with a primary key, multiple checkbox selection
+  In M21.X311 and M21.X313 the transport desk renders a local collection with a primary key, multiple checkbox selection
   and persistence. Checking the header adds every matching booking across pages, retaining earlier selections
   outside an active filter. For this local roster, unchecking the unfiltered header clears every selection.
   EJ2 builds the checkboxes in `@syncfusion/ej2-grids/src/grid/renderer/header-cell-renderer.js:107` and
@@ -931,7 +931,7 @@ features they give.
   object that is no list was written as a JSON object. The rewrite's helpers refuse, where the view renders and before
   it is written, a data source that is no enumerable, or is a string or a dictionary, naming the helper and the list
   it takes.
-- A list handed to a vendor builder's DataSource is named as the helper's own door names it (M21.X52003, M21.X52004,
+- A list handed to a vendor builder's DataSource is named as the helper's own door names it (M21.X52004,
   M21.D1). field.FusionDropDownList and the six other helpers whose `Fields` name an item's members, and Html.FusionGrid,
   whose `FusionGridColumns.Of<TRow>().Field(..)` names a column's field, name them by the app's JSON names
   (`Alis.Reactive.Fusion/FusionComponents/FusionDropDownList/FusionDropDownListHtml.cs:103` at 3a6c8f52e) and left a
@@ -1001,8 +1001,8 @@ features they give.
   (`@syncfusion/ej2-grids/src/grid/base/grid.d.ts:1362`, `:1368`). The selected residents leave the source roster
   and enter the other ward (M21.X281). Reviewing staffing reads each grid's current records through
   `GetCurrentViewRecords<TRow>()` and counts the residents who need an escort after the move (M21.X282).
-- A virtual census enables row virtualization and fixes the height (M21.X291,
-  `@syncfusion/ej2-grids/src/grid/base/grid.d.ts:1187`, `:1458`). Keyboard navigation brings the resident at the
+- A virtual census enables row virtualization and fixes the height
+  (`@syncfusion/ej2-grids/src/grid/base/grid.d.ts:1187`, `:1458`). Keyboard navigation brings the resident at the
   far end into view. Search and selection open the named resident's handover
   (M21.X292, `@syncfusion/ej2-grids/src/grid/base/grid.d.ts:1832`, `:3401`).
 - A charge approval passes the Grid's staged changes to a typed request container
@@ -1072,7 +1072,7 @@ features they give.
 - AutoComplete names no private member (M21.X502). Both lines write `text`, which EJ2 marks `@private` on AutoComplete
   (`@syncfusion/ej2-dropdowns/src/auto-complete/auto-complete.d.ts:197-200`); the designed default, gate 2's, sets what
   the box shows through `Value`.
-- One naming for every list's data (M21.X503, M21.X505, M21.X507, M21.X510, M21.X512). AutoComplete, ComboBox,
+- One naming for every list's data (M21.X503, M21.X505, M21.X510, M21.X512). AutoComplete, ComboBox,
   DropDownList, Mention and MultiColumnComboBox each name a field by one rule and their data by another, on one line or
   both (`Alis.Reactive.Fusion/Components/FusionComboBox/FusionComboBox.cs:101` at 65fdf118d); an items overload of each
   render helper writes the data by the plan's writer (M21.D1), so a field named `label` finds `label`.

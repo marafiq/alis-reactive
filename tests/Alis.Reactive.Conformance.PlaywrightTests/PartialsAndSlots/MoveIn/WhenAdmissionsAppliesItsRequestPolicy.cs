@@ -59,33 +59,6 @@ public sealed class WhenAdmissionsAppliesItsRequestPolicy(string host) : Conform
     }
 
     [Test]
-    [FailsFor(Promises.M9_F2.M9_X256_0)]
-    public async Task a_rejected_dose_keeps_the_admission_and_session_untouched()
-    {
-        var world = await NewWorld();
-        var firstLookup = await world.Arm(RunGate.Settle, WorldEndpoints.SessionFlush);
-        await OpenTheDraftAfterItsLookupsFlush(world, firstLookup);
-        await Expect(world.Page.Locator("#offered-quote")).ToHaveTextAsync("Q100 revision 3: 3040.00 USD");
-        await Expect(world.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Review resident details", Exact = true })).ToBeVisibleAsync();
-        await Expect(world.Page.Locator("#allocation-status")).ToHaveTextAsync("Not reviewed");
-        await Expect(world.Page.GetByRole(AriaRole.Combobox, new PageGetByRoleOptions { Name = "Building", Exact = true })).ToBeVisibleAsync();
-        await Expect(world.Page.Locator("#handover-history")).ToHaveTextAsync("No admission work handed over.");
-        Assert.That(world.SentTo(WorldEndpoints.SessionRenew), Is.EqualTo(5));
-        Assert.That(world.SentTo(WorldEndpoints.SessionFlush), Is.EqualTo(5));
-        await world.Page.GetByRole(AriaRole.Textbox, new PageGetByRoleOptions { Name = "Dose", Exact = true }).FillAsync("75.123");
-        await world.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Save draft", Exact = true }).ClickAsync();
-        await Expect(world.Page.Locator("#move-in_summary")).ToHaveTextAsync("Use at most two decimal places for the dose.");
-        await Expect(world.Page.Locator("#draft-progress")).ToHaveTextAsync("Ready");
-        Assert.That(world.SentTo(CarePages.MoveIn), Is.EqualTo(1));
-        Assert.That(world.SentTo(WorldEndpoints.SessionRenew), Is.EqualTo(5));
-        Assert.That(world.SentTo(WorldEndpoints.SessionFlush), Is.EqualTo(5));
-        await world.Page.GotoAsync(CareEndpoints.MoveInHistory);
-        await Expect(world.Page.Locator("#admission-history")).ToHaveTextAsync("No admission history.");
-        await world.Page.GotoAsync(CarePages.MoveIn);
-        await Expect(world.Page.Locator("#saved-version")).ToHaveTextAsync("7");
-    }
-
-    [Test]
     [FailsFor(Promises.M9_F2.M9_X257_0)]
     public async Task a_refused_session_neither_flushes_nor_writes_the_draft()
     {

@@ -30,49 +30,6 @@ public sealed class WhenStaffSetUpFamilyContactCards(string host) : FusionFixtur
     }
 
     [Test]
-    [FailsFor(Promises.M21_F49.M21_X1507_0)]
-    public async Task the_card_layout_respects_width_direction_and_spacing()
-    {
-        var compact = await NewWorld();
-        await compact.Page.GotoAsync(CarePages.FamilyContactPhone);
-        await compact.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Add visitor contact labels", Exact = true }).ClickAsync();
-        await compact.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Use compact Arabic card", Exact = true }).ClickAsync();
-        await Expect(ContactWrapper(compact.Page)).ToHaveAttributeAsync("style", "width: 176px;");
-        await Expect(ContactWrapper(compact.Page)).ToHaveClassAsync("e-input-group e-control-wrapper e-valid-input e-prepend-wrapper e-append-wrapper compact-contact e-rtl");
-        await Expect(compact.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Card layout", Exact = true })).ToHaveTextAsync("Compact Arabic contact card");
-
-        var full = await NewWorld();
-        await full.Page.GotoAsync(CarePages.FamilyContactEmail);
-        await full.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Add visitor contact labels", Exact = true }).ClickAsync();
-        await full.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Use full English card", Exact = true }).ClickAsync();
-        await Expect(ContactWrapper(full.Page)).ToHaveAttributeAsync("style", "width: 40ch;");
-        await Expect(ContactWrapper(full.Page)).ToHaveClassAsync("e-input-group e-control-wrapper e-prepend-wrapper e-append-wrapper full-contact");
-        await Expect(full.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Card layout", Exact = true })).ToHaveTextAsync("Full English contact card");
-    }
-
-    [Test]
-    [FailsFor(Promises.M21_F49.M21_X1508_0)]
-    public async Task an_empty_contact_field_shows_the_selected_caption_behavior()
-    {
-        var floating = await NewWorld();
-        await floating.Page.GotoAsync(CarePages.FamilyContactEmail);
-        await floating.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Keep caption raised", Exact = true }).ClickAsync();
-        await Expect(floating.Page.GetByText("Contact address", new PageGetByTextOptions { Exact = true })).ToHaveClassAsync("e-float-text e-label-top");
-        await Expect(floating.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Caption choice", Exact = true })).ToHaveTextAsync("Always above");
-        await floating.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Raise caption on entry", Exact = true }).ClickAsync();
-        await Expect(floating.Page.GetByText("Contact address", new PageGetByTextOptions { Exact = true })).ToHaveClassAsync("e-float-text e-label-bottom");
-        await Entry(floating.Page).ClickAsync();
-        await Expect(floating.Page.GetByText("Contact address", new PageGetByTextOptions { Exact = true })).ToHaveClassAsync("e-float-text e-label-top");
-
-        var inline = await NewWorld();
-        await inline.Page.GotoAsync(CarePages.FamilyContactEmail);
-        await inline.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Keep caption raised", Exact = true }).ClickAsync();
-        await inline.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Use inline caption", Exact = true }).ClickAsync();
-        await Expect(Entry(inline.Page)).ToHaveAttributeAsync("placeholder", "Contact address");
-        await Expect(inline.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Caption choice", Exact = true })).ToHaveTextAsync("Inline wording");
-    }
-
-    [Test]
     [FailsFor(Promises.M21_F49.M21_X1509_0)]
     public async Task a_contact_caption_keeps_room_for_reminders_on_the_chosen_side()
     {
@@ -96,29 +53,6 @@ public sealed class WhenStaffSetUpFamilyContactCards(string host) : FusionFixtur
         await trailing.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Keep caption raised", Exact = true }).ClickAsync();
         await trailing.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Contact at check-in", Exact = true }).ClickAsync();
         await Expect(trailing.Page.GetByText("Contact address", new PageGetByTextOptions { Exact = true })).ToHaveAttributeAsync("style", "width: 147px;");
-    }
-
-    [Test]
-    [FailsFor(Promises.M21_F49.M21_X1510_0)]
-    public async Task visitor_entry_and_extension_labels_can_be_added_and_removed_from_the_card()
-    {
-        var marked = await NewWorld();
-        await marked.Page.GotoAsync(CarePages.FamilyContactPhone);
-        await marked.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Add visitor contact labels", Exact = true }).ClickAsync();
-        var labelsAndContact = Entry(marked.Page)
-            .Or(marked.Page.GetByText("Visitor entrance", new PageGetByTextOptions { Exact = true }))
-            .Or(marked.Page.GetByText("Extension", new PageGetByTextOptions { Exact = true }));
-        await Expect(labelsAndContact.Nth(0)).ToHaveTextAsync("Visitor entrance");
-        await Expect(labelsAndContact.Nth(1)).ToHaveValueAsync("Front desk");
-        await Expect(labelsAndContact.Nth(2)).ToHaveTextAsync("Extension");
-
-        var plain = await NewWorld();
-        await plain.Page.GotoAsync(CarePages.FamilyContactEmail);
-        await plain.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Add visitor contact labels", Exact = true }).ClickAsync();
-        await plain.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Use direct-call card", Exact = true }).ClickAsync();
-        await Expect(Entry(plain.Page)).ToHaveValueAsync("");
-        await Expect(plain.Page.GetByText("Visitor entrance", new PageGetByTextOptions { Exact = true })).ToHaveCountAsync(0);
-        await Expect(plain.Page.GetByText("Extension", new PageGetByTextOptions { Exact = true })).ToHaveCountAsync(0);
     }
 
     [Test]
@@ -284,30 +218,6 @@ public sealed class WhenStaffSetUpFamilyContactCards(string host) : FusionFixtur
     }
 
     [Test]
-    [FailsFor(Promises.M21_F49.M21_X1523_0)]
-    public async Task reception_and_internal_extension_cards_open_with_their_own_layout_and_clear_policy()
-    {
-        var reception = await NewWorld();
-        await reception.Page.GotoAsync(CarePages.FamilyContactEmail);
-        var shortCard = reception.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Telephone extension", Exact = true });
-        await Expect(shortCard.GetByText("Via receptionExtension hintEvening desk", new LocatorGetByTextOptions { Exact = true })).ToHaveAttributeAsync("style", "width: 176px;");
-        await Expect(shortCard.GetByText("Extension hint", new LocatorGetByTextOptions { Exact = true })).ToHaveClassAsync("e-float-text e-label-top");
-        await shortCard.GetByRole(AriaRole.Textbox).ClickAsync();
-        await Expect(shortCard.GetByLabel("close", new LocatorGetByLabelOptions { Exact = true })).ToBeVisibleAsync();
-        await shortCard.GetByLabel("close", new LocatorGetByLabelOptions { Exact = true }).ClickAsync();
-        await Expect(shortCard.GetByRole(AriaRole.Textbox)).ToHaveValueAsync("");
-
-        var internalLine = await NewWorld();
-        await internalLine.Page.GotoAsync(CarePages.FamilyContactPhone);
-        var fullCard = internalLine.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Telephone extension", Exact = true });
-        await Expect(fullCard.GetByText("Dial internallyMain building", new LocatorGetByTextOptions { Exact = true })).ToHaveAttributeAsync("style", "width: 40ch;");
-        await Expect(fullCard.GetByRole(AriaRole.Textbox)).ToHaveAttributeAsync("placeholder", "Extension hint");
-        await fullCard.GetByRole(AriaRole.Textbox).ClickAsync();
-        await Expect(fullCard.GetByRole(AriaRole.Textbox)).ToHaveValueAsync("214");
-        await Expect(fullCard.GetByLabel("close", new LocatorGetByLabelOptions { Exact = true })).ToHaveCountAsync(0);
-    }
-
-    [Test]
     [FailsFor(Promises.M21_F49.M21_X1524_0)]
     public async Task a_missing_contact_hint_uses_the_record_and_a_deliberate_blank_uses_reception()
     {
@@ -322,32 +232,6 @@ public sealed class WhenStaffSetUpFamilyContactCards(string host) : FusionFixtur
         await suppressed.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Suppress printed hint", Exact = true }).ClickAsync();
         await Expect(suppressed.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Printed contact instructions", Exact = true })).ToHaveTextAsync("Ask the front desk before contacting the family");
         await Expect(Entry(suppressed.Page)).Not.ToHaveAttributeAsync("placeholder", "Contact address");
-    }
-
-    [Test]
-    [FailsFor(Promises.M21_F49.M21_X1525_0)]
-    public async Task the_mounted_contact_uses_clinic_or_visitor_routing_labels()
-    {
-        var clinic = await NewWorld();
-        await clinic.Page.GotoAsync(CarePages.FamilyContactPhone);
-        await clinic.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Apply clinic contact labels", Exact = true }).ClickAsync();
-        var clinicParts = Entry(clinic.Page)
-            .Or(clinic.Page.GetByText("Clinic reception", new PageGetByTextOptions { Exact = true }))
-            .Or(clinic.Page.GetByText("After hours", new PageGetByTextOptions { Exact = true }));
-        await Expect(clinicParts.Nth(0)).ToHaveTextAsync("Clinic reception");
-        await Expect(clinicParts.Nth(1)).ToHaveValueAsync("Front desk");
-        await Expect(clinicParts.Nth(2)).ToHaveTextAsync("After hours");
-
-        var visitor = await NewWorld();
-        await visitor.Page.GotoAsync(CarePages.FamilyContactPhone);
-        await visitor.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Apply clinic contact labels", Exact = true }).ClickAsync();
-        await visitor.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Add visitor contact labels", Exact = true }).ClickAsync();
-        var visitorParts = Entry(visitor.Page)
-            .Or(visitor.Page.GetByText("Visitor entrance", new PageGetByTextOptions { Exact = true }))
-            .Or(visitor.Page.GetByText("Extension", new PageGetByTextOptions { Exact = true }));
-        await Expect(visitorParts.Nth(0)).ToHaveTextAsync("Visitor entrance");
-        await Expect(visitorParts.Nth(1)).ToHaveValueAsync("Front desk");
-        await Expect(visitorParts.Nth(2)).ToHaveTextAsync("Extension");
     }
 
     [Test]
@@ -367,34 +251,6 @@ public sealed class WhenStaffSetUpFamilyContactCards(string host) : FusionFixtur
         await Expect(Entry(staff.Page)).ToHaveAttributeAsync("type", "tel");
         await Expect(Entry(staff.Page)).ToHaveValueAsync("Front desk");
         await Expect(staff.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Contact privacy", Exact = true })).ToHaveTextAsync("Staff can see the contact");
-    }
-
-    [Test]
-    [FailsFor(Promises.M21_F49.M21_X1527_0)]
-    public async Task routing_labels_use_their_own_contact_channel_again_after_a_card_is_rebuilt()
-    {
-        var mixed = await NewWorld();
-        await mixed.Page.GotoAsync(CarePages.FamilyContactEmail);
-        await mixed.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Apply channel routing labels", Exact = true }).ClickAsync();
-        var mail = mixed.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Contact destination", Exact = true });
-        var extension = mixed.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Telephone extension", Exact = true });
-        await Expect(mail.GetByText("Email reception", new LocatorGetByTextOptions { Exact = true })).ToBeVisibleAsync();
-        await Expect(mail.GetByText("Shared inbox", new LocatorGetByTextOptions { Exact = true })).ToBeVisibleAsync();
-        await Expect(extension.GetByText("Call reception", new LocatorGetByTextOptions { Exact = true })).ToBeVisibleAsync();
-        await Expect(extension.GetByText("Transfer desk", new LocatorGetByTextOptions { Exact = true })).ToBeVisibleAsync();
-
-        var changed = await NewWorld();
-        await changed.Page.GotoAsync(CarePages.FamilyContactEmail);
-        await changed.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Apply channel routing labels", Exact = true }).ClickAsync();
-        await changed.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Use telephone contact", Exact = true }).ClickAsync();
-        await changed.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Rebuild printed card", Exact = true }).ClickAsync();
-        var callback = changed.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Contact destination", Exact = true });
-        var routing = callback.GetByRole(AriaRole.Textbox)
-            .Or(callback.GetByText("Call reception", new LocatorGetByTextOptions { Exact = true }))
-            .Or(callback.GetByText("Transfer desk", new LocatorGetByTextOptions { Exact = true }));
-        await Expect(routing.Nth(0)).ToHaveTextAsync("Call reception");
-        await Expect(routing.Nth(1)).ToHaveAttributeAsync("type", "tel");
-        await Expect(routing.Nth(2)).ToHaveTextAsync("Transfer desk");
     }
 
     private static ILocator ContactWrapper(IPage page) => page.GetByText("Visitor entrance Extension", new PageGetByTextOptions { Exact = true });

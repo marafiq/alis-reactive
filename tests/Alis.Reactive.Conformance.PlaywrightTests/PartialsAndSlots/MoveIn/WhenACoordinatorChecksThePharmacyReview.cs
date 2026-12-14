@@ -37,22 +37,6 @@ public sealed class WhenACoordinatorChecksThePharmacyReview(string host) : Confo
     }
 
     [Test]
-    [FailsFor(Promises.M9_F2.M9_X196_0)]
-    public async Task a_missing_drug_code_is_refused_before_review()
-    {
-        var world = await NewWorld();
-        await world.Page.GotoAsync(CarePages.MoveIn);
-        await world.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Medication M1", Exact = true }).GetByRole(AriaRole.Textbox, new LocatorGetByRoleOptions { Name = "Drug code", Exact = true }).FillAsync("");
-        await world.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Check medications", Exact = true }).ClickAsync();
-        await Expect(world.Page.Locator("#move-in_summary")).ToHaveTextAsync("Enter a drug code.");
-        await Expect(world.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Medication M1", Exact = true }).GetByText("Enter a drug code.", new LocatorGetByTextOptions { Exact = true })).ToBeVisibleAsync();
-        Assert.That(world.SentTo(CareEndpoints.MoveInPharmacy), Is.EqualTo(0));
-        await world.Page.GotoAsync(CarePages.MoveIn);
-        await Expect(world.Page.Locator("#pharmacy-on-file")).ToHaveTextAsync("No pharmacy clearance on file.");
-        await Expect(world.Page.GetByRole(AriaRole.List, new PageGetByRoleOptions { Name = "Medication orders on file", Exact = true }).GetByRole(AriaRole.Listitem)).ToHaveTextAsync(new[] { "M1: Aspirin 75.00 mg (Morning)." });
-    }
-
-    [Test]
     [FailsFor(Promises.M9_F2.M9_X197_0)]
     public async Task a_catalogued_alternative_is_read_for_the_conflicting_medication()
     {

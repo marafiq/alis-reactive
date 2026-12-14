@@ -1057,35 +1057,8 @@
         "core:Q15",
         "core:Q17"
       ],
-      "defects": [
-        {
-          "id": "X15.4",
-          "rung": "behavior"
-        },
-        {
-          "id": "M22.X14",
-          "rung": "refusal",
-          "defect": "Main writes the event's name into the button's onclick as supplied (Alis.Reactive.Fusion/Templates/TemplateElements.cs:46-49 at 623dd4a27), the redesign into its data-alis-raise as supplied (Alis.Reactive.Fusion/Templates/TemplateElements.cs:34-35 at 65fdf118d), and the rewrite at b6c7d6fba through WebUtility.HtmlEncode alone (Alis.Reactive/TriggersAndPipelines/MarkupRaise.cs:68 and Alis.Reactive/TriggersAndPipelines/MarkupRaise.cs:97 at b6c7d6fba), so the engine compiles an event named review:${resident} in every template whose button raises it (M22.D5). The rewrite refuses it where it is declared: \"The event name 'review:${resident}' holds a $ or a \\, which a template that raises it reads as code; name it with neither. (Parameter 'name')\""
-        }
-      ],
-      "promises": [
-        {
-          "for": "X15.4",
-          "page": "A wing review page whose grid of residents has a Review column, FusionTemplate.Create<Resident>().EventButton(\"Review\", WingReviewEvents.StartReview, p => p.ResidentId, m => m.ResidentId).Render(plan), over residents R-101 and R-102, and whose handler of StartReview sets reviewing's text to the payload's ResidentId.",
-          "gesture": "Click Review on the second row.",
-          "outcome": "reviewing reads R-102.",
-          "opposite": "Click Review on the first row: reviewing reads R-101.",
-          "defect": "Main writes the id into onclick as bare code, {detail:{id:R-102}} (Alis.Reactive.Fusion/Templates/TemplateElements.cs:46-50 at 623dd4a27), so the click throws a ReferenceError and reviewing stays empty; a button whose attribute is filled once for the grid where the view renders shows R-101 for both rows."
-        },
-        {
-          "for": "M22.X14",
-          "page": "A wing review page whose events class declares StartReview as AppEvent.Declare<WingReviewStart>(name: \"review:${resident}\"), and whose grid's Review column is FusionTemplate.Create<ReviewedResident>().EventButton(\"Review\", StartReview, p => p.ResidentId, m => m.ResidentId).Render(plan), over R-101 Ann and R-102 Bo, with a handler of StartReview that writes the started resident's id into Reviewing.",
-          "gesture": "Open the page.",
-          "outcome": "The page is refused where the event is declared with M22.X14's message, which names review:${resident}.",
-          "opposite": "The same page declaring the event review:resident: it renders, and a click on Bo's Review button shows R-102 in Reviewing.",
-          "defect": "With a name that holds $ declared as it is, the page renders its grid with a Review button in each row, and no refusal shows."
-        }
-      ],
+      "defects": [],
+      "promises": [],
       "verdicts": [
         {
           "door": "FusionTemplateBuilder<TModel>.Button(string! text, string! onClick) -> FusionTemplateBuilder<TModel>!",

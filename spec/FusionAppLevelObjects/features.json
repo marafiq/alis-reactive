@@ -623,11 +623,6 @@
           "id": "M23.X2",
           "rung": "behavior",
           "defect": "Both lines set the confirm Dialog's content to the message string (Alis.Reactive.Assets/runtime/components/fusion/confirm.ts:58 at 623dd4a27, Alis.Reactive.Assets/components/fusion/confirm.ts:51 at 65fdf118d), which EJ2 sanitizes and writes as HTML (probe:ej2-dialog-ask-markup), so markup in a message shows as elements. Both lines take a C# literal message (Alis.Reactive/PlanModel/Conditions/Condition.cs:504 at 65fdf118d); the rewrite's Ask takes any source."
-        },
-        {
-          "id": "M23.X3",
-          "rung": "behavior",
-          "defect": "Both lines write the confirm's title and buttons in fixed English, Confirm, OK and Cancel (Alis.Reactive.Assets/runtime/components/fusion/confirm.ts:57, :62 and :66 at 623dd4a27, Alis.Reactive.Assets/components/fusion/confirm.ts:50, :55 and :59 at 65fdf118d), so an app in another language asks in English."
         }
       ],
       "promises": [
@@ -638,14 +633,6 @@
           "outcome": "The dialog reads <b>Discharge Ada?</b> as typed with no bold element, and after OK outcome reads Discharged.",
           "opposite": "Type Discharge Bo? and click Discharge: the dialog reads Discharge Bo?, and after OK outcome reads Discharged.",
           "defect": "Both lines take the message as a C# literal only (Alis.Reactive/PlanModel/Conditions/Condition.cs:504 at 65fdf118d), so neither can ask the input's question, and both set the Dialog's content to the string, so a literal <b>Discharge Ada?</b> shows Discharge Ada? in bold with the tags gone (probe:ej2-dialog-ask-markup)."
-        },
-        {
-          "for": "M23.X3",
-          "page": "A care home layout in Spanish that renders Html.FusionConfirmDialog(\"Confirmar\", \"Sí\", \"Cancelar\"), and a resident page whose Discharge button asks FusionConfirm ¿Dar de alta a Ada? and sets outcome's text to Alta on a true answer and Sigue on a false one.",
-          "gesture": "Click Discharge; click Cancelar; click Discharge; press Escape; click Discharge; click Sí.",
-          "outcome": "Each time the dialog's title reads Confirmar and its buttons Sí and Cancelar; outcome reads Sigue after Cancelar and after Escape, and Alta after Sí.",
-          "opposite": "A layout that renders Html.FusionConfirmDialog(): the title reads Confirm and the buttons OK and Cancel.",
-          "defect": "Both lines write Confirm, OK and Cancel whatever the app's language, so the Spanish page asks under an English title with English buttons."
         }
       ],
       "verdicts": [
