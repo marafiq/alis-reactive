@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+[ ! -d "${ALIS_TOOLCHAIN:-$HOME/.local/share/alis-toolchain}" ] || . scripts/toolchain-env.sh
 
 name="Alis.Reactive.Conformance.PlaywrightTests"
 project="tests/$name"
