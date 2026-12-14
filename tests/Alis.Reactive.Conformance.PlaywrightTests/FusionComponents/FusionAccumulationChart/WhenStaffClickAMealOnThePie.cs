@@ -19,7 +19,7 @@ public sealed class WhenStaffClickAMealOnThePie(string host) : FusionFixture(hos
         await Expect(ward.Page.Locator("#meals-eaten").GetByText("Meals eaten this week", new LocatorGetByTextOptions { Exact = true })).ToBeVisibleAsync();
         await Expect(ward.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Share", Exact = true })).ToHaveTextAsync("No share");
 
-        await ward.Page.GetByRole(AriaRole.Img, new PageGetByRoleOptions { Name = "Lunch: 35%", Exact = false }).ClickAsync();
+        await ward.Page.Locator("#meals-eaten").GetByRole(AriaRole.Img, new LocatorGetByRoleOptions { Name = "Lunch: 35%. Meals", Exact = true }).ClickAsync();
 
         await Expect(ward.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Share", Exact = true })).ToHaveTextAsync("35");
     }
