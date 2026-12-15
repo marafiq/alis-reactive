@@ -47,7 +47,7 @@ export class Raised {
     readonly count: number;
     readonly text: string;
     readonly nullableText: string | null;
-    readonly optionalText?: string;
+    declare readonly optionalText?: string;
     readonly day = "2026-11-12T10:00:00";
     readonly time: string;
     readonly record: RecordData | EmptyRecord | null;
