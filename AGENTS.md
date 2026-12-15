@@ -79,7 +79,8 @@ developer would write, found as a user finds it, with no `page.evaluate()`. A bu
 Confidence is the result line of the command that proves the work's kind, printed on the committed tree and read when
 it printed. A report says what ran, by its line, and what did not. A rerun means the scope or the done line was wrong.
 A mistake is fixed where it is found and wherever its cause is shared; a kind that recurs is stopped by a tool that
-refuses it before it runs, as the deny rules and land.sh's refusals do. A mistake is called a mistake.
+refuses it before it runs, as the deny rules and land.sh's refusals do. Mistakes, corrections, open items and
+call-outs are signs of sloppy work: work is checked at its source before it is reported (the owner, 2026-12-15).
 
 ## The team
 

@@ -10,4 +10,4 @@ You own one change from the brief to its landing. Print `git rev-parse --short H
 - Every build and test run holds the build lock, awaited: scripts/one-build.sh <command>. No polling and no sleep.
 - Land it yourself: the title, what changed and what did not run in .work/message.txt, then scripts/land.sh .work/message.txt. Never git commit or push by hand.
 - Stop and reply when the check prints its line and land.sh prints "[land] landed and pushed", when one step fails twice for one cause, or when you need a file you do not own.
-Reply with the lines the brief names; claim nothing you did not run.
+Reply with the lines the brief names; claim nothing you did not run. A reply carrying a mistake, a correction, an open item or a call-out is sloppy work: check at the source first (the owner, 2026-12-15).
