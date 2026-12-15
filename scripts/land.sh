@@ -20,7 +20,8 @@ and the body; land.sh adds what ran, [skip ci] and the two lines of the lane's .
   6. on the build, the page doors, staged; then at once the spec checks, the plants of each check whose plants edit a
      changed file, dotnet format of the changed C# files, the architecture tests and the test rules' cases when they
      changed, or scripts/check.sh when the change reaches every test, check.py --ci among its checks
-  7. the browser tests the change reaches, or every one
+  7. the browser tests the change reaches, or every one; then scripts/mutants.sh over the rows of each promise constant
+     a changed test names and each row the change adds: a constant with no row is refused before the build
   8. the commit, the push to feature/rewrite as a fast-forward, and the remote read back equal to HEAD
 A failed step stops the landing before the commit, prints the tail of its log and leaves the change staged.
 The logs are under the lane's .work/logs/land-<stamp>/.
@@ -88,7 +89,7 @@ test "$branch" != main || refuse "main is refused"
 git add -A || exit 1
 git diff --cached --quiet -- node_modules || git rm -q -r --cached -- node_modules > /dev/null || exit 1
 test -n "$(git diff --cached --name-only)" || refuse "nothing to land"
-frozen="$(git diff --cached --name-only --no-renames | grep -E '^Alis[.]Reactive([.](Assets|Analyzers|Native|Fusion|OpenTelemetry))?/' | head -1)"
+frozen="$(git diff --cached --name-only --no-renames -- Alis.Reactive/ Alis.Reactive.Assets/ Alis.Reactive.Analyzers/ Alis.Reactive.Native/ Alis.Reactive.Fusion/ Alis.Reactive.OpenTelemetry/ | head -1)"
 test -z "$frozen" || refuse "frozen: $frozen"
 removed="$(git diff --cached --numstat --no-renames -- spec/NOTES.md | cut -f2)"
 test "${removed:-0}" = 0 || refuse "spec/NOTES.md is append-only: the staged change removes $removed of its lines"
@@ -107,7 +108,7 @@ W="$lane/.work/logs/land-$(date +%Y%m%d-%H%M%S)-$$"
 mkdir -p "$W" || exit 1
 : > "$W/started"; : > "$W/checked"; : > "$W/ran"
 
-node scripts/affected.mjs --out "$W/plan.json" --promises "$W/promises.txt" || exit 1
+node scripts/affected.mjs --out "$W/plan.json" --promises "$W/promises.txt" --plant-rows "$W/plant-rows.jsonl" || exit 1
 field() {
   node -p "const plan = JSON.parse(require('node:fs').readFileSync('$W/plan.json', 'utf8')); const value = plan.$1; Array.isArray(value) ? value.join('\\n') : String(value)"
 }
@@ -116,6 +117,12 @@ browser="$(field browser)"
 spec="$(field spec)"
 format_files="$(field format)"
 typescript_files="$(field typescript)"
+no_plant="$(field noPlant)"
+plant_constants="$(field 'plantConstants.length')"
+if [ -n "$no_plant" ]; then
+  printf '%s\n' "$no_plant" | while IFS= read -r constant; do say "[land] no plant for $constant"; done
+  refuse "not landed: each promise constant a changed test names needs a row in the mutants.jsonl beside its test; the change stays staged"
+fi
 
 paused="$(pgrep -f 'tlc2.TL[C]' | tr '\n' ' ')"
 resume() {
@@ -161,6 +168,7 @@ result_of() {
       grep -E '^(Passed|Failed)!' "$log" | tail -1 | sed -E "s/^.*Failed: +([0-9]+), Passed: +([0-9]+), Skipped: +([0-9]+), Total: +([0-9]+).*$/$(cat "$W/$name.label"): \\2 of \\4 passed/" ;;
     check) tail -1 "$log" ;;
     browser) grep -E '^\[playwright:result\]' "$log" | tail -1 ;;
+    mutants) printf 'plants: %s of %s caught, %s' "$plant_constants" "$plant_constants" "$(grep -F '[mutants] ' "$log" | tail -1)" ;;
   esac
 }
 
@@ -289,6 +297,12 @@ wait_steps
 if [ "$browser" != none ]; then
   start_step browser browser_tests
   wait_steps
+fi
+if [ "$plant_constants" -gt 0 ]; then
+  start_step mutants scripts/mutants.sh --rows "$W/plant-rows.jsonl"
+  wait_steps
+else
+  printf 'plants: none, no test changed\n' >> "$W/ran"
 fi
 test "$(field twin)" != true || printf "not run: the net48 twin's browser tests, which run on Windows\n" >> "$W/ran"
 test "$browser" != none || printf 'not run: no browser test, since the change reaches none\n' >> "$W/ran"

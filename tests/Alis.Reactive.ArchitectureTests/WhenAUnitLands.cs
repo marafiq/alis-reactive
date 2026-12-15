@@ -104,6 +104,29 @@ public class WhenAUnitLands
     }
 
     [RefusedCase]
+    public void a_changed_test_whose_promise_has_no_mutant_row_has_no_plant()
+    {
+        using var written = new WrittenFolder();
+
+        var mapped = Map(written, (Tests + "Residents/WhenAResidentIsOpened.cs", TestOn("M1_F1.X1_2_0")));
+
+        Assert.That(mapped.Said, Does.Contain("[affected] no plant for M1_F1.X1_2_0"));
+    }
+
+    [AcceptedCase]
+    public void a_changed_test_whose_promise_has_a_mutant_row_runs_its_planted_defect()
+    {
+        using var written = new WrittenFolder();
+
+        var mapped = MapWith(written,
+            [(Tests + "Residents/mutants.jsonl", "{\"id\": \"m1-list\", \"test\": \"M1_F1.X1_2_0\", \"file\": \"Alis.Reactive/Plan.cs\", \"replace\": \"sealed\", \"with\": \"\"}\n")],
+            [(Tests + "Residents/WhenAResidentIsOpened.cs", TestOn("M1_F1.X1_2_0"))]);
+
+        Assert.That(mapped.Said, Does.Not.Contain("[affected] no plant for M1_F1.X1_2_0"));
+        Assert.That(mapped.Said[^1], Does.EndWith("the 1 browser test it reaches, the planted defects of 1 promise constant"));
+    }
+
+    [RefusedCase]
     public void a_test_file_on_a_constant_the_spec_lands_no_test_for_is_refused()
     {
         using var written = new WrittenFolder();
