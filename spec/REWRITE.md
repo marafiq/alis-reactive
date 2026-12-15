@@ -58,7 +58,7 @@ one.
 | Kind | What it is | It proves | It prevents | Its standard | Its command | When |
 |---|---|---|---|---|---|---|
 | TLA+ | the specs of `spec/<Module>/*.tla` under TLC, each with the mutant configurations that must fail (2.6) | the design: every ordering of the async lanes keeps its invariants | an ordering decided in code, and a browser test that provokes a race by timing | an invariant that restates its action proves nothing, and each one is a named browser test | `python3 spec/tools/check.py --check tlc` | before a lane's tests are written, and on every changed spec |
-| The compiler | the types of the public surface and the ALIS analyzers (`Alis.Reactive.Analyzers`) | that a view, a validator or a declaration cannot write the mistake | a defect that reaches a browser though the source states it | a refused and an accepted case a rule | `dotnet test tests/Alis.Reactive.AnalyzerTests`; `python3 spec/tools/check.py --check fluent` compiles `spec/api`, the surface and its refused sentences | every build; a rule lands with the module whose line it enforces |
+| The compiler | the types of the public surface and the ALIS analyzers (`Alis.Reactive.Analyzers`) | that a view, a validator or a declaration cannot write the mistake | a defect that reaches a browser though the source states it | a refused and an accepted case a rule | `dotnet test tests/Alis.Reactive.AnalyzerTests` | every build; a rule lands with the module whose line it enforces |
 | The runtime's compiler and lint | TypeScript at every strictness option and the lint of 2.7 | that the runtime invents no behavior the plan does not carry | a default for plan data, a floating promise, a switch that misses a kind | a refused and an accepted file a rule | `npx tsc -b Alis.Reactive.Assets`; `npx eslint Alis.Reactive.Assets --max-warnings 0` | every commit |
 | Module tests | a core module's pure tests of its public surface, each half alone against the schema: in C#, a sentence written through public doors, the nodes it renders compared with literal nodes written from `spec/Core/schema.md` and read against `plan.schema.json`, and a validator's server verdict; in TypeScript, what a runtime module's index exports, run in node with no DOM | that a module's half writes, or executes, the schema's nodes as the spec states them | a half that drifts from the schema before a page shows it; it proves no behavior in a browser | the public surface alone, no internal exposed, no recorded snapshot | `dotnet test tests/Alis.Reactive.ModuleTests`; `npx vitest run` | in the module's own unit, with its code |
 | Playwright tests | a gesture and its visible outcome in Chromium, on a screen of the conformance app, in a world of its own; a refusal the compiler cannot see is read on a refusal route | behavior, and that the code refines each TLA+ action a test holds | a framework that compiles and lies | the test rules TEST001 to TEST013 (section 2.10) and the bindings (2.5) | `scripts/playwright.sh` | written from its promise before its code; it passes in the unit check.py lands it in |
@@ -201,7 +201,7 @@ tests/
                                               its two case marks, WrittenFolder holds the files a case writes,
                                               and Run runs the fixtures at once
 spec/                                         the design source: BRIEF.md, REWRITE.md (this file),
-                                              NOTES.md, STATE.json, history.tsv, Core/, Fluent/, api/, inventory/,
+                                              NOTES.md, STATE.json, history.tsv, Core/, Fluent/, inventory/,
                                               plants/, probes/, Reference/, tools/, one folder per module
 ```
 
@@ -903,7 +903,8 @@ is never the reason.
   analyzers rewritten in their modules' folders to section 2.10's authoring rules, their rules and cases the evidence,
   and its two architecture tests moved to the architecture tests,
   `poc/VendorContract.targets` and `poc/tools/vendor-contract.mjs` to `Alis.Reactive.Analyzers/Vendors/`,
-  `spec/api/HttpSurface` retargeted to the core, and every cite of `poc/` pinned to a SHA.
+  and every cite of `poc/` pinned to a SHA; with them `spec/api/` and `spec/probes/FluentSurface/`, which
+  compiled the surface against the POC alone, and check.py's fluent check that built them, each readable at b328094d7.
 - The sources of `Alis.Reactive.DesignSystem` and `Alis.Reactive.NativeTagHelpers`, their workspaces and asset lines, since
   their ids ship from build/EmptyPackage.proj; `examples/net48-mvc-smoke`, which becomes
   tests/Alis.Reactive.Consumer.Net48; the build targets `build/AlisReactiveBrowserAssets.targets`,
@@ -1037,9 +1038,9 @@ refusal of the EJ2 script, and section 2.8's four workflows, which no run has re
 the schema's nodes, the 51 kinds as sealed classes of `Alis.Reactive/Schema`, with the contract generator, its
 cases, its step in `scripts/check.sh` and the generated `plan.ts` and `plan.schema.json`, and the kinds check
 reading the rewrite's grammar. In work: the core's sixteen rows and every door as a signature, of which
-every door `spec/api` compiles for the core is declared, in eleven rows, the plan's two doors among them
+every door `spec/api` compiled for the core at b328094d7 is declared, in eleven rows, the plan's two doors among them
 (`Html.ReactivePlan`, `Html.RenderPlan`; D14.7 as the owner corrected it on 2026-11-12). The rows of
-`TypeKnowledge`, `InputsAndIds`, `Realtime` and `PartialsAndSlots` hold no door `spec/api` compiles and
+`TypeKnowledge`, `InputsAndIds`, `Realtime` and `PartialsAndSlots` hold no door `spec/api` compiled at b328094d7 and
 enter the table with their first file, as `PathsAndWire`, `OwnershipAndState`, `Tracing` and `Execution` did with
 the thin path. Landed after
 that: the runtime's first row, `Schema`, which reads a plan script's text into its plan or the error it is refused
@@ -1076,8 +1077,8 @@ member name a declared method takes (M11.F1), is declared with them.
 The first view on the doors is the ledger of `Refusals/ValuesAndSources`, with the conformance component's render
 helper and X7.13's test, which is red: its page answers 500 for a door that is not built, and the sweep of the
 app's pages lists it apart.
-The app event family is declared, M1.N2 to M1.N5 with the data a handler reads (N5.6), doors `spec/api` compiles no
-sentence with, and the bench's first cell, prop.scalar.read, stands on them with its test red. Markup raises an event
+The app event family is declared, M1.N2 to M1.N5 with the data a handler reads (N5.6), doors no sentence of `spec/api` at
+b328094d7 used, and the bench's first cell, prop.scalar.read, stands on them with its test red. Markup raises an event
 that declares a payload with none as well (M1.N5, M1.D3). A container's typed read of a member as it sends it (N13.1)
 is declared as the lead's proposal for the owner, `container.Read(m => m.Member)` on the container's handle, with
 X8.4's pain assessment, its test red; its meanings are `ContainerRead.tla`'s, TLC green with each mutant killed.
@@ -1308,7 +1309,7 @@ Features: M14.F1
 Doors: N14.2, M1.N1, M5.N5, M5.N1
 
 The schema's nodes, sealed, with the generated contract and its step in `scripts/check.sh`; the core's sixteen rows
-with their folders; every door of the public surface as a signature, as `spec/api` compiles it; the runtime's rows
+with their folders; every door of the public surface as a signature, as `spec/api` compiled it at b328094d7; the runtime's rows
 and its dispatch, a case for every kind; every screen's view; every browser test, from its promise, failing, save
 one that waits on a later unit, which that unit writes first, each harness verb beyond seed and gate landing with
 the first unit whose test uses it (the owner, 2026-11-14). The module tests land here with their first tests, the

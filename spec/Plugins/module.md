@@ -50,7 +50,7 @@ and `Event<T>` (Q5), over one list of `Arg`s (N5.3), with presence marks (N5.4) 
 ALIS034 (N18.12). The POC's forms: `poc/Alis.Reactive.Poc/Components/Plugin.cs:7-16`,
 `poc/Alis.Reactive.Poc/Components/EventListening.cs:12-24`, `poc/Alis.Reactive.Poc/Pipelines/Pipeline.cs:27-29`,
 `poc/Alis.Reactive.Poc/Hosting/ReactivePlan.cs:46-47`, `poc/Alis.Reactive.Poc/Hosting/ReactivePlan.cs:109-120` and
-`poc/Alis.Reactive.Poc/Components/JsObject.cs:154-161`.
+`poc/Alis.Reactive.Poc/Components/JsObject.cs:154-161` at b328094d7.
 
 `RegisterPlugin<TPlugin>()`, on both lines, leaves for N17.11: a plugin is reached by its type, so a registration is
 no step a view writes, and a second registration on one plan is not representable. Main's two other
@@ -97,4 +97,4 @@ The meaning `M13.D1` is in `spec/Plugins/features.json`, on the feature it gives
   (`Alis.Reactive/PlanModel/BrowserObjects/BrowserObjectContracts.cs:44-45` at 623dd4a27,
   `Alis.Reactive/PlanModel/Document/PlanBuildContext.cs:155-159` at 65fdf118d). Reached by its type, two declarations
   of one name meet in one plan, and the POC writes the last reach's listening over the first
-  (`poc/Alis.Reactive.Poc/Writing/PlanBuild.cs:436-441`); no core line states which listening holds.
+  (`poc/Alis.Reactive.Poc/Writing/PlanBuild.cs:436-441` at b328094d7); no core line states which listening holds.

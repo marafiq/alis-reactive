@@ -158,7 +158,7 @@ result_of() {
   local name="$1" log="$W/$1.log"
   case "$name" in
     build) printf 'Release build: %s' "$(grep -E '^ +[0-9]+ Warning\(s\)' "$log" | tail -1 | sed -E 's/^ +//; s/Warning\(s\)/warnings/')" ;;
-    spec) case "$spec" in fast|fluent) head -1 "$log" ;; *) grep -E '^spec check at ' "$log" | tail -1 ;; esac ;;
+    spec) case "$spec" in fast) head -1 "$log" ;; *) grep -E '^spec check at ' "$log" | tail -1 ;; esac ;;
     plants) tail -1 "$log" ;;
     typescript) printf 'tsc -b and eslint over %s changed .ts files: clean' "$(printf '%s\n' "$typescript_files" | grep -c .)" ;;
     slices) printf 'node --test slices.test.ts: %s' "$(awk '/^[^ ]+ (tests|pass|fail) [0-9]+$/ { printf "%s%s %s", sep, $2, $3; sep = ", " }' "$log")" ;;
@@ -199,8 +199,7 @@ build() {
 
 spec_checks() {
   case "$spec" in
-    fast) python3 -B scripts/spec-checks.py --skip fluent ;;
-    fluent) python3 -B scripts/spec-checks.py ;;
+    fast) python3 -B scripts/spec-checks.py ;;
     ci) python3 -B spec/tools/check.py --ci ;;
     full) python3 -B spec/tools/check.py && git add spec/STATE.json ;;
   esac

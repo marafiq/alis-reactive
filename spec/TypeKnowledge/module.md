@@ -68,7 +68,7 @@ The defects X18.1 to X18.9 are in `spec/TypeKnowledge/features.json`, on the fea
   (`Alis.Reactive/Components/JsObject.cs:365-370` at 65fdf118d).
 - An override reads by its declaration's JSON name, and a read of one the app's options ignore is refused (D18.3,
   X18.7, X18.8), as POC 3 proves (`tests/Alis.Reactive.Poc.PlaywrightTests/DotNotation/WhenARosterIsHandedOver.cs:30`,
-  `tests/Alis.Reactive.Poc.PlaywrightTests/DotNotation/WhenARosterReadIsRefused.cs:25`).
+  `tests/Alis.Reactive.Poc.PlaywrightTests/DotNotation/WhenARosterReadIsRefused.cs:25` at b328094d7).
 - A closed set is a typed door (D18.5, N18.4, X18.4). Both lines take a string for a button's type, a text box's type
   and an action link's attribute (`Alis.Reactive.Native/Components/NativeButton/NativeButtonBuilder.cs:42`,
   `Alis.Reactive.Native/Components/NativeTextBox/NativeTextBoxBuilder.cs:73`,

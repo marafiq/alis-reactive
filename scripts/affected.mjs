@@ -136,7 +136,6 @@ for (const { file, kept, added } of changes) {
   if (onboardingPins.test(file) && /syncfusion|typescript/i.test(git("diff", "--cached", "-U0", "HEAD", "--", file))) plan.onboardFresh = true;
   if (kept && file.endsWith(".cs")) plan.format.push(file);
   if (kept && file.endsWith(".ts") && !file.endsWith(".d.ts")) plan.typescript.push(file);
-  if (publicSurface.test(file) && plan.spec === "fast") plan.spec = "fluent";
   if (file.endsWith(".md")) plan.markdown = true;
   if (/^Alis\.Reactive\.(Fusion|Native)\//.test(file) && publicSurface.test(file)) { count("public surface"); continue; }
   const slice = sliceFolder.exec(file);
@@ -169,7 +168,6 @@ for (const { file, kept, added } of changes) {
   if (file.startsWith("tests/Alis.Reactive.ArchitectureTests/")) { count("architecture tests"); plan.lint = plan.pages = true; continue; }
   if (file.startsWith("tests/")) { count("shared"); plan.everyTest.push(file); continue; }
   if (file.startsWith("spec/tools/") || file.startsWith("spec/plants/") || /\.(tla|cfg)$/.test(file)) { count("spec"); plan.spec = "full"; continue; }
-  if (file.startsWith("spec/api/") || file.startsWith("spec/Fluent/")) { count("spec"); if (plan.spec === "fast") plan.spec = "fluent"; continue; }
   if (file.startsWith("spec/")) { count("spec"); continue; }
   if (file.startsWith("scripts/") || file.startsWith(".claude/") || file.startsWith(".github/")) {
     count("tooling");

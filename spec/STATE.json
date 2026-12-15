@@ -1621,51 +1621,6 @@
       "detail": "features lost 0",
       "pass": true
     },
-    "fluent": {
-      "counts": {
-        "F1": "pass",
-        "F1_names": 141,
-        "F1_rows": 141,
-        "F1_synonym_groups": 26,
-        "F2": "pass",
-        "F2_cells": 255,
-        "F2_compiling": 151,
-        "F2_failing": 0,
-        "F2_forms": 32,
-        "F2_forms_as_named": 32,
-        "F2_gap_doors": 8,
-        "F2_gaps": 99,
-        "F2_position_gaps": 3,
-        "F2_positions": 15,
-        "F2_refused": 5,
-        "F2_source_gaps": 4,
-        "F2_sources": 17,
-        "F3": "pass",
-        "F3_differ": 21,
-        "F3_kept": 6,
-        "F3_names": 35,
-        "F3_same_under_rules": 15,
-        "F3_stale_kept": 0,
-        "F4": "pass",
-        "F4_data": 143,
-        "F4_hides": 0,
-        "F4_no_row": 0,
-        "F4_other_name": 0,
-        "F4_parameters": 455,
-        "F4_rows": 11,
-        "F4_rows_unused": 1,
-        "F4_slots": 92,
-        "F5": "pass",
-        "F5_parameters": 110,
-        "F5_rows": 47,
-        "F5_stale_rows": 0,
-        "F5_untyped": 0,
-        "lambda_parameters": 463,
-        "members": 541
-      },
-      "detail": "one concept per name, every Q7 cell compiles, is refused as named or waits on a door the spec marks new, one shape per name, callbacks named as the locked table names them, every string parameter of a closed kind",
-      "pass": true
-    },
     "gate1": {
       "counts": {},
       "detail": "gate 1 answered yes",
@@ -1678,7 +1633,7 @@
     },
     "hedges": {
       "counts": {
-        "files": 107,
+        "files": 106,
         "hedges": 0
       },
       "detail": "no hedge word in the spec's prose",
@@ -1772,10 +1727,10 @@
         "modules": 26,
         "problems": 0,
         "slice_rows": 16,
-        "spec_entries": 39,
+        "spec_entries": 38,
         "tla": 19
       },
-      "detail": "each of the module table's 20 core modules is a folder of section 2.1's Alis.Reactive/ and in one of 16 SliceTree rows, each of its 26 modules a folder of section 2.1's projects and spec/<Module>/module.md; each of 19 TLA+ specs in section 2.6 sits at spec/<Owner>/ and TLC runs it; each of spec/'s 39 entries is a module folder or named by section 2.1's spec line",
+      "detail": "each of the module table's 20 core modules is a folder of section 2.1's Alis.Reactive/ and in one of 16 SliceTree rows, each of its 26 modules a folder of section 2.1's projects and spec/<Module>/module.md; each of 19 TLA+ specs in section 2.6 sits at spec/<Owner>/ and TLC runs it; each of spec/'s 38 entries is a module folder or named by section 2.1's spec line",
       "pass": true
     },
     "native_behaviors": {
@@ -1805,24 +1760,24 @@
     },
     "paths": {
       "counts": {
-        "paths": 199,
+        "paths": 190,
         "problems": 0
       },
-      "detail": "each of 199 paths of the staged tree and main's tip, down to tests, tools, build, examples, scripts, .github and .claude's folders, is kept by section 2 or retired by section 3, never both",
+      "detail": "each of 190 paths of the staged tree and main's tip, down to tests, tools, build, examples, scripts, .github and .claude's folders, is kept by section 2 or retired by section 3, never both",
       "pass": true
     },
     "plants": {
       "counts": {
-        "caught": 271,
-        "checks": 39,
+        "caught": 269,
+        "checks": 38,
         "failed": 0,
-        "kept": 87,
-        "proven": 39,
+        "kept": 85,
+        "proven": 38,
         "unaccepted": 0,
         "unrefused": 0
       },
-      "detail": "271 refused plants caught and 87 accepted plants kept green; 39 of 39 checks proven both ways",
-      "digest": "f6be808ab4978898320b0c83d6258f9bda5a3165f3f17bf927e54ba9208db7fc",
+      "detail": "269 refused plants caught and 85 accepted plants kept green; 38 of 38 checks proven both ways",
+      "digest": "8312b470bae309c1344ec8243d45a6668d68e9630f7058a25fad3a3cb8a94441",
       "pass": true
     },
     "probes": {
@@ -5266,8 +5221,8 @@
       "pass": true
     }
   },
-  "passed": 40,
-  "read_at_head": "a166deff0f4e97ebbec94325ea0d63ee4862053b",
+  "passed": 39,
+  "read_at_head": "494c5a3c5b2b5650ef41f0932ee933581adc91b8",
   "step": {
     "failing": [],
     "name": "End of session",
@@ -5275,5 +5230,5 @@
     "number": 13,
     "phase": "E"
   },
-  "total": 40
+  "total": 39
 }

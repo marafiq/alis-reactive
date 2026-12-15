@@ -837,7 +837,7 @@ Terms used throughout:
   `Sum` as the operator `sumInt`, `sumDouble` or `sumDecimal` over the `map` of its term, one operator over the whole
   list, so a decimal's point is placed once and an int's range is checked at each term. A list that reads nothing
   sums to nothing (D6.3); a list with no item sums to 0, as .NET's does. Each total is a JavaScript number, in the
-  live form (D7.7), as `poc/runtime/src/sums.ts` returns it. A `decimal` term is a JSON number or the
+  live form (D7.7), as `poc/runtime/src/sums.ts` at b328094d7 returns it. A `decimal` term is a JSON number or the
   decimal text the app writes for it (`JsonNumberHandling.WriteAsString` writes 0.10m as "0.10"), added the same way;
   a term its own converter writes, or any other term written unlike the options, is refused (D6.12, X6.39). Each term
   is read by the one decimal reader, which `eqDecimal` shares (D6.12): a JSON number at its double's shortest text, or
@@ -847,7 +847,7 @@ Terms used throughout:
   and "-0" as 0. A text or a number past 28 places or past those digits is no decimal the app writes and stops the
   pipeline, where .NET rounds a text past 28 places when it reads it and refuses one past decimal.MaxValue
   (`probe:core-json-decimal-text-rounded`); the POC's sum reads such a text with no limit on its places or digits
-  (`poc/runtime/src/sums.ts:7`). Any other term, null among them, stops the pipeline, as these three types have no null to add; a term that reads
+  (`poc/runtime/src/sums.ts:7` at b328094d7). Any other term, null among them, stops the pipeline, as these three types have no null to add; a term that reads
   nothing, past a holder that holds null, is null in the `map`, so it stops too. A term member the item lacks reads
   its start first (D4.2), so `Sum(d => d.Refills)` adds 0 for a dose the app omitted at 0.
 - D6.6 The JavaScript array members the plan reads are `map`, `filter`, `some`, `every`, `find`, `toSorted`, `join`
@@ -1104,7 +1104,6 @@ Terms used throughout:
 - `probe:core-json-double-text`
 - `probe:dom-children-iterable`
 - `probe:js-array-from-text`
-- `check:fluent`
 
 **Doors.**
 - kept: `ReactiveArray`'s operation names (D6.2; `Alis.Reactive/PlanAuthoring/Arrays/ReactiveArray.cs:44`,
@@ -1320,7 +1319,7 @@ Terms used throughout:
   `!=` counts the others; under options that write numbers as text, `d.Charge == d.Claim` keeps a dose whose two hold
   0.10 and 0.1; a decimal read past a holder that holds null is kept by neither `==` nor `!=`; a copay that holds
   "abc" stops the pipeline, and the step after it does not run. The POC refuses the comparison
-  (`tests/Alis.Reactive.Poc.PlaywrightTests/Comparisons/WhenAMemberWrittenByItsOwnJsonIsRefused.cs:34-39`) until the
+  (`tests/Alis.Reactive.Poc.PlaywrightTests/Comparisons/WhenAMemberWrittenByItsOwnJsonIsRefused.cs:34-39` at b328094d7) until the
   rewrite builds `eqDecimal`, whose unit turns that test into this one.
 - `X6.54` refusal (D6.12): `Contains` of a fraction the JSON writes as text, over a list the view holds: "'{term}'
   looks for a fraction the JSON writes as text, and the browser's lookup compares its text, which does not equal as
@@ -1485,7 +1484,6 @@ Terms used throughout:
 - `Absence.tla:MissingValueWritesNull`
 - `Schema.tla:JoinedPartsAreTexts`: every item C# hands a joined text's `join` is a literal or a source part's text
 - `check:matrix`
-- `check:fluent`
 
 **Doors.**
 - kept: `TypedSource<T>` (`Alis.Reactive/Components/TypedSource.cs:1`) and each position's literal and source
@@ -1648,8 +1646,8 @@ Terms used throughout:
   route's reply (its status, its headers, its body and the request as it was sent), the reply the block `Chained`
   runs receives, an array operation's item, a method's result read in it, and a `Confirm`'s answer. A block inside a
   route or a `Chained` block reads every reply around it, so a chained request sends the first reply's body and the
-  first request's members (`spec/api/HttpSurface/EveryStage.cs`). A read outside its block does not compile where it
-  names the block's parameter (CS0103, `ReplyOutsideItsRoute` in `spec/api/refused.sh`); a bound value carried out
+  first request's members (`spec/api/HttpSurface/EveryStage.cs` at b328094d7). A read outside its block does not compile where it
+  names the block's parameter (CS0103, `ReplyOutsideItsRoute` in `spec/api/refused.sh` at b328094d7); a bound value carried out
   through a variable declared outside its block is the block analyzer's (N18.9), and the render refuses it too until
   N18.9 is built; one carried out any other way (a field, a collection, a helper that stores it) is refused where the
   view renders, naming the value and the block that binds it, since only the render sees where it went. That one rule
@@ -1691,7 +1689,6 @@ Terms used throughout:
 - `Schema.tla:KeyFallbackIsALiteral`
 - `probe:core-implicit-instant-server-clock`
 - `probe:net48-implicit-instant-local-offset`
-- `check:fluent`
 
 **Doors.**
 - kept: the pipeline door, `When`, `ElseIf` and `Else` (`Alis.Reactive/PlanAuthoring/Conditions/ConditionExtensions.cs:17`);
@@ -1784,7 +1781,7 @@ Terms used throughout:
 - `X8.26` behavior (D8.10, gate 1's P15): `When(cart.Doses.Find(d => d.Medicine == "Aspirin", d => d.Copay).Eq(0.10m))`
   runs its `Then` for an aspirin dose whose copay, written as text by its own number handling, holds "0.1", and its
   `Else` for one that holds "0.125"; `NotEq(0.10m)` runs the other branch of each. The POC refuses the condition
-  (`tests/Alis.Reactive.Poc.PlaywrightTests/Comparisons/WhenASourceInItsOwnJsonIsRefused.cs:34-39`) until the rewrite
+  (`tests/Alis.Reactive.Poc.PlaywrightTests/Comparisons/WhenASourceInItsOwnJsonIsRefused.cs:34-39` at b328094d7) until the rewrite
   builds `eqDecimal`, whose unit turns that test into this one.
 - `X8.27` behavior (D8.9, D8.10): the redesign's 16 date tests hold as they expect at 65fdf118d:
   `WhenAPageComparesADayThatMayBeMissing`'s 10 over the Visit page (a day picker's `DateTime?` against the open day by
@@ -1797,7 +1794,7 @@ Terms used throughout:
   which the redesign refuses (`WhenABranchIsWrittenWrongly.an_order_of_a_length_of_time_is_refused`,
   `Alis.Reactive/Members/BrowserOrder.cs:10-15`), orders a `TimeSpan` by its key.
 - `X8.24` type (D8.8): a route's reply read after its request, outside the route, does not compile:
-  `spec/api/HttpSurface/refused/ReplyOutsideItsRoute.CS0103.cs.txt:13`.
+  `spec/api/HttpSurface/refused/ReplyOutsideItsRoute.CS0103.cs.txt:13` at b328094d7.
 - `X8.25` analyzer (D11.10, D8.8): a step written on the pipeline of a block around its own, and a bound value
   carried out of its block through a variable declared outside it: new:N18.9.
 - `X8.28` type (D8.6): a pipeline condition written as a payload and a path lambda, `When(args, x => x.IsExpanded)`,
@@ -2032,7 +2029,7 @@ Terms used throughout:
     summary is where the request's failures show (D16.13). The types hold it: the full form's body door takes the
     container as its first argument (`Json(container, body => ..)`, `UrlEncoded(container, body => ..)`,
     `Multipart(container, body => ..)`), a GET's and the condensed `Inputs` return a stage that offers no second, and no
-    body offers one (`SecondContainerOnABody`, `SecondContainerOnGet`, `ContainerInsideABody` in `spec/api/refused.sh`),
+    body offers one (`SecondContainerOnABody`, `SecondContainerOnGet`, `ContainerInsideABody` in `spec/api/refused.sh` at b328094d7),
     in the chain; a parts object two statements write is ALIS030's (N18.7). A container is typed by its model, and a
     request takes only a container of its own model (N18.3).
   - When an input and a set member send the same binding name, the input's value is sent, as the body the check reads
@@ -2763,10 +2760,10 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
     route reads.
   - where the doors live: a call that names only the method's own type argument does not bind to an extension of a
     generic receiver. The classic form binds only when the call names the receiver's type argument too
-    (`Post<IntakeView, IntakeRequest>`, as `spec/api/HttpSurface` writes) and fails CS1501 without it; a C# 14 extension
-    block fails CS1061 (`spec/api/refused.sh`: `VerbAsExtension`, `VerbAsExtensionBlock`, `PageUrlAsExtension`, on SDK
+    (`Post<IntakeView, IntakeRequest>`, as `spec/api/HttpSurface` at b328094d7 writes) and fails CS1501 without it; a C# 14 extension
+    block fails CS1061 (`spec/api/refused.sh` at b328094d7: `VerbAsExtension`, `VerbAsExtensionBlock`, `PageUrlAsExtension`, on SDK
     10.0.101; the block form also on 11.0.100-rc.1). An instance member binds it
-    (`poc/Alis.Reactive.Poc/Pipelines/Pipeline.cs:39`), and the stub's `PipelineVerbs<TModel>`, which stands in for
+    (`poc/Alis.Reactive.Poc/Pipelines/Pipeline.cs:39` at b328094d7), and the stub's `PipelineVerbs<TModel>`, which stands in for
     `Pipeline<TModel>` since the POC's is sealed, compiles every verb, `PageUrl` and `Container` so, each checked against the classic
     form's types in `VerbsAgree`. So a door the view calls with one type
     argument is an instance member of the type it is called on: the verbs, `PageUrl<TPage>()` and
@@ -2778,7 +2775,7 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
     `BrowserFile`, `PageUrl`, `ValidationProblem`, `RequestContainer`) are `Requests`', which names no
     pipeline; `AddReactiveRequests` and
     the net48 filter are `Hosting`'s. `Hosting` depends on `Pipelines`, `Pipelines` on `Requests`, and none returns
-    (`spec/api/HttpSurface` builds with each type in its module's namespace).
+    (`spec/api/HttpSurface` at b328094d7 builds with each type in its module's namespace).
   - the verbs, instance members of `Pipeline<TModel>`: `Get`, `Head`, `Options`, `Post`, `Put`
     and `Delete`, each `(url)` or `<TRequest>(url, request => ..)`. The request lambda holds the HTTP parts: `Path(r =>
     r.M, value)`, `Query(r => r.M, value)`, `Header(name, value)`, and on POST, PUT and DELETE one body door, `Json`,
@@ -2790,13 +2787,13 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
     headers (D9.11).
   - staged by type: GET, HEAD and OPTIONS offer no body door; `NoRetry()` exists on GET, HEAD, OPTIONS, PUT and DELETE
     only, since the one policy (D10.14) never retries a POST (X10.9), and no request sets the policy's numbers, which
-    the defaults' `Retry(attempts, firstWait)` sets once (`RetryPerRequest`, `NoRetryOnPost` in `spec/api/refused.sh`); HEAD offers no content reader; `File` exists only inside `Multipart` or as the whole body; a
+    the defaults' `Retry(attempts, firstWait)` sets once (`RetryPerRequest`, `NoRetryOnPost` in `spec/api/refused.sh` at b328094d7); HEAD offers no content reader; `File` exists only inside `Multipart` or as the whole body; a
     success route returns the request carrying its reply's type, which offers no second success route and whose
     `Chained` receives that reply. A body door returns a stage that offers no second body door (`SecondBodyDoor`), a
     `Text` or `File` body one that offers no `Set` and a `Set` one that offers no whole body (`SetAfterAWholeBody`,
     `AWholeBodyAfterSet`), the full form's body door takes the container (`ContainerInsideABody`), a GET's and the
     condensed `Inputs` return a stage that offers no second (`SecondContainerOnGet`,
-    `SecondContainerOnABody`), and `Chained` ends the sentence (`SecondChained`), each in `spec/api/refused.sh`. A stage
+    `SecondContainerOnABody`), and `Chained` ends the sentence (`SecondChained`), each in `spec/api/refused.sh` at b328094d7. A stage
     holds in the chain; a staged value used twice, a parts object two statements write or a request held in a variable
     and written twice, is ALIS030's, so a request's parts are one chain (N18.7).
     ALIS030 refuses what no type stages: a second `Busy` or `NoBusy`, `Busy` beside `NoDefaults()`, a status outside
@@ -2804,7 +2801,7 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
     type, and a file input a GET's `Inputs` sends stops the request when it is sent (D9.16). A file member is `IFormFile`
     or a list of it on net10 and MVC 5's posted-file base or a list of it on net48, behind `#if NET48`. A request
     `Header(name, source)` whose source's wire form is a list or an object is refused where the view renders, as the
-    POC refuses a list in a path segment (`poc/Alis.Reactive.Poc/Types/WireForms.cs`), since no C# constraint names a
+    POC refuses a list in a path segment (`poc/Alis.Reactive.Poc/Types/WireForms.cs` at b328094d7), since no C# constraint names a
     scalar.
   - the routes, on the request: `OnSuccess(Content.<kind>, (reply, pipeline) => ..)`, `OnError(status, Content.<kind>,
     (reply, pipeline) => ..)` and the catch-all `OnError((failed, pipeline) => ..)` or, typed, `OnError<TError>((failed,
@@ -2840,7 +2837,7 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
     any redirect within the page's origin; a redirect to another origin, the final answer's as CORS filters them, the
     CORS-safelisted response headers and those that origin names in `Access-Control-Expose-Headers`, so a header it does
     not expose reads null; a network failure, the network error, none, so every header reads null. Refused where the
-    view renders (`poc/Alis.Reactive.Poc/Requests/HeaderNames.cs`): a name that is no token, by the token rule a request
+    view renders (`poc/Alis.Reactive.Poc/Requests/HeaderNames.cs` at b328094d7): a name that is no token, by the token rule a request
     header's name follows (D9.11), and `Set-Cookie` and `Set-Cookie2` in any case, the Fetch Standard's forbidden
     response header names, which the browser never hands a page, so a read of either reads null on every answer.
   - the condensed doors, which write the plan the full form writes: `Set(r => r.M, value)`, placed by
@@ -2854,7 +2851,7 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
     block; `OnAllSettled` leaves (D10.10).
   - net48 only: `[ValidateAntiForgeryHeader]`, a filter that reads the header, else the field, and hands it to
     `AntiForgery.Validate(cookieToken, formToken)`; shipped in the net48 host (gate 1, C10, D9.22).
-  - it replaces the POC's request doors (`poc/Alis.Reactive.Poc/Pipelines/Requests.cs`), each guard given its home:
+  - it replaces the POC's request doors (`poc/Alis.Reactive.Poc/Pipelines/Requests.cs` at b328094d7), each guard given its home:
     `Get(url)` becomes `Get(url)` on every verb, keeping the refusal of a placeholder no member fills, a fragment, and a
     URL that is neither a page path nor an http or https URI (`RequestUrls.Checked`). `Request.Into(id)` becomes the
     condensed `Into(elementId)`, keeping its required id and its load on success only; in a chain its one `Into` holds by
@@ -2958,15 +2955,15 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
 - `X10.20` behavior: under `ShowBusy()` in an app whose page provides no `busy`, a request stops before it sends, the
   network log holds no request, and the console one error.
 - `X10.21` type (N10.7): a second body door does not compile:
-  `spec/api/HttpSurface/refused/SecondBodyDoor.CS1061.cs.txt:12`. The chain does not compile; a staged value used twice is ALIS030's: new:N18.7.
+  `spec/api/HttpSurface/refused/SecondBodyDoor.CS1061.cs.txt:12` at b328094d7. The chain does not compile; a staged value used twice is ALIS030's: new:N18.7.
 - `X10.22` type (N10.7): a `Set` after a `Text` body and a `Text` after a `Set` do not compile:
-  `spec/api/HttpSurface/refused/SetAfterAWholeBody.CS1061.cs.txt:10`,
-  `spec/api/HttpSurface/refused/AWholeBodyAfterSet.CS1061.cs.txt:10`. The chain does not compile; a staged value used twice is ALIS030's: new:N18.7.
+  `spec/api/HttpSurface/refused/SetAfterAWholeBody.CS0411.cs.txt:10`,
+  `spec/api/HttpSurface/refused/AWholeBodyAfterSet.CS1061.cs.txt:10` at b328094d7. The chain does not compile; a staged value used twice is ALIS030's: new:N18.7.
 - `X10.23` type (D9.15): a second container on a body or a GET, and a container inside a body, do not compile:
   `spec/api/HttpSurface/refused/SecondContainerOnABody.CS1929.cs.txt:10`,
   `spec/api/HttpSurface/refused/SecondContainerOnGet.CS1929.cs.txt:10`,
-  `spec/api/HttpSurface/refused/ContainerInsideABody.CS1929.cs.txt:10`. The chain does not compile; a staged value used twice is ALIS030's: new:N18.7.
-- `X10.24` type (N10.7): a second `Chained` does not compile: `spec/api/HttpSurface/refused/SecondChained.CS0023.cs.txt:13`. The chain does not compile; a staged value used twice is ALIS030's: new:N18.7.
+  `spec/api/HttpSurface/refused/ContainerInsideABody.CS1929.cs.txt:10` at b328094d7. The chain does not compile; a staged value used twice is ALIS030's: new:N18.7.
+- `X10.24` type (N10.7): a second `Chained` does not compile: `spec/api/HttpSurface/refused/SecondChained.CS0023.cs.txt:13` at b328094d7. The chain does not compile; a staged value used twice is ALIS030's: new:N18.7.
 - `X10.25` analyzer (D10.21, D10.13): a second `Busy` or `NoBusy`, a status outside 300 to 599, a second route for
   one status and a second catch-all: new:N18.7.
 - `X10.26` analyzer (D9.17, D11.6): a second request in one block, at its own level, in every stage and file: ALIS008,
@@ -3082,7 +3079,7 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
     `Chained` runs and a `Parallel` branch hold awaited steps of their own, so the steps after an `if`, a request's
     `Finally` and `Chained`, the steps after the request and the steps after `Parallel` wait for the whole of each
     block they follow (`Run.tla:NothingRunsWhileItWaits`, `Lanes.tla:JoinAfterEveryBranchTail`; one level is
-    proven at `tests/Alis.Reactive.Poc.PlaywrightTests/Conditions/WhenAPipelineBranches.cs:77`). A run is in flight
+    proven at `tests/Alis.Reactive.Poc.PlaywrightTests/Conditions/WhenAPipelineBranches.cs:77` at b328094d7). A run is in flight
     until its last block settles, so `replace`, `skip` (D11.7) and dispose (D11.8) meet a route's awaited tail as in
     flight.
 - D11.6 A request is a step, so it runs in every block (D11.10), one at each block's own level (D9.17).
@@ -3139,11 +3136,11 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
     render; `When` is the door (N18.6).
   - A step is written on its own block's pipeline. A step on the pipeline of a block around it is the block
     analyzer's (N18.9); a read of that pipeline's sources (`PageUrl`, an element's text) stays free.
-  - Proof: `spec/api/HttpSurface/EveryStage.cs` writes every module in every stage, and `ManyStatementsInEveryStage`
+  - Proof: `spec/api/HttpSurface/EveryStage.cs` at b328094d7 writes every module in every stage, and `ManyStatementsInEveryStage`
     writes several statements in each, a request with steps after it in a handler, a route and a `Chained` block, a
     condition inside a route inside a condition, and an inner block reading the outer reply.
-    `spec/api/CshtmlStages/Views/Stages/Index.cshtml` writes the same stages and a row action's loop in an ASP.NET Core
-    MVC view the Razor SDK compiles at build, and `spec/api/CshtmlStages/Program.cs` the defaults' blocks in a startup
+    `spec/api/CshtmlStages/Views/Stages/Index.cshtml` at b328094d7 writes the same stages and a row action's loop in an ASP.NET Core
+    MVC view the Razor SDK compiles at build, and `spec/api/CshtmlStages/Program.cs` at b328094d7 the defaults' blocks in a startup
     file; an MVC 5 view is compiled where it first renders, so it stays the verify-net48 run's.
 - D11.11 A pipeline runs as one run, a state machine (`spec/Execution/Run.tla`). Its frames are the blocks and requests
   in progress, innermost last, and its status is running, waiting or ended. Only the run's driver continues on a
@@ -4041,7 +4038,7 @@ and a request's state, which no node holds: it is its `request` statement's, in 
   that `EditorFor` renders by type, by a template it names or the model's `[UIHint]` names, and for each item of a list,
   that MVC's `<partial for>` renders, and that a controller's partial renders under the member's prefix into a slot
   (`tests/Alis.Reactive.Poc.PlaywrightTests/Partials/WhenMvcRendersAMembersView.cs`,
-  `tests/Alis.Reactive.Poc.PlaywrightTests/Partials/WhenAPartialIsRenderedForAMember.cs`); on net48 a template's
+  `tests/Alis.Reactive.Poc.PlaywrightTests/Partials/WhenAPartialIsRenderedForAMember.cs` at b328094d7); on net48 a template's
   prefix is the member's full name (`probe:mvc5-template-prefix`).
 - A partial rendered with a model and no prefix names its inputs as MVC's own helpers do, under the view's prefix and
   no member's name, so its post binds nothing and the page's plan stops at the member's id: on net10 it keeps the
@@ -4904,7 +4901,7 @@ calls, each with the request's sent inputs and summary place. The grammar gains 
     name, and public members compose what it would do.
   - A method whose declared return is a `Promise` is declared with `MethodAsync`, and every other method with
     `Method` (Q4, Q11). FusionGrid's three exports drift today (B15).
-  - The check is an analyzer over a contract table (`poc/tools/vendor-contract.mjs`, POC 13a). The TypeScript compiler
+  - The check is an analyzer over a contract table (`poc/tools/vendor-contract.mjs` at b328094d7, POC 13a). The TypeScript compiler
     reads the app's TypeScript program (its own files, the packages it loads at their pinned versions, the libs its
     tsconfig names) and writes one line per type each module declares and per own public member: its kind, whether
     it returns a promise, whether it is optional, whether its read admits null or undefined, whether its write takes
@@ -4913,9 +4910,9 @@ calls, each with the request's sent inputs and summary place. The grammar gains 
   - A type's `[Symbol.iterator]` is a member the table writes with the type it yields, as it writes an array's items,
     so a declared iterator is checked as a declared list is (D5.13): on a type that has none, with items it does not
     yield, and `LiveObjects<T>` on a type that is no array. The POC's script writes no iterator
-    (`poc/tools/vendor-contract.mjs:136-157`) and its `Element` declares no children, so X5.15 is the rewrite's
+    (`poc/tools/vendor-contract.mjs:136-157` at b328094d7) and its `Element` declares no children, so X5.15 is the rewrite's
     contract unit, not the POC's.
-  - An MSBuild target (`poc/VendorContract.targets`) writes the table into obj/ before CoreCompile, incremental on the
+  - An MSBuild target (`poc/VendorContract.targets` at b328094d7) writes the table into obj/ before CoreCompile, incremental on the
     TypeScript inputs, so no `dotnet build` reads a stale one, and it is not committed: lib.dom alone holds 60,695
     members, and the table is a function of inputs review already reads. A developer who brings a component imports
     the same target.
@@ -4938,9 +4935,9 @@ calls, each with the request's sent inputs and summary place. The grammar gains 
     documentation both say non-null keeps ALIS019 for a `T?` write. The 15 Syncfusion packages a program of these two,
     DropDownList, MultiSelect and Grid loads hold 271 public writable class properties documented `@default null` and
     typed with no null (`probe:ej2-default-null-under-stated`), each read so with no suppression. The POC's script
-    reads JSDoc only for `@private` (`poc/tools/vendor-contract.mjs:56`) and writes nullability from the type alone
-    (`poc/tools/vendor-contract.mjs:245`, `poc/tools/vendor-contract.mjs:250`, `poc/tools/vendor-contract.mjs:265-266`),
-    so its analyzer refuses a `decimal?` write of `value` (`poc/Alis.Reactive.Poc.Analyzers/MirrorsAnalyzer.cs:310-313`).
+    reads JSDoc only for `@private` (`poc/tools/vendor-contract.mjs:56` at b328094d7) and writes nullability from the type alone
+    (`poc/tools/vendor-contract.mjs:245`, `poc/tools/vendor-contract.mjs:250`, `poc/tools/vendor-contract.mjs:265-266` at b328094d7),
+    so its analyzer refuses a `decimal?` write of `value` (`poc/Alis.Reactive.Poc.Analyzers/MirrorsAnalyzer.cs:310-313` at b328094d7).
   - A drift a browser test arranges on purpose carries `SuppressMessage` whose justification names the test, and
     `WhenAContractDriftIsSuppressed` fails on a name no Playwright test declares.
   - A declared event is one the type declares (ALIS020, POC 13b), read from the type alone: a property of the event's
@@ -4961,12 +4958,12 @@ calls, each with the request's sent inputs and summary place. The grammar gains 
       `EventListening.EventTarget` are the method pair `addEventListener` and `removeEventListener`.
     - By kind: a method pair's subscribe and unsubscribe are each a member the type or its bases make public (ALIS016)
       that can be called (ALIS018), since the driver calls both with the event's name and the listener
-      (`poc/runtime/src/objects.ts:195-199`). A returned unsubscriber's subscribe is the same, and what its signatures
+      (`poc/runtime/src/objects.ts:195-199` at b328094d7). A returned unsubscriber's subscribe is the same, and what its signatures
       return holds a function and nothing else: a return that holds null or undefined is ALIS019, a function that
       returns a promise ALIS017, a gap to name as a `MethodAt` that returns one is, and any other type ALIS018, since
-      the driver keeps that function and calls it at release (`poc/runtime/src/objects.ts:208-213`). A callback
+      the driver keeps that function and calls it at release (`poc/runtime/src/objects.ts:208-213` at b328094d7). A callback
       property's event is a property the type lets the driver write, the framework's function assigned and the
-      previous value put back (`poc/runtime/src/objects.ts:201-206`), so a read-only one is ALIS018. Its function's
+      previous value put back (`poc/runtime/src/objects.ts:201-206` at b328094d7), so a read-only one is ALIS018. Its function's
       declared return takes `undefined` (`void`, `undefined`, a union that holds either, or an untyped shape, which
       takes any type), since a listener answers nothing (D4.8): a return that takes none is an answer its vendor
       reads, a callback (D17.12), so an event on it is ALIS018 (X17.16). EJ2's `EmitType<T>` returns `void` and lib.dom's
@@ -4977,12 +4974,12 @@ calls, each with the request's sent inputs and summary place. The grammar gains 
       build, and for names or a vendor computed at run time, the listening is met in the browser: a handler whose
       object lacks a listening member does not start, and a `listen` on one stops its pipeline (D12.8).
     - The contract already writes what the check reads: an unsubscribe is a member line, its events read as a
-      subscribe's are (`poc/tools/vendor-contract.mjs:194-209`, `poc/tools/vendor-contract.mjs:255-259`), and a
-      method's return is its `value` holds (`poc/tools/vendor-contract.mjs:258`), a function with no members written
-      `function` (`poc/tools/vendor-contract.mjs:151-153`) and a return that admits null flagged `returnsnull`
-      (`poc/tools/vendor-contract.mjs:50`); the POC app's contract lists `VitalsMonitor off method callable
+      subscribe's are (`poc/tools/vendor-contract.mjs:194-209`, `poc/tools/vendor-contract.mjs:255-259` at b328094d7), and a
+      method's return is its `value` holds (`poc/tools/vendor-contract.mjs:258` at b328094d7), a function with no members written
+      `function` (`poc/tools/vendor-contract.mjs:151-153` at b328094d7) and a return that admits null flagged `returnsnull`
+      (`poc/tools/vendor-contract.mjs:50` at b328094d7); the POC app's contract lists `VitalsMonitor off method callable
       name:alarm,name:silenced` and `WardFeed subscribe value function`. The POC's analyzer reads no listening: no file
-      of `poc/Alis.Reactive.Poc.Analyzers` names `Listening`, `ComponentVendor` or `Define`, so today each of these
+      of `poc/Alis.Reactive.Poc.Analyzers` at b328094d7 names `Listening`, `ComponentVendor` or `Define`, so today each of these
       is met only in the browser.
   - Every `vendor-contract.tsv` the build passes is read, and a type two of them list is listed twice (ALIS015).
   - A declaration a component or plugin reaches is checked at the type its vendor's API gives what reaches it (POC
@@ -5013,9 +5010,9 @@ calls, each with the request's sent inputs and summary place. The grammar gains 
     as the reach checks only a payload read by its members (`probe:ej2-emit-type-arguments`). Every other alias, and a
     function whose first parameter is typed, reads as its resolved type.
   - A declaration's type is a type its vendor's API holds, D5.3's value mark, checked by the type check (POC 16a,
-    `poc/Alis.Reactive.Poc.Analyzers/HeldValues.cs`). POC 16a gave it ALIS025
-    (`poc/Alis.Reactive.Poc.Analyzers/Rules.cs:20`), the id POC 13f gave the override analyzer of N18.5 first
-    (`poc/Alis.Reactive.Poc.Analyzers/OverridesAnalyzer.cs:10`): the override analyzer keeps ALIS025, and the
+    `poc/Alis.Reactive.Poc.Analyzers/HeldValues.cs` at b328094d7). POC 16a gave it ALIS025
+    (`poc/Alis.Reactive.Poc.Analyzers/Rules.cs:20` at b328094d7), the id POC 13f gave the override analyzer of N18.5 first
+    (`poc/Alis.Reactive.Poc.Analyzers/OverridesAnalyzer.cs:10` at b328094d7): the override analyzer keeps ALIS025, and the
     type check is ALIS037, an id no other rule holds. It checks by kind in a closed set: text
     (`string`, `char`, `Guid`, an enum whose type carries a string converter), a number (the numeric types, any other
     enum), a boolean, a date (`DateTime`,
@@ -5031,12 +5028,12 @@ calls, each with the request's sent inputs and summary place. The grammar gains 
     carries `[JsonPropertyName]` with that name (X17.48), since the live form keeps the app's naming, which the build
     cannot see, and a declaration names its members by their JavaScript names. A member the vendor reaches through
     an index signature or an untyped shape keeps the app's naming, so an app's own rows keep their names. The POC
-    takes an enum as text or a number (`poc/Alis.Reactive.Poc.Analyzers/HeldValues.cs:123`) and names a data member
-    that has no `[JsonPropertyName]` by camel case (`poc/Alis.Reactive.Poc.Analyzers/HeldValues.cs:303`), so a
+    takes an enum as text or a number (`poc/Alis.Reactive.Poc.Analyzers/HeldValues.cs:123` at b328094d7) and names a data member
+    that has no `[JsonPropertyName]` by camel case (`poc/Alis.Reactive.Poc.Analyzers/HeldValues.cs:303` at b328094d7), so a
     Pascal-case app passes the build and writes "Name" where the vendor reads "name". Refused, each a gap to name: a value that holds
     a promise, a function, nothing, more than one kind, or a type no C# kind mirrors. A read fits every type the API
     holds, and a write fits one of them. The POC checks a property's value both ways and the result of a method or a
-    callable property, awaited or not (`poc/Alis.Reactive.Poc.Analyzers/MirrorsAnalyzer.cs:103-111`). The rewrite's
+    callable property, awaited or not (`poc/Alis.Reactive.Poc.Analyzers/MirrorsAnalyzer.cs:103-111` at b328094d7). The rewrite's
     analyzer unit checks every other value a call passes or a callback answers against the same contract:
     - Each argument of a call by D5.9's six method kinds, `CallItself` and `MethodAt`, as a write: item n of the list
       at parameter n of the function the call reaches (a method's, the declared type's own for `CallItself`, the
@@ -5050,7 +5047,7 @@ calls, each with the request's sent inputs and summary place. The grammar gains 
       parameter that takes null or undefined (ALIS019); an item past the parameters is ALIS016; a parameter
       TypeScript marks neither optional (`?` or a default value) nor rest, given no item, is ALIS022; an `Answer`
       fits only a function the parameter takes, and no other item fits a function (ALIS018). The POC reads no
-      argument list (`poc/Alis.Reactive.Poc.Analyzers/Use.cs:43-52`).
+      argument list (`poc/Alis.Reactive.Poc.Analyzers/Use.cs:43-52` at b328094d7).
     - A callback's answer, of a `Callback<TArgs, TResult>` property and of an `Answer` an argument passes: `TResult`
       fits the function's return by the type check as a write, its nullability by ALIS019, and `TArgs` is reached at
       the function's parameters as the bullet above reaches a callback's arguments, so an `Answer` a method takes
@@ -5068,15 +5065,15 @@ calls, each with the request's sent inputs and summary place. The grammar gains 
     above it also writes a method's own parameters and the parameters and return of a type's own call, each
     parameter with TypeScript's optional mark and its rest mark, and the parameters and return of a function any
     parameter holds. It writes a callable property's position 0 from its alias's type argument by the bullet above.
-    The POC's script writes no method's parameters (`poc/tools/vendor-contract.mjs:255-260`), a
-    type's own call as flags alone (`poc/tools/vendor-contract.mjs:306-311`), and a function a parameter holds as
-    `function` alone (`poc/tools/vendor-contract.mjs:151-153`). It reads an alias's type arguments only to name a type
-    (`poc/tools/vendor-contract.mjs:93`) and to find a free type parameter (`poc/tools/vendor-contract.mjs:120`), and
+    The POC's script writes no method's parameters (`poc/tools/vendor-contract.mjs:255-260` at b328094d7), a
+    type's own call as flags alone (`poc/tools/vendor-contract.mjs:306-311` at b328094d7), and a function a parameter holds as
+    `function` alone (`poc/tools/vendor-contract.mjs:151-153` at b328094d7). It reads an alias's type arguments only to name a type
+    (`poc/tools/vendor-contract.mjs:93` at b328094d7) and to find a free type parameter (`poc/tools/vendor-contract.mjs:120` at b328094d7), and
     writes a callable property's parameters from its resolved function (`poc/tools/vendor-contract.mjs:167-180`,
-    `poc/tools/vendor-contract.mjs:268`), so DropDownList's `change` holds `parameter:0 other any`, every Syncfusion
+    `poc/tools/vendor-contract.mjs:268` at b328094d7), so DropDownList's `change` holds `parameter:0 other any`, every Syncfusion
     payload read by its members reaches `any` at its first parameter
-    (`poc/Alis.Reactive.Poc.Analyzers/VendorContract.cs:89-93`, `poc/Alis.Reactive.Poc.Analyzers/ReachWalk.cs:118`),
-    and the reach reports ALIS021 (`poc/Alis.Reactive.Poc.Analyzers/ReachWalk.cs:151`). A type the vendor does not name
+    (`poc/Alis.Reactive.Poc.Analyzers/VendorContract.cs:89-93`, `poc/Alis.Reactive.Poc.Analyzers/ReachWalk.cs:118` at b328094d7),
+    and the reach reports ALIS021 (`poc/Alis.Reactive.Poc.Analyzers/ReachWalk.cs:151` at b328094d7). A type the vendor does not name
     (an instantiation such as `CustomEvent<Noted>`, a base such as `InfusionPump<PumpChannel>`, an object literal type)
     is listed as its own type, members resolved and flattened, named `CustomEvent#210` with its text shown in messages.
     A type that holds a free type parameter (a method's own generic) is written by its text only: C# never supplies a
@@ -5212,7 +5209,7 @@ calls, each with the request's sent inputs and summary place. The grammar gains 
     read; the cure is a button, whose block reads the condition (D10.16).
   - Native's browser code, the plugin `native-row-actions`, finds each control by `getElementById` and raises
     `activated` with its entry's row and its element. The core reads no data attribute and walks no DOM.
-  - Compiler rules: a row of another type does not compile (`RowOfAnotherType` in `spec/api/refused.sh`), nor a render
+  - Compiler rules: a row of another type does not compile (`RowOfAnotherType` in `spec/api/refused.sh` at b328094d7), nor a render
     where no plan is in scope (N14.2); ALIS008 holds one request per block at its own level; ALIS035 refuses a link
     whose block's one request is no GET, whose route or query value is neither a C# value nor its row's member, or
     that sends a container, an input or a header, since a navigation carries none of them (N18.13). Refused where the
@@ -5471,7 +5468,7 @@ plans (Q19).
 - `X17.27` analyzer (D17.14): a plugin named with a dot: "Plugin name 'alis.log' must start with a letter and contain
   only ASCII letters, digits, underscore, or hyphen. A name with a dot is the framework's own." At build by ALIS034, and where the view renders on code it does not follow (D18.6): new:N18.12.
 - `X17.31` type (D17.15): a row of another type rendered by an action does not compile:
-  `spec/api/HttpSurface/refused/RowOfAnotherType.CS1503.cs.txt:12`.
+  `spec/api/HttpSurface/refused/RowOfAnotherType.CS1503.cs.txt:12` at b328094d7.
 - `X17.32` analyzer (D17.15): a link whose block's one request is no GET, whose route or query value is neither a C#
   value nor its row's member, or that sends a container, an input or a header: new:N18.13.
 - `X17.33` behavior (D17.15): a list of rows with three actions; a click on one row's Discharge posts that row's id,
@@ -5510,7 +5507,7 @@ plans (Q19).
   methods and properties and all kind of stuff. That is bad."): listing members, reading attributes, reading,
   writing or invoking a member through reflection, and `Activator`. A type's identity is not: its name, and the
   class that declares the member a typed lambda names (D14.3, D18.3), are within the rule. Each such read is the
-  owner's, listed by file and member in `tests/Alis.Reactive.Poc.ArchitectureTests/WhenTheCoreIsCompiled.cs`,
+  owner's, listed by file and member in `tests/Alis.Reactive.Poc.ArchitectureTests/WhenTheCoreIsCompiled.cs` at b328094d7,
   which fails on any other read of `System.Reflection`, of a member of `System.Type`, `Activator`, `Delegate` or
   `TypeDescriptor` (the owner, 2026-11-06: "Use caution really, really good so we don't trip over"). The namespace
   ban of D18.4 misses the members of `Type`, so `typeof(T).GetProperties()` builds; that list refuses it.
@@ -5521,7 +5518,7 @@ plans (Q19).
     important"), and inside a template condition by the same reader (the owner, 2026-11-17);
   - the identity of a .NET member an array lambda calls, compared with the closed table of D6.5, never listed
     or invoked: `MemberInfo.Module` and `MemberInfo.MetadataToken`, which name a member's definition for every
-    instantiation of a generic member, in `poc/Alis.Reactive.Poc/Conditions/TranslatedMembers.cs`.
+    instantiation of a generic member, in `poc/Alis.Reactive.Poc/Conditions/TranslatedMembers.cs` at b328094d7.
   Gate 1 granted four more, which the rewrite's list holds and the POC's does not:
   - a declaring class's name for an input's id and its refusals, `Type.Name`, `Type.GetGenericArguments`,
     `Type.IsArray`, `Nullable.GetUnderlyingType` and `Type.IsInterface`, beside the `Type.FullName` the POC's list holds,
@@ -5648,13 +5645,13 @@ plans (Q19).
     ALIS008 on the action's block, since an action's handler is a block (D11.10). ALIS003, a second `Reactive` for
     one event on one builder chain (`Alis.Reactive.Analyzers/ReactiveEvent/DuplicateReactiveEventAnalyzer.cs:21`):
     refused, since two handlers of one event are D11.5's meaning, each with its own policy, whatever the vendor's
-    listening kind (`tests/Alis.Reactive.Poc.PlaywrightTests/Events/WhenAnAlarmIsAcknowledged.cs:18`), a callback
+    listening kind (`tests/Alis.Reactive.Poc.PlaywrightTests/Events/WhenAnAlarmIsAcknowledged.cs:18` at b328094d7), a callback
     property's chained as D17.3 states (gate 1's P4); one pipeline for both is one `Reactive`, the door its message
     names, and an event on a callback property that answers its vendor is ALIS018 (X17.16). ALIS004: kept, retargeted
     (N18.6). ALIS005, a rule only the server runs, reported as information: kept on `ReactiveValidator<T>`, so the
     developer sees where each rule runs. ALIS006, main's warning on a condition with no browser form: kept, an error
     (N18.11). ALIS007, a second `Chained`: the chain does not compile, since `Chained` ends the request's sentence
-    (`SecondChained` in `spec/api/refused.sh`), and a request held and written twice is ALIS030's single use, which
+    (`SecondChained` in `spec/api/refused.sh` at b328094d7), and a request held and written twice is ALIS030's single use, which
     carries it (N18.7). ALIS008: kept, retargeted (D9.17, N9.9). ALIS009: kept (D18.5).
     ALIS010 to ALIS013, the slice tree (a use of a later row, a namespace other than the folder's, a public class
     left unsealed, a table that disagrees with its project; M20.D2 to M20.D6): kept for each project that carries a

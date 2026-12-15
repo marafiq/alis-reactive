@@ -56,13 +56,13 @@ line, so it gives no verdict, and its feature's status is `internal`.
 - A promise is awaited where the declaration says (D11.3, X4.11, X11.4). Main drops a call's promise
   (`Alis.Reactive.Assets/runtime/execution/reactions/execute.ts:181` at 623dd4a27), and the redesign logs a rejected
   one it does not await and goes on (`Alis.Reactive.Assets/runtime/grammar/execute.ts:47` at 65fdf118d). The POC
-  proves the wait (`tests/Alis.Reactive.Poc.PlaywrightTests/Promises/WhenAnInfusionPumpIsAwaited.cs:7`).
+  proves the wait (`tests/Alis.Reactive.Poc.PlaywrightTests/Promises/WhenAnInfusionPumpIsAwaited.cs:7` at b328094d7).
 - The payload's turn is the handler's path (D11.4, X11.11 to X11.13). Main keeps a reaction sync only so EJ2 reads
   `args.cancel` (`Alis.Reactive.Assets/runtime/execution/triggers/trigger.ts:15` at 623dd4a27) and writes a payload
   after an await with no word (`Alis.Reactive.Assets/runtime/execution/reactions/execute.ts:165` at 623dd4a27).
   The POC proves the turn and the refusals
   (`tests/Alis.Reactive.Poc.PlaywrightTests/Events/WhenAnAlarmIsAcknowledged.cs:7`,
-  `tests/Alis.Reactive.Poc.PlaywrightTests/Conditions/WhenAnAlarmBranches.cs:27`).
+  `tests/Alis.Reactive.Poc.PlaywrightTests/Conditions/WhenAnAlarmBranches.cs:27` at b328094d7).
 - Dispose ends the owner's runs (D11.8, X11.5, X11.23). The redesign's owner runs its disposers and ends no run
   (`Alis.Reactive.Assets/runtime/objects/owner.ts:32-40` at 65fdf118d), and no runtime file names `AbortController`.
 - A join waits for every block's tail (D11.5, X11.16). Both lines settle the blocks' completions with
@@ -74,4 +74,4 @@ line, so it gives no verdict, and its feature's status is `internal`.
 - Absent data reads its start (D4.2, X4.6 to X4.10). The redesign reads data's members as optional
   (`Alis.Reactive/PlanModel/Values/Target.cs:80` at 65fdf118d), so an absent member reads nothing. The POC proves
   each start and each stop (`tests/Alis.Reactive.Poc.PlaywrightTests/Absences/WhenADoseLacksAMember.cs:7`,
-  `tests/Alis.Reactive.Poc.RequiredParameters.PlaywrightTests/Absences/WhenTheAppRequiresConstructorParameters.cs:7`).
+  `tests/Alis.Reactive.Poc.RequiredParameters.PlaywrightTests/Absences/WhenTheAppRequiresConstructorParameters.cs:7` at b328094d7).

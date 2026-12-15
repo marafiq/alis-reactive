@@ -33,7 +33,7 @@ Each name is gate 2's; each door is the capability it carries.
   `ElementChildren` its `children` holds; and `Show()` and `Hide()`, which set `Hidden` to false and true, the names
   both lines carry. `ElementContent` carries main's `SetText<TProp>(TypedSource<TProp>)` and the redesign's type of
   the same name, each of which shows a number or a date as an element's text; the POC's declaration holds `Text`,
-  `Html` and `Classes` (`poc/Alis.Reactive.Poc/Elements/Element.cs`), each content a `Property<string?>`, which takes
+  `Html` and `Classes` (`poc/Alis.Reactive.Poc/Elements/Element.cs` at b328094d7), each content a `Property<string?>`, which takes
   a source of text alone.
 - `M5.N2` new: `ClassList`, mirroring lib.dom's `DOMTokenList`: `Add`, `Remove` and `Toggle`, each taking a literal
   or, as a set does, an `ITypedSource<string?>` (D7.3), and changing no class when it reads nothing (D7.6), and its

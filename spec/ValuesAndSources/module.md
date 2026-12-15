@@ -59,6 +59,6 @@ The page's URL needs no door of its own: N10.7's `PageUrl<TPage>()` carries it, 
   `Alis.Reactive/PlanAuthoring/Conditions/PayloadTypedSource.cs:11`,
   `Alis.Reactive/PlanAuthoring/Conditions/TypedUrlSource.cs:11` at 623dd4a27); the redesign and the POC make a declared
   member a source itself (`Alis.Reactive/Components/JsMembers.cs:17` at 65fdf118d,
-  `poc/Alis.Reactive.Poc/Components/Members.cs:9`).
+  `poc/Alis.Reactive.Poc/Components/Members.cs:9` at b328094d7).
 - D7.2 and D9.18 named the redesign's `p.Url<TQuery>()` and `p.Bound`, which N10.7's `PageUrl<TPage>()` and N13.1's
   container read replaced; this unit aligns both lines with those doors.

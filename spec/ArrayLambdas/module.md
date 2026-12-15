@@ -42,7 +42,7 @@ lambda read past a holder that holds null with no `!` is N6.3 (D6.14), whose cod
   it, `JsObject.Objects<TItem>()`, is the declaration vocabulary's and stays with `JsObject` in module 11.
 - A live list's operations are the set POC 4 builds over a delegate on the item's declaration: `At(n)`, `Count()` and
   `Count(predicate)`, `Where`, `Select`, `Any()` and `Any(predicate)`, `All`, `Find(predicate)` and
-  `Find(predicate, field)` (`poc/Alis.Reactive.Poc/Components/LiveObjects.cs:24-58`). A live list sums or sorts
+  `Find(predicate, field)` (`poc/Alis.Reactive.Poc/Components/LiveObjects.cs:24-58` at b328094d7). A live list sums or sorts
   through `Select`, whose list is data in the live form (D7.7): `list.Lines.Select(line => line.Units).Sum(units =>
   units)`. N6.1 names `Count()`, `Select`, `At(n)` and `Where`; gate 2 confirms the rest of the set by name.
 - `PureMethodAttribute`, internal and in no inventory row, leaves: N6.2's closed table keys each member by its
@@ -87,7 +87,7 @@ lambda read past a holder that holds null with no `!` is N6.3 (D6.14), whose cod
 - A live list counts, filters, tests and finds over a delegate on its item, its members required (D6.8, D6.9): the
   redesign's declared list has only `At`, `Count` and `Each` (`Alis.Reactive/Components/JsMembers.cs:128-147` at
   65fdf118d), so a view counts or finds live items only after projecting them to data. The POC's live `Select` writes
-  its field with no `nonNull` (`poc/Alis.Reactive.Poc/Components/LiveObjects.cs:35-36`), since gate 1's P6 came after
+  its field with no `nonNull` (`poc/Alis.Reactive.Poc/Components/LiveObjects.cs:35-36` at b328094d7), since gate 1's P6 came after
   it; the rewrite builds D6.16 for live items (M4.X9).
 - A date or a time in a list's lambda compares and orders as .NET does, to the tick (D6.12, D6.13, X6.11, X6.29). The
   redesign sorts by a `Date`'s `getTime` (`Alis.Reactive.Assets/runtime/grammar/operators.ts:119-121` at 65fdf118d),

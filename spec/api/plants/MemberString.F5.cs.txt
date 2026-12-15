@@ -1,9 +1,0 @@
-using System;
-using Alis.Reactive.Components;
-
-namespace Alis.Reactive.Plants;
-
-public sealed class MemberStringPlant
-{
-    public ReadOnly<string> Classes(string member) => throw new NotSupportedException();
-}

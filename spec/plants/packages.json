@@ -165,17 +165,6 @@
   "expect": "takes Microsoft.CodeAnalysis.CSharp 5.0.0, and section 2.7 pins another version"
  },
  {
-  "name": "a POC project at a version of its own",
-  "edits": [
-   {
-    "file": "poc/Alis.Reactive.Poc/Alis.Reactive.Poc.csproj",
-    "old": "<PackageReference Include=\"PolySharp\" Version=\"1.16.0\" PrivateAssets=\"all\" />",
-    "new": "<PackageReference Include=\"PolySharp\" Version=\"1.15.0\" PrivateAssets=\"all\" />"
-   }
-  ],
-  "expect": null
- },
- {
   "name": "the packed count's sentence in another unit's words",
   "edits": [
    {

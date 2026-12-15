@@ -50,16 +50,16 @@ place is each handler's.
   (D12.8), and `IComponent.Vendor`, the `ComponentVendor` a declaration carries (D17.3). It replaces main's
   `IComponent.Vendor`, a string main's runtime picks a driver by
   (`Alis.Reactive.Assets/runtime/browser-objects/component-driver.ts:89-90` at 623dd4a27). The POC's form:
-  `poc/Alis.Reactive.Poc/Components/Component.cs:8-12`.
+  `poc/Alis.Reactive.Poc/Components/Component.cs:8-12` at b328094d7.
 - `M12.N2` kept: `pipeline.Component<TComponent>(id)`, the component on the element of that id, typed by its
   declaration, whose members a step reads, writes and calls as any live object's (D5.1). Main's
   `Component<TComponent>(refId)` is this door with a `ComponentRef` as its result, which writes and calls only through
   internal members (`Alis.Reactive/Components/Contracts/ComponentRef.cs:31-65` at 623dd4a27). The POC's form:
-  `poc/Alis.Reactive.Poc/Pipelines/Pipeline.cs:20`.
+  `poc/Alis.Reactive.Poc/Pipelines/Pipeline.cs:20` at b328094d7.
 - `M12.N3` kept: `plan.Render<TComponent>(id, markup)`, which writes the markup a render helper gives, and its
   `Reactive(event, pipeline)`, a handler of a declared event from the plan's start, which names the element as that
   declaration's component in the plan, as a reach does (M12.X2). The POC's form:
-  `poc/Alis.Reactive.Poc/Hosting/ReactivePlan.cs:35-37`, `poc/Alis.Reactive.Poc/Hosting/ReactivePlan.cs:79-85`.
+  `poc/Alis.Reactive.Poc/Hosting/ReactivePlan.cs:35-37`, `poc/Alis.Reactive.Poc/Hosting/ReactivePlan.cs:79-85` at b328094d7.
 
 The meanings `M12.D1` to `M12.D3` are in `spec/Vendors/features.json`, on the features they give.
 
@@ -77,7 +77,7 @@ The meanings `M12.D1` to `M12.D3` are in `spec/Vendors/features.json`, on the fe
 - Three listening kinds and a lookup (N17.6, N17.7). The redesign has a method pair and a callback property
   (`Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:28-33` at 65fdf118d) and finds an object only at a path from
   its element (`Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-14` at 65fdf118d); the POC adds the returned
-  unsubscriber and the lookup (`poc/Alis.Reactive.Poc/Components/Component.cs:48-58`).
+  unsubscriber and the lookup (`poc/Alis.Reactive.Poc/Components/Component.cs:48-58` at b328094d7).
 - The payload's place is the handler's (D17.4, D19.6, N17.1). The redesign carries a payload kind on the vendor and
   hands a CustomEvent's listener its detail, or the event when the detail is missing, and any other event's listener
   its element (`Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:81-92` at 65fdf118d), so one event raised with a

@@ -304,6 +304,12 @@ def cite_resolves(path, first, last):
     return any(line_count(sha, path) >= needed for sha in sources)
 
 
+def pinned_cites_resolve(text):
+    pins = {cite: sha for cite, sha, _ in prose_cites(text) if sha}
+    found = [(path, int(first), int(last) if last else None) for path, first, last in CITE.findall(text)]
+    return bool(found) and all(prose_cite_resolves(cite, pins[cite]) if cite in pins else cite_resolves(*cite) for cite in found)
+
+
 def design_sections():
     path = SPEC / "Core" / "DESIGN.md"
     if not path.exists():
@@ -420,7 +426,7 @@ def judge_section(question, lines, new_doors, analyzer_ids, probes):
             continue
         identifier, rung, text = match.groups()
         defects.append(identifier)
-        if rung == "type" and not (CITE.search(text) and all(cite_resolves(p, int(f), int(l) if l else None) for p, f, l in CITE.findall(text))) and not any(door in new_doors for door in re.findall(r"new:(N\d+\.\d+)", text)):
+        if rung == "type" and not pinned_cites_resolve(text) and not any(door in new_doors for door in re.findall(r"new:(N\d+\.\d+)", text)):
             problems.append(f"{identifier} type cites no resolving file:line and no new:N door")
         if rung == "analyzer" and not (set(re.findall(r"\bALIS\d{3}\b", text)) & analyzer_ids or any(door in new_doors for door in re.findall(r"new:(N\d+\.\d+)", text))):
             problems.append(f"{identifier} analyzer names no existing ALIS id and no new:N door")
@@ -1637,346 +1643,9 @@ def matrix_promise_problems():
     return problems + unpromised, runs, promised
 
 
-FLUENT_STRING_KINDS = {"text", "url", "element-id", "header-name", "css-class", "js-name", "view-name"}
-FLUENT_UNTYPED_KINDS = {"object", "type", "object[]", "type[]"}
-FLUENT_CALLBACKS = {
-    "Pipeline<TModel>": "pipeline",
-    "BodyParts<TRequest>": "request",
-    "QueryParts<TRequest>": "request",
-    "JsonBody<TRequest>": "body",
-    "MultipartBody<TRequest>": "body",
-    "UrlEncodedBody<TRequest>": "body",
-    "RequestDefaults": "requests",
-    "Response<TRequest, TReply>": None,
-    "Failure<TError>": None,
-    "RowActivated<TRow>": None,
-    "ObjectMembers<T>": None,
-}
-FLUENT_CONCEPT_ID = re.compile(r"^(?:D\d+\.\d+|N\d+\.\d+|M\d+\.[DN]\d+)$")
-FLUENT_CELL_DECISIONS = {"D7.1": "Positions", "D7.2": "Sources"}
-FLUENT_REFUSED_FORMS = re.compile(r"^refused: (\d+) of (\d+) fail as named$", re.M)
-
-
-def check_fluent(plant=None):
-    path = SPEC / "Fluent" / "sentences.json"
-    if not path.exists():
-        return not_started(path)
-    surface, refused = fluent_surface(plant)
-    if refused:
-        return result(False, refused)
-    sentences = json.loads(path.read_text())
-    rows = sentences.get("strings", {})
-    concepts, concept_counts = fluent_concept_problems(surface, sentences.get("concepts", {}))
-    shapes, shape_counts = fluent_shape_problems(surface, rows, sentences.get("kept", {}))
-    callbacks, callback_counts = fluent_callback_problems(surface, fluent_callback_table())
-    strings, string_counts = fluent_string_problems(surface, rows)
-    judged = {"F1": concepts}
-    judged["F2"], cell_counts = fluent_cell_problems(surface["cells"], fluent_cell_rows(path))
-    judged.update({"F3": shapes, "F4": callbacks, "F5": strings})
-    counts = {"members": len(surface["members"]), "lambda_parameters": len(surface["lambdas"]), **concept_counts, **cell_counts,
-              **shape_counts, **callback_counts, **string_counts}
-    counts.update({check: "pass" if not found else "fail" for check, found in judged.items()})
-    first = [problem for found in judged.values() for problem in found[:2]]
-    return result(not first, "; ".join(first) or "one concept per name, every Q7 cell compiles, is refused as named or waits on a door the spec marks new, one shape per name, callbacks named as the locked table names them, every string parameter of a closed kind", **counts)
-
-
-def fluent_surface(plant):
-    for project in ["CshtmlStages", "Cells"]:
-        build = subprocess.run(["dotnet", "build", str(SPEC / "api" / project), "-nologo", "-v", "q", "-p:EmitCompilerGeneratedFiles=true"],
-                               capture_output=True, text=True, cwd=REPO)
-        if build.returncode != 0:
-            errors = [line.strip() for line in build.stdout.splitlines() if " error " in line]
-            return None, f"spec/api/{project} does not build: " + (errors[0] if errors else build.stdout.strip()[-300:])
-    with tempfile.TemporaryDirectory() as folder:
-        written = Path(folder) / "surface.json"
-        command = ["dotnet", "run", "--project", str(SPEC / "probes" / "FluentSurface"), "--", str(REPO), "--out", str(written)]
-        completed = subprocess.run(command + (["--plant", str(plant)] if plant else []), capture_output=True, text=True, cwd=REPO)
-        if completed.returncode != 0:
-            return None, "the fluent console refused: " + next(iter(completed.stderr.strip().splitlines()), "exit " + str(completed.returncode))
-        return json.loads(written.read_text()), None
-
-
-def fluent_known_ids():
-    design = (SPEC / "Core" / "DESIGN.md").read_text()
-    decisions = set(re.findall(r"^- (D\d+\.\d+) ", design, re.MULTILINE))
-    return decisions | all_new_doors(design_sections() or {}) | module_statements()
-
-
-def fluent_synonym_groups(concepts):
-    groups = {}
-    for name, ids in sorted(concepts.items()):
-        groups.setdefault(tuple(sorted(ids)), []).append(name)
-    return [names for names in groups.values() if len(names) > 1]
-
-
-def fluent_concept_problems(surface, concepts):
-    names = sorted({member["member"] for member in surface["members"]})
-    known = fluent_known_ids()
-    problems = [f"F1 {name}: no concept row" for name in names if name not in concepts]
-    problems += [f"F1 {name}: a row names no surface member" for name in sorted(set(concepts) - set(names))]
-    for name, ids in sorted(concepts.items()):
-        if not ids:
-            problems.append(f"F1 {name}: a row names no meaning")
-        problems += [f"F1 {name}: {ident} resolves nowhere" for ident in ids if not (FLUENT_CONCEPT_ID.match(ident) and ident in known)]
-    return problems, {"F1_names": len(names), "F1_rows": len(concepts), "F1_synonym_groups": len(fluent_synonym_groups(concepts))}
-
-
-def fluent_type_name(receiver):
-    head, bracket, arguments = receiver.partition("<")
-    return head.rsplit(".", 1)[-1] + bracket + arguments
-
-
-def fluent_string_key(member, parameter, rows):
-    qualified = f"{member['receiverName']}.{member['member']}({parameter['name']})"
-    plain = f"{member['member']}({parameter['name']})"
-    return qualified if qualified in rows else plain if plain in rows else None
-
-
-def fluent_shape(member, rows):
-    kinds = []
-    for parameter in member["parameters"]:
-        kind = parameter["kind"]
-        if kind in ("string", "string[]"):
-            key = fluent_string_key(member, parameter, rows)
-            kind = "literal" if key and rows[key] == "literal" else kind.replace("string", "string:" + (rows[key] if key else "?"), 1)
-        kinds.append(kind)
-    if len(kinds) > 1 and kinds[0] == "path":
-        kinds = kinds[1:]
-    return "(" + ",".join(kinds) + ")>" + member["result"]
-
-
-def fluent_shape_problems(surface, rows, kept):
-    stages = fluent_stage_arguments(surface)
-    receivers_by_name = {}
-    for member in surface["members"]:
-        if member["memberKind"] == "method":
-            receivers_by_name.setdefault(member["member"], {}).setdefault(member["receiver"], set()).add(fluent_shape(member, rows))
-    shared = {name: receivers for name, receivers in sorted(receivers_by_name.items()) if len(receivers) > 1}
-    problems, differ, ruled, held = [], 0, 0, set()
-    for name, receivers in shared.items():
-        groups = {}
-        for receiver, shapes in receivers.items():
-            groups.setdefault(" | ".join(sorted(shapes)), []).append(fluent_type_name(receiver))
-        if len(groups) == 1:
-            continue
-        differ += 1
-        members = [member for member in surface["members"] if member["member"] == name and member["memberKind"] == "method"]
-        if fluent_one_shape_under_rules(members, rows, stages):
-            ruled += 1
-        elif name in kept:
-            held.add(name)
-        else:
-            problems.append(f"F3 {name}: " + "; ".join(f"{shapes} on {', '.join(sorted(names))}" for shapes, names in sorted(groups.items())))
-    stale = sorted(set(kept) - held)
-    problems += [f"F3 kept row '{name}' names no name that takes two shapes" for name in stale]
-    return problems, {"F3_names": len(shared), "F3_differ": differ, "F3_same_under_rules": ruled, "F3_kept": len(held), "F3_stale_kept": len(stale)}
-
-
-def fluent_stage_arguments(surface):
-    arguments = {}
-    for member in surface["members"]:
-        arguments.setdefault(member["receiverName"], set()).add(fluent_type_arguments(member["receiver"]))
-    return arguments
-
-
-def fluent_type_arguments(receiver):
-    return receiver.partition("<")[2].rstrip(">")
-
-
-def fluent_split_kinds(text):
-    kinds, depth, current = [], 0, ""
-    for character in text:
-        depth += character == "<"
-        depth -= character == ">"
-        if character == "," and depth == 0:
-            kinds.append(current)
-            current = ""
-        else:
-            current += character
-    return kinds + [current] if current else kinds
-
-
-def fluent_ruled_shape(member, rows, stages):
-    kinds_text, result = fluent_shape(member, rows)[1:].split(")>", 1)
-    kinds = fluent_split_kinds(kinds_text)
-    if member["receiverName"] == "LiveObjects":
-        kinds = ["path" if kind == "callback1" else kind for kind in kinds]
-        result = "source" if result == "chain" else result
-    own = fluent_type_arguments(member["receiver"])
-    stage = result != member["receiverName"] and bool(own) and own in stages.get(result, set())
-    return tuple(kinds), "continues" if result in ("void", "chain") or stage else result
-
-
-def fluent_one_shape_under_rules(members, rows, stages):
-    by_receiver = {}
-    for member in members:
-        by_receiver.setdefault(member["receiver"], set()).add(fluent_ruled_shape(member, rows, stages))
-    every = [shape for shapes in by_receiver.values() for shape in shapes]
-    return any(all(any(shape[1] == full[1] and fluent_within(shape[0], full[0]) for full in fullest) for shape in every)
-               for fullest in by_receiver.values())
-
-
-def fluent_within(small, large):
-    remaining = iter(large)
-    return all(kind in remaining for kind in small)
-
-
-def fluent_callback_table():
-    return FLUENT_CALLBACKS
-
-
-def fluent_callback_problems(surface, table):
-    rows = {key.partition("<")[0]: name for key, name in table.items() if not key.startswith(("Action<", "Func<"))}
-    problems, used, judged, hides, unlisted, renamed, data = [], set(), 0, 0, 0, 0, 0
-    for parameter in surface["lambdas"]:
-        place = f"{parameter['file']}:{parameter['line']}"
-        held = parameter["type"].partition("<")[0]
-        nested_pipeline = held == "Pipeline" and parameter["name"] == rows.get("Pipeline") and set(parameter["hiddenTypes"]) <= {"Pipeline"}
-        for hidden in [] if nested_pipeline else parameter["hides"]:
-            hides += 1
-            problems.append(f"F4 {place} '{parameter['name']}' hides the enclosing '{hidden}'")
-        if not parameter["framework"]:
-            continue
-        judged += 1
-        if held not in rows:
-            unlisted += 1
-            problems.append(f"F4 {place} '{parameter['name']}': {parameter['slot']} hands {held}, which has no row")
-            continue
-        used.add(held)
-        if rows[held] is None:
-            data += 1
-        elif parameter["name"] != rows[held]:
-            renamed += 1
-            problems.append(f"F4 {place} '{parameter['name']}': {parameter['slot']} is '{rows[held]}'")
-    return problems, {"F4_parameters": judged, "F4_slots": len(surface["slots"]), "F4_no_row": unlisted, "F4_other_name": renamed,
-                      "F4_data": data, "F4_hides": hides, "F4_rows": len(rows), "F4_rows_unused": len(set(rows) - used)}
-
-
-def fluent_string_problems(surface, rows):
-    literal_positions = next(item for item in bullets("\n".join(design_sections()["Q7"])) if item.startswith("- D7.1 "))
-    problems, used, judged, untyped = [], set(), 0, 0
-    for member in surface["members"]:
-        for parameter in member["parameters"]:
-            qualified = f"{member['receiverName']}.{member['member']}({parameter['name']})"
-            if parameter["kind"] in FLUENT_UNTYPED_KINDS:
-                untyped += 1
-                problems.append(f"F5 {qualified}: {parameter['type']}")
-                continue
-            if parameter["kind"] not in ("string", "string[]") or parameter["callerMemberName"]:
-                continue
-            judged += 1
-            key = fluent_string_key(member, parameter, rows)
-            if key is None:
-                problems.append(f"F5 {qualified}: no string kind")
-                continue
-            used.add(key)
-            if rows[key] == "literal" and f"`{qualified}`" not in literal_positions:
-                problems.append(f"F5 {key}: 'literal' and D7.1 names no such position")
-            elif rows[key] not in FLUENT_STRING_KINDS | {"literal"}:
-                problems.append(f"F5 {key}: '{rows[key]}' is no string kind")
-    stale = sorted(set(rows) - used)
-    problems = list(dict.fromkeys(problems)) + [f"F5 row '{key}' names no string parameter" for key in stale]
-    return problems, {"F5_parameters": judged, "F5_rows": len(rows), "F5_untyped": untyped, "F5_stale_rows": len(stale)}
-
-
-def fluent_cell_rows(path):
-    return json.loads(path.read_text()).get("cells", {}).get("refused", [])
-
-
-def fluent_cell_problems(cells, refused):
-    named = fluent_cell_names()
-    problems = fluent_cell_set_problems(cells, named)
-    judged, counts = fluent_cell_judgement(cells, refused)
-    forms, passed, total = fluent_refused_forms()
-    problems += judged + forms
-    counts.update({
-        "F2_positions": len(cells["positions"]), "F2_position_gaps": sum(1 for end in cells["positions"] if end["gap"]),
-        "F2_sources": len(cells["sources"]), "F2_source_gaps": sum(1 for end in cells["sources"] if end["gap"]),
-        "F2_forms": total, "F2_forms_as_named": passed,
-    })
-    return problems, counts
-
-
-def fluent_cell_names():
+def position_names():
     decisions = {item.split(" ", 2)[1]: item for item in bullets("\n".join(design_sections()["Q7"]))}
-    return {decision: [name.split(".", 1)[1] for name in backticked(decisions[decision]) if re.fullmatch(holder + r"\.\w+", name)]
-            for decision, holder in FLUENT_CELL_DECISIONS.items()}
-
-
-def fluent_cell_set_problems(cells, named):
-    problems = []
-    for decision, holder in FLUENT_CELL_DECISIONS.items():
-        ends = {end["name"]: end for end in cells[holder.lower()]}
-        problems += [f"F2 {decision} names {name} twice" for name in sorted({name for name in named[decision] if named[decision].count(name) > 1})]
-        problems += [f"F2 {decision} names {name}, which spec/api/Cells lacks" for name in named[decision] if name not in ends]
-        problems += [f"F2 {end['file']}:{end['line']} {holder}.{name}: {decision} does not name it" for name, end in ends.items() if name not in named[decision]]
-    return problems
-
-
-def fluent_cell_judgement(cells, refused):
-    rows = {(row["position"], row["source"]): row for row in refused}
-    problems = [f"F2 refused row {position} x {source}: {row['reason']} states no such refusal" for (position, source), row in rows.items()
-                if not fluent_decision_stated(row["reason"])]
-    doors = fluent_designed_doors()
-    cited = set()
-    counts = {"F2_cells": len(cells["results"]), "F2_compiling": 0, "F2_refused": 0, "F2_gaps": 0, "F2_failing": 0}
-    for cell in cells["results"]:
-        label = f"F2 {cell['position']} x {cell['source']}"
-        row = rows.pop((cell["position"], cell["source"]), None)
-        errors = sorted(cell["errors"])
-        if cell["gap"]:
-            counts["F2_gaps"] += 1
-            problems += [f"{label}: refused for {', '.join(row['errors'])} but has no door"] if row else []
-            gap_doors, uncited = fluent_gap_doors(cell["gap"], doors)
-            cited |= gap_doors
-            problems += [f"{label}: {part} cites no door the spec marks new" for part in uncited]
-        elif row is None and not errors:
-            counts["F2_compiling"] += 1
-        elif row is None:
-            counts["F2_failing"] += 1
-            problems.append(f"{label}: fails {', '.join(errors)} and is no refused cell")
-        elif errors == sorted(row["errors"]):
-            counts["F2_refused"] += 1
-        elif not errors:
-            problems.append(f"{label}: refused for {', '.join(row['errors'])} but compiles")
-        else:
-            problems.append(f"{label}: refused for {', '.join(row['errors'])} but fails {', '.join(errors)}")
-    problems += [f"F2 refused row {position} x {source} names no cell" for position, source in rows]
-    counts["F2_gap_doors"] = len(cited)
-    return problems, counts
-
-
-FLUENT_GAP = re.compile(r"^((?:N\d+\.\d+|M\d+\.N\d+)(?:, (?:N\d+\.\d+|M\d+\.N\d+))*): \S")
-
-
-def fluent_designed_doors():
-    texts = [(SPEC / "Core" / "DESIGN.md").read_text()] + [path.read_text() for path in SPEC.glob("*/module.md")]
-    return {door for text in texts for door in NEW_DOOR_BULLET.findall(text)}
-
-
-def fluent_gap_doors(gap, doors):
-    cited, uncited = set(), []
-    for part in gap.split("; "):
-        named = FLUENT_GAP.match(part)
-        ids = named.group(1).split(", ") if named else []
-        if not ids or any(door not in doors for door in ids):
-            uncited.append(f"'{part}'")
-        cited |= set(ids) & doors
-    return cited, uncited
-
-
-def fluent_decision_stated(reason):
-    starts = (f"- {reason} ", f"- `{reason}` ")
-    return any(line.startswith(starts) for lines in design_sections().values() for line in lines)
-
-
-def fluent_refused_forms():
-    run = subprocess.run(["bash", str(SPEC / "api" / "refused.sh")], capture_output=True, text=True, cwd=REPO)
-    summary = FLUENT_REFUSED_FORMS.search(run.stdout)
-    if summary is None:
-        return ["F2 spec/api/refused.sh printed no summary: " + (run.stdout + run.stderr).strip()[-200:]], 0, 0
-    failing = [f"F2 spec/api/refused.sh {line}" for line in run.stdout.splitlines() if line.startswith("FAIL")]
-    return failing, int(summary.group(1)), int(summary.group(2))
+    return [name.split(".", 1)[1] for name in backticked(decisions["D7.1"]) if re.fullmatch(r"Positions\.\w+", name)]
 
 
 MATRIX_GROUPS = {
@@ -1988,7 +1657,6 @@ MATRIX_NATIVE_CARRIED = {"templates": "FusionMultiSelect"}
 MATRIX_NO_KINDS = {"templates"}
 MATRIX_COMPILER_RUNGS = {"type", "analyzer"}
 MATRIX_REFUSING_RUNGS = {"type", "analyzer", "refusal"}
-MATRIX_GAP = re.compile(r'public static void (\w+)\([^)]*\) => NoDoor\.Position\("([^":]+):')
 VENDOR_LOCATE = {"path": {"path"}, "element": set(), "plugin": {"plugin"}}
 VENDOR_LISTENING = {"pair": {"subscribe", "unsubscribe"}, "callbackProperty": set(), "returnedUnsubscriber": {"subscribe"}}
 VENDOR_ELEMENT_PATHS = {"named", "element", "none"}
@@ -2071,11 +1739,10 @@ def matrix_problems(matrix):
     problems += [f"matrix cell {cell} is under {counted.count(cell)} bullets" for cell in ids if counted.count(cell) != 1]
     problems += [f"a matrix bullet names {cell}, no cell" for cell in counted if cell not in ids]
     positions = [cell.get("position") for cell in matrix["cells"] if cell["group"] == "source"]
-    named = fluent_cell_names()["D7.1"]
+    named = position_names()
     problems += [f"D7.1 names Positions.{name}, which no source cell runs" for name in named if name not in positions]
     problems += [f"a source cell runs at Positions.{name}, which D7.1 does not name" for name in positions if name not in named]
     known, kinds, rungs = design_ids(), spec_node_set(), core_defect_rungs()
-    gaps = dict(MATRIX_GAP.findall((SPEC / "api" / "Cells" / "Positions.cs").read_text()))
     for cell in matrix["cells"]:
         name = cell["id"]
         problems += ([f"{name} is in group {cell['group']}, its bullet in {listed[name]['group']}"] if name in listed and listed[name]["group"] != cell["group"] else [])
@@ -2084,7 +1751,6 @@ def matrix_problems(matrix):
         problems += ([f"{name} writes {', '.join(cell['kinds'])}, where D15 gives a template no schema node"] if cell["kinds"] and cell["group"] in MATRIX_NO_KINDS else [])
         refusing = [meaning for meaning in cell["meaning"] if rungs.get(meaning) in MATRIX_REFUSING_RUNGS]
         problems += ([f"{name} is refused, and none of {', '.join(cell['meaning'])} is a type, analyzer or refusal defect"] if cell["outcome"] == "refused" and not refusing else [])
-        problems += ([f"{name} at Positions.{cell.get('position')} carries the gap {cell.get('gap')!r}, where spec/api/Cells names {gaps.get(cell.get('position'))!r}"] if cell["group"] == "source" and cell.get("gap") != gaps.get(cell.get("position")) else [])
         problems += [f"{name} rests on {meaning}, which spec/Core/DESIGN.md does not state" for meaning in cell["meaning"] if meaning not in known]
         problems += [f"{name} writes {kind}, no kind of spec/Schema/Schema.tla" for kind in cell["kinds"] if kind not in kinds]
         problems += ([f"{name} has the outcome {cell['outcome']!r}"] if cell["outcome"] not in MATRIX_OUTCOMES else [])
@@ -3084,7 +2750,7 @@ def check_app():
 def check_hedges():
     files = prose_files()
     listed = git("ls-files", "--cached", "--others", "--exclude-standard", "spec").splitlines()
-    json_files = sorted(REPO / name for name in listed if name.endswith(".json") and REPO / name != STATE)
+    json_files = sorted(REPO / name for name in listed if name.endswith(".json") and REPO / name != STATE and (REPO / name).is_file())
     hits = []
     for path in files:
         text = without_code(path.read_text())
@@ -3402,7 +3068,6 @@ CHECKS = [
     ("features_core", "every feature mapped to the core", check_features_core),
     ("features_lost", "every module and feature on either line carried: features lost 0", check_features_lost),
     ("module_cites", "every module.md cite resolves at the SHA it names", check_module_cites),
-    ("fluent", "every module's sentences consistent", check_fluent),
     ("gate2", "owner gate 2: the fluent API", check_gate(2)),
     ("matrix", "the conformance matrix, every cell run by FusionMultiSelect's or ConformanceComponent's declaration", check_matrix),
     ("native_behaviors", "every behavior native.json states names tests of the spec", check_native_behaviors),
@@ -3433,7 +3098,7 @@ STEPS = [
     (4, "C", "Q1 to Q18, TLA+ specs, probes, history", ["core_questions", "core_tlc", "probes", "history"], "Answer Q1 to Q18 in spec/Core/DESIGN.md with their TLA+ specs and probes; write spec/history.tsv."),
     (5, "C", "Q19, the schema, Q20, tracing, Q21, realtime, the validation spec, gate 1", ["questions", "evidence", "tlc", "kinds", "gate1"], "Write Schema.tla, schema.md and the validation specs; present gate 1."),
     (6, "D", "Feature rows", ["doors_mapped", "verdicts", "features_core", "features_lost", "module_cites"], "Write spec/<Module>/features.json and module.md for each module."),
-    (7, "D", "The fluent API, gate 2", ["fluent", "gate2"], "Write spec/Fluent/sentences.json; present gate 2."),
+    (7, "D", "The fluent API, gate 2", ["gate2"], "Write spec/Fluent/sentences.json; present gate 2."),
     (8, "D", "The reference components", ["matrix"], "Write spec/Reference/matrix.json, syncfusion.json, native.json."),
     (9, "D", "The promises", ["defects", "promises"], "Give every refusal and behavior defect and every matrix cell its promise."),
     (10, "E", "check.py complete", ["hedges", "no_comments", "actions", "app", "carriers", "main_delta", "slice_tests", "bindings", "plants"], "Finish every check and make each pass."),

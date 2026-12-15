@@ -9,13 +9,12 @@ Usage:
   scripts/check.sh --no-spec
 
 Runs every check that needs no browser, the independent ones at once, in four rounds; a round starts when the one
-before it passed. check.py --ci, whose fluent check builds spec/api, starts when the build is done and runs on to the end
-of the third:
+before it passed. check.py --ci starts when the build is done and runs on to the end of the third:
   1. the plan contract, generated from the grammar and compared with the tracked plan.ts and plan.schema.json;
      the net48 time zone table, written by scripts/windows-zones.cs from CLDR's windowsZones.xml at its pin and
      compared with the tracked Alis.Reactive/PathsAndWire/WindowsZones.g.Net48.cs; npm ci when node_modules is
-     missing or differs from package-lock.json, npm audit by scripts/npm-audit.mjs past the advisories it excuses,
-     then the Syncfusion pin's agreement in NuGet, npm and the lock
+     missing or differs from package-lock.json, or a refusal when a linked node_modules differs, npm audit by
+     scripts/npm-audit.mjs past the advisories it excuses, then the Syncfusion pin's agreement in NuGet, npm and the lock
   2. the browser bundle, dotnet restore in locked mode and dotnet build -c Release; tsc -b over the runtime, the
      OpenTelemetry adapter, the Native components, the Fusion components and templates and conformance app, then eslint
      with --max-warnings 0; vitest over the runtime's pure tests; the onboarding tool's rules and every onboarded

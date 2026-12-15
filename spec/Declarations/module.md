@@ -89,4 +89,4 @@ The meaning `M11.D1` is in `spec/Declarations/features.json`, on the feature it 
   (`Alis.Reactive.Fusion/Components/FusionAutoComplete/Events/FusionAutoCompleteOnFiltering.cs:44` at 623dd4a27).
 - A declared member's default name is its declaring member's in camel case, whatever the app's JSON naming (M11.D1,
   M11.X1). The redesign derives it so (`Alis.Reactive/Components/JsObject.cs:385-391` at 65fdf118d), and so does the
-  POC (`poc/Alis.Reactive.Poc/Components/JsObject.cs:233`); no core line states it.
+  POC (`poc/Alis.Reactive.Poc/Components/JsObject.cs:233` at b328094d7); no core line states it.

@@ -126,5 +126,5 @@ Kept from the core, each the analyzer that holds its rule:
   (`Alis.Reactive.Analyzers/ControlFlow/ControlFlowInReactiveCallbackAnalyzer.cs:98` at 65fdf118d), so a block a view
   hands to a helper method in a `.cs` file is checked by nothing.
 - One id is one rule. The POC gives ALIS025 to two analyzers, the override analyzer
-  (`poc/Alis.Reactive.Poc.Analyzers/OverridesAnalyzer.cs:10`) and the type check
-  (`poc/Alis.Reactive.Poc.Analyzers/Rules.cs:20`); the rewrite numbers the type check ALIS037 (D17.5).
+  (`poc/Alis.Reactive.Poc.Analyzers/OverridesAnalyzer.cs:10` at b328094d7) and the type check
+  (`poc/Alis.Reactive.Poc.Analyzers/Rules.cs:20` at b328094d7); the rewrite numbers the type check ALIS037 (D17.5).
