@@ -341,7 +341,7 @@ judge_the_tree() {
   local index tree
   index="$pass/index"
   GIT_INDEX_FILE="$index" git read-tree HEAD
-  GIT_INDEX_FILE="$index" git add -A -- . ':(exclude)node_modules'
+  GIT_INDEX_FILE="$index" git add -A -- .
   tree="$(GIT_INDEX_FILE="$index" git write-tree)"
   rm -f "$index"
   if [ "$tree" = "$(git rev-parse 'HEAD^{tree}')" ]; then
