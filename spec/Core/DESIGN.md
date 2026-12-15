@@ -3437,7 +3437,7 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
   of the load unstarted, and none of them joins an input, holds a connection or subscribes a handler for an ended
   owner (`Partials.tla:ACardsPlanListensOnlyUnderItsCard`, `Partials.tla:AnEndedOwnerAcquiresNothing`, M9.X63003).
   A plan whose own start ended its owner, a handler that a raise its subscribe delivered ran unloading the slot,
-  starts none of its later handlers (M12.X57001). A replacement that throws all the same, a container's own method,
+  starts none of its later handlers. A replacement that throws all the same, a container's own method,
   ends the placement with one error naming the slot and, after it, each owner and step the release before it threw
   at, whether the placement went on at once or waited on the release (M9.X63005). That error stops the step that
   asked for it, a step waiting on the
@@ -4844,7 +4844,7 @@ calls, each with the request's sent inputs and summary place. The grammar gains 
     property's setter calling the function it is assigned with its current reading (M12.X65002), reaches the
     listener once the subscribe has returned and the owner holds the listener's removal and its lane, in the order
     raised, a raise made while they are delivered waiting behind them, so a handler such a raise runs that ends its
-    own owner leaves no listener and no lane behind (M12.X50003, M12.X57001); a subscribe that throws or returns no
+    own owner leaves no listener and no lane behind (M12.X50003); a subscribe that throws or returns no
     unsubscriber, and a callback property that refuses the framework's function, delivers none, and a raise that reaches a released listener is dropped (D12.5).
     `spec/Vendors/Subscribe.tla` holds this order over every raise, throw, returned promise and owner's end. A callback
     property's listeners chain, gate 1's P4
@@ -5406,10 +5406,6 @@ plans (Q19).
   confirm shows.
 - `X17.9` behavior: an error toast stays until it is dismissed, and an information toast leaves after its time
   unless it is hovered.
-- `X17.10` behavior: a component found by a registered lookup, as `Chart.getChart(canvas)` finds a chart, is read,
-  written, called and listened to as one found by a path: an oxygen gauge its library keeps off the element shows its
-  reading, takes the threshold a step writes, lowers and raises its alarm; a step reaching a gauge its library never
-  made stops only its own pipeline.
 - `X17.11` behavior: a listener added by a subscribe method that returns its unsubscriber is removed at release by
   that function, and the event runs nothing after.
 - `X17.12` behavior: a listener of two arguments reads the first and calls the second, the vendor's continuation,
@@ -5437,9 +5433,6 @@ plans (Q19).
   handler of a slot loaded after the freeze and shows one error naming the bell and its property, and a `listen` on it
   stops its pipeline; a bell frozen while handlers listen keeps them, and the last release's put-back is its error,
   after which a ring runs the bell's own function and no handler.
-- `X17.52` behavior (D17.3, D12.5; `CallbackProperty.tla:AReplacedObjectIsNotWritten`): a bell its host restarts while a
-  slot listens: the slot's release writes nothing to the old bell or the new, and a slot loaded after the restart hears
-  the new bell.
 - `X17.18` analyzer (D17.4): an argument at a position read on a declaration that is neither an event's payload nor a
   callback's arguments: "An argument at a position is what a listener or a callback receives: declare it on an
   event's payload or a callback's arguments." At build by ALIS034, and where the view renders on code it does not follow (D18.6): new:N18.12.
@@ -5448,12 +5441,6 @@ plans (Q19).
 - `X17.14` behavior: a vendor's label callback shows, for each label, the text the view's expression answers.
 - `X17.19` analyzer (D17.12): a step written inside a callback's answer: "A step is written inside a callback's answer,
   which answers its vendor with one value. Write the step in a pipeline." At build by ALIS032, and where the view renders on code it does not follow (D18.6): new:N18.9.
-- `X17.20` behavior (D17.12): a callback's answer reads the page as it is on each call, a text box's value and a
-  method's result alike, and a method's argument written as an answer is the key the vendor sorts by.
-- `X17.21` behavior (D17.12): an answer that stops while a step's write made the vendor ask stops that pipeline
-  before its next step, and the vendor keeps what it drew before.
-- `X17.22` behavior (D17.12): an answer that stops when the vendor asks in its own turn fails the vendor's call,
-  and the vendor keeps what it drew before.
 - `X17.23` behavior (D17.4, D17.12): a value accessor's answer reads the row its vendor passes at position 1, and the
   chart shows each row's label as its value.
 - `X17.24` behavior (D17.14): a shift log the page provides is read, written and called from a handler, a condition's

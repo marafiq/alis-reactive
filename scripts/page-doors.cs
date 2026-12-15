@@ -9,7 +9,7 @@ using System.Text.Json;
 if (args.Length != 3)
 {
     Console.Error.WriteLine("usage: dotnet run scripts/page-doors.cs -- <the app's assembly> <its Playwright tests' assembly> <the table to write>");
-    Console.Error.WriteLine("Reads a Release build of an app and its Playwright tests, the framework's assemblies beside the app's, and writes to the table, for each test's promise, the views its pages render and the modules of the framework's members those views call that throw NotImplementedException, the doors not built. A test whose fixture runs under a fresh app's host opens that app's own pages, which the app read here does not hold, and is not read; nor is one whose fixture runs under net48 alone and names no route the app answers, a page the twin alone holds.");
+    Console.Error.WriteLine("Reads a Release build of an app and its Playwright tests, the framework's assemblies beside the app's, and writes to the table, for each test's promise, the views its pages render and the modules of the framework's members those views call that throw NotImplementedException, the doors not built. A test whose fixture runs under a fresh app's host opens that app's own pages, which the app read here does not hold, and is not read; nor is one whose fixture runs under net48 alone and names no route the app answers, a page the twin alone holds. A [TestCase] row is the test of the promise its first argument holds, and the texts of its other arguments are named with its method's.");
     return 2;
 }
 
@@ -30,16 +30,17 @@ var pages = new Pages(app, framework);
 var problems = new List<string>();
 var landed = new SortedDictionary<string, Landing>(StringComparer.Ordinal);
 
-foreach (var (promise, method, theTwinsAlone) in Promised.Tests(tests))
+foreach (var (promise, method, theTwinsAlone, rowTexts) in Promised.Tests(tests))
 {
     var reached = Walk.From(tests, [method], type => !Meta.NamespaceOf(tests.Reader, type).StartsWith(Promised.Harness, StringComparison.Ordinal), null);
-    var opened = pages.Opened(reached.Strings);
+    var named = rowTexts.IsEmpty ? reached.Strings : reached.Strings.Union(rowTexts).ToHashSet(StringComparer.Ordinal);
+    var opened = pages.Opened(named);
     if (opened.Count == 0)
     {
         if (!theTwinsAlone) problems.Add($"{promise}: its test names no route an action of the app answers a GET on, so no page of it is read");
         continue;
     }
-    var landing = pages.Read(promise, opened, reached.Strings);
+    var landing = pages.Read(promise, opened, named);
     landed[promise] = landed.TryGetValue(promise, out var earlier) ? earlier.With(landing) : landing;
 }
 
@@ -424,13 +425,14 @@ internal static class Promised
     public const string Harness = "Alis.Reactive.Conformance.PlaywrightTests.Harness";
 
     private const string Mark = "Alis.Reactive.Conformance.World.FailsForAttribute";
+    private const string Row = "NUnit.Framework.TestCaseAttribute";
     private const string Category = "NUnit.Framework.CategoryAttribute";
 
     private const string TheTwinsHost = "net48";
 
     private static readonly string[] HostsOfAFreshApp = ["consumerNet10", "consumerNet48"];
 
-    public static IEnumerable<(string Promise, MethodDefinitionHandle Method, bool TheTwinsAlone)> Tests(Loaded tests)
+    public static IEnumerable<(string Promise, MethodDefinitionHandle Method, bool TheTwinsAlone, ImmutableArray<string> RowTexts)> Tests(Loaded tests)
     {
         foreach (var typeHandle in tests.Reader.TypeDefinitions.Where(type => !Meta.NamespaceOf(tests.Reader, type).StartsWith(Harness, StringComparison.Ordinal) && !RunsOnAFreshApp(tests.Reader, type)))
         {
@@ -440,13 +442,22 @@ internal static class Promised
                 foreach (var attributeHandle in tests.Reader.GetMethodDefinition(methodHandle).GetCustomAttributes())
                 {
                     var attribute = tests.Reader.GetCustomAttribute(attributeHandle);
-                    if (Meta.AttributeName(tests.Reader, attribute) != Mark) continue;
+                    var name = Meta.AttributeName(tests.Reader, attribute);
+                    if (name == Row && TextsOf(attribute) is [var promise, .. var rowTexts]) yield return (promise, methodHandle, theTwinsAlone, [.. rowTexts]);
+                    if (name != Mark) continue;
                     var value = tests.Reader.GetBlobReader(attribute.Value);
                     value.ReadUInt16();
-                    yield return (value.ReadSerializedString() ?? "", methodHandle, theTwinsAlone);
+                    yield return (value.ReadSerializedString() ?? "", methodHandle, theTwinsAlone, []);
                 }
             }
         }
+    }
+
+    private static string[] TextsOf(CustomAttribute row)
+    {
+        var arguments = row.DecodeValue(new RowArgumentTypes()).FixedArguments;
+        var spread = arguments is [{ Type: "Object[]", Value: ImmutableArray<CustomAttributeTypedArgument<string>> all }] ? all : arguments;
+        return [.. spread.Select(argument => argument.Value as string ?? "")];
     }
 
     private static bool RunsOnAFreshApp(MetadataReader reader, TypeDefinitionHandle type)
@@ -622,4 +633,23 @@ internal static class Il
             or ILOpCode.Ldtoken or ILOpCode.Ldftn or ILOpCode.Ldvirtftn or ILOpCode.Initobj or ILOpCode.Constrained or ILOpCode.Sizeof => 4,
         _ => 0,
     };
+}
+
+internal sealed class RowArgumentTypes : ICustomAttributeTypeProvider<string>
+{
+    public string GetPrimitiveType(PrimitiveTypeCode typeCode) => typeCode.ToString();
+
+    public string GetSystemType() => "Type";
+
+    public string GetSZArrayType(string elementType) => elementType + "[]";
+
+    public string GetTypeFromDefinition(MetadataReader reader, TypeDefinitionHandle handle, byte rawTypeKind) => reader.GetString(reader.GetTypeDefinition(handle).Name);
+
+    public string GetTypeFromReference(MetadataReader reader, TypeReferenceHandle handle, byte rawTypeKind) => reader.GetString(reader.GetTypeReference(handle).Name);
+
+    public string GetTypeFromSerializedName(string name) => name;
+
+    public PrimitiveTypeCode GetUnderlyingEnumType(string type) => PrimitiveTypeCode.Int32;
+
+    public bool IsSystemType(string type) => type == "Type";
 }

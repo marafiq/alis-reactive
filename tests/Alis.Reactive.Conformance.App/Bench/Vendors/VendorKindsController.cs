@@ -9,9 +9,6 @@ public sealed class VendorKindsController : Controller
     [HttpGet(BenchPages.VendorsElementSignals)]
     public IActionResult ElementSignals() => View("/Bench/Vendors/ElementSignals.cshtml", new ElementSignalsBoard("12"));
 
-    [HttpGet(BenchPages.VendorsRegisteredGauges)]
-    public IActionResult RegisteredGauges() => View("/Bench/Vendors/RegisteredGauges.cshtml", new GaugesBoard(97, 88));
-
     [HttpGet(BenchPages.VendorsStoreUpdates)]
     public IActionResult StoreUpdates() => View("/Bench/Vendors/StoreUpdates.cshtml", new StoreUpdatesBoard("Ward updates", [VendorsScripts.PageTally]));
 
@@ -48,8 +45,6 @@ public sealed class VendorKindsController : Controller
 
 public sealed record ElementSignalsBoard(string Room);
 
-public sealed record GaugesBoard(int FirstReading, int SecondReading);
-
 public sealed record StoreUpdatesBoard(string Caption, IReadOnlyList<string> Scripts) : IScriptedVendorsPage;
 
 public sealed record StoreListeningCard(string Note);
@@ -77,19 +72,6 @@ public static class VendorCards
     public const string StoreCard = Root + "store";
 
     public const string ClockCard = Root + "clock";
-}
-
-public static class GaugeButtons
-{
-    public static readonly AppEvent ReadTheFirst = AppEvent.Declare();
-
-    public static readonly AppEvent SetTheThreshold = AppEvent.Declare();
-
-    public static readonly AppEvent RaiseTheAlarm = AppEvent.Declare();
-
-    public static readonly AppEvent LowerTheAlarm = AppEvent.Declare();
-
-    public static readonly AppEvent ReadTheSecond = AppEvent.Declare();
 }
 
 public static class StoreCardButtons

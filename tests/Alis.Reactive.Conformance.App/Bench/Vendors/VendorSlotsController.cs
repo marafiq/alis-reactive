@@ -45,9 +45,6 @@ public sealed class VendorSlotsController : Controller
     [HttpGet(VendorSlotCards.WingNotes)]
     public IActionResult WingNotes() => PartialView("/Bench/Vendors/FrozenCallbacksNotes.cshtml", new FrozenCallbacksNotes("The notes listen to wing A when asked."));
 
-    [HttpGet(BenchPages.VendorsRestartedCallbacks)]
-    public IActionResult RestartedCallbacks() => View("/Bench/Vendors/RestartedCallbacks.cshtml", new RestartedCallbacksBoard("Room calls"));
-
     [HttpGet(BenchPages.VendorsRestartedComponent)]
     public IActionResult RestartedComponent() => View("/Bench/Vendors/RestartedComponent.cshtml", new RestartedComponentBoard("Raises heard", [VendorsScripts.PageTally]));
 
@@ -78,8 +75,6 @@ public sealed record CallbackScriptBoard(string Caption);
 public sealed record FrozenCallbacksBoard(string Caption);
 
 public sealed record FrozenCallbacksNotes(string Note);
-
-public sealed record RestartedCallbacksBoard(string Caption);
 
 public sealed record RestartedComponentBoard(string Caption, IReadOnlyList<string> Scripts) : IScriptedVendorsPage;
 

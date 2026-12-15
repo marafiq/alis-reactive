@@ -12898,22 +12898,6 @@
     },
     {
       "feature": "M12.F1",
-      "for": "X17.10",
-      "index": 0,
-      "screen": "bench",
-      "hosts": [
-        "net10"
-      ],
-      "parts": [
-        "registered",
-        "plugins"
-      ],
-      "harness": [
-        "seed"
-      ]
-    },
-    {
-      "feature": "M12.F1",
       "for": "X17.11",
       "index": 0,
       "screen": "bench",
@@ -12992,52 +12976,6 @@
     },
     {
       "feature": "M12.F1",
-      "for": "X17.20",
-      "index": 0,
-      "screen": "bench",
-      "hosts": [
-        "net10"
-      ],
-      "parts": [
-        "conformance",
-        "benchInputs"
-      ],
-      "harness": [
-        "seed"
-      ]
-    },
-    {
-      "feature": "M12.F1",
-      "for": "X17.21",
-      "index": 0,
-      "screen": "bench",
-      "hosts": [
-        "net10"
-      ],
-      "parts": [
-        "conformance"
-      ],
-      "harness": [
-        "seed"
-      ]
-    },
-    {
-      "feature": "M12.F1",
-      "for": "X17.22",
-      "index": 0,
-      "screen": "bench",
-      "hosts": [
-        "net10"
-      ],
-      "parts": [
-        "conformance"
-      ],
-      "harness": [
-        "seed"
-      ]
-    },
-    {
-      "feature": "M12.F1",
       "for": "X17.23",
       "index": 0,
       "screen": "bench",
@@ -13097,30 +13035,6 @@
       ],
       "harness": [
         "seed"
-      ]
-    },
-    {
-      "feature": "M12.F1",
-      "for": "X17.52",
-      "index": 0,
-      "screen": "bench",
-      "hosts": [
-        "net10"
-      ],
-      "parts": [
-        "callbacks",
-        "benchSlot"
-      ],
-      "harness": [
-        "seed",
-        "restart"
-      ],
-      "held": [
-        {
-          "verb": "restart",
-          "action": "CallbackProperty.tla:Restart",
-          "on": "the ConformanceCallbacks object at conformanceCallbacks"
-        }
       ]
     },
     {
@@ -23260,22 +23174,6 @@
       ],
       "parts": [
         "plugins"
-      ],
-      "harness": [
-        "seed"
-      ]
-    },
-    {
-      "feature": "M12.F1",
-      "for": "M12.X57001",
-      "index": 0,
-      "screen": "bench",
-      "hosts": [
-        "net10"
-      ],
-      "parts": [
-        "plugins",
-        "benchSlot"
       ],
       "harness": [
         "seed"

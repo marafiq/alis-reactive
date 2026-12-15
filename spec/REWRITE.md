@@ -184,6 +184,7 @@ tests/
                                               the land's guard of the notes WhenAUnitLands, over
                                               the reader of the doors a test's pages call
                                               WhenAPagesDoorsAreRead (section 4), over the mutant rows WhenAMutantRowIsRead,
+                                              over the rows an assembly's tests list WhenTheTestsOfAnAssemblyAreListed,
                                               over the net48 time zone table
                                               WhenTheWindowsZoneTableIsWritten (section 2.7), over the lint's rules
                                               WhenTheLintIsConfigured (section 2.7), over npm's audit report

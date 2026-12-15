@@ -402,6 +402,13 @@ export class ConformanceComponent extends ComponentEvents {
         let active = this.start.options.indexOf(this.value ?? "none");
         const mark = (): void => { options.forEach((option, place) => { option.setAttribute("aria-selected", String(place === active)); }); };
         mark();
+        options.forEach((option, place) => {
+            option.addEventListener("click", () => {
+                active = place;
+                mark();
+                this.pick(this.start.options[place]);
+            }, { signal: this.view.lifetime.signal });
+        });
         list.addEventListener("keydown", (event) => {
             if (event.key === "ArrowDown")
                 active = Math.min(active + 1, options.length - 1);

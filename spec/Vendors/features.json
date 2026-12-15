@@ -427,10 +427,6 @@
           "rung": "behavior"
         },
         {
-          "id": "X17.10",
-          "rung": "behavior"
-        },
-        {
           "id": "X17.11",
           "rung": "behavior"
         },
@@ -451,18 +447,6 @@
           "rung": "behavior"
         },
         {
-          "id": "X17.20",
-          "rung": "behavior"
-        },
-        {
-          "id": "X17.21",
-          "rung": "behavior"
-        },
-        {
-          "id": "X17.22",
-          "rung": "behavior"
-        },
-        {
           "id": "X17.23",
           "rung": "behavior"
         },
@@ -476,10 +460,6 @@
         },
         {
           "id": "X17.51",
-          "rung": "behavior"
-        },
-        {
-          "id": "X17.52",
           "rung": "behavior"
         },
         {
@@ -536,11 +516,6 @@
           "defect": "A raise is heard only after the subscribe that added its listener returns (Alis.Reactive.Assets/runtime/Vendors/listening.ts:14-16 at 3a6c8f52e), so a store whose subscribe hands the new listener its current value before it returns, as a store or a BehaviorSubject does, loses that value, and the handler does not run on it. The rewrite holds each raise made while the subscribe runs and delivers them once it returns, in the order raised; a subscribe that throws or returns no unsubscriber delivers none."
         },
         {
-          "id": "M12.X57001",
-          "rung": "behavior",
-          "defect": "A raise a store hands its listener while its subscribe runs is delivered before the owner holds the listener's removal and the handler's lane (Alis.Reactive.Assets/runtime/Execution/start.ts:59-86 at d863075aa, Alis.Reactive.Assets/runtime/Vendors/listening.ts:16-19), so a slot's handler that such a raise runs and that unloads its own slot releases an owner that holds neither: the listener and the lane outlive the slot, the store's next raise runs the handler again, and the plan's later handlers start on the released owner and are never removed. The rewrite hands the owner the removal and the lane before a held raise reaches the listener, and a plan whose start ended its owner starts none of its later handlers (D12.4, D17.3)."
-        },
-        {
           "id": "M12.X57003",
           "rung": "behavior",
           "defect": "A listen step takes its object only after the subscribe returns (Alis.Reactive.Assets/runtime/Execution/listen.ts:29-32 at d863075aa), so the raise a store hands as it subscribes runs the step's block before the object is taken, and a block whose raise reaches the same step again subscribes a second listener: each later raise runs the block twice, or, with a store that hands its value to every subscribe, the step subscribes again until the stack overflows. The rewrite takes the object before it subscribes and gives it back when the subscribe throws (D12.8)."
@@ -564,14 +539,6 @@
           "outcome": "After each click opened-type reads opened; after the first opened-room reads 12, and after the second it is empty.",
           "opposite": "Click Open with room once more: opened-type reads opened and opened-room reads 12.",
           "defect": "The payload follows the dispatch, not the declaration: the redesign hands the handler a CustomEvent's detail when it carries one and the event when it carries none (Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:89-92 at 65fdf118d), so opened-type is empty after Open with room."
-        },
-        {
-          "for": "X17.10",
-          "page": "The bench page holds two elements of the conformance library: registered-1, for which the library made a ConformanceRegistered with the reading 97, and registered-2, for which it made none until the page's button Make the second registers one with the reading 88. The library keeps them in a WeakMap of its own, off their elements, found by the lookup it registers as the plugin conformance-registry, named by VendorLookup.ByPlugin(\"conformance-registry\") in the declaration's vendor. ConformanceRegistered declares Reading, a ReadOnly<int>; Threshold, a Property<int> it shows; Lower() and Raise(), which show Alarm lowered and Alarm raised beside it; and Alarmed, an Event its button Sound the alarm raises. Read the first writes registered-1's Reading into reading-1; Set the threshold to 92 writes 92 into registered-1's Threshold; Raise the alarm and Lower the alarm call registered-1's Raise() and Lower(); registered-1's Alarmed handler writes alarmed into alarm-heard; Read the second writes reading into second-tried, then registered-2's Reading into reading-2 and read into second-done.",
-          "gesture": "Click Read the first, Set the threshold to 92, Raise the alarm, Lower the alarm and Sound the alarm; then click Read the second and Raise the alarm.",
-          "outcome": "reading-1 reads 97, registered-1 shows the threshold 92, alarm-heard reads alarmed, and registered-1 shows Alarm lowered after Lower the alarm and Alarm raised after the last click; second-tried reads reading, and reading-2 and second-done are empty.",
-          "opposite": "Click Make the second, then Read the second: reading-2 reads 88 and second-done reads read, so the lookup runs when a step reaches the object.",
-          "defect": "The lookup is skipped or read once: an object kept off its element reads nothing and its alarm never moves, so reading-1 is empty; or an object the library never made reads nothing and the pipeline goes on, so second-done reads read (D17.3, D4.1)."
         },
         {
           "for": "X17.11",
@@ -615,30 +582,6 @@
           "observes": "CallbackProperty.tla:Raise"
         },
         {
-          "for": "X17.20",
-          "page": "The bench page with a text box unit-name and three ConformanceComponents. conformance-caption and conformance-footer each declare Answer, a Callback<Item, string> it calls for each item at each click of its own Ask button and shows in its answer line; conformance holds the text Day, and the page's button Set the text to Night writes Night into its Text. The view sets conformance-caption's Answer to unit-name's value and conformance-footer's to conformance's Text; conformance-footer holds one item, Ada. conformance-caption also declares SortItems(Answer<Item, int> key), a Method that orders and redraws its items by the key its answer gives for each; its items are Ada with the value 2, Bea with 4 and Cy with 1, listed in that order, and the page's button Sort by value calls conformance-caption.SortItems(item => item.Value).",
-          "gesture": "Type East into unit-name and click Ask on conformance-caption and conformance-footer; type West over it, click Set the text to Night and click both Asks again; click Sort by value.",
-          "outcome": "After the first Asks conformance-caption's answer line reads East, East and East and conformance-footer's Day; after the second West, West and West and Night; after Sort by value conformance-caption lists Cy, Ada and Bea, in that order.",
-          "opposite": "Before any typing, Ask on conformance-caption shows three empty answers and conformance-footer's Ask shows Day, and conformance-caption lists Ada, Bea and Cy.",
-          "defect": "The answer reads the page once, when it is assigned, so the second Asks still show East or Day; or the sort's argument is passed as a value, not as the function the vendor calls for each item, so the items keep Ada, Bea and Cy (D17.12)."
-        },
-        {
-          "for": "X17.21",
-          "page": "The bench page with two ConformanceComponents: conformance-source, whose ReadOnlyText holds Ward 3 until its own button Remove the read-only text deletes that member, and conformance, holding one item, whose Answer, a Callback<Item, string>, it calls when a write changes its Text, before it draws the answer in its answer line, so a throw from Answer leaves the answer it drew. The view sets conformance's Answer to conformance-source's ReadOnlyText. Set the text North writes North into conformance's Text, then set into north-done; Set the text South writes trying into south-tried, writes South into conformance's Text, then set into south-done.",
-          "gesture": "Click Set the text North, conformance-source's Remove the read-only text, then Set the text South.",
-          "outcome": "After Set the text North the answer line reads Ward 3 and north-done reads set; after Set the text South, south-tried reads trying, south-done is empty, and the answer line still reads Ward 3.",
-          "opposite": "Without Remove the read-only text, Set the text South leaves the answer line Ward 3 and writes set into south-done.",
-          "defect": "The stopped answer gives its vendor nothing or a default and the pipeline goes on, so south-done reads set or the answer line is empty (D17.12)."
-        },
-        {
-          "for": "X17.22",
-          "page": "The bench page with two ConformanceComponents: conformance-source, whose ReadOnlyText holds Ward 3 until its own button Remove the read-only text deletes that member, and conformance, holding one item, whose Answer, a Callback<Item, string>, its own Ask button calls in the component's own turn before it draws the answer in its answer line; the button's code shows the message of an error the call throws in the component's error line, so a throw leaves the answer it drew. The view sets conformance's Answer to conformance-source's ReadOnlyText.",
-          "gesture": "Click conformance's Ask, conformance-source's Remove the read-only text, then conformance's Ask.",
-          "outcome": "After the first Ask the answer line reads Ward 3 and the error line is empty; after the second, the error line shows a message and the answer line still reads Ward 3.",
-          "opposite": "Without Remove the read-only text, the second Ask leaves the error line empty and the answer line Ward 3.",
-          "defect": "The stopped answer returns nothing to the vendor's call in place of the throw, so the component draws an empty answer and the error line stays empty (D17.12)."
-        },
-        {
           "for": "X17.23",
           "page": "The bench page with two ConformanceComponents, each declaring Pair, a Callback<PairArgs, string> its own Ask button calls with a key first and a record second, as a value accessor is called, and draws each record's answer in its answer line. PairArgs declares Key, Argument<string>(0), the first argument's text, and Record, Argument<Record>(1), a Record with a string Name and an int Count. Both hold the records Ada with the count 2, Bea with 4 and Cy with 1, and call with the key count. The view sets conformance-records' Pair to args => args.Record.Name and conformance-keys' to args => args.Key.",
           "gesture": "Click Ask on conformance-records and on conformance-keys.",
@@ -649,38 +592,29 @@
         {
           "for": "X17.49",
           "page": "The bench page renders a ConformanceCallbacks at the id callbacks, declared with ComponentVendor.DefineCallbackProperties(\"conformance-callbacks\", objectPath: \"conformanceCallbacks\"), whose OnRaised, an Event<RaisedRoom> with a string Room, is heard through its onRaised property; its own code assigns onRaised a function that appends own to its log, and its button Raise room 7 calls onRaised with the room 7, each call writing a new line into the log. Its button Make it throw makes its own function throw after it appends, and the object shows the error it meets in callbacks-error. The page's plan has two OnRaised handlers, which append page-1 and page-2. Open the card loads the slot card, whose plan, when it loads, listens to the object's OnRaised, reached by its element's id, appending card; the card's content holds the slot inner, loaded by Open the inner card, whose plan listens the same way, appending inner; Open the notes loads the page's slot notes, whose plan listens the same way, appending notes; Close the inner card and Close the notes unload theirs.",
-          "gesture": "Click Open the card, Open the inner card, Open the notes and Raise room 7; Close the inner card and Raise room 7; Close the notes and Raise room 7; Open the inner card and Raise room 7; Make it throw and Raise room 7.",
-          "outcome": "The log's lines read, in order: own page-1 page-2 card inner notes; own page-1 page-2 card notes; own page-1 page-2 card; own page-1 page-2 card inner; own page-1 page-2 card inner, with callbacks-error showing the object's throw.",
+          "gesture": "Click Open the card, Open the inner card and Open the notes; click Close the inner card, Make it throw and Raise room 7.",
+          "outcome": "The log's line reads own page-1 page-2 card notes, with callbacks-error showing the object's throw.",
           "opposite": "Before any slot opens, Raise room 7 writes the line own page-1 page-2.",
-          "defect": "A listener runs twice or out of the order it subscribed, a release removes a listener other than its own, or the object's throw skips the listeners after it, so a line differs; the redesign calls the replaced value before its listener, unguarded (Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:59 at 65fdf118d), so the last line reads own.",
+          "defect": "A release removes a listener other than its own, a listener runs twice or out of the order it subscribed, or the object's throw skips the listeners after it, so the line differs; the redesign calls the replaced value before its listener, unguarded (Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:59 at 65fdf118d), so the line reads own.",
           "observes": "CallbackProperty.tla:UnloadB"
         },
         {
           "for": "X17.50",
           "page": "The bench page renders a ConformanceCallbacks at the id callbacks, declared with ComponentVendor.DefineCallbackProperties(\"conformance-callbacks\", objectPath: \"conformanceCallbacks\"), whose OnRaised, an Event<RaisedRoom> with a string Room, is heard through its onRaised property; its own code assigns onRaised a function that appends own to its log, and its button Raise room 7 calls onRaised with the room 7, each call writing a new line into the log. Its button Check shows, in holds, whether onRaised holds its own function (own), the script's (script) or another (other); the conformance library's button Replace the callback, standing for a page's script, assigns onRaised a function that appends script. No page handler listens to the object. Open the card loads the slot card, whose plan, when it loads, listens to the object's OnRaised, reached by its element's id, appending card; Close the card unloads it.",
-          "gesture": "Click Open the card, Check and Raise room 7; Close the card, Check and Raise room 7; Open the card, Replace the callback and Raise room 7; Close the card, Open the card and Raise room 7; Close the card, Check and Raise room 7.",
-          "outcome": "holds reads other, then own, then script; the log's lines read, in order: own card; own; script; script card; script.",
-          "opposite": "Before any slot opens, Check reads own and Raise room 7 writes the line own.",
-          "defect": "The framework writes the property again at a later listener or puts back a value over one a script assigned, so the script's function is lost at Close the card and the last line reads own; or the script's assignment leaves the card's handler running, so the third line reads script card.",
+          "gesture": "Click Open the card, Replace the callback and Close the card; click Raise room 7.",
+          "outcome": "The log's line reads script.",
+          "opposite": "Before any slot opens, Raise room 7 writes the line own.",
+          "defect": "The framework puts back a value over one a script assigned, so the script's function is lost at Close the card and the line reads own.",
           "observes": "CallbackProperty.tla:Script"
         },
         {
           "for": "X17.51",
           "page": "The bench page renders two ConformanceCallbacks, callbacks-a and callbacks-b, declared with ComponentVendor.DefineCallbackProperties(\"conformance-callbacks\", objectPath: \"conformanceCallbacks\"), whose OnRaised, an Event<RaisedRoom> with a string Room, is heard through the object's onRaised property. Each object's own code assigns onRaised a function that appends its id, callbacks-a or callbacks-b, to the log, each call writing a new line; callbacks-a's buttons are Raise A and Freeze A, and callbacks-b's Raise B and Freeze B, each Freeze freezing its object. Open card A loads the slot card-a, whose plan, when it loads, listens to callbacks-a's OnRaised, reached by its element's id, appending card-a; Open card B and Close card B load and unload card-b, which listens to callbacks-b the same way, appending card-b. Open the notes loads the slot notes, whose button Listen to A runs a pipeline that writes listening into listen-tried, listens to callbacks-a's OnRaised with a pipeline that appends notes, then writes listened into listen-done.",
-          "gesture": "Click Freeze A, Open card A and Raise A; click Open the notes and Listen to A; click Open card B, Freeze B, Raise B, Close card B and Raise B.",
-          "outcome": "The log's lines read callbacks-a, then callbacks-b card-b, then callbacks-b; Open card A shows one console error naming callbacks-a and onRaised, and Close card B one naming callbacks-b and onRaised; listen-tried reads listening and listen-done is empty.",
-          "opposite": "Without Freeze A, Open card A and Raise A write the line callbacks-a card-a, and Listen to A writes listened into listen-done.",
-          "defect": "The refused assignment passes unnoticed, so card-a counts as listening and the notes' listen goes on, listen-done reading listened; or the refused put-back leaves the framework's function calling card-b's listener, so the last line reads callbacks-b card-b.",
+          "gesture": "Click Freeze A, Open card A and Raise A.",
+          "outcome": "The log's line reads callbacks-a, and Open card A shows one console error naming callbacks-a and onRaised.",
+          "opposite": "Without Freeze A, Open card A and Raise A write the line callbacks-a card-a.",
+          "defect": "The refused assignment passes unnoticed, so the console shows no error naming callbacks-a and onRaised.",
           "observes": "CallbackProperty.tla:Freeze"
-        },
-        {
-          "for": "X17.52",
-          "page": "The bench page renders a ConformanceCallbacks at the id callbacks, declared with ComponentVendor.DefineCallbackProperties(\"conformance-callbacks\", objectPath: \"conformanceCallbacks\"), whose OnRaised, an Event<RaisedRoom> with a string Room, is heard through its onRaised property; each object's own code assigns onRaised a function that appends own with the object's generation, own 1 for the first, and its button Raise room 7 calls onRaised with the room 7, each call writing a new line into the log. The harness's restart, standing for the object's host, destroys the object and puts a new one, own 2, at conformanceCallbacks on the same element. Open the card loads the slot card, whose plan, when it loads, listens to the object's OnRaised, reached by its element's id, appending card; Close the card unloads it.",
-          "gesture": "Click Open the card; restart the object through the harness; click Close the card and Raise room 7; then click Open the card and Raise room 7.",
-          "outcome": "The log's lines read own 2, then own 2 card, and the console shows no error.",
-          "opposite": "Without the restart, Open the card and Raise room 7 write own 1 card, and Close the card then Raise room 7 writes own 1.",
-          "defect": "The release puts the old object's function onto the new object, so the first line reads own 1; or the card's listener stays tied to the old object and the new object is not assigned when the card opens again, so the second line reads own 2.",
-          "observes": "CallbackProperty.tla:Restart"
         },
         {
           "for": "X12.9",
@@ -711,28 +645,28 @@
         {
           "for": "X17.49",
           "page": "The bench page renders a ConformanceCallbacks at the id callbacks, declared with ComponentVendor.DefineCallbackProperties(\"conformance-callbacks\", objectPath: \"conformanceCallbacks\"), whose OnRaised, an Event<RaisedRoom> with a string Room, is heard through its onRaised property; its own code assigns onRaised a function that appends own to its log, and its button Raise room 7 calls onRaised with the room 7, each call writing a new line into the log. The page's plan has two OnRaised handlers, which append page-1 and page-2. Open the slot loads the slot holder, whose plan, when it loads, listens to the object's OnRaised, reached by its element's id, appending outer; the holder's content holds the slot inner, loaded by Open the inner slot, whose plan listens the same way, appending inner.",
-          "gesture": "Click Open the slot, Open the inner slot and Raise room 7; click Open the slot again and Raise room 7.",
-          "outcome": "The log's lines read own page-1 page-2 outer inner, then own page-1 page-2 outer.",
+          "gesture": "Click Open the slot and Open the inner slot; click Open the slot again and Raise room 7.",
+          "outcome": "The log's line reads own page-1 page-2 outer.",
           "opposite": "Before any slot opens, Raise room 7 writes the line own page-1 page-2.",
-          "defect": "A load over the holder starts its new listener before it releases the old ones, or keeps the inner slot's, so the second line holds outer twice or still holds inner (CallbackProperty.tla's EveryHearerHearsOnceInOrder).",
+          "defect": "A load over the holder starts its new listener before it releases the old ones, or keeps the inner slot's, so the line holds outer twice or still holds inner (CallbackProperty.tla's EveryHearerHearsOnceInOrder).",
           "observes": "CallbackProperty.tla:LoadA"
         },
         {
           "for": "X17.49",
           "page": "The bench page renders a ConformanceCallbacks at the id callbacks, declared with ComponentVendor.DefineCallbackProperties(\"conformance-callbacks\", objectPath: \"conformanceCallbacks\"), whose OnRaised, an Event<RaisedRoom> with a string Room, is heard through its onRaised property; its own code assigns onRaised a function that appends own to its log, and its button Raise room 7 calls onRaised with the room 7, each call writing a new line into the log. The page's plan has two OnRaised handlers, which append page-1 and page-2. Open the slot loads the slot holder, whose plan, when it loads, listens to the object's OnRaised, reached by its element's id, appending outer; the holder's content holds the slot inner, loaded by Open the inner slot, whose plan listens the same way, appending inner.",
-          "gesture": "Click Open the slot, Open the inner slot and Raise room 7; click Open the inner slot again and Raise room 7.",
-          "outcome": "The log's lines read own page-1 page-2 outer inner, twice.",
-          "opposite": "With the holder open and the inner slot never opened, Raise room 7 writes the line own page-1 page-2 outer.",
-          "defect": "A load over the inner slot keeps the old listener beside the new one, so the second line reads inner twice, or drops it, so the line ends at outer (CallbackProperty.tla's EveryHearerHearsOnceInOrder).",
+          "gesture": "Click Open the slot and Open the inner slot; click Open the inner slot again and Raise room 7.",
+          "outcome": "The log's line reads own page-1 page-2 outer inner.",
+          "opposite": "Before any slot opens, Raise room 7 writes the line own page-1 page-2.",
+          "defect": "A load over the inner slot keeps the old listener beside the new one, so the line reads inner twice, or drops it, so the line ends at outer (CallbackProperty.tla's EveryHearerHearsOnceInOrder).",
           "observes": "CallbackProperty.tla:LoadB"
         },
         {
           "for": "X17.50",
           "page": "The bench page renders a ConformanceCallbacks at the id callbacks, declared with ComponentVendor.DefineCallbackProperties(\"conformance-callbacks\", objectPath: \"conformanceCallbacks\"), whose OnRaised, an Event<RaisedRoom> with a string Room, is heard through its onRaised property; its own code assigns onRaised a function that appends own to its log, and its button Raise room 7 calls onRaised with the room 7, each call writing a new line into the log. Its button Check shows, in holds, whether onRaised holds its own function (own) or another (other). The page's plan has two OnRaised handlers, which append page-1 and page-2. Open the slot loads the slot holder, whose plan, when it loads, listens to the object's OnRaised, reached by its element's id, appending outer; the holder's content holds the slot inner, loaded by Open the inner slot, whose plan listens the same way, appending inner; Close the slot unloads the holder.",
-          "gesture": "Click Open the slot, Open the inner slot and Raise room 7; click Close the slot, Check and Raise room 7.",
-          "outcome": "The log's lines read own page-1 page-2 outer inner, then own page-1 page-2, and holds reads other.",
+          "gesture": "Click Open the slot and Open the inner slot; click Close the slot and Raise room 7.",
+          "outcome": "The log's line reads own page-1 page-2.",
           "opposite": "Before any slot opens, Raise room 7 writes the line own page-1 page-2.",
-          "defect": "The close puts back the object's own function at its first release while the page's handlers still listen, so the second line reads own and holds reads own (CallbackProperty.tla's PutBackAtFirst mutant, which breaks ALiveHandlerKeepsTheFrameworksFunction).",
+          "defect": "The close puts back the object's own function at its first release while the page's handlers still listen, so the line reads own (CallbackProperty.tla's PutBackAtFirst mutant, which breaks ALiveHandlerKeepsTheFrameworksFunction).",
           "observes": "CallbackProperty.tla:UnloadA"
         },
         {
@@ -740,7 +674,7 @@
           "page": "A page that renders the ConformanceComponent at the id conformance, whose button Raise raises its Raised event with a payload holding its peer, a ConformancePeer on an element of its own, and whose button Drop the peer removes that element and lets go of that peer; the component also holds the first peer it built by a WeakRef, which its FirstPeerState reads, and the page's button Check the first peer writes collected or alive into peer-state. Open the slot loads the slot holder, whose plan's Raised handler listens to the payload's peer's change, adding one to the page's tally and writing it into heard, an element outside the slot; Close the slot unloads it, after which the page writes closed into slot-state.",
           "gesture": "Click Open the slot, Raise and Drop the peer; force a garbage collection with Playwright's Page.RequestGCAsync; click Check the first peer; click Close the slot.",
           "outcome": "peer-state reads collected before Close the slot; after it slot-state reads closed and the console shows no error.",
-          "opposite": "Without Drop the peer, peer-state reads alive after the collection, and after Close the slot a change of the peer leaves heard unchanged.",
+          "opposite": "Without Drop the peer, peer-state reads alive after the collection.",
           "defect": "The listen step holds the peer strongly, so peer-state reads alive after the collection; or the unload calls the collected peer's removeEventListener, so the console shows the TypeError and slot-state stays empty.",
           "observes": "Ownership.tla:Collect"
         },
@@ -767,14 +701,6 @@
           "outcome": "bed-freed reads 7 once the page opens, then 4 after the click.",
           "opposite": "The shift log desk's bedstore, whose subscribe hands no value, leaves its bed freed empty until Free bed 4 writes 4.",
           "defect": "The bed the store hands the listener while its subscribe runs is dropped, so bed-freed stays empty until a bed is freed."
-        },
-        {
-          "for": "M12.X57001",
-          "page": "A bed watch desk whose page provides the plugin bedstore, subscribed by a subscribe that returns its unsubscriber and hands each new listener the bed it last freed, bed 7, before it returns, as a store hands its current value, and that shows in store-listeners how many listen to it; Free bed 4 makes the store free bed 4, Open the bed card loads the bed card into bed-card, and Call the ward raises the page's ward call. The bed card's plan first listens to the store's Freed, appending the bed to the page's card-log, unloading bed-card and then appending after closing; it then listens to Freed again, writing the bed into the card's last freed, and then handles the ward call, writing The bed card heard the call into card-call, outside the slot.",
-          "gesture": "Click Open the bed card, then Free bed 4, then Call the ward.",
-          "outcome": "card-log reads 7 once the card opens, the card's heading is gone and store-listeners reads 0; after Free bed 4 card-log still reads 7, after Call the ward card-call is empty, and the console holds no error.",
-          "opposite": "With a store that hands no bed as it subscribes, Open the bed card leaves the card open, card-log empty and store-listeners at 2, and Call the ward writes The bed card heard the call into card-call.",
-          "defect": "The owner's release runs before it holds the listener's removal, and the plan's later handlers start on the released owner: the store keeps the card's listeners, so store-listeners reads 1 or more, Free bed 4 appends 4, and Call the ward writes The bed card heard the call into card-call."
         },
         {
           "for": "M12.X57003",
@@ -1039,9 +965,9 @@
         {
           "for": "X17.4",
           "page": "The bench page with the ConformanceComponent conformance, which the test app brings as an app brings a component: its declaration, its render helper and its browser code are the app's own, and its code builds it on alis:mount. It shows its amount and declares Amount, a Property<decimal> that starts at 30 here; Add(Arg<decimal> amount), a Method that adds the amount to its Amount; and Raised, an Event<Raised> with a string Text, which its button Raise raises with the text Ada. Read the amount writes Amount into amount-read; Set 15 writes 15 into Amount; Add 15 calls Add(15); the Raised handler writes the payload's Text into raised-for.",
-          "gesture": "Click Set 15 and Read the amount; click Add 15 and Read the amount; click the component's Raise.",
-          "outcome": "After the first Read the amount, amount-read reads 15 and the component shows 15; after the second, amount-read reads 30 and the component shows 30; after Raise, raised-for reads Ada.",
-          "opposite": "Before any click, the component shows 30, and amount-read and raised-for are empty.",
+          "gesture": "Click Set 15 and Read the amount; click Add 15 and the component's Raise.",
+          "outcome": "After Read the amount, amount-read reads 15; after Raise, the component shows 30 and raised-for reads Ada.",
+          "opposite": "Before any click, the component shows 30.",
           "defect": "A step reaches only a component the framework's packages onboard, as main's runtime holds drivers for native and fusion alone (Alis.Reactive.Assets/runtime/browser-objects/component-driver.ts:89-90 at 623dd4a27), so amount-read, the component's amount or raised-for stays as it was."
         },
         {

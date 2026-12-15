@@ -313,6 +313,50 @@ public class WhenAPagesDoorsAreRead
 
             """));
 
+    [AcceptedCase]
+    public void a_row_lands_the_doors_of_the_page_its_arguments_name()
+        => Assert.That(Read(AnEastWard, Rows(("M1.F1 X1.1 0", "/wards/east"))), Is.EqualTo(
+            """
+            exit 0
+            {
+              "M1.F1 X1.1 0": {
+                "modules": [
+                  "Wards"
+                ],
+                "views": [
+                  "/Wards/East.cshtml"
+                ]
+              }
+            }
+
+            """));
+
+    [RefusedCase]
+    public void a_row_whose_arguments_name_no_route_of_the_app_is_refused_beside_one_that_does()
+        => Assert.That(Read(AnEastWard, Rows(("M1.F1 X1.1 0", "/wards/east"), ("M1.F1 X1.2 0", "/wards/west"))), Is.EqualTo(
+            "exit 1\n[page-doors] M1.F1 X1.2 0: its test names no route an action of the app answers a GET on, so no page of it is read\n"));
+
+    private static string Rows(params (string Promise, string Named)[] rows)
+        => """
+           namespace NUnit.Framework
+           {
+               [System.AttributeUsage(System.AttributeTargets.Method, AllowMultiple = true)]
+               public sealed class TestCaseAttribute(params object?[]? arguments) : System.Attribute
+               {
+                   public object?[]? Arguments { get; } = arguments;
+               }
+           }
+
+           namespace Care.Tests
+           {
+               public sealed class WhenAWardIsWalked
+               {
+           ROWS
+                   public string the_ward_is_walked(string promise, string page) => promise + page;
+               }
+           }
+           """.Replace("ROWS", string.Join("\n", rows.Select(row => $"        [NUnit.Framework.TestCase(\"{row.Promise}\", \"{row.Named}\")]")), StringComparison.Ordinal);
+
     private static string Naming(params string[] named)
         => """
            namespace Alis.Reactive.Conformance.World

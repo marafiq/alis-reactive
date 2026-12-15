@@ -39,6 +39,20 @@ public class WhenAPlaywrightRunStarts
         $"harness WhenTwoWorldsRun.each_world_lists_its_own\t{Worlds}\teach_world_lists_its_own\t{WorldsFolder}",
     ];
 
+    private static readonly string[] TheSpecWithRows =
+    [
+        .. TheSpec,
+        "M1.F1 X1.3 0\tM1_F1.X1_3_0\tU4\tresidents\tnet10\tpool",
+        "M1.F1 X1.31 0\tM1_F1.X1_31_0\tU4\tresidents\tnet10\tpool",
+    ];
+
+    private static readonly string[] TheAssemblyWithRows =
+    [
+        .. TheAssembly,
+        $"M1.F1 X1.3 0\t{Residents}\tthe_resident_shows(\"M1.F1 X1.3 0\",\"/residents/3\")\t{ResidentsFolder}",
+        $"M1.F1 X1.31 0\t{Residents}\tthe_resident_shows(\"M1.F1 X1.31 0\",\"/residents/3\")\t{ResidentsFolder}",
+    ];
+
     private const string Grid = "Tests.FusionComponents.WhenAGridSorts";
     private const string GridFolder = "FusionComponents/FusionGrid";
     private const string MultiSelect = "Tests.FusionComponents.WhenAnItemIsPicked";
@@ -455,6 +469,43 @@ public class WhenAPlaywrightRunStarts
 
         Assert.That(Select(written, TheSpec, TheAssembly, "--all", "--unit", "U4").Errors, Does.StartWith("[playwright:select] a run takes one selector, and 2 were given."));
         Assert.That(Select(written, TheSpec, TheAssembly).Errors, Does.StartWith("[playwright:select] a run takes one selector, and 0 were given."));
+    }
+
+    [AcceptedCase]
+    public void a_row_is_selected_alone_by_its_method_and_the_words_of_its_promise()
+    {
+        using var written = new WrittenFolder();
+
+        var row = Select(written, TheSpecWithRows, TheAssemblyWithRows, "--test", "M1_F1.X1_3_0", "--host", "net10");
+
+        Assert.That(row.Cases, Is.EqualTo(new[] { $"{Residents}(\"net10\").the_resident_shows(\"M1.F1 X1.3 0\",\"/residents/3\")" }));
+        Assert.That(row.Filter, Is.EqualTo($"(FullyQualifiedName~{Residents}&Name~the_resident_shows&Name~M1.F1&Name~X1.3&Name~0&Name!~X1.31)&TestCategory=net10"));
+    }
+
+    [AcceptedCase]
+    public void a_row_that_holds_every_word_of_another_test_and_a_word_of_its_own_is_selected_by_that_word()
+    {
+        using var written = new WrittenFolder();
+
+        var row = Select(written, TheSpecWithRows,
+            [.. TheAssembly, $"M1.F1 X1.3 0\t{Residents}\tthe_resident_shows(\"M1.F1 X1.3 0\",\"/residents/X1.31/notes\")\t{ResidentsFolder}", TheAssemblyWithRows[^1]],
+            "--test", "M1_F1.X1_3_0", "--host", "net10");
+
+        Assert.That(row.Filter, Is.EqualTo($"(FullyQualifiedName~{Residents}&Name~the_resident_shows&Name~M1.F1&Name~X1.3&Name~0&Name~notes)&TestCategory=net10"));
+    }
+
+    [RefusedCase]
+    public void a_row_that_holds_every_word_of_another_test_of_its_fixture_is_refused()
+    {
+        using var written = new WrittenFolder();
+
+        var row = Select(written, TheSpecWithRows,
+            [.. TheAssembly, $"M1.F1 X1.3 0\t{Residents}\tthe_resident_shows(\"M1.F1 X1.3 0\",\"/residents/X1.31\")\t{ResidentsFolder}", TheAssemblyWithRows[^1]],
+            "--test", "M1_F1.X1_3_0", "--host", "net10");
+
+        Assert.That(row.Errors.Trim(), Is.EqualTo(
+            $"[playwright:select] the row of 'M1.F1 X1.3 0' in {Residents} holds every word of the test the_resident_shows(\"M1.F1 X1.31 0\",\"/residents/3\"), so no filter runs the row without it; give the row an argument the other lacks."));
+        Assert.That(row.ExitCode, Is.EqualTo(2));
     }
 
     [RefusedCase]

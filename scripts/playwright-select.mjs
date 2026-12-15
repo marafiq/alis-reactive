@@ -5,7 +5,8 @@ const usage = `usage: node scripts/playwright-select.mjs --spec <file> --assembl
 
 Joins the tests the spec lands (spec/tools/landings.py) with the tests an assembly holds (scripts/list-tests.cs, each with
 its fixture's folder), writes the cases one run must run to --out, with the Fusion fixtures' cases among them, and prints
-the VSTest filter that selects them.
+the VSTest filter that selects them. A [TestCase] row is selected alone: by its method's name and the words of its
+promise, and without each other test of its fixture that holds those words.
 
 Selectors, one a run:
   --all                 every test the assembly holds
@@ -186,6 +187,31 @@ if (cases.length === 0) {
   refuse(`'${selector.value}' selects no test under ${where}; the spec runs what it selects, ${selected.size}, under other hosts.`);
 }
 
+function wordsOf(text) {
+  return text.replace(/\\./g, " ").match(/[A-Za-z0-9_.-]*[A-Za-z0-9][A-Za-z0-9_.-]*/g) ?? [];
+}
+
+function nameClause(fixture, method) {
+  if (!method.includes("(")) return `Name=${method}`;
+  const test = [...written.values()].find(one => one.fixture === fixture && one.method === method);
+  const within = text => method.toLowerCase().includes(text.toLowerCase());
+  const named = [...new Set([method.slice(0, method.indexOf("(")), ...wordsOf(test.promise)])];
+  const unnamed = [];
+  const fits = other => named.every(word => other.toLowerCase().includes(word.toLowerCase())) && !unnamed.some(word => other.toLowerCase().includes(word.toLowerCase()));
+  for (const other of [...written.values()].filter(one => one.fixture === fixture && one.method !== method).map(one => one.method)) {
+    if (!fits(other)) continue;
+    const apart = wordsOf(other).filter(word => !within(word)).sort((one, two) => two.length - one.length || (one < two ? -1 : 1));
+    if (apart.length > 0) {
+      unnamed.push(apart[0]);
+      continue;
+    }
+    const own = wordsOf(method).filter(word => !other.toLowerCase().includes(word.toLowerCase())).sort((one, two) => two.length - one.length || (one < two ? -1 : 1));
+    if (own.length === 0) refuse(`the row of '${test.promise}' in ${fixture} holds every word of the test ${other}, so no filter runs the row without it; give the row an argument the other lacks.`);
+    named.push(own[0]);
+  }
+  return [...named.map(word => `Name~${word}`), ...unnamed.map(word => `Name!~${word}`)].join("&");
+}
+
 const methodsOf = new Map();
 for (const test of written.values()) methodsOf.set(test.fixture, (methodsOf.get(test.fixture) ?? 0) + 1);
 const selectedOf = new Map();
@@ -195,7 +221,7 @@ for (const test of new Map(cases.map(one => [`${one.fixture}.${one.method}`, one
 const clauses = [...selectedOf].sort(([one], [other]) => (one < other ? -1 : 1)).flatMap(([fixture, methods]) => {
   const namedLonger = [...methodsOf.keys()].filter(other => other !== fixture && other.includes(fixture)).sort();
   const ofTheFixture = [`FullyQualifiedName~${fixture}`, ...namedLonger.map(other => `FullyQualifiedName!~${other}`)].join("&");
-  if (methods.length < methodsOf.get(fixture)) return methods.sort().map(method => `(${ofTheFixture}&Name=${method})`);
+  if (methods.length < methodsOf.get(fixture)) return methods.sort().map(method => `(${ofTheFixture}&${nameClause(fixture, method)})`);
   return [namedLonger.length === 0 ? ofTheFixture : `(${ofTheFixture})`];
 });
 const everyTest = [...methodsOf].every(([fixture, methods]) => (selectedOf.get(fixture) ?? []).length === methods);

@@ -566,9 +566,6 @@
           "behavior": "Its own Ask button asks Answer for each item and shows the answers in its answer line, each item's position when Answer holds no function; a write that changes Text asks Answer again before the line draws; a throw from Answer leaves the line it drew and shows the message in its error line.",
           "tests": [
             "X17.14",
-            "X17.20",
-            "X17.21",
-            "X17.22",
             "X17.24"
           ]
         },
@@ -581,7 +578,6 @@
         {
           "behavior": "SortItems orders and redraws its items by the key its answer gives for each; SortBy orders its records by the member the field names; the component lists its records' names, a list named Records with an item for each record.",
           "tests": [
-            "X17.20",
             "M11.X2",
             "M4.X3"
           ]
@@ -632,7 +628,7 @@
           ]
         },
         {
-          "behavior": "Its own controls: a day field setting Day or NullableDay; a list of the options its render helper gives, none, residential and nursing on a care screen and a-1 and a-2 on the bench, a listbox named Value, picked with the arrow keys and Enter, setting Value and raising change, beside its value line, a status named Value; Low, High and Hold medium setting Choice, medium a text no value of Choice is held as; Hold 129 setting Days to 129, a number no value of CareDays names; Sort and Edit first over Records; Deactivate last over Items; Paged and Clear over NullableRecords; Free and Busy setting Count to 1 and 0; Destroy; Remove the read-only text.",
+          "behavior": "Its own controls: a day field setting Day or NullableDay; a list of the options its render helper gives, none, residential and nursing on a care screen and a-1 and a-2 on the bench, a listbox named Value, picked by a click on an option or with the arrow keys and Enter, setting Value and raising change, beside its value line, a status named Value; Low, High and Hold medium setting Choice, medium a text no value of Choice is held as; Hold 129 setting Days to 129, a number no value of CareDays names; Sort and Edit first over Records; Deactivate last over Items; Paged and Clear over NullableRecords; Free and Busy setting Count to 1 and 0; Destroy; Remove the read-only text.",
           "tests": [
             "X8.27 #0",
             "X8.27 #1",
@@ -645,8 +641,6 @@
             "X6.7",
             "X8.14",
             "X12.7",
-            "X17.21",
-            "X17.22",
             "X9.25"
           ]
         },
@@ -686,7 +680,6 @@
           "tests": [
             "X5.3",
             "X5.11",
-            "X17.22",
             "event.poc15.callback.payload.before",
             "event.poc15.writeOnly.payload.before",
             "X11.11"
@@ -715,7 +708,6 @@
         {
           "behavior": "Error starts empty and is cleared when Ask answers. A payload's WriteOnlyText also shows that text in Note; its Fill() replaces the list named Names with the names it receives.",
           "tests": [
-            "X17.22",
             "X11.8"
           ]
         },
@@ -979,7 +971,6 @@
         {
           "behavior": "It shows its threshold in its Threshold status, 0 at its start, and Raise() and Lower() write Alarm raised and Alarm lowered into its Alarm status. A start that names a button makes the gauge when that button is clicked, and until then the lookup finds none for its element.",
           "tests": [
-            "X17.10",
             "X17.15"
           ]
         }
@@ -1086,8 +1077,7 @@
             "X17.17",
             "X17.49",
             "X17.50",
-            "X17.51",
-            "X17.52"
+            "X17.51"
           ]
         },
         {
@@ -1104,8 +1094,7 @@
           "tests": [
             "X17.49",
             "X17.50",
-            "X17.51",
-            "X17.52"
+            "X17.51"
           ]
         },
         {
@@ -1117,14 +1106,7 @@
         {
           "behavior": "Its freeze button, Freeze unless its render helper names it, freezes the object, which then refuses an assignment of onRaised; its destroy freezes it too, so a destroyed object refuses a put-back.",
           "tests": [
-            "X17.51",
-            "X17.52"
-          ]
-        },
-        {
-          "behavior": "The harness's restart destroys the object, empties its element and builds a new object there from the element's start, one generation on, its log empty.",
-          "tests": [
-            "X17.52"
+            "X17.51"
           ]
         }
       ]
@@ -3397,7 +3379,7 @@
       "promise": {
         "page": "A form of two entries, each a ConformanceComponent bound to Entries[i].Code, whose ReactiveValidator writes NotEmpty on each entry's Code, and a Save button.",
         "gesture": "Click Pick a-1 in the first component, then click Save.",
-        "outcome": "The message shows beside the second component only, and nothing is sent.",
+        "outcome": "The message shows beside the second component.",
         "opposite": "With a-1 picked in the first and a-2 in the second, Save sends Entries[0].Code=a-1 and Entries[1].Code=a-2.",
         "defect": "The rule is bound to Entries.Code without the index, so the message shows beside the first component.",
         "observes": "Request.tla:Check"

@@ -542,15 +542,6 @@
       "/Bench/Plugins/_ScriptedLayout.cshtml"
     ]
   },
-  "M12.F1 M12.X57001 0": {
-    "modules": [],
-    "views": [
-      "/Bench/Plugins/BedWatch.cshtml",
-      "/Bench/Plugins/BedWatchCallDesk.cshtml",
-      "/Bench/Plugins/BedWatchCard.cshtml",
-      "/Bench/Plugins/_ScriptedLayout.cshtml"
-    ]
-  },
   "M12.F1 M12.X57003 0": {
     "modules": [],
     "views": [
@@ -616,13 +607,6 @@
       "/Bench/Vendors/_ScriptedLayout.cshtml"
     ]
   },
-  "M12.F1 X17.10 0": {
-    "modules": [],
-    "views": [
-      "/Bench/Vendors/RegisteredGauges.cshtml",
-      "/Shared/_Layout.cshtml"
-    ]
-  },
   "M12.F1 X17.11 0": {
     "modules": [],
     "views": [
@@ -656,27 +640,6 @@
     "modules": [],
     "views": [
       "/Bench/Vendors/CallbackAndStore.cshtml",
-      "/Shared/_Layout.cshtml"
-    ]
-  },
-  "M12.F1 X17.20 0": {
-    "modules": [],
-    "views": [
-      "/Bench/Vendors/LiveAnswers.cshtml",
-      "/Shared/_Layout.cshtml"
-    ]
-  },
-  "M12.F1 X17.21 0": {
-    "modules": [],
-    "views": [
-      "/Bench/Vendors/AnswerAskedByAWrite.cshtml",
-      "/Shared/_Layout.cshtml"
-    ]
-  },
-  "M12.F1 X17.22 0": {
-    "modules": [],
-    "views": [
-      "/Bench/Vendors/AnswerAskedByTheComponent.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },
@@ -744,14 +707,6 @@
       "/Bench/Vendors/FrozenCallbacks.cshtml",
       "/Bench/Vendors/FrozenCallbacksNotes.cshtml",
       "/Bench/Vendors/ListeningCallbacksCard.cshtml",
-      "/Shared/_Layout.cshtml"
-    ]
-  },
-  "M12.F1 X17.52 0": {
-    "modules": [],
-    "views": [
-      "/Bench/Vendors/ListeningCallbacksCard.cshtml",
-      "/Bench/Vendors/RestartedCallbacks.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },

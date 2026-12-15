@@ -805,20 +805,15 @@ public static class Promises
     public static class M12_F1
     {
         public const string X17_3_0 = "M12.F1 X17.3 0";
-        public const string X17_10_0 = "M12.F1 X17.10 0";
         public const string X17_11_0 = "M12.F1 X17.11 0";
         public const string X17_12_0 = "M12.F1 X17.12 0";
         public const string X17_14_0 = "M12.F1 X17.14 0";
         public const string X17_15_0 = "M12.F1 X17.15 0";
         public const string X17_17_0 = "M12.F1 X17.17 0";
-        public const string X17_20_0 = "M12.F1 X17.20 0";
-        public const string X17_21_0 = "M12.F1 X17.21 0";
-        public const string X17_22_0 = "M12.F1 X17.22 0";
         public const string X17_23_0 = "M12.F1 X17.23 0";
         public const string X17_49_0 = "M12.F1 X17.49 0";
         public const string X17_50_0 = "M12.F1 X17.50 0";
         public const string X17_51_0 = "M12.F1 X17.51 0";
-        public const string X17_52_0 = "M12.F1 X17.52 0";
         public const string X12_9_0 = "M12.F1 X12.9 0";
         public const string X12_10_0 = "M12.F1 X12.10 0";
         public const string X12_16_0 = "M12.F1 X12.16 0";
@@ -829,7 +824,6 @@ public static class Promises
         public const string X12_20_0 = "M12.F1 X12.20 0";
         public const string M12_X50001_0 = "M12.F1 M12.X50001 0";
         public const string M12_X50003_0 = "M12.F1 M12.X50003 0";
-        public const string M12_X57001_0 = "M12.F1 M12.X57001 0";
         public const string M12_X57003_0 = "M12.F1 M12.X57003 0";
         public const string M12_X57004_0 = "M12.F1 M12.X57004 0";
         public const string M12_X65002_0 = "M12.F1 M12.X65002 0";
