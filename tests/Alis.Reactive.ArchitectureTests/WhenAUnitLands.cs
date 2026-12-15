@@ -11,6 +11,7 @@ public class WhenAUnitLands
     private const string Notes = "- 2026-12-01 the owner named the ward.\n- 2026-12-02 the lead numbered its beds.\n";
     private const string App = "tests/Alis.Reactive.Conformance.App/";
     private const string Tests = "tests/Alis.Reactive.Conformance.PlaywrightTests/";
+    private const string World = "tests/Alis.Reactive.Conformance.World/";
     private const string Rating = "Alis.Reactive.Fusion/FusionComponents/FusionRating/FusionRating.cs";
     private const string RowActions = "Alis.Reactive.Native/NativeAppLevelObjects/NativeRowActions/NativeRowActions.cs";
 
@@ -18,6 +19,7 @@ public class WhenAUnitLands
     [
         "M1.F1 X1.1 0\tM1_F1.X1_1_0\tU3\tresidents\tnet10\tpool",
         "M1.F1 X1.2 0\tM1_F1.X1_2_0\tU4\tresidents\tnet10\tpool",
+        "M1.F1 X1.3 0\tM1_F1.X1_3_0\tU4\tvisits\tnet10\tpool",
         "M21.F37 M21.X613 0\tM21_F37.M21_X613_0\tU26\trecordContacts\tnet10\tpool",
         "M21.F1 M21.X2 0\tM21_F1.M21_X2_0\tU26\trecordContacts\tnet10\tpool",
     ];
@@ -30,6 +32,14 @@ public class WhenAUnitLands
           "M21.F1 M21.X2 0": { "modules": [], "views": ["/Care/RecordContacts/Contacts.cshtml", "/Shared/_Layout.cshtml"] }
         }
         """;
+
+    private static readonly (string File, string Text)[] TheWorld =
+    [
+        (World + "CarePages.cs", PagesOf("Area = \"/care/\"")),
+        (World + "CarePages.Residents.cs", PagesOf("ResidentList = Area + \"residents\"", "ResidentListOnLeave = Area + \"residents/on-leave\"")),
+        (Tests + "Residents/WhenTheListIsOpened.cs", TestOn("M1_F1.X1_1_0", "CarePages.ResidentList")),
+        (Tests + "Residents/WhenALeaveIsOpened.cs", TestOn("M1_F1.X1_2_0", "CarePages.ResidentListOnLeave")),
+    ];
 
     [RefusedCase]
     public void a_staged_change_that_removes_a_line_of_the_notes_is_refused()
@@ -179,6 +189,70 @@ public class WhenAUnitLands
         Assert.That(mapped.Errors.Trim(), Is.EqualTo("[affected] nothing is staged."));
     }
 
+    [AcceptedCase]
+    public void a_new_page_its_constant_and_its_test_reach_the_new_tests_promise()
+    {
+        using var written = new WrittenFolder();
+
+        var mapped = MapWith(written, TheWorld,
+        [
+            (App + "Care/Visits/Booked.cshtml", "<h1>Visit booked</h1>\n"),
+            (World + "CarePages.Residents.cs", PagesOf("ResidentList = Area + \"residents\"", "ResidentListOnLeave = Area + \"residents/on-leave\"", "VisitBooked = Area + \"visits/booked\"")),
+            (Tests + "Visits/WhenAVisitIsBooked.cs", TestOn("M1_F1.X1_3_0", "CarePages.VisitBooked")),
+        ]);
+
+        Assert.That(mapped.Reached, Is.EqualTo(new[] { "M1.F1 X1.3 0" }));
+        Assert.That(mapped.Said[^1], Is.EqualTo("[affected] runs: build, spec checks (fast), page doors, format of 2 C# files, architecture tests, the 1 browser test it reaches"));
+    }
+
+    [AcceptedCase]
+    public void an_edit_to_a_page_constant_reaches_exactly_the_tests_whose_files_name_it()
+    {
+        using var written = new WrittenFolder();
+
+        var mapped = MapWith(written, TheWorld, [(World + "CarePages.Residents.cs", PagesOf("ResidentList = Area + \"residents/all\"", "ResidentListOnLeave = Area + \"residents/on-leave\""))]);
+
+        Assert.That(mapped.Reached, Is.EqualTo(new[] { "M1.F1 X1.1 0" }));
+        Assert.That(mapped.Said[^1], Is.EqualTo("[affected] runs: build, spec checks (fast), page doors, format of 1 C# files, architecture tests, the 1 browser test it reaches"));
+    }
+
+    [AcceptedCase]
+    public void an_edit_to_a_constant_others_are_built_from_reaches_the_tests_naming_any_of_them()
+    {
+        using var written = new WrittenFolder();
+
+        var mapped = MapWith(written, TheWorld, [(World + "CarePages.cs", PagesOf("Area = \"/care-home/\""))]);
+
+        Assert.That(mapped.Reached, Is.EqualTo(new[] { "M1.F1 X1.1 0", "M1.F1 X1.2 0" }));
+    }
+
+    [AcceptedCase]
+    public void a_constant_the_harness_names_reaches_every_test()
+    {
+        using var written = new WrittenFolder();
+
+        var mapped = MapWith(written,
+            [.. TheWorld, (Tests + "Harness/ConformanceHost.cs", "namespace Tests.Harness;\n\ninternal static class ConformanceHost\n{\n    internal const string Ready = CarePages.ResidentListOnLeave;\n}\n")],
+            [(World + "CarePages.Residents.cs", PagesOf("ResidentList = Area + \"residents\"", "ResidentListOnLeave = Area + \"residents/away\""))]);
+
+        Assert.That(mapped.Said[1], Is.EqualTo($"[affected] the full check and every browser test, since {World}CarePages.Residents.cs reaches every test"));
+        Assert.That(mapped.Reached, Is.Empty);
+    }
+
+    [AcceptedCase]
+    public void a_world_file_that_changes_more_than_its_constants_reaches_every_test()
+    {
+        using var written = new WrittenFolder();
+
+        var mapped = MapWith(written, TheWorld,
+        [
+            (World + "CarePages.Residents.cs", "namespace Alis.Reactive.Conformance.World;\n\npublic static partial class CarePages\n{\n    public const string ResidentList = Area + \"residents/all\";\n    public const string ResidentListOnLeave = Area + \"residents/on-leave\";\n\n    public static string ResidentOf(int id) => ResidentList + \"/\" + id;\n}\n"),
+        ]);
+
+        Assert.That(mapped.Said[1], Is.EqualTo($"[affected] the full check and every browser test, since {World}CarePages.Residents.cs reaches every test"));
+        Assert.That(mapped.Reached, Is.Empty);
+    }
+
     private static string TestOn(string constant) => $"namespace Tests.Residents;\n\npublic class WhenAResidentIsOpened\n{{\n    [Test]\n    [FailsFor(Promises.{constant})]\n    public async Task the_resident_is_opened() {{ }}\n}}\n";
 
     private static IReadOnlyList<string> Land(WrittenFolder written, string staged, params (string File, string Text)[] alsoStaged)
@@ -219,6 +293,11 @@ public class WhenAUnitLands
         var reached = mapped.ExitCode == 0 ? File.ReadAllLines(Path.Combine(root, ".work/promises.txt")) : [];
         return (mapped.Output, mapped.Errors, mapped.ExitCode, reached);
     }
+
+    private static string TestOn(string constant, string page) => $"namespace Tests.Residents;\n\npublic class WhenAResidentIsOpened\n{{\n    [Test]\n    [FailsFor(Promises.{constant})]\n    public async Task the_resident_is_opened() => await Page.GotoAsync({page});\n}}\n";
+
+    private static string PagesOf(params string[] constants)
+        => "namespace Alis.Reactive.Conformance.World;\n\npublic static partial class CarePages\n{\n" + string.Concat(constants.Select(constant => $"    public const string {constant};\n")) + "}\n";
 
     private static string Committed(WrittenFolder written, string script, params (string File, string Text)[] files)
     {
