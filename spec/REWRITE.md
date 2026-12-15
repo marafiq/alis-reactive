@@ -124,6 +124,8 @@ scripts/tlc.sh                        pause or resume TLC processes
 scripts/open.py                       list unwritten promises, runtime cases not built and doors not implemented
 scripts/ci.py                         read the remote jobs; --require-proof gates the rewrite merge on CI proof at that exact head
 scripts/onboard-fresh.sh              onboard every Fusion slice twice in a fresh checkout of a commit, refusing a refused slice or a changed file
+scripts/mutants.sh                    plant each mutant row in up to four throwaway worktrees at once, between two runs of the rows'
+                                      tests unplanted, and print how many of the rows their tests caught
 
 Alis.Reactive/                        net48;net10.0, PackageId AlisReactive, AlisSliceTree on
   SliceTree.txt BannedSymbols.txt PublicAPI/net48/ PublicAPI/net10.0/
@@ -158,7 +160,9 @@ tests/
                                               World/
   Alis.Reactive.Conformance.App.Net48/        the MVC 5 twin: links the app's files, consumes the packed packages
   Alis.Reactive.Conformance.PlaywrightTests/  Harness/, <Module>/<Screen>/When*.cs, <Module>/Hosts/<Host>/,
-                                              <Slice module>/<Slice>/ for a slice's own tests; on the world alone
+                                              <Slice module>/<Slice>/ for a slice's own tests; on the world alone;
+                                              <Module>/<Screen>/mutants.jsonl, the mutant rows scripts/mutants.sh plants for
+                                              the tests beside it
   Alis.Reactive.TestRules/                    netstandard2.0, never packed: TEST001 to TEST013 on each Playwright
                                               project
   Alis.Reactive.TestRules.AnalyzerTests/      each test rule's refused case and accepted case
@@ -178,7 +182,8 @@ tests/
                                               2.5), over the land's reading of a retired test WhenALandingRetiresATest, over
                                               the land's guard of the notes WhenAUnitLands, over
                                               the reader of the doors a test's pages call
-                                              WhenAPagesDoorsAreRead (section 4), over the net48 time zone table
+                                              WhenAPagesDoorsAreRead (section 4), over the mutant rows WhenAMutantRowIsRead,
+                                              over the net48 time zone table
                                               WhenTheWindowsZoneTableIsWritten (section 2.7), over the lint's rules
                                               WhenTheLintIsConfigured (section 2.7), over npm's audit report
                                               WhenThePackagesAreAudited (section 2.7), and over the shipped packages
@@ -559,6 +564,9 @@ the browser tests under consumerNet10 on that app, left out by `--no-browser`, t
 Python, Java from `JAVA_HOME`, the TLC jar by its SHA-256 and `node_modules` by the lock, exit 1 on a difference),
 `scripts/plant-defect.sh`, which runs its one test, refuses a verdict unless it passes, then plants one defect and
 reads the runner's result line for that test again, under the host its `--host` names, a fresh app's among them,
+`scripts/mutants.sh`, which plants each row of a `mutants.jsonl` beside the browser tests it serves alone in one of
+four throwaway worktrees of the tree it judges, between two runs of the rows' tests unplanted, and prints
+"[mutants] N rows, C caught, E escaped",
 `scripts/verify-release-tag.sh`, `scripts/pin-syncfusion.mjs`, `scripts/npm-audit.mjs`, which
 runs `npm audit` past the advisories the owner excuses.
 MSBuild never runs npm, and runs node only for the vendor contract a project opts into, whose target writes the
