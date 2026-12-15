@@ -1,0 +1,2 @@
+{"id":"M21_F11.M21_X401_0.views-build-never-runs","test":"M21_F11.M21_X401_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionChipList/FusionChipListHtml.Net10.cs","replace":"build(chips);","with":"_ = build;"}
+{"id":"M21_F11.M21_X401_0.rendered-at-another-id","test":"M21_F11.M21_X401_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionChipList/FusionChipListHtml.Net10.cs","replace":"html.EJS().ChipList(elementId)","with":"html.EJS().ChipList(elementId + \"-ej2\")"}

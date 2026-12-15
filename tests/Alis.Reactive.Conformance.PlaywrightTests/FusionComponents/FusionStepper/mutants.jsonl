@@ -1,0 +1,2 @@
+{"id":"M21_F45.M21_X1026_0.views-build-never-runs","test":"M21_F45.M21_X1026_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionStepper/FusionStepperHtml.Net10.cs","replace":"build(stepper);","with":"_ = build;"}
+{"id":"M21_F45.M21_X1026_0.rendered-at-another-id","test":"M21_F45.M21_X1026_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionStepper/FusionStepperHtml.Net10.cs","replace":"html.EJS().Stepper(elementId)","with":"html.EJS().Stepper(elementId + \"-ej2\")"}

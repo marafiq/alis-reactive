@@ -1,0 +1,2 @@
+{"id":"M21_F9.M21_X1005_0.views-build-never-runs","test":"M21_F9.M21_X1005_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionCarousel/FusionCarouselHtml.Net10.cs","replace":"build(carousel);","with":"_ = build;"}
+{"id":"M21_F9.M21_X1005_0.rendered-at-another-id","test":"M21_F9.M21_X1005_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionCarousel/FusionCarouselHtml.Net10.cs","replace":"html.EJS().Carousel(elementId)","with":"html.EJS().Carousel(elementId + \"-ej2\")"}

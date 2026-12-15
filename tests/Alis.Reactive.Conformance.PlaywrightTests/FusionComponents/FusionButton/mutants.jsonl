@@ -1,0 +1,2 @@
+{"id":"M21_F8.M21_X1004_0.views-build-never-runs","test":"M21_F8.M21_X1004_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionButton/FusionButtonHtml.Net10.cs","replace":"build(button);","with":"_ = build;"}
+{"id":"M21_F8.M21_X1004_0.rendered-at-another-id","test":"M21_F8.M21_X1004_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionButton/FusionButtonHtml.Net10.cs","replace":"html.EJS().Button(elementId)","with":"html.EJS().Button(elementId + \"-ej2\")"}

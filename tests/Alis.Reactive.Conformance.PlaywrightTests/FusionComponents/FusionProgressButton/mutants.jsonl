@@ -1,0 +1,2 @@
+{"id":"M21_F35.M21_X1021_0.views-build-never-runs","test":"M21_F35.M21_X1021_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionProgressButton/FusionProgressButtonHtml.Net10.cs","replace":"build(button);","with":"_ = build;"}
+{"id":"M21_F35.M21_X1021_0.rendered-at-another-id","test":"M21_F35.M21_X1021_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionProgressButton/FusionProgressButtonHtml.Net10.cs","replace":"html.EJS().ProgressButton(elementId)","with":"html.EJS().ProgressButton(elementId + \"-ej2\")"}

@@ -1,0 +1,2 @@
+{"id":"M21_F33.M21_X612_0.starts-at-no-value","test":"M21_F33.M21_X612_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionOtpInput/FusionOtpInputHtml.cs","replace":"OtpInputOf(field).Value(TextOf(field.ValueJson))","with":"OtpInputOf(field).Value(TextOf(\"null\"))"}
+{"id":"M21_F33.M21_X612_0.starts-at-the-code-as-json-text","test":"M21_F33.M21_X612_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionOtpInput/FusionOtpInputHtml.cs","replace":"JsonValueKind.String => value.GetString(),","with":"JsonValueKind.String => value.GetRawText(),"}

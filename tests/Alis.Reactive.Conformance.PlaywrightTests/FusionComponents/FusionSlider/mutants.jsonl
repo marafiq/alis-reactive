@@ -1,0 +1,2 @@
+{"id":"M21_F41.M21_X615_0.starts-at-no-value","test":"M21_F41.M21_X615_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionSlider/FusionSliderHtml.cs","replace":"SliderOf(field).Value(FusionData.AsWritten(field.ValueJson))","with":"SliderOf(field).Value(FusionData.AsWritten(\"null\"))"}
+{"id":"M21_F41.M21_X615_0.rendered-at-another-id","test":"M21_F41.M21_X615_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionSlider/FusionSliderHtml.Net10.cs","replace":"field.Html.EJS().Slider(field.Id)","with":"field.Html.EJS().Slider(field.Id + \"-ej2\")"}

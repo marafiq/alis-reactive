@@ -1,0 +1,2 @@
+{"id":"M21_F48.M21_X1029_0.starts-at-no-value","test":"M21_F48.M21_X1029_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionTextArea/FusionTextAreaHtml.cs","replace":"TextAreaOf(field).Value(TextOf<TValue>(field.ValueJson))","with":"TextAreaOf(field).Value(TextOf<TValue>(\"null\"))"}
+{"id":"M21_F48.M21_X43002_0.number-written-in-the-invariant-culture","test":"M21_F48.M21_X43002_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionTextArea/FusionTextAreaHtml.cs","replace":"_ => InTheViewsCulture<TValue>(value.GetRawText()),","with":"_ => value.GetRawText(),"}
