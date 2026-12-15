@@ -22,11 +22,11 @@ public sealed class WhenAnAutoCompletesItemsAreHandedOverWithTheView(string host
 
         var chosen = await NewWorld();
         await chosen.Page.GotoAsync(CarePages.MedicationIntake);
-        await chosen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Current medication", Exact = true }).GetByRole(AriaRole.Combobox).PressSequentiallyAsync("met");
+        await chosen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Current medication", Exact = true }).GetByRole(AriaRole.Combobox).PressSequentiallyAsync("Met");
 
-        await Expect(chosen.Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option)).ToHaveTextAsync(new[] { "Metformin" });
+        await Expect(chosen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Current medication", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("Metformin");
 
-        await chosen.Page.GetByRole(AriaRole.Option, new PageGetByRoleOptions { Name = "Metformin", Exact = true }).ClickAsync();
+        await chosen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Current medication", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Enter");
         await chosen.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Save", Exact = true }).ClickAsync();
 
         await Expect(chosen.Page.Locator("#saved")).ToHaveTextAsync("Medication: Metformin");
