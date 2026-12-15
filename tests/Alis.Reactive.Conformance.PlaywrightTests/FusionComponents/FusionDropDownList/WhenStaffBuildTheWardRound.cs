@@ -24,7 +24,8 @@ public sealed class WhenStaffBuildTheWardRound(string host) : FusionFixture(host
         await dayDestinationList.ClickAsync();
         await Expect(day.Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option)).ToHaveTextAsync(new[] { "Maple", "Cedar" });
         await Expect(day.Page.GetByText("North wing", new PageGetByTextOptions { Exact = true })).ToBeVisibleAsync();
-        await dayDestinationList.PressAsync("Escape");
+        await dayDestinationList.PressAsync("Alt+ArrowUp");
+        await Expect(day.Page.GetByRole(AriaRole.Listbox)).ToBeHiddenAsync();
         await day.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Print round sheet", Exact = true }).ClickAsync();
         await Expect(day.Page.Locator("#round-sheet")).ToHaveTextAsync("Maple to Cedar");
         await Expect(day.Page.Locator("#round-desk")).ToHaveTextAsync("First contact: Maple");
@@ -39,7 +40,8 @@ public sealed class WhenStaffBuildTheWardRound(string host) : FusionFixture(host
         await nightDestinationList.ClickAsync();
         await Expect(night.Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option)).ToHaveTextAsync(new[] { "Oak night", "Willow night" });
         await Expect(night.Page.GetByText("Night one", new PageGetByTextOptions { Exact = true })).ToBeVisibleAsync();
-        await nightDestinationList.PressAsync("Escape");
+        await nightDestinationList.PressAsync("Alt+ArrowUp");
+        await Expect(night.Page.GetByRole(AriaRole.Listbox)).ToBeHiddenAsync();
         await night.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Print round sheet", Exact = true }).ClickAsync();
         await Expect(night.Page.Locator("#round-sheet")).ToHaveTextAsync("Oak night to Willow night");
         await Expect(night.Page.Locator("#round-desk")).ToHaveTextAsync("First contact: Oak");
@@ -63,7 +65,8 @@ public sealed class WhenStaffBuildTheWardRound(string host) : FusionFixture(host
         await code.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Withdraw bed M1", Exact = true }).ClickAsync();
         await codeBedsList.ClickAsync();
         await Expect(code.Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option, new LocatorGetByRoleOptions { Disabled = true })).ToHaveTextAsync(new[] { "Maple" });
-        await codeBedsList.PressAsync("Escape");
+        await codeBedsList.PressAsync("Alt+ArrowUp");
+        await Expect(code.Page.GetByRole(AriaRole.Listbox)).ToBeHiddenAsync();
         await codeBedsList.PressAsync("End");
         await Expect(codeBeds).ToHaveValueAsync("Willow");
 
@@ -74,7 +77,8 @@ public sealed class WhenStaffBuildTheWardRound(string host) : FusionFixture(host
         await position.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Withdraw the second bed", Exact = true }).ClickAsync();
         await positionBedsList.ClickAsync();
         await Expect(position.Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option, new LocatorGetByRoleOptions { Disabled = true })).ToHaveTextAsync(new[] { "Cedar" });
-        await positionBedsList.PressAsync("Escape");
+        await positionBedsList.PressAsync("Alt+ArrowUp");
+        await Expect(position.Page.GetByRole(AriaRole.Listbox)).ToBeHiddenAsync();
         await positionBedsList.PressAsync("End");
         await Expect(positionBeds).ToHaveValueAsync("Willow");
 
@@ -85,7 +89,8 @@ public sealed class WhenStaffBuildTheWardRound(string host) : FusionFixture(host
         await row.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Withdraw the Oak referral", Exact = true }).ClickAsync();
         await rowBedsList.ClickAsync();
         await Expect(row.Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option, new LocatorGetByRoleOptions { Disabled = true })).ToHaveTextAsync(new[] { "Oak" });
-        await rowBedsList.PressAsync("Escape");
+        await rowBedsList.PressAsync("Alt+ArrowUp");
+        await Expect(row.Page.GetByRole(AriaRole.Listbox)).ToBeHiddenAsync();
         await rowBedsList.PressAsync("End");
         await Expect(rowBeds).ToHaveValueAsync("Willow");
 
@@ -97,7 +102,8 @@ public sealed class WhenStaffBuildTheWardRound(string host) : FusionFixture(host
         await unknownBedsList.ClickAsync();
         await Expect(unknown.Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option, new LocatorGetByRoleOptions { Disabled = true })).ToHaveCountAsync(0);
         await Expect(unknownBeds).ToHaveValueAsync("Maple");
-        await unknownBedsList.PressAsync("Escape");
+        await unknownBedsList.PressAsync("Alt+ArrowUp");
+        await Expect(unknown.Page.GetByRole(AriaRole.Listbox)).ToBeHiddenAsync();
         await unknownBedsList.PressAsync("c");
         await Expect(unknownBeds).ToHaveValueAsync("Cedar");
     }
@@ -134,15 +140,18 @@ public sealed class WhenStaffBuildTheWardRound(string host) : FusionFixture(host
         await end.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Release transfer routes", Exact = true }).ClickAsync();
         await endRoutesList.ClickAsync();
         await Expect(end.Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option)).ToHaveTextAsync(new[] { "Lift", "Courtyard", "Tunnel" });
-        await endRoutesList.PressAsync("Escape");
+        await endRoutesList.PressAsync("Alt+ArrowUp");
+        await Expect(end.Page.GetByRole(AriaRole.Listbox)).ToBeHiddenAsync();
         await end.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Release notice intervals", Exact = true }).ClickAsync();
         await endIntervalsList.ClickAsync();
         await Expect(end.Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option)).ToHaveTextAsync(new[] { "15", "0", "30" });
-        await endIntervalsList.PressAsync("Escape");
+        await endIntervalsList.PressAsync("Alt+ArrowUp");
+        await Expect(end.Page.GetByRole(AriaRole.Listbox)).ToBeHiddenAsync();
         await end.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Release independent travel", Exact = true }).ClickAsync();
         await endEscortsList.ClickAsync();
         await Expect(end.Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option)).ToHaveTextAsync(new[] { "true", "false" });
-        await endEscortsList.PressAsync("Escape");
+        await endEscortsList.PressAsync("Alt+ArrowUp");
+        await Expect(end.Page.GetByRole(AriaRole.Listbox)).ToBeHiddenAsync();
 
         var priority = await NewWorld();
         await priority.Page.GotoAsync(CarePages.WardRoundCatalogue);
@@ -152,15 +161,18 @@ public sealed class WhenStaffBuildTheWardRound(string host) : FusionFixture(host
         await priority.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Prioritize transfer routes", Exact = true }).ClickAsync();
         await priorityRoutesList.ClickAsync();
         await Expect(priority.Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option)).ToHaveTextAsync(new[] { "Courtyard", "Tunnel", "Lift" });
-        await priorityRoutesList.PressAsync("Escape");
+        await priorityRoutesList.PressAsync("Alt+ArrowUp");
+        await Expect(priority.Page.GetByRole(AriaRole.Listbox)).ToBeHiddenAsync();
         await priority.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Prioritize notice intervals", Exact = true }).ClickAsync();
         await priorityIntervalsList.ClickAsync();
         await Expect(priority.Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option)).ToHaveTextAsync(new[] { "0", "30", "15" });
-        await priorityIntervalsList.PressAsync("Escape");
+        await priorityIntervalsList.PressAsync("Alt+ArrowUp");
+        await Expect(priority.Page.GetByRole(AriaRole.Listbox)).ToBeHiddenAsync();
         await priority.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Prioritize independent travel", Exact = true }).ClickAsync();
         await priorityEscortsList.ClickAsync();
         await Expect(priority.Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option)).ToHaveTextAsync(new[] { "false", "true" });
-        await priorityEscortsList.PressAsync("Escape");
+        await priorityEscortsList.PressAsync("Alt+ArrowUp");
+        await Expect(priority.Page.GetByRole(AriaRole.Listbox)).ToBeHiddenAsync();
     }
 
     [Test]

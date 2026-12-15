@@ -109,7 +109,8 @@ public sealed class WhenStaffReviewWardPlacements(string host) : FusionFixture(h
         await Expect(detailed.Page.GetByText("Clinical floor: North wing", new PageGetByTextOptions { Exact = true })).ToBeVisibleAsync();
         await Expect(detailed.Page.GetByText("Contact the transfer desk before moving.", new PageGetByTextOptions { Exact = true })).ToBeVisibleAsync();
         await Expect(detailed.Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option)).ToHaveTextAsync(new[] { "Maple · North wing", "Cedar · South wing" });
-        await detailedPlacementsList.PressAsync("Escape");
+        await detailedPlacementsList.PressAsync("Alt+ArrowUp");
+        await Expect(detailed.Page.GetByRole(AriaRole.Listbox)).ToBeHiddenAsync();
         await detailedPlacementsList.PressAsync("End");
         await Expect(detailed.Page.GetByText("Transfer to Cedar", new PageGetByTextOptions { Exact = true })).ToBeVisibleAsync();
 
@@ -122,7 +123,8 @@ public sealed class WhenStaffReviewWardPlacements(string host) : FusionFixture(h
         await Expect(concise.Page.GetByText("North wing", new PageGetByTextOptions { Exact = true })).ToBeVisibleAsync();
         await Expect(concise.Page.GetByText("Choose a destination.", new PageGetByTextOptions { Exact = true })).ToBeVisibleAsync();
         await Expect(concise.Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option)).ToHaveTextAsync(new[] { "Maple", "Cedar" });
-        await concisePlacementsList.PressAsync("Escape");
+        await concisePlacementsList.PressAsync("Alt+ArrowUp");
+        await Expect(concise.Page.GetByRole(AriaRole.Listbox)).ToBeHiddenAsync();
         await concisePlacementsList.PressAsync("End");
         await Expect(concise.Page.GetByText("Cedar ward", new PageGetByTextOptions { Exact = true })).ToBeVisibleAsync();
     }
@@ -169,7 +171,8 @@ public sealed class WhenStaffReviewWardPlacements(string host) : FusionFixture(h
         await kept.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Keep preview open", Exact = true }).ClickAsync();
         await keptPreviewList.ClickAsync();
         await Expect(kept.Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option)).ToHaveTextAsync(new[] { "Maple", "Cedar" });
-        await keptPreviewList.PressAsync("Escape");
+        await keptPreviewList.PressAsync("Alt+ArrowUp");
+        await Expect(kept.Page.GetByRole(AriaRole.Listbox)).ToBeHiddenAsync();
         await keptPreviewList.PressAsync("End");
         await Expect(keptPreview).ToHaveValueAsync("Cedar");
         await Expect(kept.Page.Locator("#preview-notice")).ToHaveTextAsync("The placement preview remains available.");

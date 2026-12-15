@@ -51,7 +51,8 @@ public sealed class WhenWardAvailabilityIsPublished(string host) : FusionFixture
         var releasedPublishedList = released.Page.GetByRole(AriaRole.Combobox).Filter(new LocatorFilterOptions { Has = released.Page.GetByRole(AriaRole.Combobox, new PageGetByRoleOptions { Name = "Published wards", Exact = true }) });
         await releasedPublishedList.ClickAsync();
         await Expect(released.Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option)).ToHaveTextAsync(new[] { "Maple", "Cedar" });
-        await releasedPublishedList.PressAsync("Escape");
+        await releasedPublishedList.PressAsync("Alt+ArrowUp");
+        await Expect(released.Page.GetByRole(AriaRole.Listbox)).ToBeHiddenAsync();
         await released.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Publish on-call bulletin", Exact = true }).ClickAsync();
         await Expect(released.Page.Locator("#bulletin-status")).ToHaveTextAsync("Three wards are on call.");
         await releasedPublishedList.ClickAsync();
@@ -62,7 +63,8 @@ public sealed class WhenWardAvailabilityIsPublished(string host) : FusionFixture
         var withheldPublishedList = withheld.Page.GetByRole(AriaRole.Combobox).Filter(new LocatorFilterOptions { Has = withheld.Page.GetByRole(AriaRole.Combobox, new PageGetByRoleOptions { Name = "Published wards", Exact = true }) });
         await withheldPublishedList.ClickAsync();
         await Expect(withheld.Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option)).ToHaveTextAsync(new[] { "Maple", "Cedar" });
-        await withheldPublishedList.PressAsync("Escape");
+        await withheldPublishedList.PressAsync("Alt+ArrowUp");
+        await Expect(withheld.Page.GetByRole(AriaRole.Listbox)).ToBeHiddenAsync();
         await withheld.Page.GetByRole(AriaRole.Checkbox, new PageGetByRoleOptions { Name = "Withhold publication", Exact = true }).CheckAsync();
         await withheld.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Publish on-call bulletin", Exact = true }).ClickAsync();
         await Expect(withheld.Page.Locator("#bulletin-status")).ToHaveTextAsync("Publication withheld.");
@@ -74,7 +76,8 @@ public sealed class WhenWardAvailabilityIsPublished(string host) : FusionFixture
         var pendingPublishedList = pending.Page.GetByRole(AriaRole.Combobox).Filter(new LocatorFilterOptions { Has = pending.Page.GetByRole(AriaRole.Combobox, new PageGetByRoleOptions { Name = "Published wards", Exact = true }) });
         await pendingPublishedList.ClickAsync();
         await Expect(pending.Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option)).ToHaveTextAsync(new[] { "Maple", "Cedar" });
-        await pendingPublishedList.PressAsync("Escape");
+        await pendingPublishedList.PressAsync("Alt+ArrowUp");
+        await Expect(pending.Page.GetByRole(AriaRole.Listbox)).ToBeHiddenAsync();
         await pending.Page.GetByRole(AriaRole.Checkbox, new PageGetByRoleOptions { Name = "Require final review", Exact = true }).CheckAsync();
         await pending.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Publish on-call bulletin", Exact = true }).ClickAsync();
         await Expect(pending.Page.Locator("#bulletin-status")).ToHaveTextAsync("The completed bulletin requires review.");
@@ -193,7 +196,8 @@ public sealed class WhenWardAvailabilityIsPublished(string host) : FusionFixture
         await detailed.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Show clinical badges", Exact = true }).ClickAsync();
         await detailedBadgesList.ClickAsync();
         await Expect(detailed.Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option)).ToHaveTextAsync(new[] { "Open care ward", "Secure care ward" });
-        await detailedBadgesList.PressAsync("Escape");
+        await detailedBadgesList.PressAsync("Alt+ArrowUp");
+        await Expect(detailed.Page.GetByRole(AriaRole.Listbox)).ToBeHiddenAsync();
         await detailedBadgesList.PressAsync("End");
         await Expect(detailed.Page.GetByText("Secure placement handover", new PageGetByTextOptions { Exact = true })).ToBeVisibleAsync();
 
@@ -203,7 +207,8 @@ public sealed class WhenWardAvailabilityIsPublished(string host) : FusionFixture
         await compact.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Show short badges", Exact = true }).ClickAsync();
         await compactBadgesList.ClickAsync();
         await Expect(compact.Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option)).ToHaveTextAsync(new[] { "Open", "Secure" });
-        await compactBadgesList.PressAsync("Escape");
+        await compactBadgesList.PressAsync("Alt+ArrowUp");
+        await Expect(compact.Page.GetByRole(AriaRole.Listbox)).ToBeHiddenAsync();
         await compactBadgesList.PressAsync("Home");
         await Expect(compact.Page.GetByText("Open transfer", new PageGetByTextOptions { Exact = true })).ToBeVisibleAsync();
     }

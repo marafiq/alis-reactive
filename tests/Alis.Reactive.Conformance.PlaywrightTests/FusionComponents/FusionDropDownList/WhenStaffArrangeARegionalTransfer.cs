@@ -101,6 +101,7 @@ public sealed class WhenStaffArrangeARegionalTransfer(string host) : FusionFixtu
         await allSearch.PressSequentiallyAsync("all");
         await Expect(all.Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option)).ToHaveTextAsync(new[] { "false", "true" });
         await allSearch.PressAsync("Escape");
+        await Expect(all.Page.GetByRole(AriaRole.Dialog)).ToBeHiddenAsync();
 
         var priority = await NewWorld();
         await priority.Page.GotoAsync(CarePages.RegionalWardDirectory);
@@ -122,6 +123,7 @@ public sealed class WhenStaffArrangeARegionalTransfer(string host) : FusionFixtu
         await prioritySearch.PressSequentiallyAsync("priority");
         await Expect(priority.Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option)).ToHaveTextAsync(new[] { "false" });
         await prioritySearch.PressAsync("Escape");
+        await Expect(priority.Page.GetByRole(AriaRole.Dialog)).ToBeHiddenAsync();
     }
 
     [Test]
@@ -189,6 +191,7 @@ public sealed class WhenStaffArrangeARegionalTransfer(string host) : FusionFixtu
         await standbySearch.PressSequentiallyAsync("standby");
         await Expect(standby.Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option)).ToHaveTextAsync(new[] { "true" });
         await standbySearch.PressAsync("Escape");
+        await Expect(standby.Page.GetByRole(AriaRole.Dialog)).ToBeHiddenAsync();
 
         var priority = await NewWorld();
         await priority.Page.GotoAsync(CarePages.RegionalWardDirectory);
@@ -210,5 +213,6 @@ public sealed class WhenStaffArrangeARegionalTransfer(string host) : FusionFixtu
         await prioritySearch.PressSequentiallyAsync("priority");
         await Expect(priority.Page.GetByRole(AriaRole.Listbox).GetByRole(AriaRole.Option)).ToHaveTextAsync(new[] { "false" });
         await prioritySearch.PressAsync("Escape");
+        await Expect(priority.Page.GetByRole(AriaRole.Dialog)).ToBeHiddenAsync();
     }
 }

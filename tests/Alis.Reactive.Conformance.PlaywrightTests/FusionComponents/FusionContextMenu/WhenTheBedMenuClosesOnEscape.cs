@@ -18,7 +18,6 @@ public sealed class WhenTheBedMenuClosesOnEscape(string host) : FusionFixture(ho
         await closed.Page.GotoAsync(CarePages.BedActions);
         await closed.Page.GetByRole(AriaRole.Region, new PageGetByRoleOptions { Name = "Beds", Exact = true }).ClickAsync(new LocatorClickOptions { Button = MouseButton.Right });
         await closed.Page.Keyboard.PressAsync("Escape");
-
         await Expect(closed.Page.Locator("#focus-status")).ToHaveTextAsync("Focused");
 
         var opened = await NewWorld();
