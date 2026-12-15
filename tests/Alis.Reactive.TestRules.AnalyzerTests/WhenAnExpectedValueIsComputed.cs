@@ -54,6 +54,77 @@ public sealed class WhenAnExpectedValueIsComputed
                 + Rounds)
             .RunAsync();
 
+    [AcceptedCase]
+    public Task a_parameter_that_test_case_rows_give_and_the_test_never_writes_is_accepted()
+        => new Case<TEST007ExpectedValueIsAConstant>()
+            .WithFile(
+                "WhenARoundStarts.cs",
+                "public sealed class WhenARoundStarts\n{\n    private readonly IPage _page = null!;\n    private readonly IRequest _request = null!;\n\n"
+                + "    [TestCase(\"rounds start\", \"Rounds\", 3, new[] { \"Ada\", \"Ben\" })]\n"
+                + "    [TestCase(\"rounds end\", \"Ended\", 0, new[] { \"Cal\" })]\n"
+                + "    public async Task the_round_is_listed(string promise, string heading, int beds, string[] nurses)\n    {\n"
+                + "        _ = _page.GetByRole(AriaRole.Heading, new() { Name = heading });\n"
+                + "        _ = _page.GetByLabel(heading).Nth(beds);\n"
+                + "        Func<Task> listed = () => Expect(_page.GetByRole(AriaRole.Listitem)).ToHaveTextAsync(nurses);\n"
+                + "        await listed();\n"
+                + "        await Expect(_page.GetByRole(AriaRole.Heading)).ToHaveTextAsync(heading);\n"
+                + "        await Expect(_page.GetByRole(AriaRole.Row)).ToHaveCountAsync(beds);\n"
+                + "        await Expect(_page.GetByRole(AriaRole.Listitem)).ToHaveTextAsync([\"Ada\", .. nurses]);\n"
+                + "        await Expect(_page.GetByRole(AriaRole.List)).ToMatchAriaSnapshotAsync(heading);\n"
+                + "        Assert.That(_request.Method, Is.EqualTo(heading));\n    }\n}\n")
+            .RunAsync();
+
+    [RefusedCase]
+    public Task a_parameter_the_test_writes_or_no_row_gives_is_refused_at_the_value()
+        => new Case<TEST007ExpectedValueIsAConstant>()
+            .WithFile(
+                "WhenARoundStarts.cs",
+                "public sealed class WhenARoundStarts\n{\n    private readonly IPage _page = null!;\n\n"
+                + "    [TestCase(\"rounds start\", \"Rounds\", 3, \"Ada\", \"Ben\")]\n"
+                + "    public async Task the_round_is_listed(string promise, string heading, int beds, string nurse, string ward)\n    {\n"
+                + "        heading = Rounds.Next();\n"
+                + "        beds++;\n"
+                + "        Rounds.Rename(ref nurse);\n"
+                + "        (ward, _) = (Rounds.Next(), 1);\n"
+                + "        await Expect(_page.GetByRole(AriaRole.Heading)).ToHaveTextAsync({|#0:heading|});\n"
+                + "        await Expect(_page.GetByRole(AriaRole.Row)).ToHaveCountAsync({|#1:beds|});\n"
+                + "        _ = _page.GetByLabel({|#2:nurse|});\n"
+                + "        _ = _page.GetByLabel({|#3:ward|});\n"
+                + "        Func<string, Task> named = name => Expect(_page.GetByRole(AriaRole.Heading)).ToHaveTextAsync({|#4:name|});\n"
+                + "        await named(\"Rounds\");\n    }\n\n"
+                + "    [Test]\n    public async Task the_round_is_named(string heading)\n    {\n"
+                + "        await Expect(_page.GetByRole(AriaRole.Heading)).ToHaveTextAsync({|#5:heading|});\n    }\n}\n"
+                + "internal static class Rounds\n{\n    internal static string Next() => \"Rounds\";\n    internal static void Rename(ref string name) => name = Next();\n}\n")
+            .Expecting(
+                Computed(0, "heading", "ToHaveTextAsync"),
+                Computed(1, "beds", "ToHaveCountAsync"),
+                Computed(2, "nurse", "GetByLabel"),
+                Computed(3, "ward", "GetByLabel"),
+                Computed(4, "name", "ToHaveTextAsync"),
+                Computed(5, "heading", "ToHaveTextAsync"))
+            .RunAsync();
+
+    [RefusedCase]
+    public Task a_recorded_snapshot_read_from_a_file_is_refused_at_the_value()
+        => new Case<TEST007ExpectedValueIsAConstant>()
+            .WithFile(
+                "WhenARoundStarts.cs",
+                Opening
+                + "        await Expect(_page.GetByRole(AriaRole.List)).ToMatchAriaSnapshotAsync({|#0:System.IO.File.ReadAllText(\"rounds.aria.yml\")|});"
+                + Closing)
+            .Expecting(Computed(0, "System.IO.File.ReadAllText(\"rounds.aria.yml\")", "ToMatchAriaSnapshotAsync"))
+            .RunAsync();
+
+    [AcceptedCase]
+    public Task a_snapshot_written_in_the_test_is_accepted()
+        => new Case<TEST007ExpectedValueIsAConstant>()
+            .WithFile(
+                "WhenARoundStarts.cs",
+                Opening
+                + "        await Expect(_page.GetByRole(AriaRole.List)).ToMatchAriaSnapshotAsync(\"\"\"\n            - list:\n              - listitem: Ada\n            \"\"\");"
+                + Closing)
+            .RunAsync();
+
     [RefusedCase]
     public Task a_computed_role_name_label_text_selector_and_place_are_refused_each_at_its_value()
         => new Case<TEST007ExpectedValueIsAConstant>()

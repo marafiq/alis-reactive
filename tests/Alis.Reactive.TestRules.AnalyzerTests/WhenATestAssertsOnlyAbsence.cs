@@ -95,6 +95,23 @@ public sealed class WhenATestAssertsOnlyAbsence
             .RunAsync();
 
     [RefusedCase]
+    public Task a_test_case_row_whose_every_expected_value_is_an_absence_is_refused_at_the_row()
+        => new Case<TEST010TestAssertsAPresence>()
+            .WithFile(File, Rowed(
+                "[{|#0:TestCase(\"note cleared\", \"\", 0)|}]",
+                "[TestCase(\"note kept\", \"Seen\", 0)]",
+                "[TestCase(\"rows listed\", \"\", 3)]",
+                "[{|#1:TestCase(\"all cleared\")|}]"))
+            .Expecting(OnlyAbsence(0, "the_ward_is_shown"), OnlyAbsence(1, "the_ward_is_shown"))
+            .RunAsync();
+
+    [AcceptedCase]
+    public Task test_case_rows_that_each_expect_a_presence_are_accepted()
+        => new Case<TEST010TestAssertsAPresence>()
+            .WithFile(File, Rowed("[TestCase(\"note kept\", \"Seen\", 0)]", "[TestCase(\"rows listed\", \"\", 3)]", "[TestCase(\"both shown\", \"Seen\", 2)]"))
+            .RunAsync();
+
+    [RefusedCase]
     public Task a_constraint_that_is_empty_or_null_is_an_absence()
         => new Case<TEST010TestAssertsAPresence>()
             .WithFile(File, Fixture(
@@ -191,6 +208,13 @@ public sealed class WhenATestAssertsOnlyAbsence
            + "    private ILocatorAssertions Shown => Expect(_page.GetByRole(AriaRole.Row));\n"
            + string.Concat(tests)
            + "}\n";
+
+    private static string Rowed(params string[] rows)
+        => "public sealed class WhenAWardIsEmptied\n{\n    private readonly IPage _page = null!;\n\n"
+           + string.Concat(rows.Select(row => "    " + row + "\n"))
+           + "    public async Task the_ward_is_shown(string promise, string note = \"\", int rows = 0)\n    {\n"
+           + "        await Expect(_page.GetByRole(AriaRole.Status)).ToHaveTextAsync(note);\n"
+           + "        await Expect(_page.GetByRole(AriaRole.Row)).ToHaveCountAsync(rows);\n    }\n}\n";
 
     private static string Test(string name, params string[] lines)
         => "\n    [Test]\n    public async Task " + name + "()\n    {\n" + string.Concat(lines.Select(line => "        " + line + "\n")) + "    }\n";

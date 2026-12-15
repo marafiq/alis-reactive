@@ -25,12 +25,12 @@ public sealed class WhenATestIsSkippedOrRepeated
                 + "    [Test] [{|#2:Retry|}(3)] public void the_round_is_closed() { }\n"
                 + "    [Test] [{|#3:Repeat|}(2)] public void the_round_is_signed() { }\n"
                 + "    [Test] [{|#4:Order|}(1)] public void the_round_is_first() { }\n"
-                + "    [{|#5:TestCase|}(1)] public void the_round_has_a_nurse(int nurses) { }\n"
+                + "    [{|#5:TestCaseSource|}(\"Nurses\")] public void the_round_has_a_nurse(int nurses) { }\n"
                 + "    [Test] public void the_round_has_a_ward([{|#6:Values|}(1, 2)] int ward) { }\n"
                 + "}\n")
             .Expecting(
                 NoAttribute(0, "Ignore"), NoAttribute(1, "Explicit"), NoAttribute(2, "Retry"), NoAttribute(3, "Repeat"), NoAttribute(4, "Order"),
-                NoAttribute(5, "TestCase"), NoAttribute(6, "Values"))
+                NoAttribute(5, "TestCaseSource"), NoAttribute(6, "Values"))
             .RunAsync();
 
     [AcceptedCase]
@@ -41,6 +41,31 @@ public sealed class WhenATestIsSkippedOrRepeated
                 "[TestFixtureSource(typeof(Hosts), nameof(Hosts.Net10))]\n[Category(\"net10\")]\npublic sealed class WhenARoundStarts(string host)\n{\n"
                 + "    [Test] public void the_round_is_listed() => Assert.That(host, Is.EqualTo(\"net10\"));\n}\n"
                 + "public static class Hosts { public static readonly string[] Net10 = [\"net10\"]; }\n")
+            .RunAsync();
+
+    [AcceptedCase]
+    public Task test_case_rows_that_give_their_arguments_alone_are_accepted()
+        => new Case<TEST004TestIsNeverSkippedOrRepeated>()
+            .WithFile(
+                "WhenARoundStarts.cs",
+                "public sealed class WhenARoundStarts\n{\n"
+                + "    [TestCase(Promises.Harness.WhenTwoWorldsRun_each_world_lists_only_the_residents_it_seeded, \"Ada\")]\n"
+                + "    [NUnit.Framework.TestCase(\"rounds\", \"Ben\", \"North\", 3)]\n"
+                + "    [TestCaseAttribute(\"rounds\", arg2: \"Cal\")]\n"
+                + "    public void the_round_is_listed(string promise, string nurse, string ward = \"\", int beds = 0) { }\n}\n")
+            .RunAsync();
+
+    [RefusedCase]
+    public Task a_property_set_on_a_test_case_row_is_refused_at_its_name()
+        => new Case<TEST004TestIsNeverSkippedOrRepeated>()
+            .WithFile(
+                "WhenARoundStarts.cs",
+                "public sealed class WhenARoundStarts\n{\n"
+                + "    [TestCase(\"rounds\", {|#0:Ignore|} = \"later\")]\n"
+                + "    [TestCase(\"rounds\", \"Ada\", {|#1:Explicit|} = true, {|#2:TestName|} = \"first\")]\n"
+                + "    [TestCase(\"rounds\", {|#3:Category|} = \"night\", {|#4:ExpectedResult|} = 1, {|#5:Until|} = \"2027-01-01\")]\n"
+                + "    public void the_round_is_listed(string promise, string nurse = \"\") { }\n}\n")
+            .Expecting(SetOnARow(0, "Ignore"), SetOnARow(1, "Explicit"), SetOnARow(2, "TestName"), SetOnARow(3, "Category"), SetOnARow(4, "ExpectedResult"), SetOnARow(5, "Until"))
             .RunAsync();
 
     [RefusedCase]
@@ -228,7 +253,11 @@ public sealed class WhenATestIsSkippedOrRepeated
 
     private static DiagnosticResult NoAttribute(int at, string attribute)
         => new DiagnosticResult(TEST004TestIsNeverSkippedOrRepeated.Id, DiagnosticSeverity.Error).WithLocation(at)
-            .WithMessage($"'[{attribute}]' is no attribute a browser test takes; a test carries [Test] and its fixture [TestFixtureSource] and [Category], so remove it");
+            .WithMessage($"'[{attribute}]' is no attribute a browser test takes; a test carries [Test] or [TestCase] rows and its fixture [TestFixtureSource] and [Category], so remove it");
+
+    private static DiagnosticResult SetOnARow(int at, string property)
+        => new DiagnosticResult(TEST004TestIsNeverSkippedOrRepeated.Id, DiagnosticSeverity.Error).WithLocation(at)
+            .WithMessage($"'{property}' is set on a [TestCase] row; a row gives its arguments alone, so remove it");
 
     private static DiagnosticResult SetUp(int at, string attribute)
         => new DiagnosticResult(TEST004TestIsNeverSkippedOrRepeated.Id, DiagnosticSeverity.Error).WithLocation(at)

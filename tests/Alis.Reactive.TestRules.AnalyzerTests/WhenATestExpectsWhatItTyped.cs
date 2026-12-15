@@ -42,6 +42,38 @@ public sealed class WhenATestExpectsWhatItTyped
             .RunAsync();
 
     [RefusedCase]
+    public Task a_value_a_test_case_row_gives_to_what_the_test_types_and_expects_is_refused_at_the_row()
+        => new Case<TEST009ExpectedValueIsNotTheArrange>()
+            .WithFile(
+                "WhenANurseIsNamed.cs",
+                "public sealed class WhenANurseIsNamed\n{\n    private readonly IPage _page = null!;\n\n"
+                + "    [TestCase(\"nurse named\", {|#0:\"Helen\"|}, \"HELEN\")]\n    [TestCase(\"nurse kept\", {|#3:\"Mia\"|}, {|#1:\"Mia\"|})]\n    [TestCase(\"nurse typed\", {|#2:\"Ada\"|}, \"ADA\")]\n"
+                + "    public async Task the_nurse_is_greeted(string promise, string typed, string shown)\n    {\n"
+                + "        var name = _page.GetByLabel(\"Name\");\n"
+                + "        await name.FillAsync(typed);\n"
+                + "        await Expect(name).ToHaveValueAsync(typed);\n"
+                + "        await Expect(name).ToHaveValueAsync(shown);\n"
+                + "        await _page.GetByLabel(\"Ward\").FillAsync(\"North\");\n"
+                + "        await Expect(_page.GetByLabel(\"Ward\")).ToHaveValueAsync(shown);\n    }\n}\n")
+            .Expecting(Arrange(0, "Helen"), Arrange(3, "Mia"), Arrange(1, "Mia"), Arrange(2, "Ada"))
+            .RunAsync();
+
+    [AcceptedCase]
+    public Task a_value_each_test_case_row_gives_that_the_page_changes_is_accepted()
+        => new Case<TEST009ExpectedValueIsNotTheArrange>()
+            .WithFile(
+                "WhenANurseIsNamed.cs",
+                "public sealed class WhenANurseIsNamed\n{\n    private readonly IPage _page = null!;\n\n"
+                + "    [TestCase(\"nurse named\", \"Helen\", \"HELEN\", \"Ada\")]\n    [TestCase(\"nurse kept\", \"Mia\", \"MIA\", \"Mia Ward\")]\n"
+                + "    public async Task the_nurse_is_greeted(string promise, string typed, string shown, string other)\n    {\n"
+                + "        var name = _page.GetByLabel(\"Name\");\n"
+                + "        await name.FillAsync(typed);\n"
+                + "        await Expect(name).ToHaveValueAsync(shown);\n"
+                + "        await Expect(_page.GetByRole(AriaRole.Status)).ToHaveTextAsync(typed);\n"
+                + "        await Expect(name).ToHaveAttributeAsync(\"title\", other);\n    }\n}\n")
+            .RunAsync();
+
+    [RefusedCase]
     public Task the_same_expression_field_and_property_are_the_same_locator()
         => new Case<TEST009ExpectedValueIsNotTheArrange>()
             .WithFile(

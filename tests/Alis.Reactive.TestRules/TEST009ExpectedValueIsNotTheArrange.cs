@@ -50,28 +50,42 @@ public sealed class TEST009ExpectedValueIsNotTheArrange : DiagnosticAnalyzer
         var calls = context.OperationBlocks.SelectMany(block => block.DescendantsAndSelf()).OfType<IInvocationOperation>()
             .Where(called => TestCode.IsOfPlaywright(called.TargetMethod))
             .ToList();
-        var typed = calls.SelectMany(Typed).ToList();
+        var typed = calls.SelectMany(called => Typed(called, test)).ToList();
 
         foreach (var matcher in calls.Where(called => Taken.Expecting.Contains(Taken.NameOf(called.TargetMethod))))
         {
             if (Expected(matcher.Instance) is not { } locator) continue;
 
-            foreach (var expected in matcher.Arguments.SelectMany(given => Constants(given.Value)))
+            foreach (var expected in matcher.Arguments.SelectMany(given => Constants(given.Value, test)))
             {
-                if (typed.Any(arranged => Equals(arranged.Text, expected.ConstantValue.Value) && IsTheSame(arranged.Into, locator)))
-                    context.ReportDiagnostic(Diagnostic.Create(Arrange, expected.Syntax.GetLocation(), method.Name, expected.ConstantValue.Value));
+                if (typed.Any(arranged => Equals(arranged.Text, expected.Value) && IsTheSameRow(arranged.Row, expected.Row) && IsTheSame(arranged.Into, locator)))
+                    context.ReportDiagnostic(Diagnostic.Create(Arrange, expected.At, method.Name, expected.Value));
             }
         }
     }
 
-    private static IEnumerable<(IOperation Into, string Text)> Typed(IInvocationOperation called)
+    private static IEnumerable<(IOperation Into, object? Text, int? Row)> Typed(IInvocationOperation called, INamedTypeSymbol test)
     {
         var member = called.TargetMethod;
         if (member.Name is not (Fill or PressSequentially) || !Taken.Gestures.Contains(Taken.NameOf(member)) || called.Instance is not { } into) yield break;
 
         var given = called.Arguments.FirstOrDefault(given => given.Parameter?.Ordinal == 0);
-        if (given?.Value.ConstantValue.Value is string text) yield return (into, text);
+        if (given is null) yield break;
+
+        if (given.Value.ConstantValue.Value is string text)
+        {
+            yield return (into, text, null);
+            yield break;
+        }
+
+        if (TestCode.RowParameter(given.Value, test) is not { } parameter) yield break;
+        foreach (var (row, value, _) in TestCode.RowValuesOf(parameter, test))
+        {
+            if (value is string rowText) yield return (into, rowText, row);
+        }
     }
+
+    private static bool IsTheSameRow(int? typedIn, int? expectedIn) => typedIn is null || expectedIn is null || typedIn == expectedIn;
 
     private static IOperation? Expected(IOperation? reached) => reached switch
     {
@@ -80,14 +94,16 @@ public sealed class TEST009ExpectedValueIsNotTheArrange : DiagnosticAnalyzer
         _ => null,
     };
 
-    private static IEnumerable<IOperation> Constants(IOperation given)
+    private static IEnumerable<(object? Value, int? Row, Location At)> Constants(IOperation given, INamedTypeSymbol test)
     {
         var value = TestCode.Written(given);
+        if (value.ConstantValue.HasValue) return [(value.ConstantValue.Value, null, value.Syntax.GetLocation())];
+        if (TestCode.RowParameter(value, test) is { } parameter) return TestCode.RowValuesOf(parameter, test).Select(row => (row.Value, (int?)row.Row, row.At));
+
         return value switch
         {
-            { ConstantValue.HasValue: true } => [value],
-            ICollectionExpressionOperation listed => listed.Elements.SelectMany(Constants),
-            IArrayCreationOperation { Initializer: { } listed } => listed.ElementValues.SelectMany(Constants),
+            ICollectionExpressionOperation listed => listed.Elements.SelectMany(element => Constants(element, test)),
+            IArrayCreationOperation { Initializer: { } listed } => listed.ElementValues.SelectMany(element => Constants(element, test)),
             _ => [],
         };
     }

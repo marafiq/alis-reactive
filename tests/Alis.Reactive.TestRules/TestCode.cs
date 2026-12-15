@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -10,6 +12,7 @@ internal static class TestCode
 {
     internal const string Category = "Alis.Reactive.TestRules";
     internal const string NUnitsTest = "NUnit.Framework.TestAttribute";
+    internal const string NUnitsTestCase = "NUnit.Framework.TestCaseAttribute";
     internal const string NUnitsAssert = "NUnit.Framework.Assert";
     internal const string NUnitsConstraint = "NUnit.Framework.Constraints.IResolveConstraint";
 
@@ -28,7 +31,61 @@ internal static class TestCode
     }
 
     internal static bool IsATest(IMethodSymbol method, INamedTypeSymbol test)
-        => method.GetAttributes().Any(applied => SymbolEqualityComparer.Default.Equals(applied.AttributeClass, test));
+    {
+        var row = test.ContainingAssembly.GetTypeByMetadataName(NUnitsTestCase);
+        return method.GetAttributes().Any(applied => Is(applied.AttributeClass, test) || Is(applied.AttributeClass, row));
+    }
+
+    internal static ImmutableArray<AttributeData> RowsOf(IMethodSymbol method, INamedTypeSymbol test)
+    {
+        var row = test.ContainingAssembly.GetTypeByMetadataName(NUnitsTestCase);
+        return row is null ? ImmutableArray<AttributeData>.Empty : method.GetAttributes().Where(applied => Is(applied.AttributeClass, row)).ToImmutableArray();
+    }
+
+    internal static ImmutableArray<TypedConstant> ArgumentsOf(AttributeData row)
+    {
+        var given = row.ConstructorArguments;
+        var taken = row.AttributeConstructor?.Parameters ?? ImmutableArray<IParameterSymbol>.Empty;
+        if (given.Length == 0 || taken.Length != given.Length || !taken[taken.Length - 1].IsParams) return given;
+
+        var listed = given[given.Length - 1];
+        if (listed.Kind != TypedConstantKind.Array || listed.IsNull) return given.RemoveAt(given.Length - 1);
+        return given.RemoveAt(given.Length - 1).AddRange(listed.Values);
+    }
+
+    internal static IParameterSymbol? RowParameter(IOperation value, INamedTypeSymbol? test)
+    {
+        if (test is null || Written(value) is not IParameterReferenceOperation { Parameter: { ContainingSymbol: IMethodSymbol method } parameter }) return null;
+        if (RowsOf(method, test).IsEmpty) return null;
+
+        var body = value;
+        while (body.Parent is not null) body = body.Parent;
+        return body.DescendantsAndSelf().Any(written => Writes(written, parameter)) ? null : parameter;
+    }
+
+    internal static IEnumerable<(int Row, object? Value, Location At)> RowValuesOf(IParameterSymbol parameter, INamedTypeSymbol test)
+    {
+        if (parameter.ContainingSymbol is not IMethodSymbol method) yield break;
+
+        var rows = RowsOf(method, test);
+        for (var row = 0; row < rows.Length; row++)
+        {
+            var given = ArgumentsOf(rows[row]);
+            var written = rows[row].ApplicationSyntaxReference?.GetSyntax() as AttributeSyntax;
+            if (parameter.Ordinal < given.Length)
+            {
+                foreach (var value in ValuesOf(given[parameter.Ordinal])) yield return (row, value, PlaceOf(written, parameter.Ordinal, given.Length));
+            }
+            else if (parameter.HasExplicitDefaultValue)
+            {
+                var defaulted = parameter.DeclaringSyntaxReferences.Select(declared => declared.GetSyntax()).OfType<ParameterSyntax>().FirstOrDefault()?.Default?.Value;
+                yield return (row, parameter.ExplicitDefaultValue, defaulted?.GetLocation() ?? PlaceOf(written, -1, given.Length));
+            }
+        }
+    }
+
+    internal static Location PlaceOf(AttributeData row)
+        => row.ApplicationSyntaxReference?.GetSyntax().GetLocation() ?? Location.None;
 
     internal static IOperation Written(IOperation value)
     {
@@ -56,4 +113,37 @@ internal static class TestCode
         MemberBindingExpressionSyntax bound => bound.Name.GetLocation(),
         _ => read.Syntax.GetLocation(),
     };
+
+    private static IEnumerable<object?> ValuesOf(TypedConstant given)
+    {
+        if (given.Kind != TypedConstantKind.Array) return [given.Value];
+        return given.IsNull ? [null] : given.Values.SelectMany(ValuesOf);
+    }
+
+    private static Location PlaceOf(AttributeSyntax? written, int ordinal, int count)
+    {
+        if (written is null) return Location.None;
+
+        var positional = written.ArgumentList?.Arguments.Where(given => given.NameEquals is null && given.NameColon is null).ToList() ?? [];
+        return ordinal >= 0 && positional.Count == count ? positional[ordinal].GetLocation() : written.GetLocation();
+    }
+
+    private static bool Writes(IOperation operation, IParameterSymbol parameter) => operation switch
+    {
+        IAssignmentOperation assigned => IsTheParameter(assigned.Target, parameter),
+        IIncrementOrDecrementOperation stepped => IsTheParameter(stepped.Target, parameter),
+        IArgumentOperation { Parameter.RefKind: RefKind.Ref or RefKind.Out } given => IsTheParameter(given.Value, parameter),
+        IVariableDeclaratorOperation { Symbol.IsRef: true, Initializer: { } held } => IsTheParameter(held.Value, parameter),
+        _ => false,
+    };
+
+    private static bool IsTheParameter(IOperation target, IParameterSymbol parameter) => target switch
+    {
+        IParameterReferenceOperation read => SymbolEqualityComparer.Default.Equals(read.Parameter, parameter),
+        ITupleOperation tuple => tuple.Elements.Any(element => IsTheParameter(element, parameter)),
+        _ => false,
+    };
+
+    private static bool Is(ITypeSymbol? type, INamedTypeSymbol? expected)
+        => expected is not null && SymbolEqualityComparer.Default.Equals(type, expected);
 }

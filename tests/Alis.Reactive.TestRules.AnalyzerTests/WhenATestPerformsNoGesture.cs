@@ -23,6 +23,17 @@ public sealed class WhenATestPerformsNoGesture
             .Expecting(NoGesture(0, "the_round_is_listed"))
             .RunAsync();
 
+    [RefusedCase]
+    public Task a_method_that_takes_test_case_rows_and_only_expects_is_refused_at_its_name()
+        => new Case<TEST013TestPerformsItsGesture>()
+            .WithFile(
+                "WhenARoundStarts.cs",
+                Opening
+                + "    [TestCase(\"rounds start\", \"Rounds\")]\n    public Task {|#0:the_round_is_listed|}(string promise, string heading) => Expect(_page.GetByRole(AriaRole.Heading)).ToHaveTextAsync(heading);\n\n"
+                + "    [TestCase(\"rounds open\", \"/rounds\")]\n    public Task the_round_is_opened(string promise, string at) => _page.GotoAsync(at);\n}\n")
+            .Expecting(NoGesture(0, "the_round_is_listed"))
+            .RunAsync();
+
     [AcceptedCase]
     public Task a_gesture_of_a_page_a_locator_the_keyboard_or_the_mouse_is_accepted()
         => new Case<TEST013TestPerformsItsGesture>()

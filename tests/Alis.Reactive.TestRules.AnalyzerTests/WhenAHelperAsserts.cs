@@ -49,6 +49,15 @@ public sealed class WhenAHelperAsserts
                 + "        await Listed();\n    }\n}\n")
             .RunAsync();
 
+    [AcceptedCase]
+    public Task an_assertion_in_a_method_that_takes_test_case_rows_is_accepted()
+        => new Case<TEST011OnlyATestAsserts>()
+            .WithFile(
+                "WhenARoundStarts.cs",
+                Opening
+                + "    [TestCase(\"rounds start\", \"Rounds\")]\n    public Task the_round_is_listed(string promise, string heading) => Expect(_page.GetByRole(AriaRole.Heading)).ToHaveTextAsync(heading);\n}\n")
+            .RunAsync();
+
     [RefusedCase]
     public Task an_assertion_in_a_lambda_a_local_function_a_constructor_a_property_or_a_field_of_no_test_is_refused()
         => new Case<TEST011OnlyATestAsserts>()

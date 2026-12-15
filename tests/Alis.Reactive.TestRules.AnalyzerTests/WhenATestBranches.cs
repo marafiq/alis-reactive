@@ -82,6 +82,15 @@ public sealed class WhenATestBranches
             .Expecting(Branches(0, "?:"), Branches(1, "if"))
             .RunAsync();
 
+    [RefusedCase]
+    public Task a_branch_in_a_method_that_takes_test_case_rows_is_refused_at_its_keyword()
+        => new Case<TEST005TestHasNoBranch>()
+            .WithFile(
+                "WhenARoundStarts.cs",
+                "public sealed class WhenARoundStarts\n{\n    [TestCase(\"rounds start\", true)]\n    public void the_round_is_listed(string promise, bool open)\n    {\n        {|#0:if|} (open) { }\n    }\n}\n")
+            .Expecting(Branches(0, "if"))
+            .RunAsync();
+
     [AcceptedCase]
     public Task a_branch_and_a_loop_in_a_helper_are_accepted()
         => new Case<TEST005TestHasNoBranch>()

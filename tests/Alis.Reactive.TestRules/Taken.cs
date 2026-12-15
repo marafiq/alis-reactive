@@ -30,7 +30,8 @@ internal static class Taken
         "ILocatorAssertions.ToHaveTextAsync", "ILocatorAssertions.ToHaveValueAsync", "ILocatorAssertions.ToHaveValuesAsync",
         "ILocatorAssertions.ToBeCheckedAsync", "ILocatorAssertions.ToBeVisibleAsync", "ILocatorAssertions.ToBeHiddenAsync",
         "ILocatorAssertions.ToBeFocusedAsync", "ILocatorAssertions.ToHaveClassAsync", "ILocatorAssertions.ToHaveAttributeAsync",
-        "ILocatorAssertions.ToHaveIdAsync", "ILocatorAssertions.ToHaveCountAsync", "ILocatorAssertions.ToBeEmptyAsync", "ILocatorAssertions.Not",
+        "ILocatorAssertions.ToHaveIdAsync", "ILocatorAssertions.ToHaveCountAsync", "ILocatorAssertions.ToBeEmptyAsync",
+        "ILocatorAssertions.ToMatchAriaSnapshotAsync", "ILocatorAssertions.Not",
         "IPageAssertions.ToHaveURLAsync", "IPageAssertions.Not");
 
     internal static readonly ImmutableHashSet<string> BesideThePage = Members(

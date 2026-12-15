@@ -141,6 +141,29 @@ public sealed class WhenATestTakesAMemberOfPlaywright
                 + Closing)
             .RunAsync();
 
+    [AcceptedCase]
+    public Task a_snapshot_of_a_locator_written_in_the_test_is_accepted()
+        => new Case<TEST002TestTakesTheListedMembersOfPlaywright>()
+            .WithFile(
+                "WhenARoundStarts.cs",
+                Opening
+                + "        await Expect(_page.GetByRole(AriaRole.List)).ToMatchAriaSnapshotAsync(\"- list:\\n  - listitem: Ada\");"
+                + Closing)
+            .RunAsync();
+
+    [RefusedCase]
+    public Task a_snapshot_recorded_from_the_page_or_matched_against_the_whole_page_is_refused_at_its_name()
+        => new Case<TEST002TestTakesTheListedMembersOfPlaywright>()
+            .WithFile(
+                "WhenARoundStarts.cs",
+                Opening
+                + "        var recorded = await _page.GetByRole(AriaRole.List).{|#0:AriaSnapshotAsync|}();\n"
+                + "        _ = await _page.{|#1:AriaSnapshotAsync|}();\n"
+                + "        await Expect(_page).{|#2:ToMatchAriaSnapshotAsync|}(\"- list\");"
+                + Closing)
+            .Expecting(Outside(0, "ILocator.AriaSnapshotAsync"), Outside(1, "IPage.AriaSnapshotAsync"), Outside(2, "IPageAssertions.ToMatchAriaSnapshotAsync"))
+            .RunAsync();
+
     [RefusedCase]
     public Task a_member_the_harness_takes_is_refused_outside_the_harness()
         => new Case<TEST002TestTakesTheListedMembersOfPlaywright>()
@@ -231,6 +254,29 @@ public sealed class WhenATestTakesAMemberOfPlaywright
                 NoSingleId(7, "[name=inner]"))
             .RunAsync();
 
+    [RefusedCase]
+    public Task a_selector_a_test_case_row_gives_that_is_no_single_id_is_refused_at_the_row()
+        => new Case<TEST002TestTakesTheListedMembersOfPlaywright>()
+            .WithFile(
+                "WhenARoundStarts.cs",
+                "public sealed class WhenARoundStarts\n{\n    private readonly IPage _page = null!;\n\n"
+                + "    [TestCase(\"rounds start\", {|#0:\".card\"|})]\n    [TestCase(\"rounds end\", \"#rounds\")]\n    [TestCase(\"rounds held\", {|#1:\"#rounds li\"|})]\n"
+                + "    public void the_round_is_listed(string promise, string selector) => _ = _page.Locator(selector);\n\n"
+                + "    [TestCase(\"rounds named\")]\n"
+                + "    public void the_round_is_named(string promise, string frame = {|#2:\"iframe\"|}) => _ = _page.FrameLocator(frame);\n}\n")
+            .Expecting(NoSingleId(0, ".card"), NoSingleId(1, "#rounds li"), NoSingleId(2, "iframe"))
+            .RunAsync();
+
+    [AcceptedCase]
+    public Task a_selector_of_one_id_that_each_test_case_row_gives_is_accepted()
+        => new Case<TEST002TestTakesTheListedMembersOfPlaywright>()
+            .WithFile(
+                "WhenARoundStarts.cs",
+                "public sealed class WhenARoundStarts\n{\n    private readonly IPage _page = null!;\n\n"
+                + "    [TestCase(\"rounds start\", \"#rounds\")]\n    [TestCase(\"rounds end\", \"#ended-rounds_2\")]\n"
+                + "    public void the_round_is_listed(string promise, string selector) => _ = _page.Locator(selector);\n}\n")
+            .RunAsync();
+
     [AcceptedCase]
     public Task a_selector_of_one_id_a_selector_that_is_no_constant_and_a_locator_for_a_selector_are_accepted()
         => new Case<TEST002TestTakesTheListedMembersOfPlaywright>()
@@ -301,6 +347,15 @@ public sealed class WhenATestTakesAMemberOfPlaywright
                 + "        _ = {|#3:{|#4:@\"window.alis.plans; ej2_instances\"|}|} + value;"
                 + Closing)
             .Expecting(Names(0, "ej2_instances"), Names(1, "window.alis"), Names(2, "ej2_instances"), Names(3, "ej2_instances"), Names(4, "window.alis"))
+            .RunAsync();
+
+    [RefusedCase]
+    public Task a_text_a_test_case_row_gives_that_names_a_components_object_is_refused_at_the_text()
+        => new Case<TEST002TestTakesTheListedMembersOfPlaywright>()
+            .WithFile(
+                "WhenARoundStarts.cs",
+                "public sealed class WhenARoundStarts\n{\n    [TestCase(\"rounds start\", {|#0:\"ej2_instances\"|})]\n    public void the_round_is_listed(string promise, string reached) { }\n}\n")
+            .Expecting(Names(0, "ej2_instances"))
             .RunAsync();
 
     [AcceptedCase]

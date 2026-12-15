@@ -64,12 +64,13 @@ public sealed class TEST002TestTakesTheListedMembersOfPlaywright : DiagnosticAna
 
     private static void Start(CompilationStartAnalysisContext start)
     {
+        var test = start.Compilation.GetTypeByMetadataName(TestCode.NUnitsTest);
         start.RegisterOperationAction(ReadText, OperationKind.Literal);
-        start.RegisterOperationAction(ReadCall, OperationKind.Invocation);
+        start.RegisterOperationAction(called => ReadCall(called, test), OperationKind.Invocation);
         start.RegisterOperationAction(ReadMember, OperationKind.PropertyReference, OperationKind.EventReference, OperationKind.MethodReference);
     }
 
-    private static void ReadCall(OperationAnalysisContext context)
+    private static void ReadCall(OperationAnalysisContext context, INamedTypeSymbol? test)
     {
         var called = (IInvocationOperation)context.Operation;
         var method = called.TargetMethod;
@@ -78,14 +79,25 @@ public sealed class TEST002TestTakesTheListedMembersOfPlaywright : DiagnosticAna
         if (RefusalOf(method, called.Syntax.SyntaxTree) is { } refusal)
             context.ReportDiagnostic(Diagnostic.Create(refusal, TestCode.NameOf(called), Taken.NameOf(method)));
         else if (Taken.TakingASelector.Contains(Taken.NameOf(method)))
-            ReadSelector(context, called);
+            ReadSelector(context, called, test);
     }
 
-    private static void ReadSelector(OperationAnalysisContext context, IInvocationOperation called)
+    private static void ReadSelector(OperationAnalysisContext context, IInvocationOperation called, INamedTypeSymbol? test)
     {
         var selector = called.Arguments.FirstOrDefault(argument => argument.Parameter is { Ordinal: 0 });
-        if (selector?.Value.ConstantValue is { HasValue: true, Value: string written } && !IsOneId(written))
-            context.ReportDiagnostic(Diagnostic.Create(Selector, selector.Value.Syntax.GetLocation(), written));
+        if (selector is null) return;
+
+        if (selector.Value.ConstantValue is { HasValue: true, Value: string written })
+        {
+            if (!IsOneId(written)) context.ReportDiagnostic(Diagnostic.Create(Selector, selector.Value.Syntax.GetLocation(), written));
+            return;
+        }
+
+        if (test is null || TestCode.RowParameter(selector.Value, test) is not { } given) return;
+        foreach (var (_, value, at) in TestCode.RowValuesOf(given, test))
+        {
+            if (value is string row && !IsOneId(row)) context.ReportDiagnostic(Diagnostic.Create(Selector, at, row));
+        }
     }
 
     private static void ReadMember(OperationAnalysisContext context)

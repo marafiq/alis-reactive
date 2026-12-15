@@ -35,6 +35,12 @@ internal sealed class Case<TAnalyzer> : CSharpAnalyzerTest<TAnalyzer, DefaultVer
         return this;
     }
 
+    internal Case<TAnalyzer> WithAdditionalFile(string pathFromTheProject, string content)
+    {
+        TestState.AdditionalFiles.Add(("/" + Project + "/" + pathFromTheProject, content));
+        return this;
+    }
+
     internal Case<TAnalyzer> WithTheBuildProperty(string name, string value)
     {
         TestState.AnalyzerConfigFiles.Add(("/.globalconfig", "is_global = true\nbuild_property." + name + " = " + value + "\n"));

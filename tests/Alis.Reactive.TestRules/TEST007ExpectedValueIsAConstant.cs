@@ -43,16 +43,17 @@ public sealed class TEST007ExpectedValueIsAConstant : DiagnosticAnalyzer
 
     private static void Start(CompilationStartAnalysisContext start)
     {
-        start.RegisterOperationAction(ReadAMember, OperationKind.Invocation);
+        var test = start.Compilation.GetTypeByMetadataName(TestCode.NUnitsTest);
+        start.RegisterOperationAction(called => ReadAMember(called, test), OperationKind.Invocation);
 
         var assert = start.Compilation.GetTypeByMetadataName(TestCode.NUnitsAssert);
         var constraint = start.Compilation.GetTypeByMetadataName(TestCode.NUnitsConstraint);
         if (assert is null || constraint is null) return;
 
-        start.RegisterOperationAction(called => ReadAnAssertion(called, assert, constraint), OperationKind.Invocation);
+        start.RegisterOperationAction(called => ReadAnAssertion(called, test, assert, constraint), OperationKind.Invocation);
     }
 
-    private static void ReadAMember(OperationAnalysisContext context)
+    private static void ReadAMember(OperationAnalysisContext context, INamedTypeSymbol? test)
     {
         var called = (IInvocationOperation)context.Operation;
         var member = called.TargetMethod;
@@ -63,7 +64,7 @@ public sealed class TEST007ExpectedValueIsAConstant : DiagnosticAnalyzer
 
         foreach (var given in called.Arguments)
         {
-            Report(context, given.Value, member.Name);
+            Report(context, given.Value, member.Name, test);
             var written = TestCode.Written(given.Value);
             if (IsBuiltBeforeTheCall(written, given.Parameter))
                 context.ReportDiagnostic(Diagnostic.Create(BuiltBefore, written.Syntax.GetLocation(), written.Syntax.ToString(), member.Name));
@@ -71,7 +72,7 @@ public sealed class TEST007ExpectedValueIsAConstant : DiagnosticAnalyzer
 
             foreach (var set in options.Initializers.OfType<ISimpleAssignmentOperation>())
             {
-                if (set.Target is IPropertyReferenceOperation option) Report(context, set.Value, option.Property.Name);
+                if (set.Target is IPropertyReferenceOperation option) Report(context, set.Value, option.Property.Name, test);
             }
         }
     }
@@ -84,7 +85,7 @@ public sealed class TEST007ExpectedValueIsAConstant : DiagnosticAnalyzer
         return written is not IObjectCreationOperation { Arguments.Length: 0 };
     }
 
-    private static void ReadAnAssertion(OperationAnalysisContext context, INamedTypeSymbol assert, INamedTypeSymbol constraint)
+    private static void ReadAnAssertion(OperationAnalysisContext context, INamedTypeSymbol? test, INamedTypeSymbol assert, INamedTypeSymbol constraint)
     {
         var called = (IInvocationOperation)context.Operation;
         if (!TestCode.IsAssertThat(called, assert) || TestCode.ConstraintOf(called, constraint) is not { } expression) return;
@@ -92,25 +93,25 @@ public sealed class TEST007ExpectedValueIsAConstant : DiagnosticAnalyzer
         foreach (var given in expression.DescendantsAndSelf().OfType<IArgumentOperation>())
         {
             if (given.Parameter?.ContainingSymbol is not { } taker) continue;
-            Report(context, given.Value, taker is IMethodSymbol { MethodKind: MethodKind.Constructor } ? taker.ContainingType.Name : taker.Name);
+            Report(context, given.Value, taker is IMethodSymbol { MethodKind: MethodKind.Constructor } ? taker.ContainingType.Name : taker.Name, test);
         }
     }
 
-    private static void Report(OperationAnalysisContext context, IOperation given, string taker)
+    private static void Report(OperationAnalysisContext context, IOperation given, string taker, INamedTypeSymbol? test)
     {
-        foreach (var computed in WhatIsNoConstant(given))
+        foreach (var computed in WhatIsNoConstant(given, test))
             context.ReportDiagnostic(Diagnostic.Create(Computed, computed.Syntax.GetLocation(), computed.Syntax.ToString(), taker));
     }
 
-    private static IEnumerable<IOperation> WhatIsNoConstant(IOperation given)
+    private static IEnumerable<IOperation> WhatIsNoConstant(IOperation given, INamedTypeSymbol? test)
     {
         var value = TestCode.Written(given);
-        if (value.ConstantValue.HasValue) return [];
+        if (value.ConstantValue.HasValue || TestCode.RowParameter(value, test) is not null) return [];
 
         return value switch
         {
-            ICollectionExpressionOperation listed => listed.Elements.SelectMany(element => WhatIsNoConstant(element is ISpreadOperation spread ? spread.Operand : element)),
-            IArrayCreationOperation { Initializer: { } listed } => listed.ElementValues.SelectMany(WhatIsNoConstant),
+            ICollectionExpressionOperation listed => listed.Elements.SelectMany(element => WhatIsNoConstant(element is ISpreadOperation spread ? spread.Operand : element, test)),
+            IArrayCreationOperation { Initializer: { } listed } => listed.ElementValues.SelectMany(element => WhatIsNoConstant(element, test)),
             _ => IsRead(value.Type) ? [value] : [],
         };
     }

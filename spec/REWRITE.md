@@ -338,8 +338,9 @@ exemption (M20.N1); U3 writes the core's 16 rows with their folders.
   is the test app's host script on the harness's word. Clock is `Page.Clock`, installed only by a test that names it.
   Gc is `Page.RequestGCAsync`, confirmed by the page's own weak hold.
 - **Bindings.** `Promises.g.cs` is generated from app.json and the features: a test carries `[FailsFor(...)]` naming its
-  feature, defect and index, its cell, or its harness test. `spec/tools/check.py --generate`, which U2 adds, writes
-  `Gates.g.cs` and `Promises.g.cs` into the world contract, where they are committed, since check.py is the one reader
+  feature, defect and index, its cell, or its harness test, and a test of `[TestCase]` rows names it by each row's first
+  argument. `spec/tools/check.py --generate`, which U2 adds, writes `Gates.g.cs` and `Promises.g.cs` into the world
+  contract, where they are committed, since check.py is the one reader
   of the spec's JSON and of a TLA+ spec's `Next`. `Gates.g.cs` holds one enum for each spec a held step names,
   `<Spec>Gate`, its members the actions of that spec's `Next` in their order. `Promises.g.cs` holds the class
   `Promises`, and in it one class for each feature (`M4_F1`) and the classes `Cells`, `OwnCells` and `Harness`; each
@@ -350,8 +351,8 @@ exemption (M20.N1); U3 writes the core's 16 rows with their folders.
   `HoldsAttribute`, which `check.py --generate` writes on a constant once for each gate its test holds (TEST012). The bindings are held on the rung that
   reads each. check.py's `bindings` check fails when a generated file differs from what the spec writes, so a hand's
   edit, and a spec that moved without its constants, are both refused. TEST012 fails the build of a test that names
-  no test of the spec, of two tests on one constant, of a test that never arms a gate its held steps name and, once
-  every test is written, of a project that leaves a test of the spec unwritten (2.10). The harness releases a gate
+  no test of the spec, of two tests or rows on one constant, of a test that never arms a gate its held steps name and
+  of a mutant row whose promise no test carries (2.10). The harness releases a gate
   only through the held gate its wait returns, and its teardown fails a gate still parked. The check reads no
   view. A clause that held a view's module namespaces to its test's feature and parts stood here and is left out
   (the lead, 2026-11-12): every view that opens a plan names the two namespaces that hold every
@@ -717,17 +718,17 @@ the rewrite every rule and smell of the second table below is held by a compiler
 | Id | Refuses |
 |---|---|
 | TEST001 | a package, project or file reference of the project beyond the packages Microsoft.Playwright, NUnit, NUnit3TestAdapter and Microsoft.NET.Test.Sdk, the rules project, the framework's analyzers taken as an analyzer, which give a test no type, and the world contract: the framework, the app, a mocking or a snapshot library |
-| TEST002 | a member of Microsoft.Playwright outside the members a test takes, listed below the tables: script run in the page (`EvaluateAsync`, `WaitForFunctionAsync`), a stubbed network (`RouteAsync`), a one-shot read of the page (`InnerTextAsync`, `IsVisibleAsync`), an event no gesture raised (`DispatchEventAsync`) and every member a later version adds; and a literal that names `ej2_instances` or `window.alis` |
+| TEST002 | a member of Microsoft.Playwright outside the members a test takes, listed below the tables: script run in the page (`EvaluateAsync`, `WaitForFunctionAsync`), a stubbed network (`RouteAsync`), a one-shot read of the page (`InnerTextAsync`, `IsVisibleAsync`), an event no gesture raised (`DispatchEventAsync`), a recorded snapshot (`AriaSnapshotAsync`) and every member a later version adds; and a literal that names `ej2_instances` or `window.alis` |
 | TEST003 | a wait on time: `WaitForTimeoutAsync`, `Task.Delay`, `Thread.Sleep`, `SpinWait`, and outside `Harness/` a `Timeout` a test sets on a Playwright call, since every wait is the harness's (2.5) |
-| TEST004 | a skipped, repeated, ordered or parameterized test: an NUnit attribute outside `[Test]`, `[TestFixtureSource]` and `[Category]` (`[Ignore]`, `[Explicit]`, `[Retry]`, `[Repeat]`, `[Order]`, `[TestCase]` among them), and a member of `Assert`, `Assume` or `Warn` outside `Assert.That` (`Assert.Ignore`, `Assert.Inconclusive`, `Assert.Pass`, `Assume.That` among them), and every legacy assertion of NUnit's (`ClassicAssert`, `StringAssert`, `CollectionAssert`) |
+| TEST004 | a skipped, repeated or ordered test, or one parameterized other than by `[TestCase]` rows: an NUnit attribute outside `[Test]`, `[TestCase]`, `[TestFixtureSource]` and `[Category]` (`[Ignore]`, `[Explicit]`, `[Retry]`, `[Repeat]`, `[Order]`, `[TestCaseSource]`, `[Values]` among them), a property a `[TestCase]` row sets (`Ignore`, `Explicit`, `TestName` among them), and a member of `Assert`, `Assume` or `Warn` outside `Assert.That` (`Assert.Ignore`, `Assert.Inconclusive`, `Assert.Pass`, `Assume.That` among them), and every legacy assertion of NUnit's (`ClassicAssert`, `StringAssert`, `CollectionAssert`) |
 | TEST005 | a branch or a loop in a test method: `if`, `switch` as a statement or an expression, `for`, `foreach`, `while`, `do`, `try`, `goto`, and a conditional operator, listed below the tables |
 | TEST006 | an `Assert.That` over anything but what the browser reports beside the page: a request the page sent, a console message, an uncaught error, a download and a page a gesture opened; the page itself is asserted through `Expect` alone |
-| TEST007 | an expected value, or a locator's selector, role name, label or text, that is neither a compile-time constant nor a generated promise constant |
+| TEST007 | an expected value, or a locator's selector, role name, label or text, that is neither a compile-time constant, a generated promise constant, nor a parameter that `[TestCase]` rows give and the test never writes |
 | TEST008 | a partial match on the page: `ToContainTextAsync`, or a `Regex` in a page matcher; a regex reads only a request's header |
 | TEST009 | an expected value equal to a constant the same test typed into the same locator |
 | TEST010 | a test whose every assertion is an absence (`ToBeHiddenAsync`, a `Not` matcher, `ToHaveCountAsync(0)`, `ToBeEmptyAsync`, an empty text) |
 | TEST011 | `Expect` or `Assert` outside a test method: a helper builds a page or performs a gesture, and never asserts |
-| TEST012 | a test method without exactly one `[FailsFor]` taking a generated promise constant; a fixture not named `When` and its situation; a promise constant two tests take; a gate its promise holds that the test never arms; and, once every test is written, a promise constant no test takes |
+| TEST012 | a test method without exactly one `[FailsFor]` taking a generated promise constant, a `[TestCase]` row whose first argument is no such constant, and `[FailsFor]` beside rows; a fixture not named `When` and its situation; a promise constant two tests or rows take; a gate its promise holds that the test never arms; and a mutant row that names a promise no test carries, or a line of a rows file that is no mutant row |
 | TEST013 | a test method that performs no gesture itself: a gesture member of the list below the tables, or a harness release or push |
 
 | Rule | Held by |
@@ -745,7 +746,7 @@ the rewrite every rule and smell of the second table below is held by a compiler
 | A mock, stub, spy or fake, of framework code or of the boundary it talks to | TEST001, TEST002 |
 | A page arranged through internals, internal constructors or reflection | TEST001 |
 | jsdom, or any stand-in for the browser, offered as proof | TEST001 |
-| A golden, snapshot or plan-JSON assertion offered as proof of behavior | TEST001, TEST007 |
+| A golden, a recorded snapshot or a plan-JSON assertion offered as proof of behavior | TEST001, TEST002, TEST007 |
 | Asserting the arrange: typing "Helen" and asserting the input says "Helen" | TEST009 |
 | An expected value computed by framework code | TEST001, TEST007 |
 | An assertion the defect also satisfies, such as an empty element with no positive control | TEST010, the planted-defect run |
@@ -772,8 +773,9 @@ alone.
   locator and a frame locator; a locator's `First`, `Last`, `Nth`, `Filter`, `And` and `Or`; `FrameLocator` and `ContentFrame`.
 - **Expecting**, through `Assertions.Expect` alone: a locator's `ToHaveTextAsync`, `ToHaveValueAsync`,
   `ToHaveValuesAsync`, `ToBeCheckedAsync`, `ToBeVisibleAsync`, `ToBeHiddenAsync`, `ToBeFocusedAsync`,
-  `ToHaveClassAsync`, `ToHaveAttributeAsync`, `ToHaveIdAsync`, `ToHaveCountAsync`, `ToBeEmptyAsync` and `Not`; a
-  page's `ToHaveURLAsync` and `Not`.
+  `ToHaveClassAsync`, `ToHaveAttributeAsync`, `ToHaveIdAsync`, `ToHaveCountAsync`, `ToBeEmptyAsync`,
+  `ToMatchAriaSnapshotAsync` and `Not`, the snapshot written in the test, since a recorded one comes from
+  `AriaSnapshotAsync` (TEST002) or a file (TEST007); a page's `ToHaveURLAsync` and `Not`.
 - **Beside the page**, what TEST006 lets `Assert.That` read: a page's `RunAndWaitForRequestAsync`,
   `RunAndWaitForDownloadAsync` and `RunAndWaitForPopupAsync`, their gesture written in the test; a request's `Url`,
   `Method`, `PostData`, `Headers` and `HeaderValueAsync`; a console message's `Type` and `Text`; a download's
@@ -790,9 +792,10 @@ TEST005's conditional operators are C#'s: `?:`, `??`, `??=`, `?.`, `?[]`, `&&` a
 
 How the rules read a project and a test. The test rules run where a project takes them: the Playwright project
 imports the rules project's build file, `Alis.Reactive.TestRules.targets`, which adds the rules as an analyzer and hands
-the compiler two properties, and no rule asks whether its compilation is a Playwright project. The part of a rule
-that reads a type the compilation lacks, NUnit's, Playwright's or the world contract's, does not run, and the rest
-of the rule does: with no world contract TEST013 still counts Playwright's gestures.
+the compiler one property and every `mutants.jsonl` under the project as an additional file, and no rule asks
+whether its compilation is a Playwright project. The part of a rule that reads a type the compilation lacks, NUnit's,
+Playwright's or the world contract's, does not run, and the rest of the rule does: with no world contract TEST013
+still counts Playwright's gestures.
 - **The project (TEST001).** The build file hands the compiler the project's own reference items as one property,
   each with its kind: a package, a framework, a project that gives the test its types, a project taken as an
   analyzer, a project named for its build alone (`ReferenceOutputAssembly="false"`), a file. An assembly that an
@@ -800,8 +803,11 @@ of the rule does: with no world contract TEST013 still counts Playwright's gestu
   framework the target framework brings; the world contract for its types; the rules project and the framework's
   analyzers as analyzers; the conformance app for its build alone. Each other item is reported with no location, by
   its name, and so is a project that takes the rules and hands the compiler no list.
-- **A test method** is a method marked `[Test]`. What a rule reads in a test is the method's body, a lambda or a
-  local function of it included; a call of a helper is read as a call, never as what the helper does.
+- **A test method** is a method marked `[Test]` or one that carries `[TestCase]` rows. What a rule reads in a test is
+  the method's body, a lambda or a local function of it included; a call of a helper is read as a call, never as what
+  the helper does. A parameter the rows give, which the test never assigns, increments or passes by `ref` or `out`, is
+  read as the constant each row writes for it, or its default: TEST002 reads each as a selector, TEST009 and TEST010
+  read the test row by row and report at the row.
 - **A file of the harness** is one under the project's `Harness` folder; the members the harness takes besides, and
   NUnit's set-up attributes, are accepted there alone.
 - **A member of Playwright (TEST002)** is a method, a property or an event of one of its interfaces or static
@@ -814,8 +820,9 @@ of the rule does: with no world contract TEST013 still counts Playwright's gestu
 - **A wait (TEST003)** is a call of a listed member, wherever it is written, and outside the harness a `Timeout`
   assigned on a Playwright options object.
 - **NUnit (TEST004).** An attribute is NUnit's when NUnit declares it, a class it derives from or an interface it
-  implements, so an attribute a project builds on one of NUnit's is read as NUnit's and refused. Every such attribute
-  applied in the project is read, and every member of `Assert`, `Assume` and `Warn` and of NUnit's legacy
+  implements, so an attribute a project builds on one of NUnit's is read as NUnit's and refused; `[TestCase]` is
+  NUnit's own class alone, and a row gives its arguments alone, so a property it sets is refused at its name. Every
+  such attribute applied in the project is read, and every member of `Assert`, `Assume` and `Warn` and of NUnit's legacy
   assertions, the assembly beside its framework's, that is called or named.
 - **A branch (TEST005)** is read as the compiler reads it, by its operation, where the file writes it: a branch the
   compiler adds for a `using` or an `await` is none, and neither is `&`, `|`, a pattern's `or`, `break` or
@@ -826,8 +833,9 @@ of the rule does: with no world contract TEST013 still counts Playwright's gestu
   leads to one (`request.Headers`, a projection of the console's messages), through an `await` and a cast. A local, a
   parameter, an operator's result and a value computed from the page are refused: the fact is asserted where it is
   read.
-- **A constant (TEST007)** is what the compiler folds to one, a generated promise constant among them, and an array
-  or a collection expression of constants. The values read: each argument of a finding or an expecting member, each
+- **A constant (TEST007)** is what the compiler folds to one, a generated promise constant among them, an array
+  or a collection expression of constants, and a parameter the rows give, since each row writes its value as a
+  constant. The values read: each argument of a finding or an expecting member, each
   text, number, boolean and enum an options object passed to one is given, and each argument inside the constraint
   `Assert.That` takes second. An options object is written where it is passed, with no argument of its own: one
   built before the call is refused, since its values are set where the rule does not read. A list written as
@@ -837,20 +845,24 @@ of the rule does: with no world contract TEST013 still counts Playwright's gestu
   to one of its options, read by the parameter's or the option's type, in the harness too.
 - **The arrange (TEST009).** A test types with `FillAsync` and `PressSequentiallyAsync`. An expected value is the
   arrange when it equals a constant the same test typed into the same locator, the same expression, by its text, or
-  the same local, field or property. A matcher reached through `Not` is read, and no order between the typing and
-  the expecting is asked.
+  the same local, field or property, and, row by row, a parameter whose row value equals the typed one. A matcher
+  reached through `Not` is read, and no order between the typing and the expecting is asked.
 - **An absence (TEST010)** is `ToBeHiddenAsync`, a matcher reached through `Not`, `ToHaveCountAsync` of zero,
   `ToBeEmptyAsync`, an expected text or value that is empty, and an `Assert.That` whose constraint is `Is.Empty` or
-  `Is.Null`. A test whose assertions are all absences is refused at its name, and so is a test that asserts nothing.
+  `Is.Null`. A test whose assertions are all absences is refused at its name, and so is a test that asserts nothing;
+  a test with rows is read at each row's values, and a row whose assertions are all absences is refused at the row.
   An assertion is an expecting member of the list or an `Assert.That`; an `Assert.That` with no constraint, and one
   with a compound constraint (`Is.Not.Null`), assert a presence.
 - **Outside a test (TEST011)** is every member that carries no `[Test]`, a method, a constructor, a property and a
   field's initializer: a call of `Expect` or of a member of `Assert` there is refused, in the harness too.
-- **The binding (TEST012).** The one `[FailsFor]` takes a constant declared in a class of `Promises`. A constant
-  whose test holds a gate carries `[Holds]`, the world contract's mark, once for each gate, and the test's body names
-  each of those gates. Two tests on one constant are reported at the compilation's end, at the later one's mark, and
-  so is a constant no test takes, with no location, in a project that does not set the build property
-  `TestsAreStillBeingWritten`; the Playwright project sets it until U3 writes its last test.
+- **The binding (TEST012).** The one `[FailsFor]` takes a constant declared in a class of `Promises`; a test that
+  carries `[TestCase]` rows carries no `[FailsFor]`, and each row's first argument is such a constant, one row a
+  promise. A constant whose test holds a gate carries `[Holds]`, the world contract's mark, once for each gate, and
+  the test's body names each of those gates, a row's promise included. Two tests or rows on one constant are reported
+  at the compilation's end, at the later one's mark. A mutant row is one line of the `mutants.jsonl` beside the tests
+  it serves, in its slice's test folder (`Vendors/Bench/mutants.jsonl`), never a central folder: a JSON object of texts
+  `{"id","test","file","replace","with"}`, its `test` the constant as a test writes it after `Promises.`; every mutant has a test that catches it, so a row whose promise no test or row carries
+  is reported at its line, and so is a line that is no such object or lacks its id or its test.
 - **A gesture (TEST013)** counts where it is written inside the test method's body, as a member of `IPage`,
   `ILocator`, `IKeyboard` or `IMouse`; a call of a helper that performs one counts as none. The harness's release and
   push carry `[Gesture]`, a mark of the world contract, and TEST013 counts a call of a member that carries it.
@@ -864,7 +876,7 @@ the page, the console (M4.F1's X6.58), a download (M21.F23's M21.X241) and a pag
 each one of rule 4's three kinds (what the user sees, what the server received, what the developer reads), and none
 reads whether an element is enabled. The refused lists this section held before named neither
 `WaitForFunctionAsync`, `EvalOnSelectorAsync`, `EvaluateAllAsync`, `DispatchEventAsync`, `SetContentAsync`,
-`ToHaveJSPropertyAsync`, `ToMatchAriaSnapshotAsync` nor `IsDisabledAsync`, each a member of Playwright 1.64.1, and
+`ToHaveJSPropertyAsync` nor `IsDisabledAsync`, each a member of Playwright 1.64.1, and
 TEST006 refused the console's errors that the spec's own tests read.
 
 ## 3. What retires

@@ -5,7 +5,6 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <IsPackable>false</IsPackable>
         <AlisSliceTree>true</AlisSliceTree>
-        <TestsAreStillBeingWritten>true</TestsAreStillBeingWritten>
     </PropertyGroup>
 
     <ItemGroup>
