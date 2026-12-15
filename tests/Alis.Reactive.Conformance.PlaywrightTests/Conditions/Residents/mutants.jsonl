@@ -1,0 +1,1 @@
+{"id":"M3_F2.X8_8_0.and-reads-nothing-as-false","test":"M3_F2.X8_8_0","file":"Alis.Reactive.Assets/runtime/Conditions/operators.ts","replace":"return isTrue(first) && isTrue(second) ? value(true) : nothing;","with":"return value(isTrue(first) && isTrue(second));"}

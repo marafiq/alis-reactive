@@ -1,0 +1,2 @@
+{"id":"M25_F7.M25_X11_0.offer-never-shows","test":"M25_F7.M25_X11_0","file":"Alis.Reactive.Native/NativeAppLevelObjects/NativeReconnectOffer/native-reconnect-offer.ts","replace":"      offer.hidden = false;","with":"      offer.hidden = true;"}
+{"id":"M25_F7.M25_X11_0.framework-words-not-the-apps","test":"M25_F7.M25_X11_0","file":"Alis.Reactive.Native/NativeAppLevelObjects/NativeReconnectOffer/NativeReconnectOfferHtml.Net10.cs","replace":"        message.InnerHtml.Append(text);","with":"        message.InnerHtml.Append(\"Connection lost.\");"}

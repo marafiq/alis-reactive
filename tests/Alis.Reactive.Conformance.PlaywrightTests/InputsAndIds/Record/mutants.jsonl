@@ -1,0 +1,1 @@
+{"id":"M7_F2.X14_12_0.scope-reads-the-full-generic-name","test":"M7_F2.X14_12_0","file":"Alis.Reactive/InputsAndIds/MemberLambda.cs","replace":"var named = ClassNames.InNamespace(Declaring).ToCharArray();","with":"var named = (Declaring.FullName ?? \"\").ToCharArray();"}

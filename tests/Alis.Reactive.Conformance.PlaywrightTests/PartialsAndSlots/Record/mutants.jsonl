@@ -1,0 +1,2 @@
+{"id":"M9_F2.X12_2_0.load-leaves-the-old-cards-owners","test":"M9_F2.X12_2_0","file":"Alis.Reactive.Assets/runtime/PartialsAndSlots/slots.ts","replace":"return releaseSlot(container);","with":"return [];"}
+{"id":"M9_F2.M9_X2_0.loaded-script-never-runs","test":"M9_F2.M9_X2_0","file":"Alis.Reactive.Assets/runtime/PartialsAndSlots/slots.ts","replace":"      this.#page.runsScripts(container);\n","with":""}

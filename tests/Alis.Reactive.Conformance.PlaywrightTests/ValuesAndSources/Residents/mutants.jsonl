@@ -1,0 +1,1 @@
+{"id":"M2_F2.M2_X44005_0.case-compared-by-utf16-code-unit","test":"M2_F2.M2_X44005_0","file":"Alis.Reactive.Assets/runtime/ValuesAndSources/page-url.ts","replace":"return Array.from(text, upper).join(\"\");","with":"return text.split(\"\").map(upper).join(\"\");"}

@@ -1,0 +1,2 @@
+{"id":"M5_F1.M5_X1_0.missing-element-takes-the-step-and-goes-on","test":"M5_F1.M5_X1_0","file":"Alis.Reactive.Assets/runtime/Execution/objects.ts","replace":"if (element === null) throw new Stop(\"No element has the id '\" + id + \"'.\");","with":"if (element === null) return document.createElement(\"div\");"}
+{"id":"M5_F1.X7_8_0.class-change-runs-for-a-null-name","test":"M5_F1.X7_8_0","file":"Alis.Reactive/Elements/Element.cs","replace":"new IfStatement(nameHoldsAValue, [change], [])","with":"new IfStatement(nameHoldsAValue, [change], [change])"}
