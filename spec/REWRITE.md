@@ -71,7 +71,7 @@ one.
 `scripts/check.sh` runs every row that needs no browser, in one command; `scripts/test.sh` adds the browser tests.
 `scripts/land.sh` runs the rows a staged change reaches, the independent ones at once, and lands it on feature/rewrite
 under the build lock `scripts/one-build.sh` holds.
-The confidence of a piece of work is the line its row's command printed, read when it printed; root CLAUDE.md says
+The confidence of a piece of work is the line its row's command printed, read when it printed; root AGENTS.md says
 how a unit collects those lines.
 
 ### 1.3 Where every answer is
@@ -83,7 +83,7 @@ how a unit collects those lines.
 | What proves a piece of work, by what command | 1.2 |
 | What is open now | `scripts/open.py` |
 | How a change lands and is pushed | `scripts/land.sh <message file>`; `scripts/affected.mjs` prints what the change reaches |
-| What governs what; how a unit is worked; how confidence is determined; when a session starts, how to begin and how to reorient; how a mistake is fixed | root CLAUDE.md |
+| What governs what; how a unit is worked; how confidence is determined; when a session starts, how to begin and how to reorient; how a mistake is fixed | root AGENTS.md |
 | The owner's decisions, in the owner's words | `spec/NOTES.md` |
 | A module's doors, features, defects and tests | `spec/<Module>/module.md` and `features.json` |
 
@@ -926,12 +926,12 @@ is never the reason.
   `.github/workflows/deploy-docs.yml`, and the generator of its API page, `tools/ApiDocGenerator`. The docs are README.md,
   packed as every package's readme, and the XML docs on the shipped surface.
 - Main's working notes and another editor's rules, readable at 7b9e987cc: `docs/` (process notes, decision records and
-  handoffs; root CLAUDE.md's Workflow and section 2.8 hold the process), `issues/`, `.cursor/`,
+  handoffs; root AGENTS.md's Workflow and section 2.8 hold the process), `issues/`, `.cursor/`,
   `RC1_RELEASE_READINESS.md`, `high-quality-bar-tasks.md`, `pure-gold-refacorts.md`, and
   `.github/PULL_REQUEST_TEMPLATE.md`, whose bar is main's definition-of-done rule.
 - SonarQube, `docker-compose.sonarqube.yml` and `scripts/sonar-analyze.sh`: the rewrite's quality is section 1's layers,
   and no check reads Sonar's result.
-- Main's artifact-gated Fusion onboarding, removed on purpose (root CLAUDE.md's vision): `tools/FusionOnboarding`,
+- Main's artifact-gated Fusion onboarding, removed on purpose (root AGENTS.md's vision): `tools/FusionOnboarding`,
   `tools/FusionCoverage`, `.claude/workflows/*` and `.claude/skills/onboard-fusion-component`.
 - `scripts/install-git-hooks.sh`, whose pre-commit guard land.sh writes on every landing, without its override line (the
   owner, 2026-12-14).
@@ -1279,7 +1279,7 @@ document's load and custom-event triggers under a handler's policy, a payload me
 raise from markup; most of the browser tests U20 lands wait on U18's other methods. A date shown as an element's text is
 its declared type's, C# writing on the `string` shape whether it holds a `DateTime` or a `DateTimeOffset`. U6, U19, U20 and U21 are closed (2026-11-26): the core holds no door that throws `NotImplementedException`, and each browser test the spec places in them, 3, 23, 13 and 184, is written and passes in one run, the land of 6feddb6e3, "853 selected, 853 ran, 853 passed, 0 failed, 0 over budget", U6's MVC 5 half in CI's verify-net48 at 7ef43d8b8. U14, U15, U16 and U17 are closed (2026-11-26), their sections naming nothing past their features: each browser test the spec places in them, 4, 15, 26 and 63, is written and passes, the net10 ones in the land of 2536f54de, "853 selected, 853 ran, 853 passed, 0 failed, 0 over budget", and the MVC 5 ones in CI's verify-net48 at 47380692f, "33 selected, 33 ran, 33 passed, 0 failed, 0 over budget". U1 is closed by its tools' lines in that land, `scripts/check.sh` "[check] every check passed.", and CI's spec job at 47380692f, which runs `check.py --ci`. U2 is closed: its three harness tests pass in that land, and of section 2.8's four workflows CI, the nightly browser gate and the Syncfusion upgrade have run, the publish workflow running at the first release tag. U22 is closed: the core holds no door that throws `NotImplementedException`, CI's pack job at 47380692f packs the six packages, the delivery tests pass on both fresh apps, consumerNet10 in CI's delivery-net10 and consumerNet48 in verify-net48 ("1 selected, 1 ran, 1 passed, 0 failed, 0 over budget"), since the local `--all` selects neither (the lead's mistake, 2026-11-26), the twin builds there, and README.md holds what each fresh app does on its host, WhenADocShowsAnExample holding its examples. U18 is closed (2026-11-26): on MVC 5 a whole object a JSON body sends, whoever wrote it, is refused where a member's JSON name differs from its C# name past case (D9.7, X9.48), CI's verify-net48 at 39de1909b "34 selected, 34 ran, 34 passed, 0 failed, 0 over budget", an object held as a dictionary's value left as a gap with no probe of MVC 5's dictionary binding; and X10.2's and X10.29's endpoints read their world's books, the land of be6eae4aa "853 selected, 853 ran, 853 passed, 0 failed, 0 over budget". U23, U24, U25, U26 and U27 are closed (2026-12-13): each browser test the spec places in them, 339, 57, 50, 475 and 4, is written and passes, the net10 ones in the land of 2b4537787, "1417 selected, 1417 ran, 1417 passed, 0 failed, 0 over budget", and the MVC 5 ones, NativeComponents', in CI's verify-net48 at b722ef0f9, "39 selected, 39 ran, 39 passed, 0 failed, 0 over budget", whose tree differs from 2b4537787 in no Native file; no Fusion test runs on MVC 5, and `scripts/check.sh` builds Fusion's net48 target in that land, "[check] every check passed.". `scripts/open.py` prints "0 promises with no browser test, 0 runtime cases not built, 0 doors not implemented", and `spec/gaps.md` holds none. The core stands at 1.0, U7 at its landed pieces, its open ones out of 1.0 (the owner, 2026-12-03). The bindings check takes no view clause (section 2.5). Each written browser test lands by the doors its built
 pages call that are not built, read by `scripts/page-doors.cs` (the owner's yes of 2026-11-14). A unit's last commit
-rewrites this paragraph, as root `CLAUDE.md` states.
+rewrites this paragraph.
 
 ### U1. Tools, pins and tables
 Features: M20.F1
@@ -1420,7 +1420,7 @@ A Native text box starts a DateTime or its nullable value from the plan's ISO wa
 and MVC still holds attempted text. M24.X15 proves the unchanged dates bind on Save.
 
 Written to the highest bar: a component-writing expert's review of each slice before its commit, bounded as root
-CLAUDE.md bounds every review, and the strictest lint and TypeScript options of section 2.7 with no exemption.
+AGENTS.md bounds every review, and the strictest lint and TypeScript options of section 2.7 with no exemption.
 
 ### U24. Native app-level objects
 Features: M25.F1, M25.F2, M25.F3, M25.F4, M25.F5, M25.F6, M25.F7

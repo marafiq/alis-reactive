@@ -335,7 +335,7 @@ packages are built from `main`.
 ## Working on the framework
 
 `scripts/doctor.sh` checks the tools, `scripts/build.sh` builds, and `scripts/playwright.sh` runs the browser
-tests one selector names (`scripts/playwright.sh --help` lists them). `CLAUDE.md` holds the rules every contributor and coding agent follows.
+tests one selector names (`scripts/playwright.sh --help` lists them). `AGENTS.md` holds the rules every contributor and coding agent follows, and `CLAUDE.md` loads it for Claude Code.
 
 ## Unicode CLDR data
 

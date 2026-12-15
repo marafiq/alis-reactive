@@ -2791,10 +2791,10 @@ def check_test_rules():
 
 
 CLAUDE_REPLACED = [
-    ("CLAUDE.md", "(rare: the grammar is closed)"),
-    ("CLAUDE.md", "Do not build other gates, coverage maps, checklists or proof artifacts"),
-    ("CLAUDE.md", "never by analogy or an upfront grid"),
-    ("CLAUDE.md", "code, its Playwright tests failing on the planted defect then passing"),
+    ("AGENTS.md", "(rare: the grammar is closed)"),
+    ("AGENTS.md", "Do not build other gates, coverage maps, checklists or proof artifacts"),
+    ("AGENTS.md", "never by analogy or an upfront grid"),
+    ("AGENTS.md", "code, its Playwright tests failing on the planted defect then passing"),
 ]
 CLAUDE_ADDED = ["## Spec-first", "`spec/BRIEF.md`", "`spec/REWRITE.md`", "TLC green", "stability rules"]
 CLAUDE_ORDER = ["its spec lines", "TLC green", "written from their promises and failing", "the code until they pass",
@@ -2805,14 +2805,14 @@ def check_claude_md():
     root = SPEC.parent
     problems = [f"{name} still holds {phrase!r}" for name, phrase in CLAUDE_REPLACED
                 if " ".join(phrase.split()) in " ".join((root / name).read_text().split())]
-    text = (root / "CLAUDE.md").read_text()
-    problems += [f"CLAUDE.md lacks {needed!r}" for needed in CLAUDE_ADDED if needed not in text]
+    text = (root / "AGENTS.md").read_text()
+    problems += [f"AGENTS.md lacks {needed!r}" for needed in CLAUDE_ADDED if needed not in text]
     order = " ".join(text.split("A unit runs in this order:", 1)[1].split("\n- ", 1)[0].split()) if "A unit runs in this order:" in text else ""
     places = [order.find(step) for step in CLAUDE_ORDER]
-    problems += [f"CLAUDE.md's unit order lacks {step!r}" for step, place in zip(CLAUDE_ORDER, places) if place < 0]
-    problems += [f"CLAUDE.md's unit order puts {CLAUDE_ORDER[index + 1]!r} before {CLAUDE_ORDER[index]!r}"
+    problems += [f"AGENTS.md's unit order lacks {step!r}" for step, place in zip(CLAUDE_ORDER, places) if place < 0]
+    problems += [f"AGENTS.md's unit order puts {CLAUDE_ORDER[index + 1]!r} before {CLAUDE_ORDER[index]!r}"
                  for index in range(len(places) - 1) if min(places[index], places[index + 1]) >= 0 and places[index + 1] < places[index]]
-    detail = (f"root CLAUDE.md is spec-first: the {len(CLAUDE_REPLACED)} lines replaced, the thesis, principles and stability rules named, "
+    detail = (f"root AGENTS.md is spec-first: the {len(CLAUDE_REPLACED)} lines replaced, the thesis, principles and stability rules named, "
               "and a unit's order test-first: spec lines, TLC, tests from their promises failing, code, planted defects, commit")
     return result(not problems, "; ".join(problems) or detail, problems=len(problems))
 
@@ -3416,7 +3416,7 @@ CHECKS = [
     ("rewrite_cites", "every cite REWRITE.md makes names its SHA and resolves there", check_rewrite_cites),
     ("packages", "every package REWRITE.md packs is main's or a decided door's, ships bundles only, and every dependency and kept reference is pinned at its version", check_packages),
     ("test_rules", "every rule and smell of tests.md held by a test rule or a named check", check_test_rules),
-    ("claude_md", "root CLAUDE.md carries the spec-first order", check_claude_md),
+    ("claude_md", "root AGENTS.md carries the spec-first order", check_claude_md),
     ("hedges", "zero hedge words", check_hedges),
     ("no_comments", "no comment in the spec's Python or TLA+", check_no_comments),
     ("actions", "every action of the async lanes' specs named by one promise, the test app's endpoint holding it", check_actions),
@@ -3438,7 +3438,7 @@ STEPS = [
     (9, "D", "The promises", ["defects", "promises"], "Give every refusal and behavior defect and every matrix cell its promise."),
     (10, "E", "check.py complete", ["hedges", "no_comments", "actions", "app", "carriers", "main_delta", "slice_tests", "bindings", "plants"], "Finish every check and make each pass."),
     (11, "E", "REWRITE.md", ["rewrite_units", "unit_proofs", "packages", "paths", "names", "rewrite_cites"], "Write spec/REWRITE.md in SliceTree order."),
-    (12, "E", "Root CLAUDE.md on spec-first", ["claude_md"], "Add the thesis, principles and order; replace the three lines word for word."),
+    (12, "E", "Root AGENTS.md on spec-first", ["claude_md"], "Add the thesis, principles and order; replace the three lines word for word."),
 ]
 
 
@@ -3501,12 +3501,12 @@ def report(outcomes, step, brief):
         failing = [check_id for check_id, _, _ in CHECKS if not outcomes[check_id]["pass"]]
         lines = lines[:3] + [f"failing: {', '.join(failing) or 'none'}"]
         lines += [f"  {check_id}: {outcomes[check_id]['detail']}" for check_id in step["failing"]]
-        lines += ["the vision, root CLAUDE.md:"] + root_vision()
+        lines += ["the vision, root AGENTS.md:"] + root_vision()
     print("\n".join(lines))
 
 
 def root_vision():
-    text = (REPO / "CLAUDE.md").read_text()
+    text = (REPO / "AGENTS.md").read_text()
     section = text.split("## Vision", 1)[1].split("\n## ", 1)[0]
     return [line for line in section.strip().splitlines() if line.strip()]
 

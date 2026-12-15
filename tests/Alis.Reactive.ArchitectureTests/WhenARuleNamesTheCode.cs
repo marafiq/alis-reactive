@@ -76,7 +76,7 @@ public class WhenARuleNamesTheCode
 
     [Test]
     public void every_section_a_rule_cites_is_cited_by_its_anchor()
-        => AssertNone(Findings.Value.Sections, "A rule cites a section of a file in prose, which no guard reads, so it goes stale unseen. Cite it by its anchor, as `CLAUDE.md#spec-first`, whose heading this guard checks:");
+        => AssertNone(Findings.Value.Sections, "A rule cites a section of a file in prose, which no guard reads, so it goes stale unseen. Cite it by its anchor, as `AGENTS.md#spec-first`, whose heading this guard checks:");
 
     [Test]
     public void every_mistake_a_rule_names_is_called_a_mistake()
@@ -96,7 +96,7 @@ public class WhenARuleNamesTheCode
     [AcceptedCase]
     public void a_section_cited_by_its_anchor_or_its_number_is_accepted()
         => Assert.That(
-            AuditOf(Rule("CASE.md", "Read root `CLAUDE.md#spec-first`.", "Read `spec/REWRITE.md` section 2.6 and `spec/REWRITE.md`'s sections 1 and 4."), NotInTheRepo).Sections,
+            AuditOf(Rule("CASE.md", "Read root `AGENTS.md#spec-first`.", "Read `spec/REWRITE.md` section 2.6 and `spec/REWRITE.md`'s sections 1 and 4."), NotInTheRepo).Sections,
             Is.Empty);
 
     [RefusedCase]
@@ -233,7 +233,7 @@ public class WhenARuleNamesTheCode
         var audit = AuditOf(
             Rule(
                 "CASE.md", "---", "paths:", "  - \"tests/**\"", "---",
-                "`WhenCodeIsWritten` reads `tests/Alis.Reactive.ArchitectureTests/Repository.cs` and `CLAUDE.md#spec-first`,",
+                "`WhenCodeIsWritten` reads `tests/Alis.Reactive.ArchitectureTests/Repository.cs` and `AGENTS.md#spec-first`,",
                 "writes `\"build_property.AlisSliceTree\"` and cites `NeverInTheRepo`.",
                 "```bash", "scripts/playwright.sh --unit U2", "```",
                 "```csharp", "internal static IReadOnlyList<string> TrackedFiles => Tracked.Value;", "```",
@@ -281,7 +281,7 @@ public class WhenARuleNamesTheCode
 
     private static IReadOnlyList<RuleFile> ReadRules()
         => Repository.TrackedFiles
-            .Where(path => Path.GetFileName(path) is "CLAUDE.md")
+            .Where(path => Path.GetFileName(path) is "AGENTS.md" || (Path.GetFileName(path) is "CLAUDE.md" && File.ReadAllText(Path.Combine(Repository.Root, path)).Trim() != "@AGENTS.md"))
             .Select(path => ReadRule(path, File.ReadAllLines(Path.Combine(Repository.Root, path))))
             .ToList();
 

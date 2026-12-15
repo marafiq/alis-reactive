@@ -51,7 +51,7 @@
       "counts": {
         "problems": 0
       },
-      "detail": "root CLAUDE.md is spec-first: the 4 lines replaced, the thesis, principles and stability rules named, and a unit's order test-first: spec lines, TLC, tests from their promises failing, code, planted defects, commit",
+      "detail": "root AGENTS.md is spec-first: the 4 lines replaced, the thesis, principles and stability rules named, and a unit's order test-first: spec lines, TLC, tests from their promises failing, code, planted defects, commit",
       "pass": true
     },
     "core_questions": {
@@ -1805,10 +1805,10 @@
     },
     "paths": {
       "counts": {
-        "paths": 197,
+        "paths": 199,
         "problems": 0
       },
-      "detail": "each of 197 paths of the staged tree and main's tip, down to tests, tools, build, examples, scripts, .github and .claude's folders, is kept by section 2 or retired by section 3, never both",
+      "detail": "each of 199 paths of the staged tree and main's tip, down to tests, tools, build, examples, scripts, .github and .claude's folders, is kept by section 2 or retired by section 3, never both",
       "pass": true
     },
     "plants": {
@@ -1822,7 +1822,7 @@
         "unrefused": 0
       },
       "detail": "271 refused plants caught and 87 accepted plants kept green; 39 of 39 checks proven both ways",
-      "digest": "9703e149303fc93eeb391359df14852ec1bb17d8cc49d7ad4e5f16b1bacc2e37",
+      "digest": "f6be808ab4978898320b0c83d6258f9bda5a3165f3f17bf927e54ba9208db7fc",
       "pass": true
     },
     "probes": {
@@ -5267,7 +5267,7 @@
     }
   },
   "passed": 40,
-  "read_at_head": "ced962089fa4c1ac1eb80b4f102241417cd1ef3d",
+  "read_at_head": "a166deff0f4e97ebbec94325ea0d63ee4862053b",
   "step": {
     "failing": [],
     "name": "End of session",
