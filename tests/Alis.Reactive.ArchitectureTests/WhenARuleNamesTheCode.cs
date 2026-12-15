@@ -281,7 +281,7 @@ public class WhenARuleNamesTheCode
 
     private static IReadOnlyList<RuleFile> ReadRules()
         => Repository.TrackedFiles
-            .Where(path => Path.GetFileName(path) is "AGENTS.md" || (Path.GetFileName(path) is "CLAUDE.md" && File.ReadAllText(Path.Combine(Repository.Root, path)).Trim() != "@AGENTS.md"))
+            .Where(path => Path.GetFileName(path) is "AGENTS.md" or "SCARS.md" || (Path.GetFileName(path) is "CLAUDE.md" && File.ReadAllText(Path.Combine(Repository.Root, path)).Trim() != "@AGENTS.md"))
             .Select(path => ReadRule(path, File.ReadAllLines(Path.Combine(Repository.Root, path))))
             .ToList();
 

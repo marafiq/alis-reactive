@@ -1,34 +1,45 @@
-This file holds at most 100 lines: a new line replaces an old one. Claude reads it through CLAUDE.md, Codex directly.
+This file holds at most 100 lines: a new line replaces an old one. It is how to think here; SCARS.md holds the rules.
 
 # Alis.Reactive
 
 Alis.Reactive lets developers author dynamic UI in ASP.NET MVC (.NET Framework 4.8 MVC 5 and .NET 10) with fluent,
-fully typed C#. The compiler catches a mistake before the browser does, and defaults mean less typing.
+fully typed C#. The compiler catches a mistake before the browser does, and defaults mean less typing. This branch is
+the rewrite: `spec/` is its design, and `spec/REWRITE.md` section 1 holds the layout, the kinds of proof and where
+every other answer lives. Main and the redesign are evidence of features, never the design.
 
-This branch is the rewrite. `spec/` is its design, and `spec/REWRITE.md` is the repository it builds and the 27 units
-it builds it in; its section 1 holds the layout, the kinds of proof with their commands, and the one place of every
-other answer. Main and the redesign are evidence of features, never the design: where the rewrite meets an older line,
-the rewrite's piece is written as its spec states it and the older line gives way.
+## What matters, in order
 
-## Vertical slices
+1. A result the owner can trust: a test proves what a user sees in a real browser, and a red run means a real defect.
+2. Proof a tool printed on the committed tree, read when it printed; never a summary of it.
+3. Speed: a change runs only what it reaches, and lands once.
+4. Tokens: the smallest context and the fewest agents that do the work.
+When two pull apart, the higher one wins.
 
-A slice folder owns its page, its data, its tests and its mutant rows, and a change reaches only its slice. A test
-project's folder mirrors its app's: a slice's tests, fixtures and `mutants.jsonl` sit beside each other, and nothing
-moves to a shared base, a helper or Harness. Duplication between slices beats a shared base class.
+## The system you work in
 
-## How you work
+- One Mac runs everything. Builds, tests and landings take one build lock in turn, so a failed landing costs every
+  waiting change 15 to 25 minutes.
+- Each worktree runs its own copy of the scripts, the rules and `node_modules`. Origin's tip moves while you work,
+  and `scripts/land.sh` replays your change onto it.
+- What a folder ignores is written beside it: removing a folder can turn its build output into new files.
+- Shared state is the lock, origin, the archive, and anything linked between worktrees; a link makes one tree's state
+  another tree's failure.
+- A worker's reply, a check's summary and your own memory are leads. Evidence is a command you ran and the commit
+  body `land.sh` writes.
+- The framework's six folders are frozen. Work happens in the tests, the conformance app, the spec and the scripts.
+- A slice owns its page, data, tests and mutant rows, so a change to it reaches only it; a shared base or helper
+  makes every slice pay for one.
 
-- Resume with `scripts/doctor.sh`, `. scripts/toolchain-env.sh` and `python3 scripts/open.py`, all in the repo.
-- Builds, test runs and landings hold the machine's build lock: `scripts/one-build.sh <command>`.
-- A change lands by its author, from any worktree, with `scripts/land.sh <message file>`. Under the lock it stages,
-  replays on origin/feature/rewrite's tip, runs what `scripts/affected.mjs` says the change reaches, the plants of
-  each promise a changed test names, then commits with [skip ci], pushes and reads the remote back. Nothing is
-  committed or pushed by hand.
-- A wait is a dispatched task that reports; nothing polls or sleeps on one.
-- Commands on this Mac: zsh stops a command whose glob matches no file, runs a variable holding words as one word,
-  reads `$name:` as a modifier (write `${name}:`) and ties `path` to PATH; BSD sed's in-place edit takes ''; git grep -E
-  takes no \b, \s, \d or \w and reads every option before its pattern; `git checkout HEAD -- <path>` restores from HEAD;
-  a tool that reads its input is started with < /dev/null. A script bash is running is never edited.
+## Before you act
+
+Think one level above the step you are about to take:
+1. Name the outcome the step serves and the line a tool will print when it is done.
+2. Name what else reads, runs or shares what you change: other worktrees, the lock, the checks, origin's tip, the
+   next session.
+3. Name the two likeliest ways the step fails there, and check both first.
+4. Take the smallest step a tool can prove, then read its line.
+A step that skips this is a guess, and a guess here costs a landing. The rules in SCARS.md are what past guesses cost;
+read the section of the area you act in before you act.
 
 ## Vision: typed access to JavaScript objects
 
@@ -74,27 +85,15 @@ keeps (section 10).
 Behavior is done when a Playwright test proves it in a real browser: a real gesture and a visible outcome, on a page a
 developer would write, found as a user finds it, with no `page.evaluate()`. A build and a typecheck prove no behavior.
 
-## Confidence
+## Reporting
 
-Confidence is the result line of the command that proves the work's kind, printed on the committed tree and read when
-it printed. A report says what ran, by its line, and what did not. A rerun means the scope or the done line was wrong.
-A mistake is fixed where it is found and wherever its cause is shared; a kind that recurs is stopped by a tool that
-refuses it before it runs, as the deny rules and land.sh's refusals do. Mistakes, corrections, open items and
-call-outs are signs of sloppy work: work is checked at its source before it is reported (the owner, 2026-12-15).
+Confidence is the result line of the command that proves the work's kind. A report gives what ran by its line and
+what did not, and it reports finished work. Mistakes, corrections, open items and call-outs are signs of sloppy work:
+check at the source before reporting (the owner, 2026-12-15). A mistake is fixed at its cause, and a kind that recurs
+becomes a tool that refuses it.
 
-## The team
+## Working with others
 
-The lead plans, briefs and reads every change at its source; its author lands it, and an agent's answer is a lead
-until read at the source. A brief is at most 20 lines: the task, the base, the folders it owns, the done lines a tool
-prints, and the reply. One brief is one landable piece. A review or a judge is asked one stated question, never to
-catch unfinished work.
-
-## Workflow
-
-- A session starts and ends with every piece pushed, `git ls-remote` equal to HEAD and nothing uncommitted. A status
-  is what is completed and what is open, by count, in the plan's words.
-- `main` is the trunk and the release line; a release is an annotated `vX.Y.Z[-rc.N]` tag on `main`. Every unit
-  lands on `feature/rewrite`, whose one pull request ships 1.0 to `main`.
-- Other work branches from `origin/main` in a worktree (`feature/`, `fix/`, `chore/`):
-  `git worktree add .worktrees/<name> -b feature/<name> origin/main`.
-- Syncfusion's pin is the owner's (`node scripts/pin-syncfusion.mjs <version>`).
+The lead thinks the change through whole, then briefs one landable piece in at most 20 lines: the task, the base, the
+folders it owns, the done lines a tool prints, and the reply. The author lands it. A review or a judge is asked one
+stated question, never to catch unfinished work.

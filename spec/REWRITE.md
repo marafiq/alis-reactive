@@ -83,7 +83,8 @@ how a unit collects those lines.
 | What proves a piece of work, by what command | 1.2 |
 | What is open now | `scripts/open.py` |
 | How a change lands and is pushed | `scripts/land.sh <message file>`; `scripts/affected.mjs` prints what the change reaches |
-| What governs what; how a unit is worked; how confidence is determined; when a session starts, how to begin and how to reorient; how a mistake is fixed | root AGENTS.md |
+| What governs what; how to think before acting; how a unit is worked; how confidence is determined; how a mistake is fixed | root AGENTS.md |
+| The rules past mistakes taught, by area: landing, agents, the shell, the spec, sessions and workflow | root SCARS.md |
 | The owner's decisions, in the owner's words | `spec/NOTES.md` |
 | A module's doors, features, defects and tests | `spec/<Module>/module.md` and `features.json` |
 
@@ -108,7 +109,7 @@ vitest.config.js                      the runtime's pure tests: node, the files 
 build.mjs                             esbuild: one bundle a package, written into its project's static web assets, and the
                                       conformance app's library and page scripts, written into the app's wwwroot
 tools/PlanContractGenerator/          writes Alis.Reactive.Assets/runtime/Schema/plan.ts and plan.schema.json
-.editorconfig .gitignore AGENTS.md CLAUDE.md
+.editorconfig .gitignore AGENTS.md CLAUDE.md SCARS.md
 README.md                             every package's readme (Directory.Build.props packs it): the docs, beside the XML docs
 .claude/                              the session's settings and agent (below the tree)
 .github/                              the toolchain action, Dependabot, the release notes and section 2.8's workflows
