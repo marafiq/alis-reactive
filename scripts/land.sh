@@ -38,13 +38,14 @@ say() {
 }
 
 replay() {
-  local head tip staged_tree replayed
+  local head tip staged_tree replayed ran
   git fetch -q origin feature/rewrite || refuse "the fetch of origin/feature/rewrite failed"
   tip="$(git rev-parse FETCH_HEAD)"
   head="$(git rev-parse HEAD)"
   test "$tip" != "$head" || return 0
   git merge-base --is-ancestor HEAD "$tip" || refuse "HEAD holds a commit origin/feature/rewrite lacks; the tree is as it was"
   staged_tree="$(git write-tree)" || exit 1
+  ran="$(git hash-object scripts/land.sh)" || exit 1
   replayed="$(git merge-tree --write-tree --merge-base=HEAD "$tip" "$(git commit-tree "$staged_tree" -p HEAD -m staged)")" || {
     printf '%s\n' "$replayed" | tail -n +2
     refuse "the staged change conflicts with origin/feature/rewrite at $(git rev-parse --short=9 "$tip"); the tree is as it was"
@@ -52,6 +53,7 @@ replay() {
   git reset -q --soft "$tip" || exit 1
   git read-tree -m -u "$staged_tree" "$(printf '%s\n' "$replayed" | head -1)" || { git reset -q --soft "$head"; refuse "the replayed tree could not be checked out; the tree is as it was"; }
   say "[land] replayed on origin/feature/rewrite at $(git rev-parse --short=9 "$tip")"
+  test "$(git hash-object scripts/land.sh)" = "$ran" || refuse "scripts/land.sh on origin/feature/rewrite differs from the one running; the tree now holds the replayed one, so run it again"
 }
 
 guard() {
