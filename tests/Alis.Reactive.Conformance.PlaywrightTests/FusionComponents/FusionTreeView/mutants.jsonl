@@ -1,0 +1,2 @@
+{"id":"M21_F68.M21_X70016_0.drops-the-views-options","test":"M21_F68.M21_X70016_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionTreeView/FusionTreeViewHtml.Net10.cs","replace":"build(tree);\n        return ","with":"return "}
+{"id":"M21_F68.M21_X70016_0.renders-at-an-id-the-plan-does-not-name","test":"M21_F68.M21_X70016_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionTreeView/FusionTreeViewHtml.Net10.cs","replace":"html.EJS().TreeView(elementId)","with":"html.EJS().TreeView(elementId + \"-unnamed\")"}

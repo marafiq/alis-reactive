@@ -1,0 +1,2 @@
+{"id":"M21_F52.M21_X1033_0.drops-the-views-options","test":"M21_F52.M21_X1033_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionTooltip/FusionTooltipHtml.Net10.cs","replace":"build(tooltip);\n        return ","with":"return "}
+{"id":"M21_F52.M21_X1033_0.renders-at-an-id-the-plan-does-not-name","test":"M21_F52.M21_X1033_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionTooltip/FusionTooltipHtml.Net10.cs","replace":"html.EJS().Tooltip(elementId)","with":"html.EJS().Tooltip(elementId + \"-unnamed\")"}

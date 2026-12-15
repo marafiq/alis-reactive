@@ -1,0 +1,2 @@
+{"id":"M21_F60.M21_X70008_0.drops-the-views-options","test":"M21_F60.M21_X70008_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionSplitter/FusionSplitterHtml.Net10.cs","replace":"build(splitter);\n        return ","with":"return "}
+{"id":"M21_F60.M21_X70008_0.renders-at-an-id-the-plan-does-not-name","test":"M21_F60.M21_X70008_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionSplitter/FusionSplitterHtml.Net10.cs","replace":"html.EJS().Splitter(elementId)","with":"html.EJS().Splitter(elementId + \"-unnamed\")"}

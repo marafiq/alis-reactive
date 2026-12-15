@@ -1,0 +1,2 @@
+{"id":"M21_F67.M21_X70015_0.drops-the-views-options","test":"M21_F67.M21_X70015_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionAppBar/FusionAppBarHtml.Net10.cs","replace":"build(bar);\n        return ","with":"return "}
+{"id":"M21_F67.M21_X70015_0.renders-at-an-id-the-plan-does-not-name","test":"M21_F67.M21_X70015_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionAppBar/FusionAppBarHtml.Net10.cs","replace":"html.EJS().AppBar(elementId)","with":"html.EJS().AppBar(elementId + \"-unnamed\")"}
