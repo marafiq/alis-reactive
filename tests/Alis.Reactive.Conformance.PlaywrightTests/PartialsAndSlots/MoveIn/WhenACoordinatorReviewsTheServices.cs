@@ -19,6 +19,7 @@ public sealed class WhenACoordinatorReviewsTheServices(string host) : Conformanc
         await world.Page.GotoAsync(CarePages.MoveIn);
         var choices = world.Page.Locator("#service-panel").GetByRole(AriaRole.Listbox);
         await choices.PressAsync("ArrowDown");
+        await Expect(choices.GetByRole(AriaRole.Option, new LocatorGetByRoleOptions { Name = "PHA", Exact = true, Selected = true })).ToBeVisibleAsync();
         await choices.PressAsync("Enter");
         await Expect(world.Page.Locator("#review-change")).ToHaveTextAsync("DIN to PHA. Current: Dining (0). 2 matching. North allocation desk.");
         await world.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Review services", Exact = true }).ClickAsync();

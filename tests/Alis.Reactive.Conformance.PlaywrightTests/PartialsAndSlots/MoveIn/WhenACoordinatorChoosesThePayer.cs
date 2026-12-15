@@ -31,6 +31,7 @@ public sealed class WhenACoordinatorChoosesThePayer(string host) : ConformanceFi
         await expired.Page.GotoAsync(CarePages.MoveIn);
         var ends = expired.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Primary coverage ends", Exact = true }).GetByRole(AriaRole.Listbox, new LocatorGetByRoleOptions { Name = "Value", Exact = true });
         await ends.PressAsync("ArrowDown");
+        await Expect(ends.GetByRole(AriaRole.Option, new LocatorGetByRoleOptions { Name = "2026-01-01", Exact = true, Selected = true })).ToBeVisibleAsync();
         await ends.PressAsync("Enter");
         await expired.Page.GetByRole(AriaRole.Checkbox, new PageGetByRoleOptions { Name = "Add secondary coverage", Exact = true }).CheckAsync();
         await Expect(expired.Page.Locator("#secondary-status")).ToHaveTextAsync("Coverage dates and allocation must permit secondary coverage.");
