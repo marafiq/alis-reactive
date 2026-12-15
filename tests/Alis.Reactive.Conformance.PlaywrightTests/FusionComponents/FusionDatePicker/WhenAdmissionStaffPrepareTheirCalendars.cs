@@ -268,6 +268,7 @@ public sealed class WhenAdmissionStaffPrepareTheirCalendars(string host) : Fusio
         await resident.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Remember this arrival", Exact = true }).ClickAsync();
         await resident.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Alt+ArrowDown");
         await resident.Page.GetByRole(AriaRole.Dialog).GetByRole(AriaRole.Gridcell, new LocatorGetByRoleOptions { Name = "16", Exact = true }).ClickAsync();
+        await Expect(resident.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("2026-07-16");
         await resident.Page.GetByRole(AriaRole.Link, new PageGetByRoleOptions { Name = "Open next visit", Exact = true }).ClickAsync();
         await Expect(resident.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("2026-07-16");
 
@@ -276,6 +277,7 @@ public sealed class WhenAdmissionStaffPrepareTheirCalendars(string host) : Fusio
         await referral.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Use a fresh visit", Exact = true }).ClickAsync();
         await referral.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Alt+ArrowDown");
         await referral.Page.GetByRole(AriaRole.Dialog).GetByRole(AriaRole.Gridcell, new LocatorGetByRoleOptions { Name = "16", Exact = true }).ClickAsync();
+        await Expect(referral.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("2026-07-16");
         await referral.Page.GetByRole(AriaRole.Link, new PageGetByRoleOptions { Name = "Open next visit", Exact = true }).ClickAsync();
         await Expect(referral.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("2026-07-14");
     }

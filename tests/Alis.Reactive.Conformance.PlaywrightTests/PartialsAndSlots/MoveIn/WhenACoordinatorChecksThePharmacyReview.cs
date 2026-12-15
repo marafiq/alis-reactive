@@ -28,6 +28,7 @@ public sealed class WhenACoordinatorChecksThePharmacyReview(string host) : Confo
         await Expect(world.Page.Locator("#pharmacy-reference")).ToHaveTextAsync("Reviewed with pharmacy reference R101.");
         var reference = world.Page.Locator("#pharmacy-panel").GetByRole(AriaRole.Listbox, new LocatorGetByRoleOptions { Name = "Value", Exact = true });
         await reference.PressAsync("ArrowDown");
+        await Expect(reference.GetByRole(AriaRole.Option, new LocatorGetByRoleOptions { Name = "none", Exact = true, Selected = true })).ToBeVisibleAsync();
         await reference.PressAsync("Enter");
         await world.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Check medications", Exact = true }).ClickAsync();
         await Expect(world.Page.Locator("#pharmacy-directions")).ToHaveTextAsync("Continue Aspirin 75 mg with food.");

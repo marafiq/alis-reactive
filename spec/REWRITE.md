@@ -596,7 +596,8 @@ the hosts the conformance app serves on the machine, never the twin's or a fresh
 host builds that app on the packs first: those in nupkgs/ at PACKAGE_VERSION, or, with none set, a version of its
 own that it packs and, when it ends, removes with what the app restored of it. A pool's shard (`--pool core
 --shard 1/2`) is section 2.8's, taken from the tests the project holds as `--all` is, and a workflow is its one caller. A run
-takes 8 tests at once (2.8) and waits as section 2.5 states.
+takes 8 tests at once (2.8) and waits as section 2.5 states. `--repeat 3` runs the selection three times on the one build,
+each run on a result line of its own, and the run fails when any of them fails.
 
 ### 2.8 Shards and CI
 

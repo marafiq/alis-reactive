@@ -16,7 +16,11 @@ public sealed class WhenHelenChoosesHerCommunicationPreferences(string host) : F
     {
         var helen = await NewWorld();
         await helen.Page.GotoAsync(CarePages.CommunicationPreferences);
-        await ChooseDown(helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Contact channel", Exact = true }).GetByRole(AriaRole.Combobox));
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Contact channel", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Alt+ArrowDown");
+        await Expect(helen.Page.GetByRole(AriaRole.Option, new PageGetByRoleOptions { Name = "Letter", Exact = true })).ToBeVisibleAsync();
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Contact channel", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("ArrowDown");
+        await Expect(helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Contact channel", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("Letter");
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Contact channel", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Enter");
         await Expect(helen.Page.Locator("#channel-instruction")).ToHaveTextAsync("Send correspondence through the records desk.");
         await Save(helen);
         await Expect(helen.Page.Locator("#receipt")).ToHaveTextAsync("Communication plan saved for Helen Martinez.");
@@ -35,7 +39,11 @@ public sealed class WhenHelenChoosesHerCommunicationPreferences(string host) : F
         var helen = await NewWorld();
         await helen.Page.GotoAsync(CarePages.CommunicationPreferences);
         await Expect(helen.Page.Locator("#notice-instruction")).ToHaveTextAsync("Reserve thirty minutes for preparation.");
-        await ChooseDown(helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Advance notice", Exact = true }).GetByRole(AriaRole.Combobox));
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Advance notice", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Alt+ArrowDown");
+        await Expect(helen.Page.GetByRole(AriaRole.Option, new PageGetByRoleOptions { Name = "No advance notice", Exact = true })).ToBeVisibleAsync();
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Advance notice", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("ArrowDown");
+        await Expect(helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Advance notice", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("No advance notice");
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Advance notice", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Enter");
         await Expect(helen.Page.Locator("#notice-instruction")).ToHaveTextAsync("Call before arrival.");
         await Save(helen);
         await Expect(helen.Page.Locator("#receipt")).ToHaveTextAsync("Communication plan saved for Helen Martinez.");
@@ -50,7 +58,11 @@ public sealed class WhenHelenChoosesHerCommunicationPreferences(string host) : F
         var helen = await NewWorld();
         await helen.Page.GotoAsync(CarePages.CommunicationPreferences);
         await Expect(helen.Page.Locator("#consent-instruction")).ToHaveTextAsync("Staff may arrange an interpreter.");
-        await ChooseDown(helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Interpreter consent", Exact = true }).GetByRole(AriaRole.Combobox));
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Interpreter consent", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Alt+ArrowDown");
+        await Expect(helen.Page.GetByRole(AriaRole.Option, new PageGetByRoleOptions { Name = "Consent withheld", Exact = true })).ToBeVisibleAsync();
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Interpreter consent", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("ArrowDown");
+        await Expect(helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Interpreter consent", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("Consent withheld");
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Interpreter consent", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Enter");
         await Expect(helen.Page.Locator("#consent-instruction")).ToHaveTextAsync("Discuss support directly with Helen.");
         await Save(helen);
         await Expect(helen.Page.Locator("#receipt")).ToHaveTextAsync("Communication plan saved for Helen Martinez.");
@@ -64,8 +76,17 @@ public sealed class WhenHelenChoosesHerCommunicationPreferences(string host) : F
     {
         var helen = await NewWorld();
         await helen.Page.GotoAsync(CarePages.CommunicationPreferences);
-        await ChooseDown(helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Advance notice", Exact = true }).GetByRole(AriaRole.Combobox));
-        await ChooseDown(helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox));
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Advance notice", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Alt+ArrowDown");
+        await Expect(helen.Page.GetByRole(AriaRole.Option, new PageGetByRoleOptions { Name = "No advance notice", Exact = true })).ToBeVisibleAsync();
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Advance notice", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("ArrowDown");
+        await Expect(helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Advance notice", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("No advance notice");
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Advance notice", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Enter");
+        await Expect(helen.Page.Locator("#notice-instruction")).ToHaveTextAsync("Call before arrival.");
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Alt+ArrowDown");
+        await Expect(helen.Page.GetByRole(AriaRole.Option, new PageGetByRoleOptions { Name = "Punjabi · Gurmukhi script", Exact = true })).ToBeVisibleAsync();
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("ArrowDown");
+        await Expect(helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("Punjabi");
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Tab");
         await Expect(helen.Page.Locator("#guidance")).ToHaveTextAsync("Book the spoken-language interpreter.");
         await Expect(helen.Page.Locator("#previous-language")).ToHaveTextAsync("English");
         await Expect(helen.Page.Locator("#selected-language")).ToHaveTextAsync("Punjabi · Gurmukhi script");
@@ -77,9 +98,17 @@ public sealed class WhenHelenChoosesHerCommunicationPreferences(string host) : F
         await helen.Page.GotoAsync(CarePages.CommunicationPreferences);
         await Expect(helen.Page.Locator("#guidance")).ToHaveTextAsync("Book the spoken-language interpreter.");
         await Expect(helen.Page.Locator("#booking-team")).ToHaveTextAsync("Punjabi scheduling");
-        await ChooseDown(helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Contact channel", Exact = true }).GetByRole(AriaRole.Combobox));
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Contact channel", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Alt+ArrowDown");
+        await Expect(helen.Page.GetByRole(AriaRole.Option, new PageGetByRoleOptions { Name = "Letter", Exact = true })).ToBeVisibleAsync();
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Contact channel", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("ArrowDown");
+        await Expect(helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Contact channel", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("Letter");
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Contact channel", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Enter");
         await Expect(helen.Page.Locator("#guidance")).ToHaveTextAsync("Prepare the translated admission pack.");
-        await ChooseUp(helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Advance notice", Exact = true }).GetByRole(AriaRole.Combobox));
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Advance notice", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Alt+ArrowDown");
+        await Expect(helen.Page.GetByRole(AriaRole.Option, new PageGetByRoleOptions { Name = "Thirty minutes", Exact = true })).ToBeVisibleAsync();
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Advance notice", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("ArrowUp");
+        await Expect(helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Advance notice", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("Thirty minutes");
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Advance notice", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Enter");
         await Expect(helen.Page.Locator("#guidance")).ToHaveTextAsync("Book the spoken-language interpreter.");
     }
 
@@ -89,8 +118,17 @@ public sealed class WhenHelenChoosesHerCommunicationPreferences(string host) : F
     {
         var helen = await NewWorld();
         await helen.Page.GotoAsync(CarePages.CommunicationPreferences);
-        await ChooseDown(helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Interpreter consent", Exact = true }).GetByRole(AriaRole.Combobox));
-        await ChooseDown(helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox));
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Interpreter consent", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Alt+ArrowDown");
+        await Expect(helen.Page.GetByRole(AriaRole.Option, new PageGetByRoleOptions { Name = "Consent withheld", Exact = true })).ToBeVisibleAsync();
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Interpreter consent", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("ArrowDown");
+        await Expect(helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Interpreter consent", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("Consent withheld");
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Interpreter consent", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Enter");
+        await Expect(helen.Page.Locator("#consent-instruction")).ToHaveTextAsync("Discuss support directly with Helen.");
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Alt+ArrowDown");
+        await Expect(helen.Page.GetByRole(AriaRole.Option, new PageGetByRoleOptions { Name = "Punjabi · Gurmukhi script", Exact = true })).ToBeVisibleAsync();
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("ArrowDown");
+        await Expect(helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("Punjabi");
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Tab");
         await Expect(helen.Page.Locator("#guidance")).ToHaveTextAsync("Prepare the translated admission pack.");
         await Expect(helen.Page.Locator("#pack")).ToBeVisibleAsync();
         await Expect(helen.Page.Locator("#booking")).ToBeHiddenAsync();
@@ -100,8 +138,17 @@ public sealed class WhenHelenChoosesHerCommunicationPreferences(string host) : F
         await Expect(helen.Page.Locator("#previous-language")).ToHaveTextAsync("English");
         await Expect(helen.Page.Locator("#selected-language")).ToHaveTextAsync("Punjabi · Gurmukhi script");
         await Expect(helen.Page.Locator("#guidance")).ToHaveTextAsync("Prepare the translated admission pack.");
-        await ChooseUp(helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Interpreter consent", Exact = true }).GetByRole(AriaRole.Combobox));
-        await ChooseDown(helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox));
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Interpreter consent", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Alt+ArrowDown");
+        await Expect(helen.Page.GetByRole(AriaRole.Option, new PageGetByRoleOptions { Name = "Consent given", Exact = true })).ToBeVisibleAsync();
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Interpreter consent", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("ArrowUp");
+        await Expect(helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Interpreter consent", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("Consent given");
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Interpreter consent", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Enter");
+        await Expect(helen.Page.Locator("#consent-instruction")).ToHaveTextAsync("Staff may arrange an interpreter.");
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Alt+ArrowDown");
+        await Expect(helen.Page.GetByRole(AriaRole.Option, new PageGetByRoleOptions { Name = "Spanish · Latin script", Exact = true })).ToBeVisibleAsync();
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("ArrowDown");
+        await Expect(helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("Spanish");
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Tab");
         await Expect(helen.Page.Locator("#guidance")).ToHaveTextAsync("Prepare the translated admission pack.");
         await Expect(helen.Page.Locator("#previous-language")).ToHaveTextAsync("Punjabi");
     }
@@ -112,9 +159,17 @@ public sealed class WhenHelenChoosesHerCommunicationPreferences(string host) : F
     {
         var helen = await NewWorld();
         await helen.Page.GotoAsync(CarePages.CommunicationPreferences);
-        await ChooseDown(helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox));
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Alt+ArrowDown");
+        await Expect(helen.Page.GetByRole(AriaRole.Option, new PageGetByRoleOptions { Name = "Punjabi · Gurmukhi script", Exact = true })).ToBeVisibleAsync();
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("ArrowDown");
+        await Expect(helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("Punjabi");
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Tab");
         await Expect(helen.Page.Locator("#booking")).ToBeVisibleAsync();
-        await ChooseUp(helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox));
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Alt+ArrowDown");
+        await Expect(helen.Page.GetByRole(AriaRole.Option, new PageGetByRoleOptions { Name = "English · Latin script", Exact = true })).ToBeVisibleAsync();
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("ArrowUp");
+        await Expect(helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("English");
+        await helen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Tab");
         await Expect(helen.Page.Locator("#guidance")).ToHaveTextAsync("Use the standard admission guide.");
         await Expect(helen.Page.Locator("#previous-language")).ToHaveTextAsync("Punjabi");
         await Expect(helen.Page.Locator("#selected-language")).ToHaveTextAsync("English · Latin script");
@@ -126,20 +181,6 @@ public sealed class WhenHelenChoosesHerCommunicationPreferences(string host) : F
         await Expect(helen.Page.Locator("#previous-language")).ToHaveTextAsync("Punjabi");
         await Expect(helen.Page.Locator("#selected-language")).ToHaveTextAsync("English · Latin script");
         await Expect(helen.Page.Locator("#guidance")).ToHaveTextAsync("Use the standard admission guide.");
-    }
-
-    private static async Task ChooseDown(ILocator box)
-    {
-        await box.PressAsync("Alt+ArrowDown");
-        await box.PressAsync("ArrowDown");
-        await box.PressAsync("Enter");
-    }
-
-    private static async Task ChooseUp(ILocator box)
-    {
-        await box.PressAsync("Alt+ArrowDown");
-        await box.PressAsync("ArrowUp");
-        await box.PressAsync("Enter");
     }
 
     private static Task Save(TestWorld world)

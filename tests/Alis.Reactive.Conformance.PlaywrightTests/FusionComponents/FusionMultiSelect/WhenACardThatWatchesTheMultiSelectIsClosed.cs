@@ -21,9 +21,9 @@ public sealed class WhenACardThatWatchesTheMultiSelectIsClosed(string host) : Fu
         await Expect(closed.Page.Locator("#card")).ToBeEmptyAsync();
         await closed.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Allergies", Exact = true }).GetByRole(AriaRole.Combobox).ClickAsync();
         await closed.Page.GetByRole(AriaRole.Option, new PageGetByRoleOptions { Name = "Latex", Exact = true }).ClickAsync();
+        await Expect(closed.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Allergies", Exact = true }).GetByText("Latex", new LocatorGetByTextOptions { Exact = true }).Filter(new LocatorFilterOptions { Visible = true })).ToBeVisibleAsync();
         await closed.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Allergies", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Tab");
 
-        await Expect(closed.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Allergies", Exact = true }).GetByText("Latex", new LocatorGetByTextOptions { Exact = true }).Filter(new LocatorFilterOptions { Visible = true })).ToBeVisibleAsync();
         await Expect(closed.Page.Locator("#log")).ToHaveTextAsync("Nothing logged");
 
         var open = await NewWorld();
@@ -31,6 +31,7 @@ public sealed class WhenACardThatWatchesTheMultiSelectIsClosed(string host) : Fu
         await Expect(open.Page.Locator("#card").GetByRole(AriaRole.Paragraph)).ToHaveTextAsync("The card watches Helen's allergies.");
         await open.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Allergies", Exact = true }).GetByRole(AriaRole.Combobox).ClickAsync();
         await open.Page.GetByRole(AriaRole.Option, new PageGetByRoleOptions { Name = "Latex", Exact = true }).ClickAsync();
+        await Expect(open.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Allergies", Exact = true }).GetByText("Latex", new LocatorGetByTextOptions { Exact = true }).Filter(new LocatorFilterOptions { Visible = true })).ToBeVisibleAsync();
         await open.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Allergies", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Tab");
 
         await Expect(open.Page.Locator("#log")).ToHaveTextAsync("Card saw a change");

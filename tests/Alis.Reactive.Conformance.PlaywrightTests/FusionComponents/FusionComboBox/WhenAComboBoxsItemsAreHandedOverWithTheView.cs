@@ -22,10 +22,13 @@ public sealed class WhenAComboBoxsItemsAreHandedOverWithTheView(string host) : F
 
         var chosen = await NewWorld();
         await chosen.Page.GotoAsync(CarePages.LanguageIntake);
+        await chosen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Alt+ArrowDown");
+        await Expect(chosen.Page.GetByRole(AriaRole.Option, new PageGetByRoleOptions { Name = "Punjabi", Exact = true })).ToBeVisibleAsync();
         await chosen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("ArrowDown");
+        await Expect(chosen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("Tagalog");
         await chosen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("ArrowDown");
-
         await Expect(chosen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("Punjabi");
+        await chosen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Preferred language", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Enter");
 
         await chosen.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Save", Exact = true }).ClickAsync();
 

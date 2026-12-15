@@ -35,6 +35,7 @@ public sealed class WhenACoordinatorVerifiesThePayer(string host) : ConformanceF
         var optional = await NewWorld();
         await optional.Page.GotoAsync(CarePages.MoveIn);
         await optional.Page.Locator("#allocation-panel").GetByRole(AriaRole.Listbox, new LocatorGetByRoleOptions { Name = "Value", Exact = true }).PressAsync("ArrowUp");
+        await Expect(optional.Page.Locator("#allocation-panel").GetByRole(AriaRole.Listbox, new LocatorGetByRoleOptions { Name = "Value", Exact = true }).GetByRole(AriaRole.Option, new LocatorGetByRoleOptions { Name = "none", Exact = true, Selected = true })).ToBeVisibleAsync();
         await optional.Page.Locator("#allocation-panel").GetByRole(AriaRole.Listbox, new LocatorGetByRoleOptions { Name = "Value", Exact = true }).PressAsync("Enter");
         await optional.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Open payer verification", Exact = true }).ClickAsync();
         await optional.Page.GetByRole(AriaRole.Checkbox, new PageGetByRoleOptions { Name = "I consent to verification", Exact = true }).CheckAsync();
@@ -50,6 +51,7 @@ public sealed class WhenACoordinatorVerifiesThePayer(string host) : ConformanceF
         await benefits.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Save draft", Exact = true }).ClickAsync();
         await Expect(benefits.Page.Locator("#save-status")).ToHaveTextAsync("Draft saved: version 8");
         await benefits.Page.Locator("#allocation-panel").GetByRole(AriaRole.Listbox, new LocatorGetByRoleOptions { Name = "Value", Exact = true }).PressAsync("ArrowUp");
+        await Expect(benefits.Page.Locator("#allocation-panel").GetByRole(AriaRole.Listbox, new LocatorGetByRoleOptions { Name = "Value", Exact = true }).GetByRole(AriaRole.Option, new LocatorGetByRoleOptions { Name = "none", Exact = true, Selected = true })).ToBeVisibleAsync();
         await benefits.Page.Locator("#allocation-panel").GetByRole(AriaRole.Listbox, new LocatorGetByRoleOptions { Name = "Value", Exact = true }).PressAsync("Enter");
         await benefits.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Open payer verification", Exact = true }).ClickAsync();
         await benefits.Page.GetByRole(AriaRole.Checkbox, new PageGetByRoleOptions { Name = "I consent to verification", Exact = true }).CheckAsync();

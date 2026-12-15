@@ -14,8 +14,8 @@ own_versions="0.0.0-playwright"
 usage() {
   cat <<'USAGE'
 Usage:
-  scripts/playwright.sh <selector> [--host <name>]
-  scripts/playwright.sh --pool <name> [--shard <i>/<k>]
+  scripts/playwright.sh <selector> [--host <name>] [--repeat <n>]
+  scripts/playwright.sh --pool <name> [--shard <i>/<k>] [--repeat <n>]
 
 Builds the browser tests and the conformance app, runs the tests one selector names, 8 at once, and reads the run:
   [playwright:result] <selection> <i>/<k>: N selected, N ran, N passed, 0 failed, slowest <s>s <test>
@@ -44,9 +44,12 @@ Options:
                   restored folders when it ends, whatever its exit code.
   --shard <i>/<k> Take the i-th of a pool's k shards, its units placed longest first by the seconds
                   shard-weights.json holds for each, last written on 2026-11-18; no script writes it now.
+  --repeat <n>    Run the selection n times on the one build, each run read on a result line of its own. All n
+                  run, and the run fails when any of them fails.
   -h, --help      Show this help.
 
-A run's files are under tests/Alis.Reactive.Conformance.PlaywrightTests/TestResults/<its stamp>/.
+A run's files are under tests/Alis.Reactive.Conformance.PlaywrightTests/TestResults/<its stamp>/; under --repeat
+each run's log and TRX carry its number, run-1 to run-<n>.
 USAGE
 }
 
@@ -59,6 +62,7 @@ selector=()
 selectors=0
 host=()
 shard=()
+repeat=1
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --all) selector=("$1"); selectors=$((selectors + 1)); shift ;;
@@ -71,6 +75,10 @@ while [ "$#" -gt 0 ]; do
     --shard)
       [ "$#" -ge 2 ] || refuse "--shard takes a value."
       shard=("$1" "$2"); shift 2 ;;
+    --repeat)
+      [ "$#" -ge 2 ] || refuse "--repeat takes a value."
+      [[ "$2" =~ ^[1-9][0-9]*$ ]] || refuse "--repeat takes a count of runs, and '$2' is none."
+      repeat="$2"; shift 2 ;;
     -h|--help) usage; exit 0 ;;
     -*) refuse "'$1' is no option; --help lists them." ;;
     *) selector=("$1"); selectors=$((selectors + 1)); shift ;;
@@ -207,9 +215,18 @@ if [ "${OS:-}" != Windows_NT ]; then
   stop_every_server_whose_test_process_ended "stopped a server an earlier run left alive"
 fi
 
-test_exit=0
-run_the_tests run | tee "$run/run.log" || test_exit=$?
-read_servers_left run "a server left alive after this run"
-echo "[playwright:runner] log: $run/run.log"
-node scripts/playwright-result.mjs --selection "$run/selection.json" --trx "$run/run.trx" --servers-left "$left" --fresh-servers-left "$fresh_left"
-exit "$test_exit"
+first_failure=0
+for ((pass = 1; pass <= repeat; pass++)); do
+  name=run
+  if [ "$repeat" -gt 1 ]; then
+    name="run-$pass"
+    echo "[playwright:runner] run $pass of $repeat"
+  fi
+  test_exit=0
+  run_the_tests "$name" | tee "$run/$name.log" || test_exit=$?
+  read_servers_left "$name" "a server left alive after this run"
+  echo "[playwright:runner] log: $run/$name.log"
+  node scripts/playwright-result.mjs --selection "$run/selection.json" --trx "$run/$name.trx" --servers-left "$left" --fresh-servers-left "$fresh_left" || test_exit=$?
+  [ "$first_failure" -ne 0 ] || first_failure="$test_exit"
+done
+exit "$first_failure"

@@ -40,6 +40,7 @@ public sealed class WhenStaffArrangeTheWardStation(string host) : FusionFixture(
         await Expect(compactHandle).ToBeVisibleAsync();
         await compactHandle.DragToAsync(compact.Page.GetByRole(AriaRole.Heading, new PageGetByRoleOptions { Name = "Ward extensions", Exact = true }));
         await compact.Page.GetByRole(AriaRole.Option, new PageGetByRoleOptions { Name = "Maple", Exact = true }).ClickAsync();
+        await Expect(compact.Page.GetByLabel("Station ward", new PageGetByLabelOptions { Exact = true })).ToHaveValueAsync("Maple");
         await compact.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Prepare shift handover", Exact = true }).ClickAsync();
         await Expect(compact.Page.Locator("#station-handover")).ToHaveTextAsync("Maple, extension 214.");
         await Expect(compact.Page.GetByText("Maple accepts arrivals at the charge desk. Cedar uses the south entrance.", new PageGetByTextOptions { Exact = true })).ToBeHiddenAsync();

@@ -56,6 +56,7 @@ public sealed class WhenHelenSearchesForAnInterpreter(string host) : FusionFixtu
         await Directory(swedish).PressSequentiallyAsync("sw");
         await Expect(swedish.Page.GetByRole(AriaRole.Option)).ToHaveTextAsync(new[] { "Linden Language Services" });
         await Directory(swedish).PressAsync("ArrowDown");
+        await Expect(Directory(swedish)).ToHaveValueAsync("Linden Language Services");
         await Directory(swedish).PressAsync("Enter");
         await Expect(swedish.Page.Locator("#service-booking")).ToHaveTextAsync("Video appointments through extension 248.");
 
@@ -64,6 +65,7 @@ public sealed class WhenHelenSearchesForAnInterpreter(string host) : FusionFixtu
         await Directory(spanish).PressSequentiallyAsync("sp");
         await Expect(spanish.Page.GetByRole(AriaRole.Option)).ToHaveTextAsync(new[] { "Harbor Interpreting" });
         await Directory(spanish).PressAsync("ArrowDown");
+        await Expect(Directory(spanish)).ToHaveValueAsync("Harbor Interpreting");
         await Directory(spanish).PressAsync("Enter");
         await Expect(spanish.Page.Locator("#service-booking")).ToHaveTextAsync("Telephone appointments through extension 317.");
     }

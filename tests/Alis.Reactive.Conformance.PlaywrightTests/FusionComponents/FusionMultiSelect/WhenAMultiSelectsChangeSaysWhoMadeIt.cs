@@ -18,6 +18,7 @@ public sealed class WhenAMultiSelectsChangeSaysWhoMadeIt(string host) : FusionFi
         await chosen.Page.GotoAsync(CarePages.AllergySource);
         await chosen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Allergies", Exact = true }).GetByRole(AriaRole.Combobox).ClickAsync();
         await chosen.Page.GetByRole(AriaRole.Option, new PageGetByRoleOptions { Name = "Latex", Exact = true }).ClickAsync();
+        await Expect(chosen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Allergies", Exact = true }).GetByText("Latex", new LocatorGetByTextOptions { Exact = true }).Filter(new LocatorFilterOptions { Visible = true })).ToBeVisibleAsync();
         await chosen.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Allergies", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Tab");
 
         await Expect(chosen.Page.Locator("#source")).ToHaveTextAsync("user");

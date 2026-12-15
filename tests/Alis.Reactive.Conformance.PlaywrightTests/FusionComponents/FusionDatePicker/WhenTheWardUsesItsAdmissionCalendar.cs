@@ -161,7 +161,9 @@ public sealed class WhenTheWardUsesItsAdmissionCalendar(string host) : FusionFix
         var resident = await NewWorld();
         await resident.Page.GotoAsync(CarePages.ArrivalFamilyLimited);
         await resident.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Alt+ArrowDown");
+        await Expect(resident.Page.GetByRole(AriaRole.Dialog).GetByRole(AriaRole.Gridcell, new LocatorGetByRoleOptions { Name = "Tuesday, July 14, 2026", Exact = true })).ToBeVisibleAsync();
         await resident.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("ArrowUp");
+        await Expect(resident.Page.GetByRole(AriaRole.Dialog).GetByRole(AriaRole.Gridcell, new LocatorGetByRoleOptions { Name = "Tuesday, July 14, 2026", Exact = true })).ToBeVisibleAsync();
         await resident.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Enter");
         await Expect(resident.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("2026-07-14");
         await Expect(resident.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Family notice", Exact = true })).ToHaveTextAsync("Before the approved window");
@@ -169,7 +171,9 @@ public sealed class WhenTheWardUsesItsAdmissionCalendar(string host) : FusionFix
         var referral = await NewWorld();
         await referral.Page.GotoAsync(CarePages.ArrivalFamilyReleased);
         await referral.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Alt+ArrowDown");
+        await Expect(referral.Page.GetByRole(AriaRole.Dialog).GetByRole(AriaRole.Gridcell, new LocatorGetByRoleOptions { Name = "Tuesday, July 14, 2026", Exact = true })).ToBeVisibleAsync();
         await referral.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("ArrowUp");
+        await Expect(referral.Page.GetByRole(AriaRole.Dialog).GetByRole(AriaRole.Gridcell, new LocatorGetByRoleOptions { Name = "Tuesday, July 7, 2026", Exact = true })).ToBeVisibleAsync();
         await referral.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox).PressAsync("Enter");
         await Expect(referral.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Arrival date", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("2026-07-07");
         await Expect(referral.Page.GetByRole(AriaRole.Status, new PageGetByRoleOptions { Name = "Family notice", Exact = true })).ToHaveTextAsync("Within the admission window");

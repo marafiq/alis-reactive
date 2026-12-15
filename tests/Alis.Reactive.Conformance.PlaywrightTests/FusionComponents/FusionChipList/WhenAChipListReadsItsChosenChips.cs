@@ -17,7 +17,9 @@ public sealed class WhenAChipListReadsItsChosenChips(string host) : FusionFixtur
         var chosen = await NewWorld();
         await chosen.Page.GotoAsync(CarePages.AllergyTags);
         await chosen.Page.GetByRole(AriaRole.Option, new PageGetByRoleOptions { Name = "Penicillin", Exact = true }).ClickAsync();
+        await Expect(chosen.Page.GetByRole(AriaRole.Option, new PageGetByRoleOptions { Name = "Penicillin", Exact = true, Selected = true })).ToBeVisibleAsync();
         await chosen.Page.GetByRole(AriaRole.Option, new PageGetByRoleOptions { Name = "Peanuts", Exact = true }).ClickAsync();
+        await Expect(chosen.Page.GetByRole(AriaRole.Option, new PageGetByRoleOptions { Name = "Peanuts", Exact = true, Selected = true })).ToBeVisibleAsync();
         await chosen.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Show selected", Exact = true }).ClickAsync();
 
         await Expect(chosen.Page.Locator("#chip-status")).ToHaveTextAsync("Indexes held");

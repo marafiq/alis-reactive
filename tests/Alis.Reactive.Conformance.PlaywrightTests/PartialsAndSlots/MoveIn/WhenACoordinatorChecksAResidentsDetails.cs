@@ -27,6 +27,9 @@ public sealed class WhenACoordinatorChecksAResidentsDetails(string host) : Confo
         await moved.Page.GotoAsync(CarePages.MoveIn);
         await moved.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Move-in date", Exact = true })
             .GetByRole(AriaRole.Listbox, new LocatorGetByRoleOptions { Name = "Value", Exact = true }).PressAsync("ArrowDown");
+        await Expect(moved.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Move-in date", Exact = true })
+            .GetByRole(AriaRole.Listbox, new LocatorGetByRoleOptions { Name = "Value", Exact = true })
+            .GetByRole(AriaRole.Option, new LocatorGetByRoleOptions { Name = "2026-11-25", Exact = true, Selected = true })).ToBeVisibleAsync();
         await moved.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Move-in date", Exact = true })
             .GetByRole(AriaRole.Listbox, new LocatorGetByRoleOptions { Name = "Value", Exact = true }).PressAsync("Enter");
         await moved.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Verify identity", Exact = true }).ClickAsync();

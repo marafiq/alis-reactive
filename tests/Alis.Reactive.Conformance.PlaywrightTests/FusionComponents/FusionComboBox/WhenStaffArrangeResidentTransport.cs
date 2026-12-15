@@ -50,6 +50,7 @@ public sealed class WhenStaffArrangeResidentTransport(string host) : FusionFixtu
         await transport.Page.GotoAsync(CarePages.TransportProviders);
         await transport.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Browse weekday providers", Exact = true }).ClickAsync();
         await transport.Page.GetByRole(AriaRole.Option, new PageGetByRoleOptions { Name = "Northside Transit", Exact = true }).ClickAsync();
+        await Expect(transport.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Transport provider", Exact = true }).GetByRole(AriaRole.Combobox)).ToHaveValueAsync("Northside Transit");
         await transport.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Save transport", Exact = true }).ClickAsync();
         await Expect(transport.Page.Locator("#booking-confirmation")).ToHaveTextAsync("Transport booked with Northside Transit.");
 

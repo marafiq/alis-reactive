@@ -10,6 +10,7 @@ public class WhenAPlaywrightRunStarts
 {
     private const string Landings = "spec/tools/landings.py";
     private const string Selector = "scripts/playwright-select.mjs";
+    private const string Runner = "scripts/playwright.sh";
     private const string Residents = "Tests.Residents.WhenAResidentIsListed";
     private const string ResidentsFolder = "Residents/List";
     private const string Rounds = "Tests.Rounds.WhenARoundStarts";
@@ -454,6 +455,25 @@ public class WhenAPlaywrightRunStarts
 
         Assert.That(Select(written, TheSpec, TheAssembly, "--all", "--unit", "U4").Errors, Does.StartWith("[playwright:select] a run takes one selector, and 2 were given."));
         Assert.That(Select(written, TheSpec, TheAssembly).Errors, Does.StartWith("[playwright:select] a run takes one selector, and 0 were given."));
+    }
+
+    [RefusedCase]
+    public void a_repeat_that_counts_no_run_is_refused()
+    {
+        var none = Run("bash", [Path.Combine(Repository.Root, Runner), "FusionComboBox", "--repeat", "0", "--help"]);
+
+        Assert.That(none.Errors.Trim(), Is.EqualTo("[playwright:runner] --repeat takes a count of runs, and '0' is none."));
+        Assert.That(none.ExitCode, Is.EqualTo(2));
+    }
+
+    [AcceptedCase]
+    public void a_repeat_that_counts_runs_is_taken()
+    {
+        var three = Run("bash", [Path.Combine(Repository.Root, Runner), "FusionComboBox", "--repeat", "3", "--help"]);
+
+        Assert.That(three.Errors, Is.Empty);
+        Assert.That(three.ExitCode, Is.Zero);
+        Assert.That(three.Output, Does.Contain("--repeat <n>"));
     }
 
     private sealed record Selected(IReadOnlyList<string> Cases, IReadOnlyList<string> Units, string Filter, string Label, string Shard, IReadOnlyList<string> FreshApps, IReadOnlyList<string> Fusion, IReadOnlyList<string> PrepareMoveIn, string Errors, int ExitCode);
