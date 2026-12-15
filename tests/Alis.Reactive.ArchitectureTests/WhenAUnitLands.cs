@@ -51,6 +51,26 @@ public class WhenAUnitLands
             Is.EqualTo(new[] { "[land] no message at .work/message.txt" }));
     }
 
+    [RefusedCase]
+    public void a_staged_change_under_a_frozen_folder_is_refused()
+    {
+        using var written = new WrittenFolder();
+
+        Assert.That(
+            Land(written, Notes, (Rating, "namespace Alis.Reactive.Fusion;\n")),
+            Is.EqualTo(new[] { "[land] frozen: " + Rating }));
+    }
+
+    [AcceptedCase]
+    public void a_staged_change_beside_the_frozen_folders_goes_on_to_the_next_check()
+    {
+        using var written = new WrittenFolder();
+
+        Assert.That(
+            Land(written, Notes, (App + "Care/Residents/List.cshtml", "<h1>Residents</h1>\n")),
+            Is.EqualTo(new[] { "[land] no message at .work/message.txt" }));
+    }
+
     [AcceptedCase]
     public void a_view_reaches_the_tests_whose_pages_render_it()
     {
@@ -161,10 +181,12 @@ public class WhenAUnitLands
 
     private static string TestOn(string constant) => $"namespace Tests.Residents;\n\npublic class WhenAResidentIsOpened\n{{\n    [Test]\n    [FailsFor(Promises.{constant})]\n    public async Task the_resident_is_opened() {{ }}\n}}\n";
 
-    private static IReadOnlyList<string> Land(WrittenFolder written, string staged)
+    private static IReadOnlyList<string> Land(WrittenFolder written, string staged, params (string File, string Text)[] alsoStaged)
     {
         var root = Committed(written, Lander, ("spec/NOTES.md", Notes));
         written.Write("spec/NOTES.md", staged);
+        foreach (var (file, text) in alsoStaged)
+            written.Write(file, text);
         return Run(root, "bash", Lander, ".work/message.txt").Output;
     }
 

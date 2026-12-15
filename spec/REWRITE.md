@@ -69,7 +69,8 @@ one.
 | verify-net48 | CI's Windows job (2.8) | each test whose placement lists the twin, on MVC 5, and the packed packages on a fresh MVC 5 app | a net48 host that compiles and does not run | section 2.8 | the workflow | when the rewrite is done; it gates no unit (the owner, 2026-11-11) |
 
 `scripts/check.sh` runs every row that needs no browser, in one command; `scripts/test.sh` adds the browser tests.
-`scripts/land.sh` runs the rows a staged change reaches, the independent ones at once, and lands it.
+`scripts/land.sh` runs the rows a staged change reaches, the independent ones at once, and lands it on feature/rewrite
+under the build lock `scripts/one-build.sh` holds.
 The confidence of a piece of work is the line its row's command printed, read when it printed; root CLAUDE.md says
 how a unit collects those lines.
 
@@ -113,8 +114,10 @@ README.md                             every package's readme (Directory.Build.pr
 .github/                              the toolchain action, Dependabot, the release notes and section 2.8's workflows
 scripts/                              section 2.7's scripts
 scripts/toolchain-env.sh              the sourced toolchain environment from ALIS_TOOLCHAIN or the home folder
-scripts/land.sh                       stage the work tree, run the checks and browser tests the change reaches, the independent ones at once,
-                                      commit with each one's result line, push, and read the remote back equal to HEAD
+scripts/land.sh                       under the build lock, stage the work tree, replay it on origin/feature/rewrite's tip, run the checks
+                                      and browser tests the change reaches, the independent ones at once, commit with each one's result
+                                      line, push to feature/rewrite, and read the remote back equal to HEAD
+scripts/one-build.sh                  run one command under the machine's one build lock, taken once by the process that marks it
 scripts/affected.mjs                  read a staged change and write what its landing runs: its checks and the promises of the browser tests it reaches
 scripts/spec-checks.py                every check of check.py --ci but the plants, each in a process of its own, at once
 scripts/tlc.sh                        pause or resume TLC processes
@@ -199,7 +202,7 @@ spec/                                         the design source: BRIEF.md, REWRI
 
 Beside the tree the repository keeps `.claude/settings.json`, `.claude/hooks/protect-generated.mjs` and
 `.claude/hooks/refuse-known-traps.mjs`, which the cut rewrites for the new tree, `.claude/agents/`, which holds
-lane-worker.md, the agent the lead briefs for one scoped change, and `.github/actions`,
+lane-worker.md, the agent the lead briefs for one scoped change it lands itself, and `.github/actions`,
 `.github/dependabot.yml` and `.github/release.yml`.
 
 The Playwright project keeps the `PlaywrightTests` suffix, so the deny rule on a raw `dotnet test` of a Playwright

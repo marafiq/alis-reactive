@@ -21,11 +21,12 @@ scripts/doctor.sh
 . scripts/toolchain-env.sh
 python3 scripts/open.py
 ```
-Builds run one at a time, with a read-only consult beside the build (the owner, 2026-11-17).
-A change lands by `scripts/land.sh <message file>`: it stages the work tree, runs the checks and browser tests the
-change reaches (`scripts/affected.mjs` prints them), the independent ones at once, then commits, pushes and reads the
+Builds, test runs and landings run one at a time under `scripts/one-build.sh <command>`, with a read-only consult beside them (the owner, 2026-11-17).
+A change lands by its author, from any worktree, with `scripts/land.sh <message file>`: under the build lock it stages the
+work tree, replays it on the tip of origin/feature/rewrite, runs the checks and browser tests the change reaches
+(`scripts/affected.mjs` prints them), the independent ones at once, then commits, pushes to feature/rewrite and reads the
 remote back. A file no map narrows, the framework among them, takes every check and every browser test.
-A fix proves itself by its own tests; finished fixes land together as one batch, never one landing per fix (the owner, 2026-12-13: "kill that loop and get it together").
+A fix proves itself by its own tests, and its author lands it (the owner, 2026-12-14, replacing the one-batch rule of 2026-12-13).
 CI's jobs run on this Mac and a push spends no GitHub minutes: each landing carries [skip ci] (the owner, 2026-12-13: "run full ci local..donot waste gh buld mins").
 Commands on this Mac: zsh stops a command whose glob matches no file; BSD sed's in-place edit takes ''; a tool that reads its input is started with < /dev/null.
 A script bash is running is never edited; a planted file is restored by cp and touch, since mv keeps the old time.
@@ -129,7 +130,7 @@ a mistake, never a softer word (the owner, 2026-11-13).
 
 ## The team
 
-The lead plans, briefs, reads every change at its source and lands it; an agent's or Codex's answer is a lead, read at
+The lead plans, briefs and reads every change at its source, and its author lands it; an agent's or Codex's answer is a lead, read at
 the source. An agent works as lane-worker (`.claude/agents/lane-worker.md`, its standing limits and reply), in a
 worktree of its own, and its brief carries the task, the files, what it may run and the reply the lead needs.
 

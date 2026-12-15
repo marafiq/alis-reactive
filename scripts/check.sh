@@ -98,8 +98,11 @@ zones() {
 }
 
 packages() {
-  [ ! -L node_modules ] || { echo "node_modules is a link, and npm ci would empty the folder it points to; remove the link first"; return 1; }
-  { [ -d node_modules ] && npm ls --all > /dev/null 2>&1; } || npm ci || return 1
+  if [ -L node_modules ]; then
+    npm ls --all > /dev/null 2>&1 || { echo "node_modules links to a folder that does not hold what package-lock.json locks; run npm ci in that folder"; return 1; }
+  else
+    { [ -d node_modules ] && npm ls --all > /dev/null 2>&1; } || npm ci || return 1
+  fi
   node scripts/npm-audit.mjs || return 1
   node scripts/pin-syncfusion.mjs --check
 }

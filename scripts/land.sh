@@ -1,26 +1,28 @@
 #!/usr/bin/env bash
-cd "$(dirname "$0")/.." || exit 1
 set -u
 
 usage() {
   cat <<'USAGE'
 Usage: scripts/land.sh <message file>
 
-Lands the work tree on the current branch as one commit and pushes it. The message file holds the title and the body;
-land.sh adds what ran, [skip ci] and the two lines of .work/attribution.txt.
-  1. git add -A; main, an empty change and a cut to spec/NOTES.md are refused
-  2. scripts/affected.mjs reads the change and prints what it reaches
-  3. check.py --generate writes the promise constants and gates from the spec, staged
-  4. at once: the Release build, tsc and eslint when a .ts file changed, the slice tests when a Fusion file changed,
+Lands the work tree as one commit on feature/rewrite and pushes it, from the lane or from any worktree of the
+repository, holding the build lock (scripts/one-build.sh) from the replay to the push. The message file holds the title
+and the body; land.sh adds what ran, [skip ci] and the two lines of the lane's .work/attribution.txt.
+  1. git add -A, node_modules left out; main, a detached HEAD, an empty change, a path under a frozen folder and a cut
+     to spec/NOTES.md are refused
+  2. the staged change is replayed on the fetched tip of origin/feature/rewrite; a conflict stops it, the tree as it was
+  3. scripts/affected.mjs reads the replayed change and prints what it reaches
+  4. check.py --generate writes the promise constants and gates from the spec, staged
+  5. at once: the Release build, tsc and eslint when a .ts file changed, the slice tests when a Fusion file changed,
      the tests that read Markdown when a .md file changed, every slice onboarded fresh when the onboarding tool or its
      pins changed
-  5. on the build, the page doors, staged; then at once the spec checks, the plants of each check whose plants edit a
+  6. on the build, the page doors, staged; then at once the spec checks, the plants of each check whose plants edit a
      changed file, dotnet format of the changed C# files, the architecture tests and the test rules' cases when they
      changed, or scripts/check.sh when the change reaches every test, check.py --ci among its checks
-  6. the browser tests the change reaches, or every one
-  7. the commit, the push, and the remote read back equal to HEAD
+  7. the browser tests the change reaches, or every one
+  8. the commit, the push to feature/rewrite as a fast-forward, and the remote read back equal to HEAD
 A failed step stops the landing before the commit, prints the tail of its log and leaves the change staged.
-The logs are under .work/logs/land-<stamp>/.
+The logs are under the lane's .work/logs/land-<stamp>/.
 USAGE
 }
 
@@ -29,6 +31,29 @@ refuse() {
   exit 1
 }
 
+say() {
+  printf '%s\n' "$1"
+}
+
+replay() {
+  local head tip staged_tree replayed
+  git fetch -q origin feature/rewrite || refuse "the fetch of origin/feature/rewrite failed"
+  tip="$(git rev-parse FETCH_HEAD)"
+  head="$(git rev-parse HEAD)"
+  test "$tip" != "$head" || return 0
+  git merge-base --is-ancestor HEAD "$tip" || refuse "HEAD holds a commit origin/feature/rewrite lacks; the tree is as it was"
+  staged_tree="$(git write-tree)" || exit 1
+  replayed="$(git merge-tree --write-tree --merge-base=HEAD "$tip" "$(git commit-tree "$staged_tree" -p HEAD -m staged)")" || {
+    printf '%s\n' "$replayed" | tail -n +2
+    refuse "the staged change conflicts with origin/feature/rewrite at $(git rev-parse --short=9 "$tip"); the tree is as it was"
+  }
+  git reset -q --soft "$tip" || exit 1
+  git read-tree -m -u "$staged_tree" "$(printf '%s\n' "$replayed" | head -1)" || { git reset -q --soft "$head"; refuse "the replayed tree could not be checked out; the tree is as it was"; }
+  say "[land] replayed on origin/feature/rewrite at $(git rev-parse --short=9 "$tip")"
+}
+
+main() {
+cd "$(dirname "$0")/.." || exit 1
 case "${1:-}" in
   -h|--help) usage; exit 0 ;;
 esac
@@ -38,21 +63,26 @@ branch="$(git branch --show-current)"
 test -n "$branch" || refuse "HEAD is detached"
 test "$branch" != main || refuse "main is refused"
 git add -A || exit 1
+git diff --cached --quiet -- node_modules || git rm -q -r --cached -- node_modules > /dev/null || exit 1
 test -n "$(git diff --cached --name-only)" || refuse "nothing to land"
+frozen="$(git diff --cached --name-only --no-renames | grep -E '^Alis[.]Reactive([.](Assets|Analyzers|Native|Fusion|OpenTelemetry))?/' | head -1)"
+test -z "$frozen" || refuse "frozen: $frozen"
 removed="$(git diff --cached --numstat --no-renames -- spec/NOTES.md | cut -f2)"
 test "${removed:-0}" = 0 || refuse "spec/NOTES.md is append-only: the staged change removes $removed of its lines"
 test -f "$msg" || refuse "no message at $msg"
 ! grep -q -E '^(Co-Authored-By|Claude-Session):|\[skip ci\]' "$msg" || refuse "$msg holds a line land.sh adds: [skip ci] or an attribution line"
-test "$(grep -c -E '^(Co-Authored-By|Claude-Session): ' .work/attribution.txt 2>/dev/null)" = 2 || refuse ".work/attribution.txt holds no two attribution lines"
+lane="$(git worktree list --porcelain | awk '/^worktree /{w=substr($0,10)} $0=="branch refs/heads/feature/rewrite"{print w}')"
+test -n "$lane" || refuse "no worktree holds feature/rewrite, whose .work/attribution.txt a landing reads"
+attribution="$lane/.work/attribution.txt"
+test "$(grep -c -E '^(Co-Authored-By|Claude-Session): ' "$attribution" 2>/dev/null)" = 2 || refuse "$attribution holds no two attribution lines"
+test -n "${ALIS_BUILD_LOCK:-}" || exec scripts/one-build.sh bash scripts/land.sh "$msg"
+landing_began=$SECONDS
+replay
 . scripts/toolchain-env.sh || exit 1
 
-W=".work/logs/land-$(date +%Y%m%d-%H%M%S)"
+W="$lane/.work/logs/land-$(date +%Y%m%d-%H%M%S)-$$"
 mkdir -p "$W" || exit 1
 : > "$W/started"; : > "$W/checked"; : > "$W/ran"
-landing_began=$SECONDS
-say() {
-  printf '%s\n' "$1"
-}
 
 node scripts/affected.mjs --out "$W/plan.json" --promises "$W/promises.txt" || exit 1
 field() {
@@ -245,12 +275,15 @@ test -z "$(git diff --name-only)" || { git diff --name-only; refuse "a step left
   printf '\nRan on this Mac, from scripts/land.sh:\n'
   sed 's/^/- /' "$W/ran"
   printf '\n[skip ci]\n\n'
-  cat .work/attribution.txt
+  cat "$attribution"
 } > "$W/message.txt"
 ALIS_LANDING=1 git commit -q -F "$W/message.txt" || refuse "the commit failed"
-git push -q origin "HEAD:refs/heads/$branch" || refuse "the push failed; the commit stands at $(git rev-parse --short=9 HEAD)"
-test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$(git rev-parse HEAD)" || refuse "the remote differs from HEAD after the push"
+git push -q origin "HEAD:refs/heads/feature/rewrite" || { git reset -q --soft HEAD^; refuse "the push to feature/rewrite failed; the change stays staged"; }
+test "$(git ls-remote origin refs/heads/feature/rewrite | cut -f1)" = "$(git rev-parse HEAD)" || refuse "origin/feature/rewrite differs from HEAD after the push"
 say "[land] $(git log --oneline -1 | cut -c1-120)"
 say "[land] landed and pushed in $((SECONDS - landing_began))s; the remote equals HEAD"
 listening="$(lsof -nP -iTCP -sTCP:LISTEN 2>/dev/null | grep -E 'Alis|dotnet' || true)"
 test -z "$listening" || { say "[land] a server still listens:"; say "$listening"; }
+}
+
+main "$@"; exit $?
