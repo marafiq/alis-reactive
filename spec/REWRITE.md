@@ -110,7 +110,7 @@ build.mjs                             esbuild: one bundle a package, written int
 tools/PlanContractGenerator/          writes Alis.Reactive.Assets/runtime/Schema/plan.ts and plan.schema.json
 .editorconfig .gitignore AGENTS.md CLAUDE.md
 README.md                             every package's readme (Directory.Build.props packs it): the docs, beside the XML docs
-.claude/                              the session's settings and hooks (below the tree)
+.claude/                              the session's settings and agent (below the tree)
 .github/                              the toolchain action, Dependabot, the release notes and section 2.8's workflows
 scripts/                              section 2.7's scripts
 scripts/toolchain-env.sh              the sourced toolchain environment from ALIS_TOOLCHAIN or the home folder
@@ -166,7 +166,7 @@ tests/
   Alis.Reactive.Consumer.Net48/               a fresh MVC 5 app on the packed packages, outside the slnx
   Alis.Reactive.ModuleTests/<Module>/         each core module's pure tests of its public surface (1.2)
   Alis.Reactive.AnalyzerTests/<Module>/       each analyzer's cases
-  Alis.Reactive.ArchitectureTests/            WhenCodeIsWritten, WhenARuleNamesTheCode, WhenClaudeRunsAHook, the POC's
+  Alis.Reactive.ArchitectureTests/            WhenCodeIsWritten, WhenARuleNamesTheCode, the POC's
                                               WhenTheCoreIsCompiled and WhenAContractDriftIsSuppressed, over the
                                               conformance app as built WhenAnAppRendersItsPages, which opens every
                                               address it answers to a GET and every link its pages hold, and
@@ -200,8 +200,8 @@ spec/                                         the design source: BRIEF.md, REWRI
                                               plants/, probes/, Reference/, tools/, one folder per module
 ```
 
-Beside the tree the repository keeps `.claude/settings.json`, `.claude/hooks/protect-generated.mjs` and
-`.claude/hooks/refuse-known-traps.mjs`, which the cut rewrites for the new tree, `.claude/agents/`, which holds
+Beside the tree the repository keeps `.claude/settings.json`, whose deny rules refuse an edit under the six frozen
+folders and a shell read of the machine's NuGet and npm configuration, `.claude/agents/`, which holds
 lane-worker.md, the agent the lead briefs for one scoped change it lands itself, and `.github/actions`,
 `.github/dependabot.yml` and `.github/release.yml`.
 
@@ -558,7 +558,7 @@ the browser tests under consumerNet10 on that app, left out by `--no-browser`, t
 Python, Java from `JAVA_HOME`, the TLC jar by its SHA-256 and `node_modules` by the lock, exit 1 on a difference),
 `scripts/plant-defect.sh`, which runs its one test, refuses a verdict unless it passes, then plants one defect and
 reads the runner's result line for that test again, under the host its `--host` names, a fresh app's among them,
-`scripts/verify-release-tag.sh`, `scripts/pin-syncfusion.mjs`, `scripts/install-git-hooks.sh`, `scripts/npm-audit.mjs`, which
+`scripts/verify-release-tag.sh`, `scripts/pin-syncfusion.mjs`, `scripts/npm-audit.mjs`, which
 runs `npm audit` past the advisories the owner excuses.
 MSBuild never runs npm, and runs node only for the vendor contract a project opts into, whose target writes the
 table before the compiler reads it (D17.5, `Alis.Reactive.Analyzers/Vendors/VendorContract.targets`): `build.mjs` writes each bundle, the core's to
@@ -696,7 +696,7 @@ the rewrite every rule and smell of the second table below is held by a compiler
   both fail. An architecture test's `[Test]` runs its rule over the tracked repository and its cases run it over files
   the case writes; a scan of a clean repository alone passes whether the rule works or not, and at 2f9f9b1a2 that is
   all WhenCodeIsWritten, WhenARuleNamesTheCode, WhenAnAppRendersItsPages and SandboxStaticStateTests hold, while
-  WhenClaudeRunsAHook already refuses an edit to the generated contract and allows one beside it. A case is a test
+  WhenClaudeRunsAHook already refused an edit to the generated contract and allowed one beside it. A case is a test
   marked `[RefusedCase]` or `[AcceptedCase]`, the project's two marks, each a test attribute, so the runner runs a
   case as it runs a rule; WhenAnArchitectureTestIsWritten reads the project's fixtures through Roslyn and refuses a
   fixture that holds a rule, a `[Test]`, with no case of each mark. The analyzers' and the test rules' case projects
@@ -912,9 +912,12 @@ is never the reason.
   and no check reads Sonar's result.
 - Main's artifact-gated Fusion onboarding, removed on purpose (root CLAUDE.md's vision): `tools/FusionOnboarding`,
   `tools/FusionCoverage`, `.claude/workflows/*` and `.claude/skills/onboard-fusion-component`.
+- `scripts/install-git-hooks.sh`, whose pre-commit guard land.sh writes on every landing, without its override line (the
+  owner, 2026-12-14).
 - Main's `.claude/` beyond what section 2.1 keeps: `.claude/commands/*`,
-  `.claude/memory/*`, `.claude/hookify.*.local.md`, `.claude/hooks/require-playwright-wrapper.mjs`, whose job the deny
-  rule in the session's settings does, the rules `.claude/rules/agent-dispatch.md`, `.claude/rules/definition-of-done.md`,
+  `.claude/memory/*`, `.claude/hookify.*.local.md`, `.claude/hooks/require-playwright-wrapper.mjs` and
+  `.claude/hooks/protect-generated.mjs`, whose jobs the deny rules in the session's settings do, the rules
+  `.claude/rules/agent-dispatch.md`, `.claude/rules/definition-of-done.md`,
   `.claude/rules/plan-contract-boundary.md`, `.claude/rules/process-pipeline.md` and `.claude/rules/process-task-types.md`,
   and the skills `.claude/skills/bdd-testing`, `.claude/skills/conditions-dsl`, `.claude/skills/dotnet-xml-docs`,
   `.claude/skills/http-pipeline`, `.claude/skills/modern-csharp`, `.claude/skills/reactive-dsl`,
@@ -961,8 +964,8 @@ What the cut leaves of a path section 2.1 holds:
   `Directory.Packages.props` and the npm pin in the root `package.json`, which drops its workspaces and declares what
   the kept code loads, each at the version the tree held: TypeScript and esbuild for the POC's build and the rules
   test, and EJ2, SignalR, jsdom, parse5 and ws for the probes.
-- The hook that refuses a hand edit of the generated contract follows it to `Alis.Reactive.Assets/runtime/Schema/`,
-  and WhenClaudeRunsAHook holds it there by the path, before U3 writes the two files.
+- The generated contract sits in `Alis.Reactive.Assets/runtime/Schema/`, where the deny rule on `Alis.Reactive.Assets/**`
+  in the session's settings refuses a hand edit.
 - `ci.yml`, `nightly.yml` and the publish workflow called the gate the cut removed, so each failed closed until U2
   wrote section 2.8's. Since then `proof` stays red, and no tag publishes, until the units land what its jobs name:
   the tests of the hosts and fusion pools from U3 on, and in U22 the two empty packages, the twin and the two fresh

@@ -37,11 +37,11 @@
   "edits": [
    {
     "file": "spec/REWRITE.md",
-    "old": "WhenARuleNamesTheCode, WhenClaudeRunsAHook, the POC's",
-    "new": "WhenARuleNamesTheCode, the POC's"
+    "old": "WhenCodeIsWritten, WhenARuleNamesTheCode, the POC's",
+    "new": "WhenCodeIsWritten, the POC's"
    }
   ],
-  "expect": "tests/Alis.Reactive.ArchitectureTests/WhenClaudeRunsAHook.cs has no verdict"
+  "expect": "tests/Alis.Reactive.ArchitectureTests/WhenARuleNamesTheCode.cs has no verdict"
  },
  {
   "name": "one of main's skills unnamed",

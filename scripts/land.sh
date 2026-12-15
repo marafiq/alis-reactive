@@ -5,7 +5,8 @@ usage() {
   cat <<'USAGE'
 Usage: scripts/land.sh <message file>
 
-Lands the work tree as one commit on feature/rewrite and pushes it, from the lane or from any worktree of the
+Keeps the pre-commit guard installed, which refuses a commit land.sh did not make. Lands the work tree as one commit on
+feature/rewrite and pushes it, from the lane or from any worktree of the
 repository, holding the build lock (scripts/one-build.sh) from the replay to the push. The message file holds the title
 and the body; land.sh adds what ran, [skip ci] and the two lines of the lane's .work/attribution.txt.
   1. git add -A, node_modules left out; main, a detached HEAD, an empty change, a path under a frozen folder and a cut
@@ -52,8 +53,30 @@ replay() {
   say "[land] replayed on origin/feature/rewrite at $(git rev-parse --short=9 "$tip")"
 }
 
+guard() {
+  local hook
+  hook="$(git rev-parse --git-path hooks)/pre-commit"
+  cat > "$hook.next" <<'HOOK'
+#!/bin/sh
+current="$(git rev-parse --abbrev-ref HEAD 2>/dev/null)"
+case "$current" in
+  main|release/*)
+    echo "  BRANCH GUARD: refusing a direct commit on '$current', which moves by pull request only." >&2
+    echo "  Override once:   ALIS_ALLOW_PROTECTED=1 git commit ..." >&2
+    [ "$ALIS_ALLOW_PROTECTED" = "1" ] || exit 1
+    ;;
+esac
+if [ -f "$(git rev-parse --show-toplevel)/scripts/land.sh" ] && [ "$ALIS_LANDING" != "1" ]; then
+  echo "  LANDING GUARD: a change lands by scripts/land.sh <message file>, which commits and pushes." >&2
+  exit 1
+fi
+HOOK
+  if cmp -s "$hook.next" "$hook"; then rm -f "$hook.next"; else chmod +x "$hook.next" && mv -f "$hook.next" "$hook"; fi
+}
+
 main() {
 cd "$(dirname "$0")/.." || exit 1
+guard || refuse "the pre-commit guard could not be written"
 case "${1:-}" in
   -h|--help) usage; exit 0 ;;
 esac
@@ -160,6 +183,7 @@ wait_steps() {
 }
 
 build() {
+  node build.mjs || return 1
   dotnet build Alis.Reactive.slnx -c Release -p:RestoreLockedMode=true --nologo
 }
 

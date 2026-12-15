@@ -28,7 +28,10 @@ work tree, replays it on the tip of origin/feature/rewrite, runs the checks and 
 remote back. A file no map narrows, the framework among them, takes every check and every browser test.
 A fix proves itself by its own tests, and its author lands it (the owner, 2026-12-14, replacing the one-batch rule of 2026-12-13).
 CI's jobs run on this Mac and a push spends no GitHub minutes: each landing carries [skip ci] (the owner, 2026-12-13: "run full ci local..donot waste gh buld mins").
-Commands on this Mac: zsh stops a command whose glob matches no file; BSD sed's in-place edit takes ''; a tool that reads its input is started with < /dev/null.
+Commands on this Mac: zsh stops a command whose glob matches no file, runs a variable holding words as one word, reads
+`$name:` as a modifier (write `${name}:`) and ties `path` to PATH; BSD sed's in-place edit takes ''; git grep -E takes no
+\b, \s, \d or \w and reads every option before its pattern; `git checkout HEAD -- <path>` restores from HEAD, and
+`git checkout -- <path>` from the index; a tool that reads its input is started with < /dev/null.
 A script bash is running is never edited; a planted file is restored by cp and touch, since mv keeps the old time.
 
 ## Vision: typed access to JavaScript objects
@@ -112,7 +115,7 @@ line, and what was not.
 ## Corrections
 
 A mistake, the lead's or an agent's, is fixed where it is found and wherever its cause is shared. A kind that recurs
-is stopped by a tool that refuses it before it runs, as the traps hook and the deny rules do. A mistake is called
+is stopped by a tool that refuses it before it runs, as the deny rules and scripts/land.sh's refusals do. A mistake is called
 a mistake, never a softer word (the owner, 2026-11-13).
 
 ## Sessions

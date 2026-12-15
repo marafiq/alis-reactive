@@ -22,39 +22,16 @@
       "Bash(dotnet test -*)",
       "Bash(dotnet test *.sln*)",
       "Bash(dotnet test *PlaywrightTests*)",
-      "Bash(dotnet vstest *)"
-    ]
-  },
-  "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/install-git-hooks.sh\" >/dev/null 2>&1 || true"
-          }
-        ]
-      }
-    ],
-    "PreToolUse": [
-      {
-        "matcher": "Edit|Write|MultiEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/protect-generated.mjs\""
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/refuse-known-traps.mjs\""
-          }
-        ]
-      }
+      "Bash(dotnet vstest *)",
+      "Edit(Alis.Reactive/**)",
+      "Edit(Alis.Reactive.Assets/**)",
+      "Edit(Alis.Reactive.Analyzers/**)",
+      "Edit(Alis.Reactive.Native/**)",
+      "Edit(Alis.Reactive.Fusion/**)",
+      "Edit(Alis.Reactive.OpenTelemetry/**)",
+      "Bash(*.npmrc*)",
+      "Bash(*.nuget/NuGet*)",
+      "Bash(*.config/NuGet*)"
     ]
   }
 }
