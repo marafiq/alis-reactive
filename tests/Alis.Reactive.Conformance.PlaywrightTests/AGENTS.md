@@ -21,8 +21,10 @@ it. The rules TEST001 to TEST013 (`tests/Alis.Reactive.TestRules`) refuse at bui
   component's object.
 - waits for the state it names, never for time (TEST003); the server decides when an async thing happens, and the
   test triggers it with a gesture.
-- expects the visible outcome of each gesture before the next one. A key that moves through a list is followed by the
-  state it moved to; nothing presses an arrow and then Enter with no expectation between them.
+- expects, before its next gesture, the state that gesture waits on: a list or popup it opens or closes, a key's move
+  through a list, or a server answer the next gesture reads. Playwright's own wait for an actionable element covers
+  the rest, so no other gesture takes an expectation for its own sake.
+- states a component's whole visible state in one hand-written inline aria snapshot, not one expectation a part.
 - asserts literal outcomes read from the meaning, never copied output or call counts (TEST007, TEST009); a page by its
   whole text (TEST008); what is present (TEST010). Only the test asserts (TEST011).
 - has no branch and no loop (TEST005), and is never skipped, repeated or ordered (TEST004).
