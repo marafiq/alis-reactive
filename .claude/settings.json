@@ -1,24 +1,37 @@
 {
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Edit|Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/protect-generated.mjs\""
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/require-playwright-wrapper.mjs\""
-          }
-        ]
-      }
+  "worktree": {
+    "baseRef": "head"
+  },
+  "permissions": {
+    "deny": [
+      "Bash(git stash)",
+      "Bash(git stash *)",
+      "Bash(git -C * stash)",
+      "Bash(git -C * stash *)",
+      "Bash(dotnet user-secrets list)",
+      "Bash(dotnet user-secrets list *)",
+      "Bash(dotnet user-secrets * list)",
+      "Bash(dotnet user-secrets * list *)",
+      "Read(~/.microsoft/usersecrets/**)",
+      "Read(//**/AppData/Roaming/Microsoft/UserSecrets/**)",
+      "Read(~/.nuget/NuGet/**)",
+      "Read(~/.config/NuGet/**)",
+      "Read(~/.npmrc)",
+      "Bash(dotnet test)",
+      "Bash(dotnet test .)",
+      "Bash(dotnet test -*)",
+      "Bash(dotnet test *.sln*)",
+      "Bash(dotnet test *PlaywrightTests*)",
+      "Bash(dotnet vstest *)",
+      "Edit(Alis.Reactive/**)",
+      "Edit(Alis.Reactive.Assets/**)",
+      "Edit(Alis.Reactive.Analyzers/**)",
+      "Edit(Alis.Reactive.Native/**)",
+      "Edit(Alis.Reactive.Fusion/**)",
+      "Edit(Alis.Reactive.OpenTelemetry/**)",
+      "Bash(*.npmrc*)",
+      "Bash(*.nuget/NuGet*)",
+      "Bash(*.config/NuGet*)"
     ]
   }
 }

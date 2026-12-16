@@ -1,0 +1,9 @@
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RenderingAndDelivery
+@model DoseBookEntry
+@{
+    var plan = Html.ReactivePlan<DoseBookEntry>();
+}
+@(Html.InputField(plan, m => m.Amount, options => options.Label("Amount")).NativeTextBox())
+@Html.RenderPlan(plan)

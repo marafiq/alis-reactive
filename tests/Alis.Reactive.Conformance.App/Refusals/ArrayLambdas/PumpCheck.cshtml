@@ -1,0 +1,20 @@
+@using Alis.Reactive.ArrayLambdas
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using System.Linq.Expressions
+@model PumpRound
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "The pump check";
+    var plan = Html.ReactivePlan<PumpRound>();
+    const float pumpSetting = 7.3f;
+    Expression<Func<PumpDose, bool>> atThePumpsSetting = d => (float)d.Milligrams == pumpSetting;
+}
+<h1>The @Model.Round round's pump check</h1>
+<p>Doses at the pump's setting: <span id="count">-</span></p>
+@{
+    Html.On(plan, trigger => trigger.DomReady(pipeline => pipeline.Get(ArrayLambdaEndpoints.PumpDoses)
+        .OnSuccess<List<PumpDose>>((doses, pipeline) => pipeline.Element("count").Text.Set(doses.Body.Count(atThePumpsSetting)))));
+}
+@Html.RenderPlan(plan)

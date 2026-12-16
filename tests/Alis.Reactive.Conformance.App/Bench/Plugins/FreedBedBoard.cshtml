@@ -1,0 +1,17 @@
+@using Alis.Reactive.Conformance.App.Bench
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model FreedBedBoardDesk
+@{
+    Layout = "/Bench/Plugins/_ScriptedLayout.cshtml";
+    ViewData["Title"] = "Freed bed board";
+    var plan = Html.ReactivePlan<FreedBedBoardDesk>();
+    plan.Plugin<BedBoard>().Reactive(board => board.Freed, (freed, pipeline) => pipeline.Element("bed-freed").Text.Set(freed.Bed));
+}
+<h1>Freed bed board</h1>
+<button type="button" id="free-bed-4">Free bed 4</button>
+<dl>
+    <dt>Bed freed</dt>
+    <dd id="bed-freed"></dd>
+</dl>
+@Html.RenderPlan(plan)

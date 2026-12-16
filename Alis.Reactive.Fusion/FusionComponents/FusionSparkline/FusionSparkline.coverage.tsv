@@ -1,0 +1,320 @@
+coverage	1
+FusionSparkline	addEventListener	skip	EJ2 base plumbing
+FusionSparkline	allowServerDataBinding	skip	EJ2 base plumbing
+FusionSparkline	appendTo	skip	EJ2 base plumbing
+FusionSparkline	axisRendering	door	Event<IAxisRenderingEventArgs>
+FusionSparkline	axisSettings	door	LiveObject<AxisSettingsModel>
+FusionSparkline	border	door	LiveObject<SparklineBorderModel>
+FusionSparkline	containerArea	door	LiveObject<ContainerAreaModel>
+FusionSparkline	currentContext	skip	EJ2 base plumbing
+FusionSparkline	dataBind	door	1 overload
+FusionSparkline	dataLabelRendering	door	Event<IDataLabelRenderingEventArgs>
+FusionSparkline	dataLabelSettings	door	LiveObject<SparklineDataLabelSettingsModel>
+FusionSparkline	dataSource	door	Property<IReadOnlyList<TRow>?>
+FusionSparkline	destroy	door	1 overload
+FusionSparkline	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionSparkline	element	door	LiveObject<HTMLElement>
+FusionSparkline	enablePersistence	door	Property<bool>
+FusionSparkline	enableRtl	door	Property<bool>
+FusionSparkline	endPointColor	door	Property<string>
+FusionSparkline	fill	door	Property<string>
+FusionSparkline	format	door	Property<string?>
+FusionSparkline	getModuleName	door	1 overload
+FusionSparkline	getRootElement	door	1 overload
+FusionSparkline	height	door	Property<string>
+FusionSparkline	highPointColor	door	Property<string>
+FusionSparkline	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionSparkline	isAngular	skip	EJ2 base plumbing
+FusionSparkline	isDestroyed	door	Property<bool>
+FusionSparkline	isReact	skip	EJ2 base plumbing
+FusionSparkline	isServerRendered	skip	EJ2 base plumbing
+FusionSparkline	isVue	skip	EJ2 base plumbing
+FusionSparkline	lineWidth	door	Property<double>
+FusionSparkline	load	door	Event<ISparklineLoadEventArgs>
+FusionSparkline	loaded	door	Event<ISparklineLoadedEventArgs>
+FusionSparkline	locale	door	Property<string>
+FusionSparkline	lowPointColor	door	Property<string>
+FusionSparkline	markerRendering	door	Event<IMarkerRenderingEventArgs>
+FusionSparkline	markerSettings	door	LiveObject<SparklineMarkerSettingsModel>
+FusionSparkline	negativePointColor	door	Property<string>
+FusionSparkline	opacity	door	Property<double>
+FusionSparkline	padding	door	LiveObject<PaddingModel>
+FusionSparkline	palette	door	Property<IReadOnlyList<string>>
+FusionSparkline	pointRegionMouseClick	door	Event<IPointRegionEventArgs>
+FusionSparkline	pointRegionMouseMove	door	Event<IPointRegionEventArgs>
+FusionSparkline	pointRendering	door	Event<ISparklinePointEventArgs>
+FusionSparkline	portals	skip	EJ2 base plumbing
+FusionSparkline	query	door	LiveObject<QueryObject>
+FusionSparkline	rangeBandSettings	door	LiveObjects<RangeBandSettingsModel>
+FusionSparkline	rangePadding	door	Property<FusionSparklineSparklineRangePadding>
+FusionSparkline	refresh	door	1 overload
+FusionSparkline	removeEventListener	skip	EJ2 base plumbing
+FusionSparkline	renderSparkline	door	1 overload
+FusionSparkline	resize	door	Event<ISparklineResizeEventArgs>
+FusionSparkline	root	skip	EJ2 base plumbing
+FusionSparkline	seriesRendering	door	Event<ISeriesRenderingEventArgs>
+FusionSparkline	serverDataBind	skip	EJ2 base plumbing
+FusionSparkline	sparklineMouseClick	door	Event<ISparklineMouseEventArgs>
+FusionSparkline	sparklineMouseMove	door	Event<ISparklineMouseEventArgs>
+FusionSparkline	sparklineTooltipModule	door	LiveObject<SparklineTooltip>
+FusionSparkline	startPointColor	door	Property<string>
+FusionSparkline	theme	door	Property<FusionSparklineSparklineTheme>
+FusionSparkline	tiePointColor	door	Property<string>
+FusionSparkline	tooltipInitialize	door	Event<ITooltipRenderingEventArgs>
+FusionSparkline	tooltipSettings	door	LiveObject<SparklineTooltipSettingsModel>
+FusionSparkline	type	door	Property<FusionSparklineSparklineType>
+FusionSparkline	useGroupingSeparator	door	Property<bool>
+FusionSparkline	valueType	door	Property<FusionSparklineSparklineValueType>
+FusionSparkline	width	door	Property<string>
+FusionSparkline	xName	door	Property<string?>
+FusionSparkline	yName	door	Property<string?>
+FusionSparkline	attachUnloadEvent	skip	@private
+FusionSparkline	availableSize	skip	@private
+FusionSparkline	chartKeyDown	skip	@private
+FusionSparkline	chartKeyUp	skip	@private
+FusionSparkline	createElement	skip	@private
+FusionSparkline	detachUnloadEvent	skip	@private
+FusionSparkline	getActualIndex	skip	@private
+FusionSparkline	getInjectedModules	skip	@private
+FusionSparkline	getLocalData	skip	@private
+FusionSparkline	getPersistData	skip	@private
+FusionSparkline	handleUnload	skip	@private
+FusionSparkline	intervalDivs	skip	@private
+FusionSparkline	intl	skip	@private
+FusionSparkline	isDevice	skip	@private
+FusionSparkline	isStringTemplate	skip	@private
+FusionSparkline	isTouch	skip	@private
+FusionSparkline	localeObject	skip	@private
+FusionSparkline	mouseX	skip	@private
+FusionSparkline	mouseY	skip	@private
+FusionSparkline	notify	skip	@private
+FusionSparkline	off	skip	@private
+FusionSparkline	on	skip	@private
+FusionSparkline	onPropertyChanged	skip	@private
+FusionSparkline	processSparklineData	skip	@private
+FusionSparkline	renderer	skip	@private
+FusionSparkline	requiredModules	skip	@private
+FusionSparkline	resizeTo	skip	@private
+FusionSparkline	setProperties	skip	@private
+FusionSparkline	setTabIndex	skip	@private
+FusionSparkline	sparkTheme	skip	@private
+FusionSparkline	sparklineClick	skip	@private
+FusionSparkline	sparklineData	skip	@private
+FusionSparkline	sparklineMouseEnd	skip	@private
+FusionSparkline	sparklineMouseLeave	skip	@private
+FusionSparkline	sparklineMove	skip	@private
+FusionSparkline	sparklineRenderer	skip	@private
+FusionSparkline	sparklineResize	skip	@private
+FusionSparkline	svgObject	skip	@private
+FusionSparkline	trigger	skip	@private
+FusionSparkline	triggerStateChange	skip	@private
+IAxisRenderingEventArgs	cancel	door	Property<bool>
+IAxisRenderingEventArgs	lineColor	door	Property<string>
+IAxisRenderingEventArgs	lineWidth	door	Property<double>
+IAxisRenderingEventArgs	maxX	door	Property<double>
+IAxisRenderingEventArgs	maxY	door	Property<double>
+IAxisRenderingEventArgs	minX	door	Property<double>
+IAxisRenderingEventArgs	minY	door	Property<double>
+IAxisRenderingEventArgs	name	door	Property<string>
+IAxisRenderingEventArgs	sparkline	skip	the component itself
+IAxisRenderingEventArgs	value	door	Property<double>
+AxisSettingsModel	lineSettings	door	LiveObject<LineSettingsModel>
+AxisSettingsModel	maxX	door	Property<double>
+AxisSettingsModel	maxY	door	Property<double>
+AxisSettingsModel	minX	door	Property<double>
+AxisSettingsModel	minY	door	Property<double>
+AxisSettingsModel	value	door	Property<double>
+SparklineBorderModel	color	door	Property<string>
+SparklineBorderModel	width	door	Property<double>
+ContainerAreaModel	background	door	Property<string>
+ContainerAreaModel	border	door	LiveObject<SparklineBorderModel>
+IDataLabelRenderingEventArgs	border	door	LiveObject<SparklineBorderModel>
+IDataLabelRenderingEventArgs	cancel	door	Property<bool>
+IDataLabelRenderingEventArgs	color	door	Property<string>
+IDataLabelRenderingEventArgs	fill	door	Property<string>
+IDataLabelRenderingEventArgs	name	door	Property<string>
+IDataLabelRenderingEventArgs	pointIndex	door	Property<int>
+IDataLabelRenderingEventArgs	sparkline	skip	the component itself
+IDataLabelRenderingEventArgs	text	door	Property<string>
+IDataLabelRenderingEventArgs	x	door	Property<double>
+IDataLabelRenderingEventArgs	y	door	Property<double>
+SparklineDataLabelSettingsModel	border	door	LiveObject<SparklineBorderModel>
+SparklineDataLabelSettingsModel	edgeLabelMode	door	Property<FusionSparklineEdgeLabelMode>
+SparklineDataLabelSettingsModel	fill	door	Property<string>
+SparklineDataLabelSettingsModel	format	door	Property<string>
+SparklineDataLabelSettingsModel	offset	door	LiveObject<LabelOffsetModel>
+SparklineDataLabelSettingsModel	opacity	door	Property<double>
+SparklineDataLabelSettingsModel	textStyle	door	LiveObject<SparklineFontModel>
+SparklineDataLabelSettingsModel	visible	door	Property<IReadOnlyList<FusionSparklineVisible>>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+ISparklineLoadEventArgs	cancel	door	Property<bool>
+ISparklineLoadEventArgs	name	door	Property<string>
+ISparklineLoadEventArgs	sparkline	skip	the component itself
+ISparklineLoadedEventArgs	cancel	door	Property<bool>
+ISparklineLoadedEventArgs	name	door	Property<string>
+ISparklineLoadedEventArgs	sparkline	skip	the component itself
+IMarkerRenderingEventArgs	border	door	LiveObject<SparklineBorderModel>
+IMarkerRenderingEventArgs	cancel	door	Property<bool>
+IMarkerRenderingEventArgs	fill	door	Property<string>
+IMarkerRenderingEventArgs	name	door	Property<string>
+IMarkerRenderingEventArgs	pointIndex	door	Property<int>
+IMarkerRenderingEventArgs	size	door	Property<double>
+IMarkerRenderingEventArgs	sparkline	skip	the component itself
+IMarkerRenderingEventArgs	x	door	Property<double>
+IMarkerRenderingEventArgs	y	door	Property<double>
+SparklineMarkerSettingsModel	border	door	LiveObject<SparklineBorderModel>
+SparklineMarkerSettingsModel	fill	door	Property<string>
+SparklineMarkerSettingsModel	opacity	door	Property<double>
+SparklineMarkerSettingsModel	size	door	Property<double>
+SparklineMarkerSettingsModel	visible	door	Property<IReadOnlyList<FusionSparklineVisible>>
+PaddingModel	bottom	door	Property<double>
+PaddingModel	left	door	Property<double>
+PaddingModel	right	door	Property<double>
+PaddingModel	top	door	Property<double>
+IPointRegionEventArgs	cancel	door	Property<bool>
+IPointRegionEventArgs	event	door	LiveObject<EventObject>
+IPointRegionEventArgs	name	door	Property<string>
+IPointRegionEventArgs	pointIndex	door	Property<int>
+IPointRegionEventArgs	sparkline	skip	the component itself
+ISparklinePointEventArgs	border	door	LiveObject<SparklineBorderModel>
+ISparklinePointEventArgs	cancel	door	Property<bool>
+ISparklinePointEventArgs	fill	door	Property<string>
+ISparklinePointEventArgs	name	door	Property<string>
+ISparklinePointEventArgs	pointIndex	door	Property<int>
+ISparklinePointEventArgs	sparkline	skip	the component itself
+QueryObject	addParams	door	1 overload
+QueryObject	aggregate	door	1 overload
+QueryObject	clone	door	1 overload
+QueryObject	dataManager	skip	@hidden
+QueryObject	distinct	skip	@hidden
+QueryObject	distincts	skip	@hidden
+QueryObject	execute	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+QueryObject	executeLocal	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+QueryObject	expand	door	1 overload
+QueryObject	expands	skip	@hidden
+QueryObject	fKey	skip	@hidden
+QueryObject	foreignKey	door	1 overload
+QueryObject	from	door	1 overload
+QueryObject	fromTable	skip	@hidden
+QueryObject	group	door	1 overload
+QueryObject	groupedColumns	skip	@hidden
+QueryObject	hierarchy	skip	parameter selectorFn has no usable type
+QueryObject	isChild	skip	@hidden
+QueryObject	isCountRequired	skip	@hidden
+QueryObject	key	skip	@hidden
+QueryObject	lazyLoad	skip	@hidden
+QueryObject	lookups	skip	@hidden
+QueryObject	moduleName	skip	@hidden
+QueryObject	page	door	1 overload
+QueryObject	params	skip	@hidden
+QueryObject	queries	skip	@hidden
+QueryObject	range	door	1 overload
+QueryObject	requiresCount	door	1 overload
+QueryObject	search	door	15 overloads
+QueryObject	select	door	1 overload
+QueryObject	setKey	door	1 overload
+QueryObject	skip	door	1 overload
+QueryObject	sortBy	door	3 overloads
+QueryObject	sortByDesc	door	1 overload
+QueryObject	sortByForeignKey	door	5 overloads
+QueryObject	sortedColumns	skip	@hidden
+QueryObject	subQuery	skip	@hidden
+QueryObject	subQuerySelector	skip	@hidden
+QueryObject	take	door	1 overload
+QueryObject	using	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+QueryObject	where	door	36 overloads
+RangeBandSettingsModel	color	door	Property<string>
+RangeBandSettingsModel	endRange	door	Property<double>
+RangeBandSettingsModel	opacity	door	Property<double>
+RangeBandSettingsModel	startRange	door	Property<double>
+ISparklineResizeEventArgs	currentSize	door	LiveObject<Size>
+ISparklineResizeEventArgs	name	door	Property<string>
+ISparklineResizeEventArgs	previousSize	door	LiveObject<Size>
+ISparklineResizeEventArgs	sparkline	skip	the component itself
+ISeriesRenderingEventArgs	border	door	LiveObject<SparklineBorderModel>
+ISeriesRenderingEventArgs	cancel	door	Property<bool>
+ISeriesRenderingEventArgs	fill	door	Property<string>
+ISeriesRenderingEventArgs	lineWidth	door	Property<double>
+ISeriesRenderingEventArgs	name	door	Property<string>
+ISeriesRenderingEventArgs	sparkline	skip	the component itself
+ISparklineMouseEventArgs	cancel	door	Property<bool>
+ISparklineMouseEventArgs	event	door	LiveObject<EventObject>
+ISparklineMouseEventArgs	name	door	Property<string>
+ISparklineMouseEventArgs	sparkline	skip	the component itself
+SparklineTooltip	destroy	door	1 overload
+FusionSparklineSparkValues	location	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+SparklineTooltip	renderTooltip	door	1 overload
+SparklineTooltip	removeTooltipElements	skip	@private
+ITooltipRenderingEventArgs	cancel	door	Property<bool>
+ITooltipRenderingEventArgs	name	door	Property<string>
+ITooltipRenderingEventArgs	text	door	Property<IReadOnlyList<string>>
+ITooltipRenderingEventArgs	textStyle	door	LiveObject<SparklineFontModel>
+SparklineTooltipSettingsModel	border	door	LiveObject<SparklineBorderModel>
+SparklineTooltipSettingsModel	fill	door	Property<string>
+SparklineTooltipSettingsModel	format	door	Property<string>
+SparklineTooltipSettingsModel	template	door	WriteOnly<string>
+SparklineTooltipSettingsModel	template as a function	skip	a template the probe never saw called
+SparklineTooltipSettingsModel	textStyle	door	LiveObject<SparklineFontModel>
+SparklineTooltipSettingsModel	trackLineSettings	door	LiveObject<TrackLineSettingsModel>
+SparklineTooltipSettingsModel	visible	door	Property<bool>
+LineSettingsModel	color	door	Property<string>
+LineSettingsModel	dashArray	door	Property<string>
+LineSettingsModel	opacity	door	Property<double>
+LineSettingsModel	visible	door	Property<bool>
+LineSettingsModel	width	door	Property<double>
+LabelOffsetModel	x	door	Property<double>
+LabelOffsetModel	y	door	Property<double>
+SparklineFontModel	color	door	Property<string>
+SparklineFontModel	fontFamily	door	Property<string>
+SparklineFontModel	fontStyle	door	Property<string>
+SparklineFontModel	fontWeight	door	Property<string>
+SparklineFontModel	opacity	door	Property<double>
+SparklineFontModel	size	door	Property<string>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+Predicate	[index]	skip	not a C# identifier
+Predicate	and	door	28 overloads
+Predicate	andnot	door	28 overloads
+Predicate	comparer	skip	@hidden
+Predicate	condition	skip	@hidden
+Predicate	field	skip	@hidden
+Predicate	ignoreAccent	skip	@hidden
+Predicate	ignoreCase	skip	@hidden
+Predicate	isComplex	skip	@hidden
+Predicate	matchCase	skip	@hidden
+Predicate	operator	skip	@hidden
+Predicate	or	door	28 overloads
+Predicate	ornot	door	28 overloads
+Predicate	predicates	skip	@hidden
+Predicate	toJson	door	1 overload
+Predicate	validate	door	1 overload
+Predicate	value	skip	@hidden
+Size	height	door	Property<double>
+Size	width	door	Property<double>
+TrackLineSettingsModel	color	door	Property<string>
+TrackLineSettingsModel	visible	door	Property<bool>
+TrackLineSettingsModel	width	door	Property<double>

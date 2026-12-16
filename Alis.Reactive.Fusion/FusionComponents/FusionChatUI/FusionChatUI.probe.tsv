@@ -1,0 +1,199 @@
+probe	1	33.1.47
+observed	attachmentRemoved
+argument	attachmentRemoved	0	object	false
+observed	attachmentUploadFailure
+argument	attachmentUploadFailure	0	object	false
+observed	attachmentUploadSuccess
+argument	attachmentUploadSuccess	0	object	false
+observed	beforeAttachmentUpload
+argument	beforeAttachmentUpload	0	object	false
+observed	mentionSelect
+argument	mentionSelect	0	object	false
+observed	messageSend
+argument	messageSend	0	object	false
+observed	userTyping
+argument	userTyping	0	object	false
+observed	emptyChatTemplate
+argument	emptyChatTemplate	0	object	false
+argument	emptyChatTemplate	1	object	false
+observed	footerTemplate
+argument	footerTemplate	0	object	false
+argument	footerTemplate	1	object	false
+observed	messageTemplate
+argument	messageTemplate	0	object	false
+argument	messageTemplate	1	object	false
+observed	suggestionTemplate
+argument	suggestionTemplate	0	object	false
+argument	suggestionTemplate	1	object	false
+observed	timeBreakTemplate
+argument	timeBreakTemplate	0	object	false
+argument	timeBreakTemplate	1	object	false
+observed	typingUsersTemplate
+argument	typingUsersTemplate	0	object	false
+argument	typingUsersTemplate	1	object	false
+plain	@syncfusion/ej2-inputs	RemovingEventArgs
+member	@syncfusion/ej2-inputs	RemovingEventArgs	e	property	false	false	false	event:ProgressEvent
+member	@syncfusion/ej2-inputs	RemovingEventArgs	file	property	false	false	false	object
+type	@syncfusion/ej2-inputs	ChatUI.RemovingEventArgs.file
+plain	@syncfusion/ej2-inputs	ChatUI.RemovingEventArgs.file
+member	@syncfusion/ej2-inputs	ChatUI.RemovingEventArgs.file	fileSource	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.RemovingEventArgs.file	id	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.RemovingEventArgs.file	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.RemovingEventArgs.file	rawFile	property	false	false	false	file
+member	@syncfusion/ej2-inputs	ChatUI.RemovingEventArgs.file	size	property	false	false	false	number
+member	@syncfusion/ej2-inputs	ChatUI.RemovingEventArgs.file	status	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.RemovingEventArgs.file	statusCode	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.RemovingEventArgs.file	type	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.RemovingEventArgs.file	validationMessages	property	false	false	false	object
+type	@syncfusion/ej2-inputs	ChatUI.RemovingEventArgs.file.validationMessages
+member	@syncfusion/ej2-inputs	RemovingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	RemovingEventArgs	operation	property	false	false	false	string
+member	@syncfusion/ej2-inputs	RemovingEventArgs	response	property	false	false	false	object
+type	@syncfusion/ej2-inputs	ChatUI.RemovingEventArgs.response
+plain	@syncfusion/ej2-inputs	ChatUI.RemovingEventArgs.response
+member	@syncfusion/ej2-inputs	ChatUI.RemovingEventArgs.response	headers	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.RemovingEventArgs.response	readyState	property	false	false	false	number
+member	@syncfusion/ej2-inputs	ChatUI.RemovingEventArgs.response	statusCode	property	false	false	false	number
+member	@syncfusion/ej2-inputs	ChatUI.RemovingEventArgs.response	statusText	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.RemovingEventArgs.response	withCredentials	property	false	false	false	boolean
+plain	@syncfusion/ej2-inputs	FailureEventArgs
+member	@syncfusion/ej2-inputs	FailureEventArgs	e	property	false	false	false	event:ProgressEvent
+member	@syncfusion/ej2-inputs	FailureEventArgs	file	property	false	false	false	object
+type	@syncfusion/ej2-inputs	ChatUI.FailureEventArgs.file
+plain	@syncfusion/ej2-inputs	ChatUI.FailureEventArgs.file
+member	@syncfusion/ej2-inputs	ChatUI.FailureEventArgs.file	fileSource	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.FailureEventArgs.file	id	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.FailureEventArgs.file	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.FailureEventArgs.file	rawFile	property	false	false	false	file
+member	@syncfusion/ej2-inputs	ChatUI.FailureEventArgs.file	size	property	false	false	false	number
+member	@syncfusion/ej2-inputs	ChatUI.FailureEventArgs.file	status	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.FailureEventArgs.file	statusCode	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.FailureEventArgs.file	type	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.FailureEventArgs.file	validationMessages	property	false	false	false	object
+type	@syncfusion/ej2-inputs	ChatUI.FailureEventArgs.file.validationMessages
+member	@syncfusion/ej2-inputs	FailureEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	FailureEventArgs	operation	property	false	false	false	string
+member	@syncfusion/ej2-inputs	FailureEventArgs	response	property	false	false	false	object
+type	@syncfusion/ej2-inputs	ChatUI.FailureEventArgs.response
+plain	@syncfusion/ej2-inputs	ChatUI.FailureEventArgs.response
+member	@syncfusion/ej2-inputs	ChatUI.FailureEventArgs.response	headers	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.FailureEventArgs.response	readyState	property	false	false	false	number
+member	@syncfusion/ej2-inputs	ChatUI.FailureEventArgs.response	statusCode	property	false	false	false	number
+member	@syncfusion/ej2-inputs	ChatUI.FailureEventArgs.response	statusText	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.FailureEventArgs.response	withCredentials	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	FailureEventArgs	statusText	property	false	false	false	string
+plain	@syncfusion/ej2-inputs	SuccessEventArgs
+member	@syncfusion/ej2-inputs	SuccessEventArgs	e	property	false	false	false	event:ProgressEvent
+member	@syncfusion/ej2-inputs	SuccessEventArgs	file	property	false	false	false	object
+type	@syncfusion/ej2-inputs	ChatUI.SuccessEventArgs.file
+plain	@syncfusion/ej2-inputs	ChatUI.SuccessEventArgs.file
+member	@syncfusion/ej2-inputs	ChatUI.SuccessEventArgs.file	fileSource	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.SuccessEventArgs.file	id	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.SuccessEventArgs.file	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.SuccessEventArgs.file	rawFile	property	false	false	false	file
+member	@syncfusion/ej2-inputs	ChatUI.SuccessEventArgs.file	size	property	false	false	false	number
+member	@syncfusion/ej2-inputs	ChatUI.SuccessEventArgs.file	status	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.SuccessEventArgs.file	statusCode	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.SuccessEventArgs.file	type	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.SuccessEventArgs.file	validationMessages	property	false	false	false	object
+type	@syncfusion/ej2-inputs	ChatUI.SuccessEventArgs.file.validationMessages
+member	@syncfusion/ej2-inputs	SuccessEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	SuccessEventArgs	operation	property	false	false	false	string
+member	@syncfusion/ej2-inputs	SuccessEventArgs	response	property	false	false	false	object
+type	@syncfusion/ej2-inputs	ChatUI.SuccessEventArgs.response
+plain	@syncfusion/ej2-inputs	ChatUI.SuccessEventArgs.response
+member	@syncfusion/ej2-inputs	ChatUI.SuccessEventArgs.response	headers	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.SuccessEventArgs.response	readyState	property	false	false	false	number
+member	@syncfusion/ej2-inputs	ChatUI.SuccessEventArgs.response	statusCode	property	false	false	false	number
+member	@syncfusion/ej2-inputs	ChatUI.SuccessEventArgs.response	statusText	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.SuccessEventArgs.response	withCredentials	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	SuccessEventArgs	statusText	property	false	false	false	string
+plain	@syncfusion/ej2-inputs	BeforeUploadEventArgs
+member	@syncfusion/ej2-inputs	BeforeUploadEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	BeforeUploadEventArgs	currentRequest	property	false	false	false	object
+type	@syncfusion/ej2-inputs	ChatUI.BeforeUploadEventArgs.currentRequest
+chain	@syncfusion/ej2-inputs	ChatUI.BeforeUploadEventArgs.currentRequest	unexported unexported unexported
+member	@syncfusion/ej2-inputs	BeforeUploadEventArgs	customFormData	property	false	false	false	array
+member	@syncfusion/ej2-inputs	BeforeUploadEventArgs	fileData	property	false	false	false	object
+type	@syncfusion/ej2-inputs	ChatUI.BeforeUploadEventArgs.fileData
+plain	@syncfusion/ej2-inputs	ChatUI.BeforeUploadEventArgs.fileData
+member	@syncfusion/ej2-inputs	ChatUI.BeforeUploadEventArgs.fileData	fileSource	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.BeforeUploadEventArgs.fileData	id	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.BeforeUploadEventArgs.fileData	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.BeforeUploadEventArgs.fileData	rawFile	property	false	false	false	file
+member	@syncfusion/ej2-inputs	ChatUI.BeforeUploadEventArgs.fileData	size	property	false	false	false	number
+member	@syncfusion/ej2-inputs	ChatUI.BeforeUploadEventArgs.fileData	status	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.BeforeUploadEventArgs.fileData	statusCode	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.BeforeUploadEventArgs.fileData	type	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ChatUI.BeforeUploadEventArgs.fileData	validationMessages	property	false	false	false	object
+type	@syncfusion/ej2-inputs	ChatUI.BeforeUploadEventArgs.fileData.validationMessages
+member	@syncfusion/ej2-inputs	BeforeUploadEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-interactive-chat	MentionSelectEventArgs
+member	@syncfusion/ej2-interactive-chat	MentionSelectEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-interactive-chat	MentionSelectEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-interactive-chat	MentionSelectEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-interactive-chat	MentionSelectEventArgs	itemData	property	false	false	false	object
+type	@syncfusion/ej2-interactive-chat	ChatUI.MentionSelectEventArgs.itemData
+plain	@syncfusion/ej2-interactive-chat	ChatUI.MentionSelectEventArgs.itemData
+member	@syncfusion/ej2-interactive-chat	ChatUI.MentionSelectEventArgs.itemData	avatarBgColor	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	ChatUI.MentionSelectEventArgs.itemData	avatarUrl	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	ChatUI.MentionSelectEventArgs.itemData	cssClass	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	ChatUI.MentionSelectEventArgs.itemData	id	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	ChatUI.MentionSelectEventArgs.itemData	initials	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	ChatUI.MentionSelectEventArgs.itemData	statusIconCss	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	ChatUI.MentionSelectEventArgs.itemData	user	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	MentionSelectEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-interactive-chat	MessageSendEventArgs
+member	@syncfusion/ej2-interactive-chat	MessageSendEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-interactive-chat	MessageSendEventArgs	message	property	false	false	false	object
+type	@syncfusion/ej2-interactive-chat	ChatUI.MessageSendEventArgs.message
+plain	@syncfusion/ej2-interactive-chat	ChatUI.MessageSendEventArgs.message
+member	@syncfusion/ej2-interactive-chat	ChatUI.MessageSendEventArgs.message	attachedFile	property	false	true	false	null
+member	@syncfusion/ej2-interactive-chat	ChatUI.MessageSendEventArgs.message	author	property	false	false	false	object
+type	@syncfusion/ej2-interactive-chat	ChatUI.MessageSendEventArgs.message.author
+member	@syncfusion/ej2-interactive-chat	ChatUI.MessageSendEventArgs.message	id	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	ChatUI.MessageSendEventArgs.message	mentionUsers	property	false	false	false	array
+member	@syncfusion/ej2-interactive-chat	ChatUI.MessageSendEventArgs.message	replyTo	property	false	true	false	null
+member	@syncfusion/ej2-interactive-chat	ChatUI.MessageSendEventArgs.message	text	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	MessageSendEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-interactive-chat	TypingEventArgs
+member	@syncfusion/ej2-interactive-chat	TypingEventArgs	event	property	false	false	false	event:Event
+member	@syncfusion/ej2-interactive-chat	TypingEventArgs	isTyping	property	false	false	false	boolean
+member	@syncfusion/ej2-interactive-chat	TypingEventArgs	message	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	TypingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	TypingEventArgs	user	property	false	false	false	object
+type	@syncfusion/ej2-interactive-chat	ChatUI.TypingEventArgs.user
+chain	@syncfusion/ej2-interactive-chat	ChatUI.TypingEventArgs.user	interactivechat.User base.ChildProperty
+member	@syncfusion/ej2-interactive-chat	ChatUI.TypingEventArgs.user	id	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	ChatUI.TypingEventArgs.user	user	property	false	false	false	string
+type	@syncfusion/ej2-interactive-chat	ChatUI.emptyChatTemplate
+plain	@syncfusion/ej2-interactive-chat	ChatUI.emptyChatTemplate
+type	@syncfusion/ej2-interactive-chat	ChatUI.footerTemplate
+plain	@syncfusion/ej2-interactive-chat	ChatUI.footerTemplate
+type	@syncfusion/ej2-interactive-chat	ChatUI.messageTemplate
+plain	@syncfusion/ej2-interactive-chat	ChatUI.messageTemplate
+member	@syncfusion/ej2-interactive-chat	ChatUI.messageTemplate	index	property	false	false	false	number
+member	@syncfusion/ej2-interactive-chat	ChatUI.messageTemplate	message	property	false	false	false	object
+type	@syncfusion/ej2-interactive-chat	ChatUI.messageTemplate.message
+chain	@syncfusion/ej2-interactive-chat	ChatUI.messageTemplate.message	interactivechat.Message base.ChildProperty
+member	@syncfusion/ej2-interactive-chat	ChatUI.messageTemplate.message	attachedFile	property	false	true	false	null
+member	@syncfusion/ej2-interactive-chat	ChatUI.messageTemplate.message	author	property	false	false	false	object
+type	@syncfusion/ej2-interactive-chat	ChatUI.messageTemplate.message.author
+member	@syncfusion/ej2-interactive-chat	ChatUI.messageTemplate.message	id	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	ChatUI.messageTemplate.message	isForwarded	property	false	false	false	boolean
+member	@syncfusion/ej2-interactive-chat	ChatUI.messageTemplate.message	mentionUsers	property	false	false	false	array
+member	@syncfusion/ej2-interactive-chat	ChatUI.messageTemplate.message	replyTo	property	false	false	false	object
+type	@syncfusion/ej2-interactive-chat	ChatUI.messageTemplate.message.replyTo
+member	@syncfusion/ej2-interactive-chat	ChatUI.messageTemplate.message	text	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	ChatUI.messageTemplate.message	timeStamp	property	false	false	false	date
+member	@syncfusion/ej2-interactive-chat	ChatUI.messageTemplate.message	timeStampFormat	property	false	false	false	string
+type	@syncfusion/ej2-interactive-chat	ChatUI.suggestionTemplate
+plain	@syncfusion/ej2-interactive-chat	ChatUI.suggestionTemplate
+member	@syncfusion/ej2-interactive-chat	ChatUI.suggestionTemplate	index	property	false	false	false	number
+member	@syncfusion/ej2-interactive-chat	ChatUI.suggestionTemplate	suggestion	property	false	false	false	string
+type	@syncfusion/ej2-interactive-chat	ChatUI.timeBreakTemplate
+plain	@syncfusion/ej2-interactive-chat	ChatUI.timeBreakTemplate
+member	@syncfusion/ej2-interactive-chat	ChatUI.timeBreakTemplate	messageDate	property	false	false	false	date
+type	@syncfusion/ej2-interactive-chat	ChatUI.typingUsersTemplate
+plain	@syncfusion/ej2-interactive-chat	ChatUI.typingUsersTemplate
+member	@syncfusion/ej2-interactive-chat	ChatUI.typingUsersTemplate	users	property	false	false	false	array

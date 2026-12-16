@@ -1,0 +1,21 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Inputs
+@model HandoverDictation
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = Model.Title;
+    var plan = Html.ReactivePlan<HandoverDictation>();
+}
+<h1>@Model.Title</h1>
+@(Html.FusionSpeechToText(plan, "handover-dictation", build => build.ButtonSettings(new SpeechToTextButtonSettings { Content = Model.Start, StopContent = Model.Stop }))
+    .Reactive(speech => speech.OnStart, (started, pipeline) => pipeline.Element("dictation-state").Text.Set(started.ListeningState))
+    .Reactive(speech => speech.TranscriptChanged, (changed, pipeline) => pipeline.Element("dictated-note").Text.Set(changed.Transcript))
+    .Reactive(speech => speech.OnStop, (stopped, pipeline) => pipeline.Element("dictation-state").Text.Set(stopped.ListeningState))
+    .Reactive(speech => speech.OnError, (failed, pipeline) => pipeline.Element("dictation-problem").Text.Set(failed.ErrorMessage)))
+<p>Dictation: <output id="dictation-state" aria-label="Dictation">Not started</output></p>
+<p>Handover note: <output id="dictated-note" aria-label="Handover note">Nothing dictated</output></p>
+<p>Problem: <output id="dictation-problem" aria-label="Dictation problem">None</output></p>
+@Html.RenderPlan(plan)

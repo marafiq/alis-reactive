@@ -1,0 +1,15 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model VisitDayCalendar
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Visit day";
+    var plan = Html.ReactivePlan<VisitDayCalendar>();
+}
+<h1>Visit day</h1>
+@(Html.InputField(plan, m => m.VisitDay, options => options.Label("Visit day")).FusionCalendar()
+    .Reactive(calendar => calendar.Change, (_, pipeline) => pipeline.Element("visit-day-chosen").Text.Set("Visit day chosen")))
+<p>Visit: <output id="visit-day-chosen">No day chosen</output></p>
+@Html.RenderPlan(plan)

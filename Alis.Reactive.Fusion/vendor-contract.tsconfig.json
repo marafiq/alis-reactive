@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "types": [],
+    "strict": true,
+    "noEmit": true
+  },
+  "files": [
+    "vendor-contract.d.ts"
+  ],
+  "vendorContract": {
+    "augmentations": [
+      "FusionComponents/FusionUploader/fusion-uploader.ts"
+    ]
+  }
+}

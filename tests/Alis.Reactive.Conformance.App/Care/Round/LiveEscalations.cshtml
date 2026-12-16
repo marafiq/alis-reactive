@@ -1,0 +1,27 @@
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model LiveRound
+@{
+    Layout = Model.Layout;
+    ViewData["Title"] = "Medication round";
+    var plan = Html.ReactivePlan<LiveRound>();
+    var roundStarts = new DateTime(2026, 11, 12, 9, 0, 0);
+}
+<h1>Escalations on the @Model.Ward ward</h1>
+<p>Level: <span id="level"></span></p>
+<p>Due: <span id="due"></span></p>
+@{
+    Html.On(plan, trigger => trigger
+        .ServerPush(WardEscalations.Live, escalations => escalations.Escalation, (escalation, pipeline) =>
+        {
+            pipeline.When(escalation.Read(e => e.Level).Eq(EscalationLevel.Urgent))
+                .Then(pipeline => pipeline.Element("level").Text.Set("urgent"))
+                .Else(pipeline => pipeline.Element("level").Text.Set("routine"));
+            pipeline.When(escalation.Read(e => e.Due).Gt(roundStarts))
+                .Then(pipeline => pipeline.Element("due").Text.Set("after the round starts"))
+                .Else(pipeline => pipeline.Element("due").Text.Set("before the round starts"));
+        }));
+}
+@Html.RenderPlan(plan)

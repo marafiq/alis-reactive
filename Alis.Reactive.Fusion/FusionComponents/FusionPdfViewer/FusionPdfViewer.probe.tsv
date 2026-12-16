@@ -1,0 +1,1356 @@
+probe	1	33.1.47
+observed	addSignature
+argument	addSignature	0	object	false
+observed	ajaxRequestFailed
+argument	ajaxRequestFailed	0	object	false
+observed	ajaxRequestInitiate
+argument	ajaxRequestInitiate	0	object	false
+observed	ajaxRequestSuccess
+argument	ajaxRequestSuccess	0	object	false
+observed	annotationAdd
+argument	annotationAdd	0	object	false
+observed	annotationDoubleClick
+argument	annotationDoubleClick	0	object	false
+observed	annotationMouseLeave
+argument	annotationMouseLeave	0	object	false
+observed	annotationMouseover
+argument	annotationMouseover	0	object	false
+observed	annotationMove
+argument	annotationMove	0	object	false
+observed	annotationMoving
+argument	annotationMoving	0	object	false
+observed	annotationPropertiesChange
+argument	annotationPropertiesChange	0	object	false
+observed	annotationRemove
+argument	annotationRemove	0	object	false
+observed	annotationResize
+argument	annotationResize	0	object	false
+observed	annotationSelect
+argument	annotationSelect	0	object	false
+observed	annotationUnSelect
+argument	annotationUnSelect	0	object	false
+observed	beforeAddFreeText
+argument	beforeAddFreeText	0	object	false
+observed	bookmarkClick
+argument	bookmarkClick	0	object	false
+observed	commentAdd
+argument	commentAdd	0	object	false
+observed	commentDelete
+argument	commentDelete	0	object	false
+observed	commentEdit
+argument	commentEdit	0	object	false
+observed	commentSelect
+argument	commentSelect	0	object	false
+observed	commentStatusChanged
+argument	commentStatusChanged	0	object	false
+observed	customContextMenuBeforeOpen
+argument	customContextMenuBeforeOpen	0	object	false
+observed	customContextMenuSelect
+argument	customContextMenuSelect	0	object	false
+observed	documentLoad
+argument	documentLoad	0	object	false
+observed	documentLoadFailed
+argument	documentLoadFailed	0	object	false
+observed	documentUnload
+argument	documentUnload	0	object	false
+observed	downloadEnd
+argument	downloadEnd	0	object	false
+observed	downloadStart
+argument	downloadStart	0	object	false
+unraised	exportFailed
+observed	exportStart
+argument	exportStart	0	object	false
+observed	exportSuccess
+argument	exportSuccess	0	object	false
+observed	extractTextCompleted
+argument	extractTextCompleted	0	object	false
+observed	formFieldAdd
+argument	formFieldAdd	0	object	false
+observed	formFieldClick
+argument	formFieldClick	0	object	false
+observed	formFieldDoubleClick
+argument	formFieldDoubleClick	0	object	false
+observed	formFieldFocusOut
+argument	formFieldFocusOut	0	object	false
+observed	formFieldMouseLeave
+argument	formFieldMouseLeave	0	object	false
+observed	formFieldMouseover
+argument	formFieldMouseover	0	object	false
+observed	formFieldMove
+argument	formFieldMove	0	object	false
+observed	formFieldPropertiesChange
+argument	formFieldPropertiesChange	0	object	false
+observed	formFieldRemove
+argument	formFieldRemove	0	object	false
+observed	formFieldResize
+argument	formFieldResize	0	object	false
+observed	formFieldSelect
+argument	formFieldSelect	0	object	false
+observed	formFieldUnselect
+argument	formFieldUnselect	0	object	false
+observed	hyperlinkClick
+argument	hyperlinkClick	0	object	false
+observed	hyperlinkMouseOver
+argument	hyperlinkMouseOver	0	object	false
+observed	importFailed
+argument	importFailed	0	object	false
+observed	importStart
+argument	importStart	0	object	false
+observed	importSuccess
+argument	importSuccess	0	object	false
+observed	keyboardCustomCommands
+argument	keyboardCustomCommands	0	object	false
+observed	moveSignature
+argument	moveSignature	0	object	false
+observed	pageChange
+argument	pageChange	0	object	false
+observed	pageClick
+argument	pageClick	0	object	false
+observed	pageMouseover
+argument	pageMouseover	0	object	false
+observed	pageOrganizerSaveAs
+argument	pageOrganizerSaveAs	0	object	false
+observed	pageOrganizerZoomChanged
+argument	pageOrganizerZoomChanged	0	object	false
+observed	pageRenderComplete
+argument	pageRenderComplete	0	object	false
+observed	pageRenderInitiate
+argument	pageRenderInitiate	0	object	false
+observed	printEnd
+argument	printEnd	0	object	false
+observed	printStart
+argument	printStart	0	object	false
+observed	removeSignature
+argument	removeSignature	0	object	false
+observed	resizeSignature
+argument	resizeSignature	0	object	false
+observed	resourcesLoaded
+observed	signaturePropertiesChange
+argument	signaturePropertiesChange	0	object	false
+observed	signatureSelect
+argument	signatureSelect	0	object	false
+observed	signatureUnselect
+argument	signatureUnselect	0	object	false
+observed	textSearchComplete
+argument	textSearchComplete	0	object	false
+observed	textSearchHighlight
+argument	textSearchHighlight	0	object	false
+observed	textSearchStart
+argument	textSearchStart	0	object	false
+observed	textSelectionEnd
+argument	textSelectionEnd	0	object	false
+observed	textSelectionStart
+argument	textSelectionStart	0	object	false
+observed	thumbnailClick
+argument	thumbnailClick	0	object	false
+observed	toolbarClick
+argument	toolbarClick	0	object	false
+observed	validateFormFields
+argument	validateFormFields	0	object	false
+observed	zoomChange
+argument	zoomChange	0	object	false
+plain	@syncfusion/ej2-pdfviewer	AddSignatureEventArgs
+member	@syncfusion/ej2-pdfviewer	AddSignatureEventArgs	bounds	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.AddSignatureEventArgs.bounds
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.AddSignatureEventArgs.bounds
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AddSignatureEventArgs.bounds	height	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AddSignatureEventArgs.bounds	left	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AddSignatureEventArgs.bounds	top	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AddSignatureEventArgs.bounds	width	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	AddSignatureEventArgs	data	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AddSignatureEventArgs	id	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AddSignatureEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AddSignatureEventArgs	opacity	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	AddSignatureEventArgs	pageIndex	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	AddSignatureEventArgs	strokeColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AddSignatureEventArgs	thickness	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	AddSignatureEventArgs	type	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	AjaxRequestFailureEventArgs
+member	@syncfusion/ej2-pdfviewer	AjaxRequestFailureEventArgs	action	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AjaxRequestFailureEventArgs	documentName	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AjaxRequestFailureEventArgs	errorMessage	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AjaxRequestFailureEventArgs	errorStatusCode	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	AjaxRequestFailureEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	AjaxRequestInitiateEventArgs
+member	@syncfusion/ej2-pdfviewer	AjaxRequestInitiateEventArgs	JsonData	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.AjaxRequestInitiateEventArgs.JsonData
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.AjaxRequestInitiateEventArgs.JsonData
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AjaxRequestInitiateEventArgs.JsonData	action	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AjaxRequestInitiateEventArgs.JsonData	document	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AjaxRequestInitiateEventArgs.JsonData	elementId	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AjaxRequestInitiateEventArgs.JsonData	hideEmptyDigitalSignatureFields	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AjaxRequestInitiateEventArgs.JsonData	isClientsideLoading	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AjaxRequestInitiateEventArgs.JsonData	isFileName	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AjaxRequestInitiateEventArgs.JsonData	showDigitalSignatureAppearance	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AjaxRequestInitiateEventArgs.JsonData	uniqueId	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AjaxRequestInitiateEventArgs.JsonData	zoomFactor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AjaxRequestInitiateEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	AjaxRequestSuccessEventArgs
+member	@syncfusion/ej2-pdfviewer	AjaxRequestSuccessEventArgs	action	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AjaxRequestSuccessEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	AjaxRequestSuccessEventArgs	data	property	false	false	false	mixed:number|object
+member	@syncfusion/ej2-pdfviewer	AjaxRequestSuccessEventArgs	documentName	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AjaxRequestSuccessEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	AnnotationAddEventArgs
+member	@syncfusion/ej2-pdfviewer	AnnotationAddEventArgs	annotationBound	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationAddEventArgs.annotationBound
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationAddEventArgs.annotationBound
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationAddEventArgs.annotationBound	height	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationAddEventArgs.annotationBound	left	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationAddEventArgs.annotationBound	top	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationAddEventArgs.annotationBound	width	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	AnnotationAddEventArgs	annotationId	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationAddEventArgs	annotationSettings	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationAddEventArgs.annotationSettings
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationAddEventArgs.annotationSettings
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationAddEventArgs.annotationSettings	author	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationAddEventArgs.annotationSettings	borderColor	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationAddEventArgs.annotationSettings	borderWidth	property	true	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationAddEventArgs.annotationSettings	defaultText	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationAddEventArgs.annotationSettings	fillColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationAddEventArgs.annotationSettings	fontColor	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationAddEventArgs.annotationSettings	fontFamily	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationAddEventArgs.annotationSettings	fontSize	property	true	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationAddEventArgs.annotationSettings	fontStyle	property	true	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationAddEventArgs.annotationSettings.fontStyle
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationAddEventArgs.annotationSettings	height	property	true	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationAddEventArgs.annotationSettings	modifiedDate	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationAddEventArgs.annotationSettings	opacity	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationAddEventArgs.annotationSettings	strokeColor	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationAddEventArgs.annotationSettings	subject	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationAddEventArgs.annotationSettings	textAlignment	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationAddEventArgs.annotationSettings	thickness	property	true	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationAddEventArgs.annotationSettings	width	property	true	false	false	number
+member	@syncfusion/ej2-pdfviewer	AnnotationAddEventArgs	annotationType	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationAddEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationAddEventArgs	pageIndex	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	AnnotationDoubleClickEventArgs
+member	@syncfusion/ej2-pdfviewer	AnnotationDoubleClickEventArgs	annotation	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationDoubleClickEventArgs.annotation
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationDoubleClickEventArgs.annotation
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationDoubleClickEventArgs.annotation	customData	property	false	true	false	null
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationDoubleClickEventArgs.annotation	fillColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationDoubleClickEventArgs.annotation	opacity	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationDoubleClickEventArgs.annotation	strokeColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationDoubleClickEventArgs.annotation	subType	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationDoubleClickEventArgs.annotation	thickness	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationDoubleClickEventArgs.annotation	type	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationDoubleClickEventArgs	annotationId	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationDoubleClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationDoubleClickEventArgs	pageIndex	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	AnnotationMouseLeaveEventArgs
+member	@syncfusion/ej2-pdfviewer	AnnotationMouseLeaveEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationMouseLeaveEventArgs	pageIndex	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	AnnotationMouseoverEventArgs
+member	@syncfusion/ej2-pdfviewer	AnnotationMouseoverEventArgs	X	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	AnnotationMouseoverEventArgs	Y	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	AnnotationMouseoverEventArgs	annotation	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMouseoverEventArgs.annotation
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMouseoverEventArgs.annotation
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMouseoverEventArgs.annotation	author	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMouseoverEventArgs.annotation	fillColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMouseoverEventArgs.annotation	modifiedDate	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMouseoverEventArgs.annotation	opacity	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMouseoverEventArgs.annotation	strokeColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMouseoverEventArgs.annotation	subject	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMouseoverEventArgs.annotation	thicknes	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	AnnotationMouseoverEventArgs	annotationBounds	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMouseoverEventArgs.annotationBounds
+chain	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMouseoverEventArgs.annotationBounds	pdfviewer.PdfBounds base.ChildProperty
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMouseoverEventArgs.annotationBounds	bottom	property	true	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMouseoverEventArgs.annotationBounds	height	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMouseoverEventArgs.annotationBounds	left	property	true	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMouseoverEventArgs.annotationBounds	right	property	true	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMouseoverEventArgs.annotationBounds	top	property	true	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMouseoverEventArgs.annotationBounds	width	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMouseoverEventArgs.annotationBounds	x	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMouseoverEventArgs.annotationBounds	y	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	AnnotationMouseoverEventArgs	annotationId	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationMouseoverEventArgs	annotationType	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationMouseoverEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationMouseoverEventArgs	pageIndex	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	AnnotationMouseoverEventArgs	pageX	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	AnnotationMouseoverEventArgs	pageY	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	AnnotationMoveEventArgs
+member	@syncfusion/ej2-pdfviewer	AnnotationMoveEventArgs	annotationId	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationMoveEventArgs	annotationSettings	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMoveEventArgs.annotationSettings
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMoveEventArgs.annotationSettings
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMoveEventArgs.annotationSettings	author	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMoveEventArgs.annotationSettings	fillColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMoveEventArgs.annotationSettings	modifiedDate	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMoveEventArgs.annotationSettings	opacity	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMoveEventArgs.annotationSettings	strokeColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMoveEventArgs.annotationSettings	subject	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMoveEventArgs.annotationSettings	thickness	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	AnnotationMoveEventArgs	annotationType	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationMoveEventArgs	currentPosition	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMoveEventArgs.currentPosition
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMoveEventArgs.currentPosition
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMoveEventArgs.currentPosition	height	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMoveEventArgs.currentPosition	left	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMoveEventArgs.currentPosition	top	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMoveEventArgs.currentPosition	width	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMoveEventArgs.currentPosition	x	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMoveEventArgs.currentPosition	y	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	AnnotationMoveEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationMoveEventArgs	pageIndex	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	AnnotationMoveEventArgs	previousPosition	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMoveEventArgs.previousPosition
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMoveEventArgs.previousPosition
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMoveEventArgs.previousPosition	height	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMoveEventArgs.previousPosition	left	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMoveEventArgs.previousPosition	top	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMoveEventArgs.previousPosition	width	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	AnnotationMovingEventArgs
+member	@syncfusion/ej2-pdfviewer	AnnotationMovingEventArgs	annotationId	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationMovingEventArgs	annotationSettings	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMovingEventArgs.annotationSettings
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMovingEventArgs.annotationSettings
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMovingEventArgs.annotationSettings	author	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMovingEventArgs.annotationSettings	fillColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMovingEventArgs.annotationSettings	modifiedDate	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMovingEventArgs.annotationSettings	opacity	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMovingEventArgs.annotationSettings	strokeColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMovingEventArgs.annotationSettings	subject	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMovingEventArgs.annotationSettings	thickness	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	AnnotationMovingEventArgs	annotationType	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationMovingEventArgs	currentPosition	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMovingEventArgs.currentPosition
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMovingEventArgs.currentPosition
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMovingEventArgs.currentPosition	height	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMovingEventArgs.currentPosition	left	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMovingEventArgs.currentPosition	top	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMovingEventArgs.currentPosition	width	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMovingEventArgs.currentPosition	x	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMovingEventArgs.currentPosition	y	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	AnnotationMovingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationMovingEventArgs	pageIndex	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	AnnotationMovingEventArgs	previousPosition	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMovingEventArgs.previousPosition
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMovingEventArgs.previousPosition
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMovingEventArgs.previousPosition	height	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMovingEventArgs.previousPosition	left	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMovingEventArgs.previousPosition	top	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationMovingEventArgs.previousPosition	width	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	AnnotationPropertiesChangeEventArgs
+member	@syncfusion/ej2-pdfviewer	AnnotationPropertiesChangeEventArgs	annotationId	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationPropertiesChangeEventArgs	annotationType	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationPropertiesChangeEventArgs	currentText	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationPropertiesChangeEventArgs	isColorChanged	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	AnnotationPropertiesChangeEventArgs	isFreeTextChanged	property	true	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	AnnotationPropertiesChangeEventArgs	isOpacityChanged	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	AnnotationPropertiesChangeEventArgs	isStrokeColorChanged	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	AnnotationPropertiesChangeEventArgs	isThicknessChanged	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	AnnotationPropertiesChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationPropertiesChangeEventArgs	pageIndex	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	AnnotationPropertiesChangeEventArgs	previousText	property	true	false	false	string
+plain	@syncfusion/ej2-pdfviewer	AnnotationRemoveEventArgs
+member	@syncfusion/ej2-pdfviewer	AnnotationRemoveEventArgs	annotationBounds	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationRemoveEventArgs.annotationBounds
+chain	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationRemoveEventArgs.annotationBounds	pdfviewer.PdfBounds base.ChildProperty
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationRemoveEventArgs.annotationBounds	bottom	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationRemoveEventArgs.annotationBounds	height	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationRemoveEventArgs.annotationBounds	right	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationRemoveEventArgs.annotationBounds	width	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationRemoveEventArgs.annotationBounds	x	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationRemoveEventArgs.annotationBounds	y	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	AnnotationRemoveEventArgs	annotationId	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationRemoveEventArgs	annotationType	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationRemoveEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationRemoveEventArgs	pageIndex	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	AnnotationResizeEventArgs
+member	@syncfusion/ej2-pdfviewer	AnnotationResizeEventArgs	annotationBound	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationResizeEventArgs.annotationBound
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationResizeEventArgs.annotationBound
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationResizeEventArgs.annotationBound	height	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationResizeEventArgs.annotationBound	left	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationResizeEventArgs.annotationBound	top	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationResizeEventArgs.annotationBound	width	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationResizeEventArgs.annotationBound	x	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationResizeEventArgs.annotationBound	y	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	AnnotationResizeEventArgs	annotationId	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationResizeEventArgs	annotationSettings	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationResizeEventArgs.annotationSettings
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationResizeEventArgs.annotationSettings
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationResizeEventArgs.annotationSettings	author	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationResizeEventArgs.annotationSettings	fillColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationResizeEventArgs.annotationSettings	modifiedDate	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationResizeEventArgs.annotationSettings	opacity	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationResizeEventArgs.annotationSettings	strokeColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationResizeEventArgs.annotationSettings	subject	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationResizeEventArgs.annotationSettings	thickness	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	AnnotationResizeEventArgs	annotationType	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationResizeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationResizeEventArgs	pageIndex	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	AnnotationSelectEventArgs
+member	@syncfusion/ej2-pdfviewer	AnnotationSelectEventArgs	annotation	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationSelectEventArgs.annotation
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationSelectEventArgs.annotation
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationSelectEventArgs.annotation	customData	property	false	true	false	null
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationSelectEventArgs.annotation	fillColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationSelectEventArgs.annotation	opacity	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationSelectEventArgs.annotation	strokeColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationSelectEventArgs.annotation	subType	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationSelectEventArgs.annotation	thickness	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationSelectEventArgs.annotation	type	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationSelectEventArgs	annotationAddMode	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationSelectEventArgs	annotationCollection	property	false	false	false	array
+member	@syncfusion/ej2-pdfviewer	AnnotationSelectEventArgs	annotationId	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationSelectEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationSelectEventArgs	pageIndex	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	AnnotationUnSelectEventArgs
+member	@syncfusion/ej2-pdfviewer	AnnotationUnSelectEventArgs	annotation	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation
+chain	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	pdfviewer.PdfAnnotationBase base.ChildProperty
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	allowedInteractions	property	false	false	false	array
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	annotName	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	annotationAddMode	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	annotationSelectorSettings	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation.annotationSelectorSettings
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	annotationSettings	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation.annotationSettings
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	author	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	borderDashArray	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	borderStyle	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	bounds	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation.bounds
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	cloudIntensity	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	customData	property	false	true	false	null
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	enableShapeLabel	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	fillColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	fontColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	fontFamily	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	fontSize	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	fontStyle	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	formFieldAnnotationType	property	false	true	false	null
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	id	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	isCloudShape	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	isCommentLock	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	isPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	labelBorderColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	labelContent	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	labelFillColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	measureType	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	modifiedDate	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	notes	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	opacity	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	pageIndex	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	rotateAngle	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	shapeAnnotationType	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	signatureName	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	sourceDecoraterShapes	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	strokeColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	subject	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	taregetDecoraterShapes	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	thickness	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	vertexPoints	property	false	false	false	array
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	wrapper	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation.wrapper
+member	@syncfusion/ej2-pdfviewer	PdfViewer.AnnotationUnSelectEventArgs.annotation	zIndex	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	AnnotationUnSelectEventArgs	annotationId	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationUnSelectEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	AnnotationUnSelectEventArgs	pageIndex	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	BeforeAddFreeTextEventArgs
+member	@syncfusion/ej2-pdfviewer	BeforeAddFreeTextEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	BeforeAddFreeTextEventArgs	value	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	BookmarkClickEventArgs
+member	@syncfusion/ej2-pdfviewer	BookmarkClickEventArgs	fileName	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	BookmarkClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	BookmarkClickEventArgs	pageNumber	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	BookmarkClickEventArgs	position	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	BookmarkClickEventArgs	text	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	CommentEventArgs
+member	@syncfusion/ej2-pdfviewer	CommentEventArgs	annotation	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation
+chain	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	pdfviewer.PdfAnnotationBase base.ChildProperty
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	allowedInteractions	property	false	false	false	array
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	annotName	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	annotationAddMode	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	annotationSelectorSettings	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation.annotationSelectorSettings
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	annotationSettings	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation.annotationSettings
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	author	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	borderDashArray	property	true	false	false	mixed:number|string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	borderStyle	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	bounds	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation.bounds
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	cloudIntensity	property	true	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	comments	property	true	false	false	array
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	customData	property	true	true	false	null
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	dynamicText	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	enableShapeLabel	property	true	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	fillColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	font	property	true	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation.font
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	fontColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	fontFamily	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	fontSize	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	fontStyle	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	formFieldAnnotationType	property	true	true	false	null
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	id	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	isAnnotationRotated	property	true	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	isCloudShape	property	true	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	isCommentLock	property	true	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	isLock	property	true	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	isLocked	property	true	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	isPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	isReadonly	property	true	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	isSignatureText	property	true	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	labelBorderColor	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	labelBounds	property	true	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation.labelBounds
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	labelContent	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	labelFillColor	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	labelSettings	property	true	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation.labelSettings
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	lineHeadEnd	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	lineHeadStart	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	measureType	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	modifiedDate	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	note	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	notes	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	opacity	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	pageIndex	property	true	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	pageNumber	property	true	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	rectangleDifference	property	true	false	false	array
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	review	property	true	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation.review
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	rotateAngle	property	false	false	false	mixed:number|string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	shapeAnnotationType	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	signatureName	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	sourceDecoraterShapes	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	state	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	stateModel	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	strokeColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	subject	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	taregetDecoraterShapes	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	textAlign	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	thickness	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	vertexPoints	property	true	false	false	array
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	wrapper	property	true	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation.wrapper
+member	@syncfusion/ej2-pdfviewer	PdfViewer.CommentEventArgs.annotation	zIndex	property	true	false	false	number
+member	@syncfusion/ej2-pdfviewer	CommentEventArgs	id	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	CommentEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	CommentEventArgs	status	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	CommentEventArgs	text	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	CustomContextMenuBeforeOpenEventArgs
+member	@syncfusion/ej2-pdfviewer	CustomContextMenuBeforeOpenEventArgs	ids	property	false	false	false	array
+member	@syncfusion/ej2-pdfviewer	CustomContextMenuBeforeOpenEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	CustomContextMenuSelectEventArgs
+member	@syncfusion/ej2-pdfviewer	CustomContextMenuSelectEventArgs	id	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	CustomContextMenuSelectEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	LoadEventArgs
+member	@syncfusion/ej2-pdfviewer	LoadEventArgs	documentName	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	LoadEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	LoadEventArgs	pageData	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	LoadFailedEventArgs
+member	@syncfusion/ej2-pdfviewer	LoadFailedEventArgs	documentName	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	LoadFailedEventArgs	isPasswordRequired	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	LoadFailedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	LoadFailedEventArgs	password	property	false	true	false	null
+plain	@syncfusion/ej2-pdfviewer	UnloadEventArgs
+member	@syncfusion/ej2-pdfviewer	UnloadEventArgs	documentName	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	UnloadEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	DownloadEndEventArgs
+member	@syncfusion/ej2-pdfviewer	DownloadEndEventArgs	downloadDocument	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.DownloadEndEventArgs.downloadDocument
+chain	@syncfusion/ej2-pdfviewer	PdfViewer.DownloadEndEventArgs.downloadDocument	unexported unexported
+member	@syncfusion/ej2-pdfviewer	DownloadEndEventArgs	fileName	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	DownloadEndEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	DownloadStartEventArgs
+member	@syncfusion/ej2-pdfviewer	DownloadStartEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	DownloadStartEventArgs	fileName	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	DownloadStartEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	ExportStartEventArgs
+member	@syncfusion/ej2-pdfviewer	ExportStartEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	ExportStartEventArgs	exportData	property	false	true	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.exportData
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.exportData
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.exportData	action	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.exportData	annotationCollection	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.exportData	annotationDataFormat	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.exportData	annotationsPageList	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.exportData	canPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.exportData	elementId	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.exportData	formDesigner	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.exportData	formFieldsPageList	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.exportData	freeTextAnnotation	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.exportData	hashId	property	false	true	false	null
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.exportData	inkSignatureData	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.exportData	isAnnotationsExist	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.exportData	isFormFieldAnnotationsExist	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.exportData	measureShapeAnnotations	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.exportData	redactionAnnotations	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.exportData	shapeAnnotations	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.exportData	signatureData	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.exportData	stampAnnotations	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.exportData	stickyNotesAnnotation	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.exportData	textMarkupAnnotations	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.exportData	uniqueId	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	ExportStartEventArgs	formFieldData	property	false	true	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.formFieldData
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.formFieldData
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.formFieldData	formDesigner	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ExportStartEventArgs.formFieldData	formFieldDataFormat	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	ExportStartEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	ExportSuccessEventArgs
+member	@syncfusion/ej2-pdfviewer	ExportSuccessEventArgs	exportData	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	ExportSuccessEventArgs	fileName	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	ExportSuccessEventArgs	formFieldData	property	false	true	false	null
+member	@syncfusion/ej2-pdfviewer	ExportSuccessEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	ExtractTextCompletedEventArgs
+member	@syncfusion/ej2-pdfviewer	ExtractTextCompletedEventArgs	documentTextCollection	property	false	false	false	array
+member	@syncfusion/ej2-pdfviewer	ExtractTextCompletedEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	FormFieldAddArgs
+member	@syncfusion/ej2-pdfviewer	FormFieldAddArgs	field	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	alignment	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	backgroundColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	borderColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	bounds	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field.bounds
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	color	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	customData	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	fontFamily	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	fontSize	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	fontStyle	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	formFieldAnnotationType	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	id	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	insertSpaces	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	isChecked	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	isMultiline	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	isPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	isReadonly	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	isRequired	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	isSelected	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	maxLength	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	options	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	pageNumber	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	rotation	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	thickness	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	tooltip	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	value	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldAddArgs.field	visibility	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	FormFieldAddArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	FormFieldAddArgs	pageIndex	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	FormFieldClickArgs
+member	@syncfusion/ej2-pdfviewer	FormFieldClickArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	FormFieldClickArgs	field	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldClickArgs.field
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldClickArgs.field
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldClickArgs.field	alignment	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldClickArgs.field	backgroundColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldClickArgs.field	bounds	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldClickArgs.field.bounds
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldClickArgs.field	color	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldClickArgs.field	fontFamily	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldClickArgs.field	fontSize	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldClickArgs.field	fontStyle	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldClickArgs.field	id	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldClickArgs.field	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldClickArgs.field	type	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldClickArgs.field	value	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	FormFieldClickArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	FormFieldDoubleClickArgs
+member	@syncfusion/ej2-pdfviewer	FormFieldDoubleClickArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	FormFieldDoubleClickArgs	field	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field
+chain	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	pdfviewer.PdfFormFieldBase base.ChildProperty
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	alignment	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	backgroundColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	borderColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	bounds	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field.bounds
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	color	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	customData	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	font	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field.font
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	fontFamily	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	fontSize	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	fontStyle	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	formFieldAnnotationType	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	id	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	insertSpaces	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	isChecked	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	isMultiline	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	isPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	isReadonly	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	isRequired	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	isSelected	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	isTransparent	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	isUnisonSelected	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	maxLength	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	options	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	pageIndex	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	pageNumber	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	rotateAngle	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	selectedIndex	property	false	true	false	null
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	signatureIndicatorSettings	property	false	true	false	null
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	signatureType	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	thickness	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	tooltip	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	value	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	visibility	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	wrapper	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field.wrapper
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldDoubleClickArgs.field	zIndex	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	FormFieldDoubleClickArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	FormFieldFocusOutEventArgs
+member	@syncfusion/ej2-pdfviewer	FormFieldFocusOutEventArgs	fieldName	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldFocusOutEventArgs.fieldName
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldFocusOutEventArgs.fieldName
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldFocusOutEventArgs.fieldName	alignment	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldFocusOutEventArgs.fieldName	backgroundColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldFocusOutEventArgs.fieldName	color	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldFocusOutEventArgs.fieldName	fontFamily	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldFocusOutEventArgs.fieldName	fontSize	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldFocusOutEventArgs.fieldName	fontStyle	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldFocusOutEventArgs.fieldName	id	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldFocusOutEventArgs.fieldName	isChecked	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldFocusOutEventArgs.fieldName	isPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldFocusOutEventArgs.fieldName	isReadonly	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldFocusOutEventArgs.fieldName	isRequired	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldFocusOutEventArgs.fieldName	isSelected	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldFocusOutEventArgs.fieldName	maxLength	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldFocusOutEventArgs.fieldName	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldFocusOutEventArgs.fieldName	options	property	false	false	false	array
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldFocusOutEventArgs.fieldName	rotation	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldFocusOutEventArgs.fieldName	tooltip	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldFocusOutEventArgs.fieldName	value	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldFocusOutEventArgs.fieldName	visibility	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	FormFieldFocusOutEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	FormFieldFocusOutEventArgs	value	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	FormFieldMouseLeaveArgs
+member	@syncfusion/ej2-pdfviewer	FormFieldMouseLeaveArgs	field	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	alignment	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	backgroundColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	borderColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	color	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	customData	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	fontFamily	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	fontSize	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	fontStyle	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	formFieldAnnotationType	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	id	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	insertSpaces	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	isChecked	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	isPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	isReadonly	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	isRequired	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	isSelected	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	isTransparent	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	lineBound	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field.lineBound
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	maxLength	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	options	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	pageNumber	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	rotation	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	thickness	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	tooltip	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	value	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseLeaveArgs.field	visibility	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	FormFieldMouseLeaveArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	FormFieldMouseLeaveArgs	pageIndex	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	FormFieldMouseoverArgs
+member	@syncfusion/ej2-pdfviewer	FormFieldMouseoverArgs	X	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	FormFieldMouseoverArgs	Y	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	FormFieldMouseoverArgs	field	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	alignment	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	backgroundColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	borderColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	color	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	customData	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	fontFamily	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	fontSize	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	fontStyle	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	formFieldAnnotationType	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	id	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	insertSpaces	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	isChecked	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	isPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	isReadonly	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	isRequired	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	isSelected	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	isTransparent	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	lineBound	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field.lineBound
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	maxLength	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	options	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	pageNumber	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	rotation	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	thickness	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	tooltip	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	value	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMouseoverArgs.field	visibility	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	FormFieldMouseoverArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	FormFieldMouseoverArgs	pageIndex	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	FormFieldMouseoverArgs	pageX	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	FormFieldMouseoverArgs	pageY	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	FormFieldMoveArgs
+member	@syncfusion/ej2-pdfviewer	FormFieldMoveArgs	currentPosition	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.currentPosition
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.currentPosition
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.currentPosition	Height	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.currentPosition	Width	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.currentPosition	X	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.currentPosition	Y	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	FormFieldMoveArgs	field	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	alignment	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	backgroundColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	borderColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	color	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	customData	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	fontFamily	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	fontSize	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	fontStyle	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	formFieldAnnotationType	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	id	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	insertSpaces	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	isChecked	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	isPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	isReadonly	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	isRequired	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	isSelected	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	isTransparent	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	lineBound	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field.lineBound
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	maxLength	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	options	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	pageNumber	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	rotation	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	thickness	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	tooltip	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	value	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.field	visibility	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	FormFieldMoveArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	FormFieldMoveArgs	pageIndex	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	FormFieldMoveArgs	previousPosition	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.previousPosition
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.previousPosition
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.previousPosition	Height	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.previousPosition	Width	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.previousPosition	X	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldMoveArgs.previousPosition	Y	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	FormFieldPropertiesChangeArgs
+member	@syncfusion/ej2-pdfviewer	FormFieldPropertiesChangeArgs	field	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	backgroundColor	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field.backgroundColor
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	borderColor	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field.borderColor
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	customData	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	font	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field.font
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	fontColor	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field.fontColor
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	fontFamily	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	fontSize	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	fontStyle	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	formFieldAnnotationType	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	id	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	insertSpaces	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	isChecked	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	isMultiline	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	isPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	isReadonly	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	isRequired	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	isSelected	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	isUnisonSelected	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	lineBound	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field.lineBound
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	maxLength	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	option	property	false	false	false	array
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	pageNumber	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	radiobuttonItem	property	false	true	false	null
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	rotation	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	selectedIndex	property	false	false	false	array
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	signatureBound	property	false	true	false	null
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	signatureType	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	textAlign	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	thickness	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	tooltip	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	value	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	visibility	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldPropertiesChangeArgs.field	zoomValue	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	FormFieldPropertiesChangeArgs	isAlignmentChanged	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	FormFieldPropertiesChangeArgs	isBackgroundColorChanged	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	FormFieldPropertiesChangeArgs	isBorderColorChanged	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	FormFieldPropertiesChangeArgs	isBorderWidthChanged	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	FormFieldPropertiesChangeArgs	isColorChanged	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	FormFieldPropertiesChangeArgs	isCustomDataChanged	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	FormFieldPropertiesChangeArgs	isFontFamilyChanged	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	FormFieldPropertiesChangeArgs	isFontSizeChanged	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	FormFieldPropertiesChangeArgs	isFontStyleChanged	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	FormFieldPropertiesChangeArgs	isMaxLengthChanged	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	FormFieldPropertiesChangeArgs	isNameChanged	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	FormFieldPropertiesChangeArgs	isPrintChanged	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	FormFieldPropertiesChangeArgs	isReadOnlyChanged	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	FormFieldPropertiesChangeArgs	isRequiredChanged	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	FormFieldPropertiesChangeArgs	isToolTipChanged	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	FormFieldPropertiesChangeArgs	isValueChanged	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	FormFieldPropertiesChangeArgs	isVisibilityChanged	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	FormFieldPropertiesChangeArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	FormFieldPropertiesChangeArgs	newValue	property	false	true	false	null
+member	@syncfusion/ej2-pdfviewer	FormFieldPropertiesChangeArgs	oldValue	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	FormFieldPropertiesChangeArgs	pageIndex	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	FormFieldRemoveArgs
+member	@syncfusion/ej2-pdfviewer	FormFieldRemoveArgs	field	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	alignment	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	backgroundColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	borderColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	color	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	customData	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	fontFamily	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	fontSize	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	fontStyle	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	formFieldAnnotationType	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	id	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	insertSpaces	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	isChecked	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	isPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	isReadonly	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	isRequired	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	isSelected	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	isTransparent	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	lineBound	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field.lineBound
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	maxLength	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	options	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	pageNumber	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	rotation	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	thickness	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	tooltip	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	value	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldRemoveArgs.field	visibility	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	FormFieldRemoveArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	FormFieldRemoveArgs	pageIndex	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	FormFieldResizeArgs
+member	@syncfusion/ej2-pdfviewer	FormFieldResizeArgs	currentPosition	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.currentPosition
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.currentPosition
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.currentPosition	Height	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.currentPosition	Width	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.currentPosition	X	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.currentPosition	Y	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	FormFieldResizeArgs	field	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	alignment	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	backgroundColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	borderColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	color	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	customData	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	fontFamily	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	fontSize	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	fontStyle	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	formFieldAnnotationType	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	id	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	insertSpaces	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	isChecked	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	isPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	isReadonly	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	isRequired	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	isSelected	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	isTransparent	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	lineBound	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field.lineBound
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	maxLength	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	options	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	pageNumber	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	rotation	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	thickness	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	tooltip	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	value	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.field	visibility	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	FormFieldResizeArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	FormFieldResizeArgs	pageIndex	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	FormFieldResizeArgs	previousPosition	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.previousPosition
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.previousPosition
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.previousPosition	Height	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.previousPosition	Width	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.previousPosition	X	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldResizeArgs.previousPosition	Y	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	FormFieldSelectArgs
+member	@syncfusion/ej2-pdfviewer	FormFieldSelectArgs	field	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	alignment	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	backgroundColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	borderColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	bounds	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field.bounds
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	color	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	customData	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	fontFamily	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	fontSize	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	fontStyle	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	formFieldAnnotationType	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	id	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	insertSpaces	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	isChecked	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	isPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	isReadonly	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	isRequired	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	isSelected	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	isTransparent	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	maxLength	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	options	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	pageNumber	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	rotation	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	thickness	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	tooltip	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	value	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldSelectArgs.field	visibility	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	FormFieldSelectArgs	isProgrammaticSelection	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	FormFieldSelectArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	FormFieldSelectArgs	pageIndex	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	FormFieldUnselectArgs
+member	@syncfusion/ej2-pdfviewer	FormFieldUnselectArgs	field	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	alignment	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	backgroundColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	borderColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	color	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	customData	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	fontFamily	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	fontSize	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	fontStyle	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	formFieldAnnotationType	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	id	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	insertSpaces	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	isChecked	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	isPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	isReadonly	property	false	true	false	null
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	isRequired	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	isSelected	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	isTransparent	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	lineBound	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field.lineBound
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	maxLength	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	options	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	pageNumber	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	rotation	property	false	true	false	null
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	thickness	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	tooltip	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	value	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.FormFieldUnselectArgs.field	visibility	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	FormFieldUnselectArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	FormFieldUnselectArgs	pageIndex	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	HyperlinkClickEventArgs
+member	@syncfusion/ej2-pdfviewer	HyperlinkClickEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	HyperlinkClickEventArgs	hyperlink	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	HyperlinkClickEventArgs	hyperlinkElement	property	false	false	false	element
+member	@syncfusion/ej2-pdfviewer	HyperlinkClickEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	HyperlinkMouseOverArgs
+member	@syncfusion/ej2-pdfviewer	HyperlinkMouseOverArgs	hyperlinkElement	property	false	false	false	element
+member	@syncfusion/ej2-pdfviewer	HyperlinkMouseOverArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	ImportFailureEventArgs
+member	@syncfusion/ej2-pdfviewer	ImportFailureEventArgs	errorDetails	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	ImportFailureEventArgs	formFieldData	property	false	true	false	null
+member	@syncfusion/ej2-pdfviewer	ImportFailureEventArgs	importData	property	false	false	false	file
+member	@syncfusion/ej2-pdfviewer	ImportFailureEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	ImportStartEventArgs
+member	@syncfusion/ej2-pdfviewer	ImportStartEventArgs	formFieldData	property	false	true	false	null
+member	@syncfusion/ej2-pdfviewer	ImportStartEventArgs	importData	property	false	false	false	mixed:file|string
+member	@syncfusion/ej2-pdfviewer	ImportStartEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	ImportSuccessEventArgs
+member	@syncfusion/ej2-pdfviewer	ImportSuccessEventArgs	formFieldData	property	false	true	false	null
+member	@syncfusion/ej2-pdfviewer	ImportSuccessEventArgs	importData	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.ImportSuccessEventArgs.importData
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.ImportSuccessEventArgs.importData
+member	@syncfusion/ej2-pdfviewer	ImportSuccessEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	KeyboardCustomCommandsEventArgs
+member	@syncfusion/ej2-pdfviewer	KeyboardCustomCommandsEventArgs	keyboardCommand	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.KeyboardCustomCommandsEventArgs.keyboardCommand
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.KeyboardCustomCommandsEventArgs.keyboardCommand
+member	@syncfusion/ej2-pdfviewer	PdfViewer.KeyboardCustomCommandsEventArgs.keyboardCommand	gesture	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.KeyboardCustomCommandsEventArgs.keyboardCommand.gesture
+member	@syncfusion/ej2-pdfviewer	PdfViewer.KeyboardCustomCommandsEventArgs.keyboardCommand	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	KeyboardCustomCommandsEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	MoveSignatureEventArgs
+member	@syncfusion/ej2-pdfviewer	MoveSignatureEventArgs	currentPosition	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.MoveSignatureEventArgs.currentPosition
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.MoveSignatureEventArgs.currentPosition
+member	@syncfusion/ej2-pdfviewer	PdfViewer.MoveSignatureEventArgs.currentPosition	height	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.MoveSignatureEventArgs.currentPosition	left	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.MoveSignatureEventArgs.currentPosition	top	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.MoveSignatureEventArgs.currentPosition	width	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.MoveSignatureEventArgs.currentPosition	x	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.MoveSignatureEventArgs.currentPosition	y	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	MoveSignatureEventArgs	id	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	MoveSignatureEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	MoveSignatureEventArgs	opacity	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	MoveSignatureEventArgs	pageIndex	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	MoveSignatureEventArgs	previousPosition	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.MoveSignatureEventArgs.previousPosition
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.MoveSignatureEventArgs.previousPosition
+member	@syncfusion/ej2-pdfviewer	PdfViewer.MoveSignatureEventArgs.previousPosition	height	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.MoveSignatureEventArgs.previousPosition	left	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.MoveSignatureEventArgs.previousPosition	top	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.MoveSignatureEventArgs.previousPosition	width	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	MoveSignatureEventArgs	strokeColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	MoveSignatureEventArgs	thickness	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	MoveSignatureEventArgs	type	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	PageChangeEventArgs
+member	@syncfusion/ej2-pdfviewer	PageChangeEventArgs	currentPageNumber	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PageChangeEventArgs	documentName	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PageChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PageChangeEventArgs	previousPageNumber	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	PageClickEventArgs
+member	@syncfusion/ej2-pdfviewer	PageClickEventArgs	documentName	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PageClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PageClickEventArgs	pageNumber	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PageClickEventArgs	x	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PageClickEventArgs	y	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	PageMouseoverEventArgs
+member	@syncfusion/ej2-pdfviewer	PageMouseoverEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PageMouseoverEventArgs	pageX	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PageMouseoverEventArgs	pageY	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	PageOrganizerSaveAsEventArgs
+member	@syncfusion/ej2-pdfviewer	PageOrganizerSaveAsEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PageOrganizerSaveAsEventArgs	downloadDocument	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.PageOrganizerSaveAsEventArgs.downloadDocument
+chain	@syncfusion/ej2-pdfviewer	PdfViewer.PageOrganizerSaveAsEventArgs.downloadDocument	unexported unexported
+member	@syncfusion/ej2-pdfviewer	PageOrganizerSaveAsEventArgs	fileName	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PageOrganizerSaveAsEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	PageOrganizerZoomChangedEventArgs
+member	@syncfusion/ej2-pdfviewer	PageOrganizerZoomChangedEventArgs	currentZoom	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PageOrganizerZoomChangedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PageOrganizerZoomChangedEventArgs	previousZoom	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	PageRenderCompleteEventArgs
+member	@syncfusion/ej2-pdfviewer	PageRenderCompleteEventArgs	data	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderCompleteEventArgs.data
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderCompleteEventArgs.data
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderCompleteEventArgs.data	annotationLocation	property	false	false	false	array
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderCompleteEventArgs.data	characterBounds	property	false	false	false	array
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderCompleteEventArgs.data	freeTextAnnotation	property	true	false	false	array
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderCompleteEventArgs.data	hyperlinkBounds	property	false	false	false	array
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderCompleteEventArgs.data	hyperlinks	property	false	false	false	array
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderCompleteEventArgs.data	image	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderCompleteEventArgs.data	linkAnnotation	property	false	false	false	array
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderCompleteEventArgs.data	linkPage	property	false	false	false	array
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderCompleteEventArgs.data	measureShapeAnnotation	property	true	false	false	array
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderCompleteEventArgs.data	pageNumber	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderCompleteEventArgs.data	pageText	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderCompleteEventArgs.data	pageWidth	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderCompleteEventArgs.data	redactionAnnotation	property	true	false	false	array
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderCompleteEventArgs.data	rotation	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderCompleteEventArgs.data	shapeAnnotation	property	true	false	false	array
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderCompleteEventArgs.data	signatureInkAnnotation	property	true	false	false	array
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderCompleteEventArgs.data	stampAnnotations	property	true	false	false	array
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderCompleteEventArgs.data	stickyNotesAnnotation	property	true	false	false	array
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderCompleteEventArgs.data	textBounds	property	false	false	false	array
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderCompleteEventArgs.data	textContent	property	false	false	false	array
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderCompleteEventArgs.data	textMarkupAnnotation	property	true	false	false	array
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderCompleteEventArgs.data	uniqueId	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderCompleteEventArgs.data	zoomFactor	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PageRenderCompleteEventArgs	documentName	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PageRenderCompleteEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	PageRenderInitiateEventArgs
+member	@syncfusion/ej2-pdfviewer	PageRenderInitiateEventArgs	jsonData	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderInitiateEventArgs.jsonData
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderInitiateEventArgs.jsonData
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderInitiateEventArgs.jsonData	action	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderInitiateEventArgs.jsonData	digitalSignaturePresent	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderInitiateEventArgs.jsonData	elementId	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderInitiateEventArgs.jsonData	hashId	property	true	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderInitiateEventArgs.jsonData	pageNumber	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderInitiateEventArgs.jsonData	tileXCount	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderInitiateEventArgs.jsonData	tileYCount	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderInitiateEventArgs.jsonData	tilecount	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderInitiateEventArgs.jsonData	uniqueId	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderInitiateEventArgs.jsonData	viewPortHeight	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderInitiateEventArgs.jsonData	viewPortWidth	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderInitiateEventArgs.jsonData	xCoordinate	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderInitiateEventArgs.jsonData	yCoordinate	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.PageRenderInitiateEventArgs.jsonData	zoomFactor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PageRenderInitiateEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	PrintEndEventArgs
+member	@syncfusion/ej2-pdfviewer	PrintEndEventArgs	fileName	property	false	true	false	null
+member	@syncfusion/ej2-pdfviewer	PrintEndEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	PrintStartEventArgs
+member	@syncfusion/ej2-pdfviewer	PrintStartEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PrintStartEventArgs	fileName	property	false	true	false	null
+member	@syncfusion/ej2-pdfviewer	PrintStartEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	RemoveSignatureEventArgs
+member	@syncfusion/ej2-pdfviewer	RemoveSignatureEventArgs	bounds	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.RemoveSignatureEventArgs.bounds
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.RemoveSignatureEventArgs.bounds
+member	@syncfusion/ej2-pdfviewer	PdfViewer.RemoveSignatureEventArgs.bounds	height	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.RemoveSignatureEventArgs.bounds	left	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.RemoveSignatureEventArgs.bounds	top	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.RemoveSignatureEventArgs.bounds	width	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	RemoveSignatureEventArgs	id	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	RemoveSignatureEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	RemoveSignatureEventArgs	pageIndex	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	RemoveSignatureEventArgs	type	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	ResizeSignatureEventArgs
+member	@syncfusion/ej2-pdfviewer	ResizeSignatureEventArgs	currentPosition	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.ResizeSignatureEventArgs.currentPosition
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.ResizeSignatureEventArgs.currentPosition
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ResizeSignatureEventArgs.currentPosition	height	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ResizeSignatureEventArgs.currentPosition	left	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ResizeSignatureEventArgs.currentPosition	top	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ResizeSignatureEventArgs.currentPosition	width	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ResizeSignatureEventArgs.currentPosition	x	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ResizeSignatureEventArgs.currentPosition	y	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	ResizeSignatureEventArgs	id	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	ResizeSignatureEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	ResizeSignatureEventArgs	opacity	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	ResizeSignatureEventArgs	pageIndex	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	ResizeSignatureEventArgs	previousPosition	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.ResizeSignatureEventArgs.previousPosition
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.ResizeSignatureEventArgs.previousPosition
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ResizeSignatureEventArgs.previousPosition	height	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ResizeSignatureEventArgs.previousPosition	left	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ResizeSignatureEventArgs.previousPosition	top	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ResizeSignatureEventArgs.previousPosition	width	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	ResizeSignatureEventArgs	strokeColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	ResizeSignatureEventArgs	thickness	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	ResizeSignatureEventArgs	type	property	false	false	false	string
+type	@syncfusion/ej2-pdfviewer	PdfViewer.resourcesLoaded
+plain	@syncfusion/ej2-pdfviewer	SignaturePropertiesChangeEventArgs
+member	@syncfusion/ej2-pdfviewer	SignaturePropertiesChangeEventArgs	id	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	SignaturePropertiesChangeEventArgs	isOpacityChanged	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	SignaturePropertiesChangeEventArgs	isStrokeColorChanged	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	SignaturePropertiesChangeEventArgs	isThicknessChanged	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	SignaturePropertiesChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	SignaturePropertiesChangeEventArgs	newValue	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	SignaturePropertiesChangeEventArgs	oldValue	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	SignaturePropertiesChangeEventArgs	pageIndex	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	SignaturePropertiesChangeEventArgs	type	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	SignatureSelectEventArgs
+member	@syncfusion/ej2-pdfviewer	SignatureSelectEventArgs	id	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	SignatureSelectEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	SignatureSelectEventArgs	pageIndex	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	SignatureSelectEventArgs	signature	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureSelectEventArgs.signature
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureSelectEventArgs.signature
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureSelectEventArgs.signature	bounds	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureSelectEventArgs.signature.bounds
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureSelectEventArgs.signature	opacity	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureSelectEventArgs.signature	strokeColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureSelectEventArgs.signature	thickness	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	SignatureUnselectEventArgs
+member	@syncfusion/ej2-pdfviewer	SignatureUnselectEventArgs	id	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	SignatureUnselectEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	SignatureUnselectEventArgs	pageIndex	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	SignatureUnselectEventArgs	signature	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature
+chain	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature	pdfviewer.PdfAnnotationBase base.ChildProperty
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature	annotName	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature	annotationSelectorSettings	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature.annotationSelectorSettings
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature	annotationSettings	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature.annotationSettings
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature	borderDashArray	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature	bounds	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature.bounds
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature	data	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature	enableShapeLabel	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature	fillColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature	fontFamily	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature	fontSize	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature	fontStyle	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature	formFieldAnnotationType	property	false	true	false	null
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature	id	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature	measureType	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature	opacity	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature	pageIndex	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature	rotateAngle	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature	shapeAnnotationType	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature	signatureName	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature	strokeColor	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature	subject	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature	thickness	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature	wrapper	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature.wrapper
+member	@syncfusion/ej2-pdfviewer	PdfViewer.SignatureUnselectEventArgs.signature	zIndex	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	TextSearchCompleteEventArgs
+member	@syncfusion/ej2-pdfviewer	TextSearchCompleteEventArgs	matchCase	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	TextSearchCompleteEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	TextSearchCompleteEventArgs	searchText	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	TextSearchHighlightEventArgs
+member	@syncfusion/ej2-pdfviewer	TextSearchHighlightEventArgs	bounds	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.TextSearchHighlightEventArgs.bounds
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.TextSearchHighlightEventArgs.bounds
+member	@syncfusion/ej2-pdfviewer	PdfViewer.TextSearchHighlightEventArgs.bounds	height	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.TextSearchHighlightEventArgs.bounds	left	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.TextSearchHighlightEventArgs.bounds	top	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	PdfViewer.TextSearchHighlightEventArgs.bounds	width	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	TextSearchHighlightEventArgs	matchCase	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	TextSearchHighlightEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	TextSearchHighlightEventArgs	pageNumber	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	TextSearchHighlightEventArgs	searchText	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	TextSearchStartEventArgs
+member	@syncfusion/ej2-pdfviewer	TextSearchStartEventArgs	matchCase	property	false	false	false	boolean
+member	@syncfusion/ej2-pdfviewer	TextSearchStartEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	TextSearchStartEventArgs	searchText	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	TextSelectionEndEventArgs
+member	@syncfusion/ej2-pdfviewer	TextSelectionEndEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	TextSelectionEndEventArgs	pageIndex	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	TextSelectionEndEventArgs	textBounds	property	false	false	false	array
+member	@syncfusion/ej2-pdfviewer	TextSelectionEndEventArgs	textContent	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	TextSelectionStartEventArgs
+member	@syncfusion/ej2-pdfviewer	TextSelectionStartEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	TextSelectionStartEventArgs	pageIndex	property	false	false	false	number
+plain	@syncfusion/ej2-pdfviewer	ThumbnailClickEventArgs
+member	@syncfusion/ej2-pdfviewer	ThumbnailClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	ThumbnailClickEventArgs	pageNumber	property	false	false	false	number
+plain	@syncfusion/ej2-navigations	ClickEventArgs
+member	@syncfusion/ej2-navigations	ClickEventArgs	item	property	false	false	false	object
+type	@syncfusion/ej2-navigations	PdfViewer.ClickEventArgs.item
+chain	@syncfusion/ej2-navigations	PdfViewer.ClickEventArgs.item	navigations.Item base.ChildProperty
+member	@syncfusion/ej2-navigations	PdfViewer.ClickEventArgs.item	align	property	false	false	false	string
+member	@syncfusion/ej2-navigations	PdfViewer.ClickEventArgs.item	click	property	false	true	false	null
+member	@syncfusion/ej2-navigations	PdfViewer.ClickEventArgs.item	cssClass	property	false	false	false	string
+member	@syncfusion/ej2-navigations	PdfViewer.ClickEventArgs.item	disabled	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	PdfViewer.ClickEventArgs.item	htmlAttributes	property	false	true	false	null
+member	@syncfusion/ej2-navigations	PdfViewer.ClickEventArgs.item	id	property	false	false	false	string
+member	@syncfusion/ej2-navigations	PdfViewer.ClickEventArgs.item	overflow	property	false	false	false	string
+member	@syncfusion/ej2-navigations	PdfViewer.ClickEventArgs.item	showAlwaysInPopup	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	PdfViewer.ClickEventArgs.item	showTextOn	property	false	false	false	string
+member	@syncfusion/ej2-navigations	PdfViewer.ClickEventArgs.item	template	property	false	false	false	element
+member	@syncfusion/ej2-navigations	PdfViewer.ClickEventArgs.item	text	property	false	false	false	string
+member	@syncfusion/ej2-navigations	PdfViewer.ClickEventArgs.item	tooltipText	property	false	false	false	string
+member	@syncfusion/ej2-navigations	PdfViewer.ClickEventArgs.item	type	property	false	false	false	string
+member	@syncfusion/ej2-navigations	PdfViewer.ClickEventArgs.item	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	ClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ClickEventArgs	originalEvent	property	false	false	false	event:PointerEvent
+plain	@syncfusion/ej2-pdfviewer	ValidateFormFieldsArgs
+member	@syncfusion/ej2-pdfviewer	ValidateFormFieldsArgs	documentName	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	ValidateFormFieldsArgs	formField	property	false	false	false	array
+member	@syncfusion/ej2-pdfviewer	ValidateFormFieldsArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	ValidateFormFieldsArgs	nonFillableFields	property	false	false	false	object
+type	@syncfusion/ej2-pdfviewer	PdfViewer.ValidateFormFieldsArgs.nonFillableFields
+plain	@syncfusion/ej2-pdfviewer	PdfViewer.ValidateFormFieldsArgs.nonFillableFields
+member	@syncfusion/ej2-pdfviewer	PdfViewer.ValidateFormFieldsArgs.nonFillableFields	Fluids	property	false	false	false	string
+plain	@syncfusion/ej2-pdfviewer	ZoomChangeEventArgs
+member	@syncfusion/ej2-pdfviewer	ZoomChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pdfviewer	ZoomChangeEventArgs	previousZoomValue	property	false	false	false	number
+member	@syncfusion/ej2-pdfviewer	ZoomChangeEventArgs	zoomValue	property	false	false	false	number

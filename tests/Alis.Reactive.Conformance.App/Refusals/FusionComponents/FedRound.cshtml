@@ -1,0 +1,20 @@
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Syncfusion.EJ2
+@using Syncfusion.EJ2.Kanban
+@model FedRound
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Fed round";
+    var plan = Html.ReactivePlan<FedRound>();
+    var card = FusionKanbanFields.Of<FedDose>();
+}
+<h1>Fed round</h1>
+@(Html.FusionKanban(plan, "fed-round", build => build
+    .KeyField(card.Field(c => c.Status))
+    .Columns([new KanbanColumn { HeaderText = "To give", KeyField = "Due" }, new KanbanColumn { HeaderText = "Given", KeyField = "Given" }])
+    .CardSettings(new KanbanCardSettings { HeaderField = card.Field(c => c.Medicine) })
+    .DataSource(Model.FedByDataManager ? new DataManager { Url = RefusalPages.FedRoundByDataManager + "/doses", Adaptor = "UrlAdaptor" } : Model.Doses)))
+@Html.RenderPlan(plan)

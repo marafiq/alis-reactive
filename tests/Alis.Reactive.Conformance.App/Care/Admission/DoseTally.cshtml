@@ -1,0 +1,22 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model DoseTally
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Dose tally";
+    var plan = Html.ReactivePlan<DoseTally>();
+}
+<h1>Dose tally</h1>
+@using (var tally = Html.BeginRequestContainer(plan, "dose-tally"))
+{
+    using (var entry = Html.BeginRequestContainer(plan, "dose-entry"))
+    {
+        @(Html.InputField(plan, m => m.Dose.Count, options => options.Label("Doses given")).NativeTextBox())
+    }
+}
+<script src="/js/care/admission/dose-count-reader.js"></script>
+@Html.RenderPlan(plan)

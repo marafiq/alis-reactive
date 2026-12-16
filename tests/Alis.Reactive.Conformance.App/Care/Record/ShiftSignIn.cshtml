@@ -1,0 +1,50 @@
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model ShiftSignIn
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Shift sign-in";
+    var plan = Html.ReactivePlan<ShiftSignIn>();
+}
+<h1>Shift sign-in</h1>
+@using (var signIn = Html.BeginRequestContainer(plan, "shift-sign-in"))
+{
+    @(Html.InputField(plan, m => m.Name, options => options.Label("Name")).NativeTextBox())
+    @Html.HiddenFor(m => m.Badge)
+    <button type="button" @Html.Raises(plan, ShiftSignInButtons.SignInForTheNight)>Sign in for the night</button>
+    <button type="button" @Html.Raises(plan, ShiftSignInButtons.SignInForTheDay)>Sign in for the day</button>
+    Html.On(plan, trigger => trigger
+        .CustomEvent(ShiftSignInButtons.SignInForTheNight, pipeline => pipeline
+            .Post<ShiftSignIn>(CareEndpoints.ShiftSignIns, request => request.UrlEncoded(signIn.Container, body => body.Set(sent => sent.Shift, CareShift.Night)))
+            .OnSuccess(Content.Text, (signed, pipeline) =>
+            {
+                pipeline.Element("signed-in").Text.Set(signed.Body);
+                pipeline.Element("badge-sent").Text.Set(signed.Request.Read(sent => sent.Badge));
+                pipeline.When(signed.Request.Read(sent => sent.Shift).Eq(CareShift.Night))
+                    .Then(pipeline => pipeline.Element("shift-sent").Text.Set("The night shift"))
+                    .Else(pipeline => pipeline.Element("shift-sent").Text.Set("Another shift"));
+            }))
+        .CustomEvent(ShiftSignInButtons.SignInForTheDay, pipeline => pipeline
+            .Post<ShiftSignIn>(CareEndpoints.ShiftSignIns, request => request.UrlEncoded(signIn.Container, body => body.Set(sent => sent.Shift, CareShift.Day)))
+            .OnSuccess(Content.Text, (signed, pipeline) =>
+            {
+                pipeline.Element("signed-in").Text.Set(signed.Body);
+                pipeline.When(signed.Request.Read(sent => sent.Shift).Eq(CareShift.Night))
+                    .Then(pipeline => pipeline.Element("shift-sent").Text.Set("The night shift"))
+                    .Else(pipeline => pipeline.Element("shift-sent").Text.Set("Another shift"));
+            })));
+}
+<dl>
+    <dt>Signed in</dt>
+    <dd id="signed-in">-</dd>
+    <dt>Badge sent</dt>
+    <dd id="badge-sent">-</dd>
+    <dt>Shift sent</dt>
+    <dd id="shift-sent">-</dd>
+</dl>
+@Html.RenderPlan(plan)

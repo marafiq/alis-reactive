@@ -1,0 +1,463 @@
+probe	1	33.1.47
+observed	beforeDelete
+argument	beforeDelete	0	object	false
+unraised	beforeDownload
+observed	beforeFolderCreate
+argument	beforeFolderCreate	0	object	false
+observed	beforeImageLoad
+argument	beforeImageLoad	0	object	false
+observed	beforeMove
+argument	beforeMove	0	object	false
+observed	beforePopupClose
+argument	beforePopupClose	0	object	false
+observed	beforePopupOpen
+argument	beforePopupOpen	0	object	false
+observed	beforeRename
+argument	beforeRename	0	object	false
+observed	beforeSend
+argument	beforeSend	0	object	false
+observed	delete
+argument	delete	0	object	false
+observed	destroyed
+argument	destroyed	0	object	false
+observed	failure
+argument	failure	0	object	false
+observed	fileDragStart
+argument	fileDragStart	0	object	false
+observed	fileDragStop
+argument	fileDragStop	0	object	false
+observed	fileDragging
+argument	fileDragging	0	object	false
+observed	fileDropped
+argument	fileDropped	0	object	false
+observed	fileLoad
+argument	fileLoad	0	object	false
+observed	fileOpen
+argument	fileOpen	0	object	false
+observed	fileSelect
+argument	fileSelect	0	object	false
+observed	fileSelection
+argument	fileSelection	0	object	false
+observed	folderCreate
+argument	folderCreate	0	object	false
+observed	menuClick
+argument	menuClick	0	object	false
+observed	menuClose
+argument	menuClose	0	object	false
+observed	menuOpen
+argument	menuOpen	0	object	false
+observed	move
+argument	move	0	object	false
+observed	popupClose
+argument	popupClose	0	object	false
+observed	popupOpen
+argument	popupOpen	0	object	false
+observed	rename
+argument	rename	0	object	false
+observed	search
+argument	search	0	object	false
+observed	sortComparer
+argument	sortComparer	0	string	false
+argument	sortComparer	1	string	false
+observed	success
+argument	success	0	object	false
+observed	toolbarClick
+argument	toolbarClick	0	object	false
+observed	toolbarCreate
+argument	toolbarCreate	0	object	false
+observed	uploadListCreate
+argument	uploadListCreate	0	object	false
+observed	largeIconsTemplate
+argument	largeIconsTemplate	0	object	false
+argument	largeIconsTemplate	1	object	false
+argument	largeIconsTemplate	2	string	false
+argument	largeIconsTemplate	3	element	false
+observed	navigationPaneTemplate
+argument	navigationPaneTemplate	0	object	false
+argument	navigationPaneTemplate	1	object	false
+argument	navigationPaneTemplate	2	string	false
+argument	navigationPaneTemplate	3	element	false
+plain	@syncfusion/ej2-filemanager	DeleteEventArgs
+member	@syncfusion/ej2-filemanager	DeleteEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-filemanager	DeleteEventArgs	itemData	property	false	false	false	array
+member	@syncfusion/ej2-filemanager	DeleteEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	DeleteEventArgs	path	property	false	false	false	string
+plain	@syncfusion/ej2-filemanager	FolderCreateEventArgs
+member	@syncfusion/ej2-filemanager	FolderCreateEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-filemanager	FolderCreateEventArgs	folderName	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FolderCreateEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FolderCreateEventArgs	parentFolder	property	false	false	false	array
+member	@syncfusion/ej2-filemanager	FolderCreateEventArgs	path	property	false	false	false	string
+plain	@syncfusion/ej2-filemanager	BeforeImageLoadEventArgs
+member	@syncfusion/ej2-filemanager	BeforeImageLoadEventArgs	fileDetails	property	false	false	false	array
+member	@syncfusion/ej2-filemanager	BeforeImageLoadEventArgs	imageUrl	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	BeforeImageLoadEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	BeforeImageLoadEventArgs	useImageAsUrl	property	false	false	false	boolean
+plain	@syncfusion/ej2-filemanager	MoveEventArgs
+member	@syncfusion/ej2-filemanager	MoveEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-filemanager	MoveEventArgs	isCopy	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	MoveEventArgs	itemData	property	false	false	false	array
+member	@syncfusion/ej2-filemanager	MoveEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	MoveEventArgs	path	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	MoveEventArgs	targetData	property	false	false	false	object
+type	@syncfusion/ej2-filemanager	FileManager.MoveEventArgs.targetData
+plain	@syncfusion/ej2-filemanager	FileManager.MoveEventArgs.targetData
+member	@syncfusion/ej2-filemanager	FileManager.MoveEventArgs.targetData	dateCreated	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.MoveEventArgs.targetData	dateModified	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.MoveEventArgs.targetData	filterPath	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.MoveEventArgs.targetData	hasChild	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.MoveEventArgs.targetData	id	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.MoveEventArgs.targetData	isFile	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.MoveEventArgs.targetData	name	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.MoveEventArgs.targetData	parentId	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.MoveEventArgs.targetData	size	property	false	false	false	number
+member	@syncfusion/ej2-filemanager	FileManager.MoveEventArgs.targetData	type	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	MoveEventArgs	targetPath	property	false	false	false	string
+plain	@syncfusion/ej2-filemanager	BeforePopupOpenCloseEventArgs
+member	@syncfusion/ej2-filemanager	BeforePopupOpenCloseEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	BeforePopupOpenCloseEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	BeforePopupOpenCloseEventArgs	popupModule	property	false	false	false	object
+type	@syncfusion/ej2-filemanager	FileManager.BeforePopupOpenCloseEventArgs.popupModule
+chain	@syncfusion/ej2-filemanager	FileManager.BeforePopupOpenCloseEventArgs.popupModule	popups.Dialog base.Component base.Base
+member	@syncfusion/ej2-filemanager	FileManager.BeforePopupOpenCloseEventArgs.popupModule	allowDragging	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.BeforePopupOpenCloseEventArgs.popupModule	animationSettings	property	false	false	false	object
+type	@syncfusion/ej2-filemanager	FileManager.BeforePopupOpenCloseEventArgs.popupModule.animationSettings
+member	@syncfusion/ej2-filemanager	FileManager.BeforePopupOpenCloseEventArgs.popupModule	buttons	property	false	false	false	array
+member	@syncfusion/ej2-filemanager	FileManager.BeforePopupOpenCloseEventArgs.popupModule	closeOnEscape	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.BeforePopupOpenCloseEventArgs.popupModule	content	property	false	false	false	mixed:element|string
+member	@syncfusion/ej2-filemanager	FileManager.BeforePopupOpenCloseEventArgs.popupModule	cssClass	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.BeforePopupOpenCloseEventArgs.popupModule	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.BeforePopupOpenCloseEventArgs.popupModule	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.BeforePopupOpenCloseEventArgs.popupModule	enableResize	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.BeforePopupOpenCloseEventArgs.popupModule	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.BeforePopupOpenCloseEventArgs.popupModule	footerTemplate	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.BeforePopupOpenCloseEventArgs.popupModule	header	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.BeforePopupOpenCloseEventArgs.popupModule	height	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.BeforePopupOpenCloseEventArgs.popupModule	isModal	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.BeforePopupOpenCloseEventArgs.popupModule	locale	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.BeforePopupOpenCloseEventArgs.popupModule	minHeight	property	true	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.BeforePopupOpenCloseEventArgs.popupModule	position	property	false	false	false	object
+type	@syncfusion/ej2-filemanager	FileManager.BeforePopupOpenCloseEventArgs.popupModule.position
+member	@syncfusion/ej2-filemanager	FileManager.BeforePopupOpenCloseEventArgs.popupModule	showCloseIcon	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.BeforePopupOpenCloseEventArgs.popupModule	target	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.BeforePopupOpenCloseEventArgs.popupModule	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.BeforePopupOpenCloseEventArgs.popupModule	width	property	false	false	false	mixed:number|string
+member	@syncfusion/ej2-filemanager	FileManager.BeforePopupOpenCloseEventArgs.popupModule	zIndex	property	false	false	false	number
+member	@syncfusion/ej2-filemanager	BeforePopupOpenCloseEventArgs	popupName	property	false	false	false	string
+plain	@syncfusion/ej2-filemanager	RenameEventArgs
+member	@syncfusion/ej2-filemanager	RenameEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-filemanager	RenameEventArgs	itemData	property	false	false	false	array
+member	@syncfusion/ej2-filemanager	RenameEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	RenameEventArgs	newName	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	RenameEventArgs	path	property	false	false	false	string
+plain	@syncfusion/ej2-filemanager	BeforeSendEventArgs
+member	@syncfusion/ej2-filemanager	BeforeSendEventArgs	action	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	BeforeSendEventArgs	ajaxSettings	property	false	false	false	object
+type	@syncfusion/ej2-filemanager	FileManager.BeforeSendEventArgs.ajaxSettings
+plain	@syncfusion/ej2-filemanager	FileManager.BeforeSendEventArgs.ajaxSettings
+member	@syncfusion/ej2-filemanager	FileManager.BeforeSendEventArgs.ajaxSettings	beforeSend	property	false	true	false	null
+member	@syncfusion/ej2-filemanager	FileManager.BeforeSendEventArgs.ajaxSettings	contentType	property	false	true	false	string
+member	@syncfusion/ej2-filemanager	FileManager.BeforeSendEventArgs.ajaxSettings	data	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.BeforeSendEventArgs.ajaxSettings	dataType	property	false	true	false	string
+member	@syncfusion/ej2-filemanager	FileManager.BeforeSendEventArgs.ajaxSettings	mode	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.BeforeSendEventArgs.ajaxSettings	onFailure	property	false	true	false	null
+member	@syncfusion/ej2-filemanager	FileManager.BeforeSendEventArgs.ajaxSettings	onSuccess	property	false	true	false	null
+member	@syncfusion/ej2-filemanager	FileManager.BeforeSendEventArgs.ajaxSettings	type	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.BeforeSendEventArgs.ajaxSettings	url	property	false	true	false	string
+member	@syncfusion/ej2-filemanager	BeforeSendEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	BeforeSendEventArgs	name	property	false	false	false	string
+type	@syncfusion/ej2-filemanager	FileManager.destroyed
+plain	@syncfusion/ej2-filemanager	FileManager.destroyed
+member	@syncfusion/ej2-filemanager	FileManager.destroyed	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.destroyed	name	property	false	false	false	string
+plain	@syncfusion/ej2-filemanager	FailureEventArgs
+member	@syncfusion/ej2-filemanager	FailureEventArgs	action	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FailureEventArgs	error	property	false	false	false	object
+type	@syncfusion/ej2-filemanager	FileManager.FailureEventArgs.error
+plain	@syncfusion/ej2-filemanager	FileManager.FailureEventArgs.error
+member	@syncfusion/ej2-filemanager	FileManager.FailureEventArgs.error	code	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FailureEventArgs.error	fileExists	property	false	true	false	null
+member	@syncfusion/ej2-filemanager	FileManager.FailureEventArgs.error	message	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FailureEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-filemanager	FileDragEventArgs
+member	@syncfusion/ej2-filemanager	FileDragEventArgs	bindEvents	property	true	true	false	null
+member	@syncfusion/ej2-filemanager	FileDragEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileDragEventArgs	dragElement	property	true	false	false	element
+member	@syncfusion/ej2-filemanager	FileDragEventArgs	element	property	true	false	false	element
+member	@syncfusion/ej2-filemanager	FileDragEventArgs	event	property	true	false	false	event:MouseEvent
+member	@syncfusion/ej2-filemanager	FileDragEventArgs	fileDetails	property	false	false	false	array
+member	@syncfusion/ej2-filemanager	FileDragEventArgs	helper	property	true	false	false	element
+member	@syncfusion/ej2-filemanager	FileDragEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileDragEventArgs	target	property	true	false	false	element
+plain	@syncfusion/ej2-filemanager	FileLoadEventArgs
+member	@syncfusion/ej2-filemanager	FileLoadEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-filemanager	FileLoadEventArgs	fileDetails	property	false	false	false	object
+type	@syncfusion/ej2-filemanager	FileManager.FileLoadEventArgs.fileDetails
+plain	@syncfusion/ej2-filemanager	FileManager.FileLoadEventArgs.fileDetails
+member	@syncfusion/ej2-filemanager	FileManager.FileLoadEventArgs.fileDetails	dateCreated	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileLoadEventArgs.fileDetails	dateModified	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileLoadEventArgs.fileDetails	filterPath	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileLoadEventArgs.fileDetails	hasChild	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.FileLoadEventArgs.fileDetails	id	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileLoadEventArgs.fileDetails	imageUrl	property	true	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileLoadEventArgs.fileDetails	isFile	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.FileLoadEventArgs.fileDetails	name	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileLoadEventArgs.fileDetails	parentId	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileLoadEventArgs.fileDetails	size	property	false	false	false	number
+member	@syncfusion/ej2-filemanager	FileManager.FileLoadEventArgs.fileDetails	type	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileLoadEventArgs	module	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileLoadEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-filemanager	FileOpenEventArgs
+member	@syncfusion/ej2-filemanager	FileOpenEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileOpenEventArgs	fileDetails	property	false	false	false	object
+type	@syncfusion/ej2-filemanager	FileManager.FileOpenEventArgs.fileDetails
+plain	@syncfusion/ej2-filemanager	FileManager.FileOpenEventArgs.fileDetails
+member	@syncfusion/ej2-filemanager	FileManager.FileOpenEventArgs.fileDetails	dateCreated	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileOpenEventArgs.fileDetails	dateModified	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileOpenEventArgs.fileDetails	filterPath	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileOpenEventArgs.fileDetails	hasChild	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.FileOpenEventArgs.fileDetails	id	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileOpenEventArgs.fileDetails	isFile	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.FileOpenEventArgs.fileDetails	name	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileOpenEventArgs.fileDetails	parentId	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileOpenEventArgs.fileDetails	size	property	false	false	false	number
+member	@syncfusion/ej2-filemanager	FileManager.FileOpenEventArgs.fileDetails	type	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileOpenEventArgs	module	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileOpenEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-filemanager	FileSelectEventArgs
+member	@syncfusion/ej2-filemanager	FileSelectEventArgs	action	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileSelectEventArgs	fileDetails	property	false	false	false	object
+type	@syncfusion/ej2-filemanager	FileManager.FileSelectEventArgs.fileDetails
+plain	@syncfusion/ej2-filemanager	FileManager.FileSelectEventArgs.fileDetails
+member	@syncfusion/ej2-filemanager	FileManager.FileSelectEventArgs.fileDetails	dateCreated	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileSelectEventArgs.fileDetails	dateModified	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileSelectEventArgs.fileDetails	filterPath	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileSelectEventArgs.fileDetails	hasChild	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.FileSelectEventArgs.fileDetails	id	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileSelectEventArgs.fileDetails	imageUrl	property	true	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileSelectEventArgs.fileDetails	isFile	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.FileSelectEventArgs.fileDetails	name	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileSelectEventArgs.fileDetails	parentId	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileSelectEventArgs.fileDetails	size	property	false	false	false	number
+member	@syncfusion/ej2-filemanager	FileManager.FileSelectEventArgs.fileDetails	type	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileSelectEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileSelectEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-filemanager	FileSelectionEventArgs
+member	@syncfusion/ej2-filemanager	FileSelectionEventArgs	action	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileSelectionEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileSelectionEventArgs	fileDetails	property	false	false	false	object
+type	@syncfusion/ej2-filemanager	FileManager.FileSelectionEventArgs.fileDetails
+plain	@syncfusion/ej2-filemanager	FileManager.FileSelectionEventArgs.fileDetails
+member	@syncfusion/ej2-filemanager	FileManager.FileSelectionEventArgs.fileDetails	dateCreated	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileSelectionEventArgs.fileDetails	dateModified	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileSelectionEventArgs.fileDetails	filterPath	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileSelectionEventArgs.fileDetails	hasChild	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.FileSelectionEventArgs.fileDetails	id	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileSelectionEventArgs.fileDetails	imageUrl	property	true	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileSelectionEventArgs.fileDetails	isFile	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.FileSelectionEventArgs.fileDetails	name	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileSelectionEventArgs.fileDetails	parentId	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.FileSelectionEventArgs.fileDetails	size	property	false	false	false	number
+member	@syncfusion/ej2-filemanager	FileManager.FileSelectionEventArgs.fileDetails	type	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileSelectionEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileSelectionEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileSelectionEventArgs	target	property	false	false	false	element
+plain	@syncfusion/ej2-filemanager	MenuClickEventArgs
+member	@syncfusion/ej2-filemanager	MenuClickEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	MenuClickEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-filemanager	MenuClickEventArgs	fileDetails	property	false	false	false	array
+member	@syncfusion/ej2-filemanager	MenuClickEventArgs	item	property	false	false	false	object
+type	@syncfusion/ej2-filemanager	FileManager.MenuClickEventArgs.item
+chain	@syncfusion/ej2-filemanager	FileManager.MenuClickEventArgs.item	navigations.MenuItem base.ChildProperty
+member	@syncfusion/ej2-filemanager	FileManager.MenuClickEventArgs.item	htmlAttributes	property	false	true	false	null
+member	@syncfusion/ej2-filemanager	FileManager.MenuClickEventArgs.item	iconCss	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.MenuClickEventArgs.item	id	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.MenuClickEventArgs.item	items	property	false	false	false	array
+member	@syncfusion/ej2-filemanager	FileManager.MenuClickEventArgs.item	separator	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.MenuClickEventArgs.item	text	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.MenuClickEventArgs.item	url	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	MenuClickEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-filemanager	MenuCloseEventArgs
+member	@syncfusion/ej2-filemanager	MenuCloseEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	MenuCloseEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-filemanager	MenuCloseEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-filemanager	MenuCloseEventArgs	fileDetails	property	false	false	false	array
+member	@syncfusion/ej2-filemanager	MenuCloseEventArgs	isFocused	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	MenuCloseEventArgs	items	property	false	false	false	array
+member	@syncfusion/ej2-filemanager	MenuCloseEventArgs	menuType	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	MenuCloseEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	MenuCloseEventArgs	parentItem	property	false	true	false	null
+plain	@syncfusion/ej2-filemanager	MenuOpenEventArgs
+member	@syncfusion/ej2-filemanager	MenuOpenEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	MenuOpenEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-filemanager	MenuOpenEventArgs	fileDetails	property	false	false	false	array
+member	@syncfusion/ej2-filemanager	MenuOpenEventArgs	isSubMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	MenuOpenEventArgs	items	property	false	false	false	array
+member	@syncfusion/ej2-filemanager	MenuOpenEventArgs	menuModule	property	false	false	false	object
+type	@syncfusion/ej2-filemanager	FileManager.MenuOpenEventArgs.menuModule
+chain	@syncfusion/ej2-filemanager	FileManager.MenuOpenEventArgs.menuModule	navigations.ContextMenu unexported base.Component base.Base
+member	@syncfusion/ej2-filemanager	FileManager.MenuOpenEventArgs.menuModule	cssClass	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.MenuOpenEventArgs.menuModule	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.MenuOpenEventArgs.menuModule	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.MenuOpenEventArgs.menuModule	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.MenuOpenEventArgs.menuModule	enableScrolling	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.MenuOpenEventArgs.menuModule	fields	property	false	false	false	object
+type	@syncfusion/ej2-filemanager	FileManager.MenuOpenEventArgs.menuModule.fields
+member	@syncfusion/ej2-filemanager	FileManager.MenuOpenEventArgs.menuModule	filter	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.MenuOpenEventArgs.menuModule	itemTemplate	property	false	true	false	null
+member	@syncfusion/ej2-filemanager	FileManager.MenuOpenEventArgs.menuModule	items	property	false	false	false	array
+member	@syncfusion/ej2-filemanager	FileManager.MenuOpenEventArgs.menuModule	locale	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.MenuOpenEventArgs.menuModule	showItemOnClick	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.MenuOpenEventArgs.menuModule	target	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.MenuOpenEventArgs.menuModule	template	property	false	true	false	null
+member	@syncfusion/ej2-filemanager	MenuOpenEventArgs	menuType	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	MenuOpenEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	MenuOpenEventArgs	target	property	false	false	false	element
+plain	@syncfusion/ej2-filemanager	PopupOpenCloseEventArgs
+member	@syncfusion/ej2-filemanager	PopupOpenCloseEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-filemanager	PopupOpenCloseEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	PopupOpenCloseEventArgs	popupModule	property	false	false	false	object
+type	@syncfusion/ej2-filemanager	FileManager.PopupOpenCloseEventArgs.popupModule
+chain	@syncfusion/ej2-filemanager	FileManager.PopupOpenCloseEventArgs.popupModule	popups.Dialog base.Component base.Base
+member	@syncfusion/ej2-filemanager	FileManager.PopupOpenCloseEventArgs.popupModule	allowDragging	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.PopupOpenCloseEventArgs.popupModule	animationSettings	property	false	false	false	object
+type	@syncfusion/ej2-filemanager	FileManager.PopupOpenCloseEventArgs.popupModule.animationSettings
+member	@syncfusion/ej2-filemanager	FileManager.PopupOpenCloseEventArgs.popupModule	buttons	property	false	false	false	array
+member	@syncfusion/ej2-filemanager	FileManager.PopupOpenCloseEventArgs.popupModule	closeOnEscape	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.PopupOpenCloseEventArgs.popupModule	content	property	false	false	false	mixed:element|string
+member	@syncfusion/ej2-filemanager	FileManager.PopupOpenCloseEventArgs.popupModule	cssClass	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.PopupOpenCloseEventArgs.popupModule	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.PopupOpenCloseEventArgs.popupModule	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.PopupOpenCloseEventArgs.popupModule	enableResize	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.PopupOpenCloseEventArgs.popupModule	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.PopupOpenCloseEventArgs.popupModule	footerTemplate	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.PopupOpenCloseEventArgs.popupModule	header	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.PopupOpenCloseEventArgs.popupModule	height	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.PopupOpenCloseEventArgs.popupModule	isModal	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.PopupOpenCloseEventArgs.popupModule	locale	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.PopupOpenCloseEventArgs.popupModule	minHeight	property	true	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.PopupOpenCloseEventArgs.popupModule	position	property	false	false	false	object
+type	@syncfusion/ej2-filemanager	FileManager.PopupOpenCloseEventArgs.popupModule.position
+member	@syncfusion/ej2-filemanager	FileManager.PopupOpenCloseEventArgs.popupModule	showCloseIcon	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.PopupOpenCloseEventArgs.popupModule	target	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.PopupOpenCloseEventArgs.popupModule	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.PopupOpenCloseEventArgs.popupModule	width	property	false	false	false	mixed:number|string
+member	@syncfusion/ej2-filemanager	FileManager.PopupOpenCloseEventArgs.popupModule	zIndex	property	false	false	false	number
+member	@syncfusion/ej2-filemanager	PopupOpenCloseEventArgs	popupName	property	false	false	false	string
+plain	@syncfusion/ej2-filemanager	SearchEventArgs
+member	@syncfusion/ej2-filemanager	SearchEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	SearchEventArgs	caseSensitive	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	SearchEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	SearchEventArgs	path	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	SearchEventArgs	searchResults	property	false	false	false	array
+member	@syncfusion/ej2-filemanager	SearchEventArgs	searchText	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	SearchEventArgs	showHiddenItems	property	false	false	false	boolean
+type	@syncfusion/ej2-filemanager	FileManager.sortComparer
+plain	@syncfusion/ej2-filemanager	SuccessEventArgs
+member	@syncfusion/ej2-filemanager	SuccessEventArgs	action	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	SuccessEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	SuccessEventArgs	result	property	false	false	false	object
+type	@syncfusion/ej2-filemanager	FileManager.SuccessEventArgs.result
+plain	@syncfusion/ej2-filemanager	FileManager.SuccessEventArgs.result
+member	@syncfusion/ej2-filemanager	FileManager.SuccessEventArgs.result	cwd	property	true	true	false	object
+type	@syncfusion/ej2-filemanager	FileManager.SuccessEventArgs.result.cwd
+member	@syncfusion/ej2-filemanager	FileManager.SuccessEventArgs.result	details	property	true	true	false	null
+member	@syncfusion/ej2-filemanager	FileManager.SuccessEventArgs.result	e	property	true	false	false	event:ProgressEvent
+member	@syncfusion/ej2-filemanager	FileManager.SuccessEventArgs.result	error	property	true	true	false	null
+member	@syncfusion/ej2-filemanager	FileManager.SuccessEventArgs.result	file	property	true	false	false	object
+type	@syncfusion/ej2-filemanager	FileManager.SuccessEventArgs.result.file
+member	@syncfusion/ej2-filemanager	FileManager.SuccessEventArgs.result	files	property	true	false	false	array
+member	@syncfusion/ej2-filemanager	FileManager.SuccessEventArgs.result	name	property	true	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.SuccessEventArgs.result	operation	property	true	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.SuccessEventArgs.result	response	property	true	false	false	object
+type	@syncfusion/ej2-filemanager	FileManager.SuccessEventArgs.result.response
+member	@syncfusion/ej2-filemanager	FileManager.SuccessEventArgs.result	statusText	property	true	false	false	string
+plain	@syncfusion/ej2-filemanager	ToolbarClickEventArgs
+member	@syncfusion/ej2-filemanager	ToolbarClickEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	ToolbarClickEventArgs	fileDetails	property	false	false	false	array
+member	@syncfusion/ej2-filemanager	ToolbarClickEventArgs	item	property	false	false	false	object
+type	@syncfusion/ej2-filemanager	FileManager.ToolbarClickEventArgs.item
+chain	@syncfusion/ej2-filemanager	FileManager.ToolbarClickEventArgs.item	navigations.Item base.ChildProperty
+member	@syncfusion/ej2-filemanager	FileManager.ToolbarClickEventArgs.item	align	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.ToolbarClickEventArgs.item	click	property	false	true	false	null
+member	@syncfusion/ej2-filemanager	FileManager.ToolbarClickEventArgs.item	cssClass	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.ToolbarClickEventArgs.item	disabled	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.ToolbarClickEventArgs.item	htmlAttributes	property	false	true	false	null
+member	@syncfusion/ej2-filemanager	FileManager.ToolbarClickEventArgs.item	id	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.ToolbarClickEventArgs.item	overflow	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.ToolbarClickEventArgs.item	prefixIcon	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.ToolbarClickEventArgs.item	showAlwaysInPopup	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.ToolbarClickEventArgs.item	showTextOn	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.ToolbarClickEventArgs.item	suffixIcon	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.ToolbarClickEventArgs.item	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-filemanager	FileManager.ToolbarClickEventArgs.item	template	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.ToolbarClickEventArgs.item	text	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.ToolbarClickEventArgs.item	tooltipText	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.ToolbarClickEventArgs.item	type	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.ToolbarClickEventArgs.item	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.ToolbarClickEventArgs.item	width	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	ToolbarClickEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-filemanager	ToolbarCreateEventArgs
+member	@syncfusion/ej2-filemanager	ToolbarCreateEventArgs	items	property	false	false	false	array
+member	@syncfusion/ej2-filemanager	ToolbarCreateEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-filemanager	UploadListCreateArgs
+member	@syncfusion/ej2-filemanager	UploadListCreateArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-filemanager	UploadListCreateArgs	fileInfo	property	false	false	false	object
+type	@syncfusion/ej2-filemanager	FileManager.UploadListCreateArgs.fileInfo
+plain	@syncfusion/ej2-filemanager	FileManager.UploadListCreateArgs.fileInfo
+member	@syncfusion/ej2-filemanager	FileManager.UploadListCreateArgs.fileInfo	id	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.UploadListCreateArgs.fileInfo	name	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.UploadListCreateArgs.fileInfo	rawFile	property	false	false	false	file
+member	@syncfusion/ej2-filemanager	FileManager.UploadListCreateArgs.fileInfo	size	property	false	false	false	number
+member	@syncfusion/ej2-filemanager	FileManager.UploadListCreateArgs.fileInfo	status	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.UploadListCreateArgs.fileInfo	statusCode	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.UploadListCreateArgs.fileInfo	type	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.UploadListCreateArgs.fileInfo	validationMessages	property	false	false	false	object
+type	@syncfusion/ej2-filemanager	FileManager.UploadListCreateArgs.fileInfo.validationMessages
+member	@syncfusion/ej2-filemanager	UploadListCreateArgs	index	property	false	false	false	number
+member	@syncfusion/ej2-filemanager	UploadListCreateArgs	isPreload	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	UploadListCreateArgs	name	property	false	false	false	string
+type	@syncfusion/ej2-filemanager	FileManager.largeIconsTemplate
+plain	@syncfusion/ej2-filemanager	FileManager.largeIconsTemplate
+member	@syncfusion/ej2-filemanager	FileManager.largeIconsTemplate	dateCreated	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.largeIconsTemplate	dateModified	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.largeIconsTemplate	filterPath	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.largeIconsTemplate	hasChild	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.largeIconsTemplate	id	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.largeIconsTemplate	isFile	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.largeIconsTemplate	name	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.largeIconsTemplate	parentId	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.largeIconsTemplate	size	property	false	false	false	number
+member	@syncfusion/ej2-filemanager	FileManager.largeIconsTemplate	type	property	false	false	false	string
+type	@syncfusion/ej2-filemanager	FileManager.navigationPaneTemplate
+plain	@syncfusion/ej2-filemanager	FileManager.navigationPaneTemplate
+member	@syncfusion/ej2-filemanager	FileManager.navigationPaneTemplate	dateCreated	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.navigationPaneTemplate	dateModified	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.navigationPaneTemplate	filterPath	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.navigationPaneTemplate	hasChild	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.navigationPaneTemplate	id	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.navigationPaneTemplate	isFile	property	false	false	false	boolean
+member	@syncfusion/ej2-filemanager	FileManager.navigationPaneTemplate	name	property	false	false	false	string
+member	@syncfusion/ej2-filemanager	FileManager.navigationPaneTemplate	parentId	property	false	true	false	string
+member	@syncfusion/ej2-filemanager	FileManager.navigationPaneTemplate	size	property	false	false	false	number
+member	@syncfusion/ej2-filemanager	FileManager.navigationPaneTemplate	type	property	false	false	false	string
+fluent	@syncfusion/ej2-data	Query	addParams	true
+fluent	@syncfusion/ej2-data	Query	aggregate	true
+fluent	@syncfusion/ej2-data	Query	clone	false
+fluent	@syncfusion/ej2-data	Query	distinct	true
+fluent	@syncfusion/ej2-data	Query	expand	true
+fluent	@syncfusion/ej2-data	Query	foreignKey	true
+fluent	@syncfusion/ej2-data	Query	from	true
+fluent	@syncfusion/ej2-data	Query	group	true
+fluent	@syncfusion/ej2-data	Query	page	true
+fluent	@syncfusion/ej2-data	Query	range	true
+fluent	@syncfusion/ej2-data	Query	requiresCount	true
+fluent	@syncfusion/ej2-data	Query	search	true
+fluent	@syncfusion/ej2-data	Query	select	true
+fluent	@syncfusion/ej2-data	Query	setKey	true
+fluent	@syncfusion/ej2-data	Query	skip	true
+fluent	@syncfusion/ej2-data	Query	sortBy	true
+fluent	@syncfusion/ej2-data	Query	sortByDesc	true
+fluent	@syncfusion/ej2-data	Query	sortByForeignKey	true
+fluent	@syncfusion/ej2-data	Query	take	true
+fluent	@syncfusion/ej2-data	Query	where	true

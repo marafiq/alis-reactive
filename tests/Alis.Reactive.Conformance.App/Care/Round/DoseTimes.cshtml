@@ -1,0 +1,35 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model DoseTimes
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Dose times";
+    var plan = Html.ReactivePlan<DoseTimes>();
+}
+<h1>Dose times</h1>
+@using (var times = Html.BeginRequestContainer(plan, "dose-times"))
+{
+    <fieldset>
+        <legend>Nurse</legend>
+        @(Html.InputField(plan, m => m.Nurse, options => options.Label("Nurse")).NativeTextBox())
+    </fieldset>
+    <fieldset>
+        <legend>Morning dose</legend>
+        @(Html.InputField(plan, m => m.Doses["am"], options => options.Label("Amount")).NativeTextBox())
+    </fieldset>
+    <fieldset>
+        <legend>Evening dose</legend>
+        @(Html.InputField(plan, m => m.Doses["pm"], options => options.Label("Amount")).NativeTextBox())
+    </fieldset>
+    @(Html.NativeButton("save-dose-times", "Save").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+        .Post<DoseTimes>(CareEndpoints.DoseTimesSaved, request => request.Inputs(times.Container))
+        .Validate<DoseTimesRules>()
+        .OnSuccess(Content.Text, (saved, pipeline) => pipeline.Element("saved").Text.Set(saved.Body))
+        .OnError<ValidationProblem>(400, (refused, pipeline) => pipeline.ShowValidationErrors(refused.Body))))
+}
+<p>Saved: <span id="saved"></span></p>
+@Html.RenderPlan(plan)

@@ -1,0 +1,20 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.App.Components
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model ReceptionDoor
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Reception door";
+    var plan = Html.ReactivePlan<ReceptionDoor>();
+}
+<h1>Reception door for @Model.Visitor</h1>
+@(plan.ConformanceElement("reception-door-reader", new ElementStart { Room = Model.Apartment })
+    .Reactive(element => element.Opened, (signal, pipeline) => pipeline.Element("door-apartment").Text.Set(signal.Detail.Read(detail => detail.Room))))
+<p>Apartment: <span id="door-apartment">none</span></p>
+<button type="button" @Html.Raises(plan, ReceptionDoors.Opened)>Open the visitor book</button>
+<p>Visitor book: <span id="visitor-book">closed</span></p>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(ReceptionDoors.Opened, pipeline => pipeline.Element("visitor-book").Text.Set("open")));
+}
+@Html.RenderPlan(plan)

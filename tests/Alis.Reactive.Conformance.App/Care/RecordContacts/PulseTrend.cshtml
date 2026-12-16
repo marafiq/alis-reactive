@@ -1,0 +1,17 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using System.Collections.Generic
+@using Syncfusion.EJ2.Charts
+@model CareDisplay
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = Model.Title;
+    var plan = Html.ReactivePlan<CareDisplay>();
+}
+<h1>@Model.Title</h1>
+@(Html.FusionSparkline(plan, "pulse-trend", build => build.Width("300px").Height("80px").Type(SparklineType.Column).XName("hour").YName("pulse").DataSource(new[] { new { hour = 1, pulse = 72 }, new { hour = 2, pulse = 68 }, new { hour = 3, pulse = 75 } }))
+    .Reactive(trend => trend.SparklineMouseClick, (_, pipeline) => pipeline.Element("pulse-trend-note").Text.Set("Pulse read")))
+<p id="pulse-trend-note">-</p>
+@Html.RenderPlan(plan)

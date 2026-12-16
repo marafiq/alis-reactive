@@ -1,0 +1,63 @@
+probe	1	33.1.47
+observed	actionBegin
+observed	actionComplete
+argument	actionComplete	0	object	false
+unraised	actionFailure
+unraised	scroll
+observed	select
+argument	select	0	object	false
+observed	groupTemplate
+argument	groupTemplate	0	object	false
+argument	groupTemplate	1	object	false
+argument	groupTemplate	2	string	false
+observed	headerTemplate
+argument	headerTemplate	0	object	false
+argument	headerTemplate	1	object	false
+argument	headerTemplate	3	element	false
+observed	template
+argument	template	0	row	false
+argument	template	1	object	false
+argument	template	2	string	false
+type	@syncfusion/ej2-lists	ListView.actionBegin
+type	@syncfusion/ej2-lists	ListView.actionComplete
+plain	@syncfusion/ej2-lists	ListView.actionComplete
+member	@syncfusion/ej2-lists	ListView.actionComplete	data	property	false	false	false	rows
+member	@syncfusion/ej2-lists	ListView.actionComplete	name	property	false	false	false	string
+plain	@syncfusion/ej2-lists	SelectEventArgs
+member	@syncfusion/ej2-lists	SelectEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-lists	SelectEventArgs	data	property	false	false	false	row
+member	@syncfusion/ej2-lists	SelectEventArgs	event	property	true	false	false	event:PointerEvent
+member	@syncfusion/ej2-lists	SelectEventArgs	index	property	true	false	false	number
+member	@syncfusion/ej2-lists	SelectEventArgs	isChecked	property	false	false	false	boolean
+member	@syncfusion/ej2-lists	SelectEventArgs	isInteracted	property	true	false	false	boolean
+member	@syncfusion/ej2-lists	SelectEventArgs	item	property	false	false	false	element
+member	@syncfusion/ej2-lists	SelectEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-lists	SelectEventArgs	text	property	false	false	false	string
+type	@syncfusion/ej2-lists	ListView.groupTemplate
+plain	@syncfusion/ej2-lists	ListView.groupTemplate
+member	@syncfusion/ej2-lists	ListView.groupTemplate	isHeader	property	false	false	false	boolean
+member	@syncfusion/ej2-lists	ListView.groupTemplate	items	property	false	false	false	rows
+member	@syncfusion/ej2-lists	ListView.groupTemplate	text	property	false	false	false	string
+type	@syncfusion/ej2-lists	ListView.headerTemplate
+plain	@syncfusion/ej2-lists	ListView.headerTemplate
+type	@syncfusion/ej2-lists	ListView.template
+fluent	@syncfusion/ej2-data	Query	addParams	true
+fluent	@syncfusion/ej2-data	Query	aggregate	true
+fluent	@syncfusion/ej2-data	Query	clone	false
+fluent	@syncfusion/ej2-data	Query	distinct	true
+fluent	@syncfusion/ej2-data	Query	expand	true
+fluent	@syncfusion/ej2-data	Query	foreignKey	true
+fluent	@syncfusion/ej2-data	Query	from	true
+fluent	@syncfusion/ej2-data	Query	group	true
+fluent	@syncfusion/ej2-data	Query	page	true
+fluent	@syncfusion/ej2-data	Query	range	true
+fluent	@syncfusion/ej2-data	Query	requiresCount	true
+fluent	@syncfusion/ej2-data	Query	search	true
+fluent	@syncfusion/ej2-data	Query	select	true
+fluent	@syncfusion/ej2-data	Query	setKey	true
+fluent	@syncfusion/ej2-data	Query	skip	true
+fluent	@syncfusion/ej2-data	Query	sortBy	true
+fluent	@syncfusion/ej2-data	Query	sortByDesc	true
+fluent	@syncfusion/ej2-data	Query	sortByForeignKey	true
+fluent	@syncfusion/ej2-data	Query	take	true
+fluent	@syncfusion/ej2-data	Query	where	true

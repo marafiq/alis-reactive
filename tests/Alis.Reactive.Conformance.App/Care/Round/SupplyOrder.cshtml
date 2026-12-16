@@ -1,0 +1,20 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model SupplyOrder
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Supply order";
+    var plan = Html.ReactivePlan<SupplyOrder>();
+}
+<h1>Supply order</h1>
+<p>Linen in kilograms: <span id="kilograms"></span></p>
+<p>Charge: <span id="charge"></span></p>
+@{
+    Html.On(plan, trigger => trigger.DomReady(pipeline =>
+    {
+        pipeline.Element("kilograms").Text.Set(pipeline.PageUrl<SupplyOrder>().Read(order => order.Kilograms));
+        pipeline.Element("charge").Text.Set(pipeline.PageUrl<SupplyOrder>().Read(order => order.Charge));
+    }));
+}
+@Html.RenderPlan(plan)

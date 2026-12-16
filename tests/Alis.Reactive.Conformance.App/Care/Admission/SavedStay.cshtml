@@ -1,0 +1,24 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.TriggersAndPipelines
+@model SavedStay
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Confirm the stay";
+    var plan = Html.ReactivePlan<SavedStay>();
+}
+<h1>Confirm the stay</h1>
+@using (var stay = Html.BeginRequestContainer(plan, "stay-record"))
+{
+    @(Html.NativeHiddenField(plan, m => m.AdmittedAt))
+    @(Html.NativeHiddenField(plan, m => m.ChangedAt))
+    @(Html.NativeHiddenField(plan, m => m.DischargedOn))
+    @(Html.NativeButton("save-stay", "Save").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+        .Post<SavedStay>(CarePages.SavedStayInGerman, request => request.Inputs(stay.Container))
+        .OnSuccess(Content.Text, (saved, pipeline) => pipeline.Element("stay-receipt").Text.Set(saved.Body))))
+}
+<output id="stay-receipt" aria-label="Stay receipt"></output>
+@Html.RenderPlan(plan)

@@ -1,0 +1,26 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model RoundCard
+@{
+    Layout = "/Care/Round/_TracedLayout.cshtml";
+    ViewData["Title"] = "Resident card";
+    var plan = Html.ReactivePlan<RoundCard>();
+}
+<h1>@Model.Resident's card</h1>
+<button type="button" @Html.Raises(plan, RoundCardEvents.Open)>Open the card</button>
+<button type="button" @Html.Raises(plan, RoundCardEvents.Close)>Close the card</button>
+<section id="card" aria-label="Card"></section>
+<p>Card: <span id="card-status">-</span></p>
+@{
+    Html.On(plan, trigger => trigger
+        .CustomEvent(RoundCardEvents.Open, pipeline => pipeline.Get(CareEndpoints.RoundCardHtml).Into("card"))
+        .CustomEvent(RoundCardEvents.Close, pipeline =>
+        {
+            pipeline.Unload("card");
+            pipeline.Element("card-status").Text.Set("Closed");
+        }));
+}
+@Html.RenderPlan(plan)

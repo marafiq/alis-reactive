@@ -1,0 +1,20 @@
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model StockCheck
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "The gauze stock";
+    var plan = Html.ReactivePlan<StockCheck>();
+}
+<h1>The @Model.Supply stock</h1>
+<p>Stock: <span id="stock"></span></p>
+<button type="button" @Html.Raises(plan, StockChecks.Check)>Check the stock</button>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(StockChecks.Check, pipeline => pipeline.Get(ConditionEndpoints.GauzeStock)
+        .OnSuccess<SupplyStock>((stock, pipeline) => pipeline.When(stock.Body.Read(counted => counted.Count).Gt(4))
+            .Then(pipeline => pipeline.Element("stock").Text.Set("well stocked"))
+            .Else(pipeline => pipeline.Element("stock").Text.Set("restock")))));
+}
+@Html.RenderPlan(plan)

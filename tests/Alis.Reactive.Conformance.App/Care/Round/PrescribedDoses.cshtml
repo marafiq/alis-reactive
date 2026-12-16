@@ -1,0 +1,29 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model PrescribedDoseRound
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Prescribed doses";
+    var plan = Html.ReactivePlan<PrescribedDoseRound>();
+}
+<h1>Prescribed doses</h1>
+<section aria-label="Ruth">
+    <h2>Ruth</h2>
+    <fieldset>
+        <legend>Ruth's dose</legend>
+        @(Html.InputField(plan, m => m.Amount, options => options.Label("Amount")).NativeTextBox())
+    </fieldset>
+    @(Html.NativeButton("give-ruths-dose", "Give Ruth's dose").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+        .Post<PrescribedDose>(CareEndpoints.RuthsDoses, request => request.Input(dose => dose.Amount, pipeline.Input(m => m.Amount)))
+        .Validate<PrescribedDoseRules>()
+        .OnSuccess(Content.Text, (given, pipeline) => pipeline.Element("ruths-given").Text.Set(given.Body))
+        .OnError<ValidationProblem>(400, (refused, pipeline) => pipeline.ShowValidationErrors(refused.Body))))
+    <p>Given: <span id="ruths-given"></span></p>
+</section>
+@(Html.NativeButton("open-bens-card", "Open Ben's card").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline.Get(CareEndpoints.BensDoseCard).Into("dose-card")))
+<section id="dose-card" aria-label="Ben"></section>
+@Html.RenderPlan(plan)

@@ -1,0 +1,22 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model ResidentRename
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Rename a resident";
+    var plan = Html.ReactivePlan<ResidentRename>();
+}
+<h1>Rename @Model.Name</h1>
+@using (var rename = Html.BeginRequestContainer(plan, "rename"))
+{
+    <input type="hidden" name="name" value="@Model.Name">
+    <input type="hidden" name="Ward" value="@Model.Ward">
+    <button type="button" @Html.Raises(plan, ResidentRenames.Rename)>Rename to Ada Hart</button>
+    Html.On(plan, trigger => trigger.CustomEvent(ResidentRenames.Rename, pipeline => pipeline
+        .Post<ResidentRename>(ResidentRenameEndpoints.Renamed, request => request.UrlEncoded(rename.Container, body => body.Set(sent => sent.Name, "Ada Hart")))
+        .OnSuccess(Content.Text, (renamed, pipeline) => pipeline.Element("renamed").Text.Set(renamed.Body))));
+}
+<p>Renamed: <span id="renamed">-</span></p>
+@Html.RenderPlan(plan)

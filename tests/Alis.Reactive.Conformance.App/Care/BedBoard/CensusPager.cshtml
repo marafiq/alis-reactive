@@ -1,0 +1,16 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Grids
+@model CensusPager
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Census pages";
+    var plan = Html.ReactivePlan<CensusPager>();
+}
+<h1>Census pages</h1>
+@(Html.FusionPager(plan, "census-pager", build => build.TotalRecordsCount(Model.Residents).PageSize(10).PageCount(4))
+    .Reactive(pager => pager.Click, (paged, pipeline) => pipeline.Element("census-page").Text.Set(paged.CurrentPage)))
+<p>Census page: <output id="census-page">1</output></p>
+@Html.RenderPlan(plan)

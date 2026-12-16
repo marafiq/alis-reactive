@@ -1,0 +1,141 @@
+coverage	1
+FusionDashboardLayout	addEventListener	skip	EJ2 base plumbing
+FusionDashboardLayout	addPanel	door	1 overload
+FusionDashboardLayout	allowDragging	door	Property<bool>
+FusionDashboardLayout	allowFloating	door	Property<bool>
+FusionDashboardLayout	allowResizing	door	Property<bool>
+FusionDashboardLayout	allowServerDataBinding	skip	EJ2 base plumbing
+FusionDashboardLayout	appendTo	skip	EJ2 base plumbing
+FusionDashboardLayout	cellAspectRatio	door	Property<double>
+FusionDashboardLayout	cellSpacing	door	Property<IReadOnlyList<double>>
+FusionDashboardLayout	change	door	Event<ChangeEventArgs>
+FusionDashboardLayout	columns	door	Property<double>
+FusionDashboardLayout	created	skip	EJ2 base plumbing
+FusionDashboardLayout	currentContext	skip	EJ2 base plumbing
+FusionDashboardLayout	dataBind	door	1 overload
+FusionDashboardLayout	destroy	door	1 overload
+FusionDashboardLayout	destroyed	door	Event<DestroyedEventArgs>
+FusionDashboardLayout	drag	door	Event<DraggedEventArgs>
+FusionDashboardLayout	dragStart	door	Event<DragStartArgs>
+FusionDashboardLayout	dragStop	door	Event<DragStopArgs>
+FusionDashboardLayout	draggableHandle	door	Property<string?>
+FusionDashboardLayout	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionDashboardLayout	element	door	LiveObject<HTMLElement>
+FusionDashboardLayout	enableHtmlSanitizer	door	Property<bool>
+FusionDashboardLayout	enablePersistence	door	Property<bool>
+FusionDashboardLayout	enableRtl	door	Property<bool>
+FusionDashboardLayout	getRootElement	door	1 overload
+FusionDashboardLayout	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionDashboardLayout	isAngular	skip	EJ2 base plumbing
+FusionDashboardLayout	isDestroyed	door	Property<bool>
+FusionDashboardLayout	isReact	skip	EJ2 base plumbing
+FusionDashboardLayout	isServerRendered	skip	EJ2 base plumbing
+FusionDashboardLayout	isVue	skip	EJ2 base plumbing
+FusionDashboardLayout	mediaQuery	door	Property<string>
+FusionDashboardLayout	movePanel	door	1 overload
+FusionDashboardLayout	panels	door	LiveObjects<PanelModel>
+FusionDashboardLayout	portals	skip	EJ2 base plumbing
+FusionDashboardLayout	refresh	door	1 overload
+FusionDashboardLayout	refreshDraggableHandle	door	1 overload
+FusionDashboardLayout	removeAll	door	1 overload
+FusionDashboardLayout	removeEventListener	skip	EJ2 base plumbing
+FusionDashboardLayout	removePanel	door	1 overload
+FusionDashboardLayout	resizableHandles	door	Property<IReadOnlyList<string>>
+FusionDashboardLayout	resize	door	Event<ResizeArgs>
+FusionDashboardLayout	resizePanel	door	1 overload
+FusionDashboardLayout	resizeStart	door	Event<ResizeArgs>
+FusionDashboardLayout	resizeStop	door	Event<ResizeArgs>
+FusionDashboardLayout	root	skip	EJ2 base plumbing
+FusionDashboardLayout	serialize	door	1 overload
+FusionDashboardLayout	serverDataBind	skip	EJ2 base plumbing
+FusionDashboardLayout	showGridLines	door	Property<bool>
+FusionDashboardLayout	updatePanel	door	1 overload
+FusionDashboardLayout	attachUnloadEvent	skip	@private
+FusionDashboardLayout	createElement	skip	@private
+FusionDashboardLayout	detachUnloadEvent	skip	@private
+FusionDashboardLayout	getInjectedModules	skip	@private
+FusionDashboardLayout	getLocalData	skip	@private
+FusionDashboardLayout	getPersistData	skip	@private
+FusionDashboardLayout	handleUnload	skip	@private
+FusionDashboardLayout	isStringTemplate	skip	@private
+FusionDashboardLayout	locale	skip	@private
+FusionDashboardLayout	notify	skip	@private
+FusionDashboardLayout	off	skip	@private
+FusionDashboardLayout	on	skip	@private
+FusionDashboardLayout	onPropertyChanged	skip	@private
+FusionDashboardLayout	setProperties	skip	@private
+FusionDashboardLayout	trigger	skip	@private
+FusionDashboardLayout	triggerStateChange	skip	@private
+PanelModel	col	door	Property<double>
+PanelModel	content	door	WriteOnly<string>
+PanelModel	content as a function	skip	a template the probe never saw called
+PanelModel	cssClass	door	Property<string>
+PanelModel	enabled	door	Property<bool>
+PanelModel	header	door	WriteOnly<string>
+PanelModel	header as a function	skip	a template the probe never saw called
+PanelModel	id	door	Property<string>
+PanelModel	maxSizeX	door	Property<double?>
+PanelModel	maxSizeY	door	Property<double?>
+PanelModel	minSizeX	door	Property<double>
+PanelModel	minSizeY	door	Property<double>
+PanelModel	row	door	Property<double>
+PanelModel	sizeX	door	Property<double>
+PanelModel	sizeY	door	Property<double>
+PanelModel	zIndex	door	Property<int>
+ChangeEventArgs	addedPanels	door	LiveObjects<PanelModel>
+ChangeEventArgs	changedPanels	door	LiveObjects<PanelModel>
+ChangeEventArgs	isInteracted	door	Property<bool>
+ChangeEventArgs	removedPanels	door	LiveObjects<PanelModel>
+ChangeEventArgs	name	door	Property<string>
+DestroyedEventArgs	cancel	door	Property<bool>
+DestroyedEventArgs	name	door	Property<string>
+DraggedEventArgs	element	door	LiveObject<HTMLElement>
+DraggedEventArgs	event	door	LiveObject<EventObject>
+DraggedEventArgs	target	door	LiveObject<HTMLElement>
+DraggedEventArgs	name	door	Property<string>
+DragStartArgs	cancel	door	Property<bool>
+DragStartArgs	element	door	LiveObject<HTMLElement>
+DragStartArgs	event	door	LiveObject<EventObject>
+DragStartArgs	bindEvents	skip	the probe saw null
+DragStartArgs	dragElement	door	LiveObject<HTMLElement>
+DragStartArgs	name	door	Property<string>
+DragStartArgs	target	door	LiveObject<HTMLElement>
+DragStopArgs	cancel	door	Property<bool>
+DragStopArgs	element	door	LiveObject<HTMLElement>
+DragStopArgs	event	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+DragStopArgs	panels	door	LiveObjects<PanelModel>
+DragStopArgs	target	door	LiveObject<HTMLElement>
+DragStopArgs	helper	door	LiveObject<HTMLElement>
+DragStopArgs	name	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+ResizeArgs	element	door	LiveObject<HTMLElement>
+ResizeArgs	event	door	LiveObject<EventObject>
+ResizeArgs	isInteracted	door	Property<bool>
+ResizeArgs	panels	door	LiveObjects<PanelModel>
+ResizeArgs	name	door	Property<string>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>

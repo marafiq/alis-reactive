@@ -1,0 +1,17 @@
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model WardVisitingPage
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Ward visiting";
+    var plan = Html.ReactivePlan<WardVisitingPage>();
+}
+<h1>Ward visiting</h1>
+<p><span id="visiting"></span></p>
+@{
+    Html.On(plan, trigger => trigger.DomReady(pipeline => pipeline.Element("visiting").Text.Set(
+        pipeline.PageUrl<WardVisitingPage>().Read(page => page.Open).Choose("Visiting is open", "Visiting is closed"))));
+}
+@Html.RenderPlan(plan)

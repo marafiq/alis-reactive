@@ -1,0 +1,521 @@
+coverage	1
+FusionTreeMap	addEventListener	skip	EJ2 base plumbing
+FusionTreeMap	allowImageExport	door	Property<bool>
+FusionTreeMap	allowPdfExport	door	Property<bool>
+FusionTreeMap	allowPrint	door	Property<bool>
+FusionTreeMap	allowServerDataBinding	skip	EJ2 base plumbing
+FusionTreeMap	appendTo	skip	EJ2 base plumbing
+FusionTreeMap	background	door	Property<string?>
+FusionTreeMap	beforePrint	door	Event<IPrintEventArgs>
+FusionTreeMap	border	door	LiveObject<BorderModel>
+FusionTreeMap	breadcrumbConnector	door	Property<string>
+FusionTreeMap	click	door	Event<IItemClickEventArgs>
+FusionTreeMap	colorValuePath	door	Property<string?>
+FusionTreeMap	currentContext	skip	EJ2 base plumbing
+FusionTreeMap	dataBind	door	1 overload
+FusionTreeMap	dataSource	door	Property<IReadOnlyList<TRow>?>
+FusionTreeMap	description	door	Property<string?>
+FusionTreeMap	destroy	door	1 overload
+FusionTreeMap	doubleClick	door	Event<IDoubleClickEventArgs>
+FusionTreeMap	doubleClickOnTreeMap	door	1 overload
+FusionTreeMap	drillDownView	door	Property<bool>
+FusionTreeMap	drillEnd	door	Event<IDrillEndEventArgs>
+FusionTreeMap	drillStart	door	Event<IDrillStartEventArgs>
+FusionTreeMap	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionTreeMap	element	door	LiveObject<HTMLElement>
+FusionTreeMap	enableBreadcrumb	door	Property<bool>
+FusionTreeMap	enableDrillDown	door	Property<bool>
+FusionTreeMap	enableHtmlSanitizer	door	Property<bool>
+FusionTreeMap	enablePersistence	door	Property<bool>
+FusionTreeMap	enableRtl	door	Property<bool>
+FusionTreeMap	equalColorValuePath	door	Property<string>
+FusionTreeMap	export	door	3 overloads
+FusionTreeMap	format	door	Property<string?>
+FusionTreeMap	getRootElement	door	1 overload
+FusionTreeMap	height	door	Property<string?>
+FusionTreeMap	highlightSettings	door	LiveObject<HighlightSettingsModel>
+FusionTreeMap	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionTreeMap	initialDrillDown	door	LiveObject<InitialDrillSettingsModel>
+FusionTreeMap	isAngular	skip	EJ2 base plumbing
+FusionTreeMap	isDestroyed	door	Property<bool>
+FusionTreeMap	isReact	skip	EJ2 base plumbing
+FusionTreeMap	isServerRendered	skip	EJ2 base plumbing
+FusionTreeMap	isVue	skip	EJ2 base plumbing
+FusionTreeMap	itemClick	door	Event<IItemClickEventArgs>
+FusionTreeMap	itemHighlight	door	Event<IItemHighlightEventArgs>
+FusionTreeMap	itemMove	door	Event<IItemMoveEventArgs>
+FusionTreeMap	itemRendering	door	Event<IItemRenderingEventArgs>
+FusionTreeMap	itemSelected	door	Event<IItemSelectedEventArgs>
+FusionTreeMap	layoutType	door	Property<FusionTreeMapLayoutMode>
+FusionTreeMap	leafItemSettings	door	LiveObject<LeafItemSettingsModel>
+FusionTreeMap	legendItemRendering	door	Event<ILegendItemRenderingEventArgs>
+FusionTreeMap	legendRendering	door	Event<ILegendRenderingEventArgs>
+FusionTreeMap	legendSettings	door	LiveObject<LegendSettingsModel>
+FusionTreeMap	levels	door	LiveObjects<LevelSettingsModel>
+FusionTreeMap	load	door	Event<ILoadEventArgs>
+FusionTreeMap	loaded	door	Event<ILoadedEventArgs>
+FusionTreeMap	locale	door	Property<string>
+FusionTreeMap	margin	door	LiveObject<MarginModel>
+FusionTreeMap	mouseMove	door	Event<IMouseMoveEventArgs>
+FusionTreeMap	palette	door	Property<IReadOnlyList<string>>
+FusionTreeMap	portals	skip	EJ2 base plumbing
+FusionTreeMap	print	door	4 overloads
+FusionTreeMap	query	door	LiveObject<QueryObject>
+FusionTreeMap	rangeColorValuePath	door	Property<string>
+FusionTreeMap	refresh	door	1 overload
+FusionTreeMap	removeEventListener	skip	EJ2 base plumbing
+FusionTreeMap	renderDirection	door	Property<FusionTreeMapRenderingMode>
+FusionTreeMap	resize	door	Event<IResizeEventArgs>
+FusionTreeMap	rightClick	door	Event<IMouseMoveEventArgs>
+FusionTreeMap	root	skip	EJ2 base plumbing
+FusionTreeMap	selectItem	door	2 overloads
+FusionTreeMap	selectionSettings	door	LiveObject<SelectionSettingsModel>
+FusionTreeMap	serverDataBind	skip	EJ2 base plumbing
+FusionTreeMap	tabIndex	door	Property<int>
+FusionTreeMap	theme	door	Property<FusionTreeMapTreeMapTheme>
+FusionTreeMap	titleSettings	door	LiveObject<TitleSettingsModel>
+FusionTreeMap	tooltipRendering	door	Event<ITreeMapTooltipRenderEventArgs>
+FusionTreeMap	tooltipSettings	door	LiveObject<TooltipSettingsModel>
+FusionTreeMap	useGroupingSeparator	door	Property<bool>
+FusionTreeMap	weightValuePath	door	Property<string?>
+FusionTreeMap	width	door	Property<string?>
+FusionTreeMap	areaRect	skip	@private
+FusionTreeMap	attachUnloadEvent	skip	@private
+FusionTreeMap	availableSize	skip	@private
+FusionTreeMap	calculatePreviousLevelChildItems	skip	@private
+FusionTreeMap	calculateSelectedTextLevels	skip	@private
+FusionTreeMap	clickOnTreeMap	skip	@private
+FusionTreeMap	compareSelectedLabelWithDrillDownItems	skip	@private
+FusionTreeMap	createElement	skip	@private
+FusionTreeMap	currentLevel	skip	@private
+FusionTreeMap	detachUnloadEvent	skip	@private
+FusionTreeMap	doubleTapTimer	skip	@private
+FusionTreeMap	drilledItems	skip	@private
+FusionTreeMap	drilledLegendItems	skip	@private
+FusionTreeMap	findTotalWeight	skip	@private
+FusionTreeMap	focusHandler	skip	@private
+FusionTreeMap	getInjectedModules	skip	@private
+FusionTreeMap	getLocalData	skip	@private
+FusionTreeMap	getModuleName	skip	@private
+FusionTreeMap	getPersistData	skip	@private
+FusionTreeMap	handleUnload	skip	@private
+FusionTreeMap	imageExportModule	skip	@private
+FusionTreeMap	intl	skip	@private
+FusionTreeMap	isHierarchicalData	skip	@private
+FusionTreeMap	isStringTemplate	skip	@private
+FusionTreeMap	keyDownHandler	skip	@private
+FusionTreeMap	keyUpHandler	skip	@private
+FusionTreeMap	layout	skip	@private
+FusionTreeMap	legendId	skip	@private
+FusionTreeMap	levelSelection	skip	@private
+FusionTreeMap	mouseDownOnTreeMap	skip	@private
+FusionTreeMap	mouseEndOnTreeMap	skip	@private
+FusionTreeMap	mouseLeaveOnTreeMap	skip	@private
+FusionTreeMap	mouseMoveOnTreeMap	skip	@private
+FusionTreeMap	notify	skip	@private
+FusionTreeMap	off	skip	@private
+FusionTreeMap	on	skip	@private
+FusionTreeMap	onPropertyChanged	skip	@private
+FusionTreeMap	orientation	skip	@private
+FusionTreeMap	pdfExportModule	skip	@private
+FusionTreeMap	printModule	skip	@private
+FusionTreeMap	reOrderLevelData	skip	@private
+FusionTreeMap	renderer	skip	@private
+FusionTreeMap	requiredModules	skip	@private
+FusionTreeMap	resizeOnTreeMap	skip	@private
+FusionTreeMap	rightClickOnTreeMap	skip	@private
+FusionTreeMap	selectionId	skip	@private
+FusionTreeMap	setProperties	skip	@private
+FusionTreeMap	svgObject	skip	@private
+FusionTreeMap	themeStyle	skip	@private
+FusionTreeMap	totalRect	skip	@private
+FusionTreeMap	treeMapHighlightModule	skip	@private
+FusionTreeMap	treeMapLegendModule	skip	@private
+FusionTreeMap	treeMapSelectionModule	skip	@private
+FusionTreeMap	treeMapTooltipModule	skip	@private
+FusionTreeMap	treemapLevelData	skip	@private
+FusionTreeMap	trigger	skip	@private
+FusionTreeMap	triggerStateChange	skip	@private
+IPrintEventArgs	cancel	door	Property<bool>
+IPrintEventArgs	htmlContent	door	LiveObject<ElementObject>
+IPrintEventArgs	name	door	Property<string>
+BorderModel	color	door	Property<string>
+BorderModel	width	door	Property<double>
+IItemClickEventArgs	cancel	door	Property<bool>
+IItemClickEventArgs	contentItemTemplate	door	Property<string>
+IItemClickEventArgs	groupIndex	door	Property<int>
+IItemClickEventArgs	groupName	door	Property<string>
+IItemClickEventArgs	item	door	LiveObject<IItemClickEventArgsItem>
+IItemClickEventArgs	mouseEvent	door	LiveObject<PointerEvent>
+IItemClickEventArgs	name	door	Property<string>
+IItemClickEventArgs	text	door	Property<string>
+IItemClickEventArgs	treemap	skip	the component itself
+IDoubleClickEventArgs	cancel	door	Property<bool>
+IDoubleClickEventArgs	mouseEvent	door	LiveObject<PointerEvent>
+IDoubleClickEventArgs	name	door	Property<string>
+IDoubleClickEventArgs	treemap	skip	the component itself
+PointerEvent	altKey	door	ReadOnly<bool>
+PointerEvent	button	door	ReadOnly<double>
+PointerEvent	clientX	door	ReadOnly<double>
+PointerEvent	clientY	door	ReadOnly<double>
+PointerEvent	ctrlKey	door	ReadOnly<bool>
+PointerEvent	isTrusted	door	ReadOnly<bool>
+PointerEvent	metaKey	door	ReadOnly<bool>
+PointerEvent	pageX	door	ReadOnly<double>
+PointerEvent	pageY	door	ReadOnly<double>
+PointerEvent	preventDefault	door	1 overload
+PointerEvent	shiftKey	door	ReadOnly<bool>
+PointerEvent	stopPropagation	door	1 overload
+PointerEvent	type	door	ReadOnly<string>
+IDrillEndEventArgs	cancel	door	Property<bool>
+IDrillEndEventArgs	name	door	Property<string>
+IDrillEndEventArgs	renderItems	skip	the probe saw array
+IDrillEndEventArgs	treemap	skip	the component itself
+IDrillStartEventArgs	cancel	door	Property<bool>
+IDrillStartEventArgs	childItems	skip	the probe saw null
+IDrillStartEventArgs	element	door	LiveObject<ElementObject>
+IDrillStartEventArgs	groupIndex	door	Property<int>
+IDrillStartEventArgs	groupName	door	Property<string>
+IDrillStartEventArgs	item	door	LiveObject<IDrillStartEventArgsItem>
+IDrillStartEventArgs	name	door	Property<string>
+IDrillStartEventArgs	rightClick	door	Property<bool>
+IDrillStartEventArgs	treemap	skip	the component itself
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+HighlightSettingsModel	border	door	LiveObject<BorderModel>
+HighlightSettingsModel	enable	door	Property<bool>
+HighlightSettingsModel	fill	door	Property<string>
+HighlightSettingsModel	mode	door	Property<FusionTreeMapHighLightMode>
+HighlightSettingsModel	opacity	door	Property<string>
+InitialDrillSettingsModel	groupIndex	door	Property<int?>
+InitialDrillSettingsModel	groupName	door	Property<string?>
+IItemHighlightEventArgs	cancel	door	Property<bool>
+IItemHighlightEventArgs	elements	door	LiveObjects<ElementObject>
+IItemHighlightEventArgs	items	skip	the probe saw array
+IItemHighlightEventArgs	name	door	Property<string>
+IItemHighlightEventArgs	treemap	skip	the component itself
+IItemMoveEventArgs	cancel	door	Property<bool>
+IItemMoveEventArgs	item	door	LiveObject<IItemMoveEventArgsItem>
+IItemMoveEventArgs	mouseEvent	door	LiveObject<PointerEvent>
+IItemMoveEventArgs	name	door	Property<string>
+IItemMoveEventArgs	treemap	skip	the component itself
+IItemRenderingEventArgs	RenderItems	skip	the probe saw array
+IItemRenderingEventArgs	cancel	door	Property<bool>
+IItemRenderingEventArgs	currentItem	door	LiveObject<IItemRenderingEventArgsCurrentItem>
+IItemRenderingEventArgs	name	door	Property<string>
+IItemRenderingEventArgs	options	door	LiveObject<IItemRenderingEventArgsOptions>
+IItemRenderingEventArgs	text	door	Property<string>
+IItemRenderingEventArgs	textColor	door	ReadOnly<string?>
+IItemRenderingEventArgs	treemap	skip	the component itself
+IItemSelectedEventArgs	cancel	door	Property<bool>
+IItemSelectedEventArgs	contentItemTemplate	door	Property<string>
+IItemSelectedEventArgs	elements	door	LiveObjects<ElementObject>
+IItemSelectedEventArgs	items	skip	the probe saw array
+IItemSelectedEventArgs	name	door	Property<string>
+IItemSelectedEventArgs	text	door	Property<string>
+IItemSelectedEventArgs	treemap	skip	the component itself
+LeafItemSettingsModel	autoFill	door	Property<bool>
+LeafItemSettingsModel	border	door	LiveObject<BorderModel>
+LeafItemSettingsModel	colorMapping	door	LiveObjects<ColorMappingModel>
+LeafItemSettingsModel	fill	door	Property<string?>
+LeafItemSettingsModel	gap	door	Property<double>
+LeafItemSettingsModel	interSectAction	door	Property<FusionTreeMapLabelAlignment>
+LeafItemSettingsModel	labelFormat	door	Property<string?>
+LeafItemSettingsModel	labelPath	door	Property<string?>
+LeafItemSettingsModel	labelPosition	door	Property<FusionTreeMapLabelPosition>
+LeafItemSettingsModel	labelStyle	door	LiveObject<FontModel>
+LeafItemSettingsModel	labelTemplate	door	WriteOnly<string>
+LeafItemSettingsModel	labelTemplate as a function	skip	a template the probe never saw called
+LeafItemSettingsModel	opacity	door	Property<double>
+LeafItemSettingsModel	padding	door	Property<double>
+LeafItemSettingsModel	showLabels	door	Property<bool>
+LeafItemSettingsModel	templatePosition	door	Property<FusionTreeMapLabelPosition>
+ILegendItemRenderingEventArgs	cancel	door	Property<bool>
+ILegendItemRenderingEventArgs	fill	door	Property<string>
+ILegendItemRenderingEventArgs	imageUrl	door	ReadOnly<string?>
+ILegendItemRenderingEventArgs	name	door	Property<string>
+ILegendItemRenderingEventArgs	shape	door	Property<FusionTreeMapLegendShape>
+ILegendItemRenderingEventArgs	shapeBorder	door	LiveObject<BorderModel>
+ILegendItemRenderingEventArgs	treemap	skip	the component itself
+ILegendRenderingEventArgs	_changePosition	skip	not a C# identifier
+ILegendRenderingEventArgs	cancel	door	Property<bool>
+ILegendRenderingEventArgs	name	door	Property<string>
+ILegendRenderingEventArgs	position	door	Property<FusionTreeMapLegendPosition>
+ILegendRenderingEventArgs	treemap	skip	the component itself
+LegendSettingsModel	alignment	door	Property<FusionTreeMapAlignment>
+LegendSettingsModel	background	door	Property<string>
+LegendSettingsModel	border	door	LiveObject<BorderModel>
+LegendSettingsModel	fill	door	Property<string?>
+LegendSettingsModel	height	door	Property<string>
+LegendSettingsModel	imageUrl	door	Property<string?>
+LegendSettingsModel	invertedPointer	door	Property<bool>
+LegendSettingsModel	labelDisplayMode	door	Property<FusionTreeMapLabelIntersectAction>
+LegendSettingsModel	labelPosition	door	Property<FusionTreeMapLabelPlacement>
+LegendSettingsModel	location	door	LiveObject<Location>
+LegendSettingsModel	mode	door	Property<FusionTreeMapLegendMode>
+LegendSettingsModel	opacity	door	Property<double>
+LegendSettingsModel	orientation	door	Property<FusionTreeMapLegendOrientation>
+LegendSettingsModel	position	door	Property<FusionTreeMapLegendPosition>
+LegendSettingsModel	removeDuplicateLegend	door	Property<bool>
+LegendSettingsModel	shape	door	Property<FusionTreeMapLegendShape>
+LegendSettingsModel	shapeBorder	door	LiveObject<BorderModel>
+LegendSettingsModel	shapeHeight	door	Property<double>
+LegendSettingsModel	shapePadding	door	Property<double>
+LegendSettingsModel	shapeWidth	door	Property<double>
+LegendSettingsModel	showLegendPath	door	Property<string?>
+LegendSettingsModel	textStyle	door	LiveObject<FontModel>
+LegendSettingsModel	title	door	LiveObject<CommonTitleSettingsModel>
+LegendSettingsModel	titleStyle	door	LiveObject<FontModel>
+LegendSettingsModel	valuePath	door	Property<string?>
+LegendSettingsModel	visible	door	Property<bool>
+LegendSettingsModel	width	door	Property<string>
+LevelSettingsModel	autoFill	door	Property<bool>
+LevelSettingsModel	border	door	LiveObject<BorderModel>
+LevelSettingsModel	colorMapping	door	LiveObjects<ColorMappingModel>
+LevelSettingsModel	fill	door	Property<string?>
+LevelSettingsModel	groupGap	door	Property<double>
+LevelSettingsModel	groupPadding	door	Property<double>
+LevelSettingsModel	groupPath	door	Property<string?>
+LevelSettingsModel	headerAlignment	door	Property<FusionTreeMapAlignment>
+LevelSettingsModel	headerFormat	door	Property<string?>
+LevelSettingsModel	headerHeight	door	Property<double>
+LevelSettingsModel	headerStyle	door	LiveObject<FontModel>
+LevelSettingsModel	headerTemplate	door	WriteOnly<string>
+LevelSettingsModel	headerTemplate as a function	skip	a template the probe never saw called
+LevelSettingsModel	opacity	door	Property<double>
+LevelSettingsModel	showHeader	door	Property<bool>
+LevelSettingsModel	templatePosition	door	Property<FusionTreeMapLabelPosition>
+ILoadEventArgs	cancel	door	Property<bool>
+ILoadEventArgs	name	door	Property<string>
+ILoadEventArgs	treemap	skip	the component itself
+ILoadedEventArgs	cancel	door	Property<bool>
+ILoadedEventArgs	isResized	door	Property<bool>
+ILoadedEventArgs	name	door	Property<string>
+ILoadedEventArgs	treemap	skip	the component itself
+MarginModel	bottom	door	Property<double>
+MarginModel	left	door	Property<double>
+MarginModel	right	door	Property<double>
+MarginModel	top	door	Property<double>
+IMouseMoveEventArgs	cancel	door	Property<bool>
+IMouseMoveEventArgs	mouseEvent	door	LiveObject<PointerEvent>
+IMouseMoveEventArgs	name	door	Property<string>
+IMouseMoveEventArgs	treemap	skip	the component itself
+ElementObject	className	door	Property<string>
+ElementObject	clientHeight	door	ReadOnly<double>
+ElementObject	clientWidth	door	ReadOnly<double>
+ElementObject	getAttribute	door	1 overload
+ElementObject	hasAttribute	door	1 overload
+ElementObject	id	door	Property<string>
+ElementObject	nodeName	door	ReadOnly<string>
+ElementObject	nodeType	door	ReadOnly<double>
+ElementObject	scrollHeight	door	ReadOnly<double>
+ElementObject	scrollLeft	door	Property<double>
+ElementObject	scrollTop	door	Property<double>
+ElementObject	scrollWidth	door	ReadOnly<double>
+ElementObject	tagName	door	ReadOnly<string>
+ElementObject	textContent	door	Property<string>
+QueryObject	addParams	door	1 overload
+QueryObject	aggregate	door	1 overload
+QueryObject	clone	door	1 overload
+QueryObject	dataManager	skip	@hidden
+QueryObject	distinct	skip	@hidden
+QueryObject	distincts	skip	@hidden
+QueryObject	execute	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+QueryObject	executeLocal	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+QueryObject	expand	door	1 overload
+QueryObject	expands	skip	@hidden
+QueryObject	fKey	skip	@hidden
+QueryObject	foreignKey	door	1 overload
+QueryObject	from	door	1 overload
+QueryObject	fromTable	skip	@hidden
+QueryObject	group	door	1 overload
+QueryObject	groupedColumns	skip	@hidden
+QueryObject	hierarchy	skip	parameter selectorFn has no usable type
+QueryObject	isChild	skip	@hidden
+QueryObject	isCountRequired	skip	@hidden
+QueryObject	key	skip	@hidden
+QueryObject	lazyLoad	skip	@hidden
+QueryObject	lookups	skip	@hidden
+QueryObject	moduleName	skip	@hidden
+QueryObject	page	door	1 overload
+QueryObject	params	skip	@hidden
+QueryObject	queries	skip	@hidden
+QueryObject	range	door	1 overload
+QueryObject	requiresCount	door	1 overload
+QueryObject	search	door	15 overloads
+QueryObject	select	door	1 overload
+QueryObject	setKey	door	1 overload
+QueryObject	skip	door	1 overload
+QueryObject	sortBy	door	3 overloads
+QueryObject	sortByDesc	door	1 overload
+QueryObject	sortByForeignKey	door	5 overloads
+QueryObject	sortedColumns	skip	@hidden
+QueryObject	subQuery	skip	@hidden
+QueryObject	subQuerySelector	skip	@hidden
+QueryObject	take	door	1 overload
+QueryObject	using	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+QueryObject	where	door	36 overloads
+IResizeEventArgs	cancel	door	Property<bool>
+IResizeEventArgs	currentSize	door	LiveObject<Size>
+IResizeEventArgs	name	door	Property<string>
+IResizeEventArgs	previousSize	door	LiveObject<Size>
+IResizeEventArgs	treemap	skip	the component itself
+SelectionSettingsModel	border	door	LiveObject<BorderModel>
+SelectionSettingsModel	enable	door	Property<bool>
+SelectionSettingsModel	fill	door	Property<string?>
+SelectionSettingsModel	mode	door	Property<FusionTreeMapHighLightMode>
+SelectionSettingsModel	opacity	door	Property<string>
+TitleSettingsModel	alignment	door	Property<FusionTreeMapAlignment>
+TitleSettingsModel	description	door	Property<string>
+TitleSettingsModel	subtitleSettings	door	LiveObject<SubTitleSettingsModel>
+TitleSettingsModel	text	door	Property<string>
+TitleSettingsModel	textStyle	door	LiveObject<FontModel>
+ITreeMapTooltipRenderEventArgs	cancel	door	Property<bool>
+ITreeMapTooltipRenderEventArgs	element	door	LiveObject<ElementObject>
+ITreeMapTooltipRenderEventArgs	eventArgs	door	LiveObject<PointerEvent>
+ITreeMapTooltipRenderEventArgs	item	door	LiveObject<ITreeMapTooltipRenderEventArgsItem>
+ITreeMapTooltipRenderEventArgs	name	door	Property<string>
+ITreeMapTooltipRenderEventArgs	options	door	LiveObject<ITreeMapTooltipRenderEventArgsOptions>
+ITreeMapTooltipRenderEventArgs	treemap	skip	the component itself
+TooltipSettingsModel	border	door	LiveObject<BorderModel>
+TooltipSettingsModel	fill	door	Property<string?>
+TooltipSettingsModel	format	door	Property<string?>
+TooltipSettingsModel	opacity	door	Property<double>
+TooltipSettingsModel	template	door	WriteOnly<string>
+TooltipSettingsModel	template as a function	skip	a template the probe never saw called
+TooltipSettingsModel	textStyle	door	LiveObject<FontModel>
+TooltipSettingsModel	visible	door	Property<bool>
+TooltipSettingsModel	markerShapes	skip	@private
+IItemClickEventArgsItem	data	door	Property<TRow>
+IItemClickEventArgsItem	groupIndex	door	Property<int>
+IItemClickEventArgsItem	groupName	door	Property<string>
+IItemClickEventArgsItem	isDrilled	door	Property<bool>
+IItemClickEventArgsItem	isLeafItem	door	Property<bool>
+IItemClickEventArgsItem	itemArea	door	Property<double>
+IItemClickEventArgsItem	levelOrderName	door	Property<string>
+IItemClickEventArgsItem	name	door	Property<string>
+IItemClickEventArgsItem	options	door	LiveObject<IItemClickEventArgsItemOptions>
+IItemClickEventArgsItem	parent	door	LiveObject<IItemClickEventArgsItemParent>
+IItemClickEventArgsItem	rect	door	LiveObject<IItemClickEventArgsItemRect>
+IItemClickEventArgsItem	weight	door	Property<double>
+IDrillStartEventArgsItem	ward	skip	the probe saw array
+IItemMoveEventArgsItem	bed	skip	the probe saw array
+IItemMoveEventArgsItem	data	door	Property<TRow>
+IItemMoveEventArgsItem	groupIndex	door	Property<int>
+IItemMoveEventArgsItem	groupName	door	Property<string>
+IItemMoveEventArgsItem	isDrilled	door	Property<bool>
+IItemMoveEventArgsItem	isLeafItem	door	Property<bool>
+IItemMoveEventArgsItem	itemArea	door	Property<double>
+IItemMoveEventArgsItem	levelOrderName	door	Property<string>
+IItemMoveEventArgsItem	name	door	Property<string>
+IItemMoveEventArgsItem	options	door	LiveObject<IItemMoveEventArgsItemOptions>
+IItemMoveEventArgsItem	parent	door	LiveObject<IItemMoveEventArgsItemParent>
+IItemMoveEventArgsItem	rect	door	LiveObject<IItemMoveEventArgsItemRect>
+IItemMoveEventArgsItem	weight	door	Property<double>
+IItemRenderingEventArgsCurrentItem	bed	skip	the probe saw array
+IItemRenderingEventArgsCurrentItem	data	door	Property<TRow>
+IItemRenderingEventArgsCurrentItem	groupIndex	door	Property<int>
+IItemRenderingEventArgsCurrentItem	groupName	door	Property<string>
+IItemRenderingEventArgsCurrentItem	isDrilled	door	Property<bool>
+IItemRenderingEventArgsCurrentItem	isLeafItem	door	Property<bool>
+IItemRenderingEventArgsCurrentItem	itemArea	door	Property<double>
+IItemRenderingEventArgsCurrentItem	levelOrderName	door	Property<string>
+IItemRenderingEventArgsCurrentItem	name	door	Property<string>
+IItemRenderingEventArgsCurrentItem	options	door	LiveObject<IItemRenderingEventArgsCurrentItemOptions>
+IItemRenderingEventArgsCurrentItem	parent	door	LiveObject<IItemRenderingEventArgsCurrentItemParent>
+IItemRenderingEventArgsCurrentItem	rect	door	LiveObject<IItemRenderingEventArgsCurrentItemRect>
+IItemRenderingEventArgsCurrentItem	weight	door	Property<double>
+IItemRenderingEventArgsOptions	border	door	LiveObject<IItemRenderingEventArgsOptionsBorder>
+IItemRenderingEventArgsOptions	fill	door	Property<string>
+IItemRenderingEventArgsOptions	opacity	skip	the probe saw mixed:number|string
+ColorMappingModel	color	door	Property<string?>
+ColorMappingModel	color	door	Property<IReadOnlyList<string>?>
+ColorMappingModel	from	door	Property<double?>
+ColorMappingModel	label	door	Property<string?>
+ColorMappingModel	maxOpacity	door	Property<double?>
+ColorMappingModel	minOpacity	door	Property<double?>
+ColorMappingModel	showLegend	door	Property<bool>
+ColorMappingModel	to	door	Property<double?>
+ColorMappingModel	value	door	WriteOnly<double>
+ColorMappingModel	value	door	WriteOnly<string>
+FontModel	color	door	Property<string?>
+FontModel	fontFamily	door	Property<string>
+FontModel	fontStyle	door	Property<string>
+FontModel	fontWeight	door	Property<string?>
+FontModel	opacity	door	Property<double>
+FontModel	size	door	Property<string?>
+Location	x	door	Property<double>
+Location	y	door	Property<double>
+CommonTitleSettingsModel	description	door	Property<string>
+CommonTitleSettingsModel	text	door	Property<string>
+Predicate	[index]	skip	not a C# identifier
+Predicate	and	door	28 overloads
+Predicate	andnot	door	28 overloads
+Predicate	comparer	skip	@hidden
+Predicate	condition	skip	@hidden
+Predicate	field	skip	@hidden
+Predicate	ignoreAccent	skip	@hidden
+Predicate	ignoreCase	skip	@hidden
+Predicate	isComplex	skip	@hidden
+Predicate	matchCase	skip	@hidden
+Predicate	operator	skip	@hidden
+Predicate	or	door	28 overloads
+Predicate	ornot	door	28 overloads
+Predicate	predicates	skip	@hidden
+Predicate	toJson	door	1 overload
+Predicate	validate	door	1 overload
+Predicate	value	skip	@hidden
+Size	height	door	Property<double>
+Size	width	door	Property<double>
+SubTitleSettingsModel	alignment	door	Property<FusionTreeMapAlignment>
+SubTitleSettingsModel	description	door	Property<string>
+SubTitleSettingsModel	text	door	Property<string>
+SubTitleSettingsModel	textStyle	door	LiveObject<FontModel>
+ITreeMapTooltipRenderEventArgsItem	bed	skip	the probe saw array
+ITreeMapTooltipRenderEventArgsItem	data	door	Property<TRow>
+ITreeMapTooltipRenderEventArgsItem	groupIndex	door	Property<int>
+ITreeMapTooltipRenderEventArgsItem	groupName	door	Property<string>
+ITreeMapTooltipRenderEventArgsItem	isDrilled	door	Property<bool>
+ITreeMapTooltipRenderEventArgsItem	isLeafItem	door	Property<bool>
+ITreeMapTooltipRenderEventArgsItem	itemArea	door	Property<double>
+ITreeMapTooltipRenderEventArgsItem	levelOrderName	door	Property<string>
+ITreeMapTooltipRenderEventArgsItem	name	door	Property<string>
+ITreeMapTooltipRenderEventArgsItem	options	door	LiveObject<ITreeMapTooltipRenderEventArgsItemOptions>
+ITreeMapTooltipRenderEventArgsItem	parent	door	LiveObject<ITreeMapTooltipRenderEventArgsItemParent>
+ITreeMapTooltipRenderEventArgsItem	rect	door	LiveObject<ITreeMapTooltipRenderEventArgsItemRect>
+ITreeMapTooltipRenderEventArgsItem	weight	door	Property<double>
+ITreeMapTooltipRenderEventArgsOptions	border	door	LiveObject<ITreeMapTooltipRenderEventArgsOptionsBorder>
+ITreeMapTooltipRenderEventArgsOptions	data	door	Property<TRow>
+ITreeMapTooltipRenderEventArgsOptions	location	door	LiveObject<ITreeMapTooltipRenderEventArgsOptionsLocation>
+ITreeMapTooltipRenderEventArgsOptions	template	door	Property<string>
+ITreeMapTooltipRenderEventArgsOptions	text	skip	the probe saw array
+ITreeMapTooltipRenderEventArgsOptions	textStyle	door	LiveObject<ITreeMapTooltipRenderEventArgsOptionsTextStyle>
+IPrintEventArgs	htmlContent	door	ReadOnly<ElementObject>
+IItemClickEventArgs	mouseEvent	door	ReadOnly<PointerEvent>
+IDoubleClickEventArgs	mouseEvent	door	ReadOnly<PointerEvent>
+IDrillStartEventArgs	element	door	ReadOnly<ElementObject>
+IItemMoveEventArgs	mouseEvent	door	ReadOnly<PointerEvent>
+IMouseMoveEventArgs	mouseEvent	door	ReadOnly<PointerEvent>
+ITreeMapTooltipRenderEventArgs	element	door	ReadOnly<ElementObject?>
+ITreeMapTooltipRenderEventArgs	eventArgs	door	ReadOnly<PointerEvent>

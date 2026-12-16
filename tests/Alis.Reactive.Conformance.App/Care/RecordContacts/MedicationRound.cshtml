@@ -1,0 +1,23 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.ProgressBar
+@model MedicationRound
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Medication round";
+    var plan = Html.ReactivePlan<MedicationRound>();
+}
+<h1>Medication round</h1>
+@(Html.FusionProgressBar(plan, "round-progress", build => build
+        .Type(ProgressType.Linear)
+        .Value(Model.DosesGiven)
+        .ShowProgressValue(true)
+        .Animation(new ProgressBarAnimation { Enable = true, Duration = 300 }))
+    .Reactive(bar => bar.AnimationComplete, (done, pipeline) => pipeline.Element("round-done").Text.Set(done.Value)))
+<p>Round shown at: <output id="round-done">-</output></p>
+@(Html.NativeButton("record-dose", "Record the next dose")
+    .Reactive(plan, button => button.Click, (_, pipeline) => pipeline.Component<FusionProgressBar>("round-progress").Value.Set(75)))
+@Html.RenderPlan(plan)

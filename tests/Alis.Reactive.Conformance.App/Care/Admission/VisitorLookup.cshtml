@@ -1,0 +1,23 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model VisitorLookup
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Visitor lookup";
+    var plan = Html.ReactivePlan<VisitorLookup>();
+}
+<h1>Visitor lookup</h1>
+@(Html.NativeButton("find-blank-name", "Find a blank name").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+    .Get<VisitorLookup>(CareEndpoints.VisitorsFound, request => request.Query(lookup => lookup.Name, "   "))
+    .Validate<VisitorLookupRules>()
+    .OnSuccess(Content.Text, (found, pipeline) => pipeline.Element("found").Text.Set(found.Body))))
+@(Html.NativeButton("find-ruth", "Find Ruth").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+    .Get<VisitorLookup>(CareEndpoints.VisitorsFound, request => request.Query(lookup => lookup.Name, "Ruth"))
+    .Validate<VisitorLookupRules>()
+    .OnSuccess(Content.Text, (found, pipeline) => pipeline.Element("found").Text.Set(found.Body))))
+<p>Found: <span id="found"></span></p>
+@Html.RenderPlan(plan)

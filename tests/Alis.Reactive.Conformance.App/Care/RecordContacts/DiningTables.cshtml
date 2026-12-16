@@ -1,0 +1,22 @@
+@using Alis.Reactive.ArrayLambdas
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model DiningTables
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Dining tables";
+    var plan = Html.ReactivePlan<DiningTables>();
+}
+<h1>Dining tables</h1>
+@(Html.FusionListBox<DiningTables, string[]>(plan, "dining-tables", build => build.DataSource(Model.Seated)))
+<button type="button" @Html.Raises(plan, DiningTableLookups.Dev)>Find Dev's table</button>
+<button type="button" @Html.Raises(plan, DiningTableLookups.Carey)>Find Carey's table</button>
+<p id="found-table">Not looked up</p>
+@{
+    Html.On(plan, trigger => trigger
+        .CustomEvent(DiningTableLookups.Dev, pipeline => pipeline.Element("found-table").Text.Set(pipeline.Component<FusionListBox<string[]>>("dining-tables").GetDataList<SeatedCompanion>().Find(seated => seated.Text == "Dev", seated => seated.Table)))
+        .CustomEvent(DiningTableLookups.Carey, pipeline => pipeline.Element("found-table").Text.Set(pipeline.Component<FusionListBox<string[]>>("dining-tables").DataSource<SeatedCompanion>().Find(seated => seated.Text == "Carey", seated => seated.Table))));
+}
+@Html.RenderPlan(plan)

@@ -1,0 +1,492 @@
+probe	1	33.1.47
+observed	axisRendering
+argument	axisRendering	0	object	false
+observed	dataLabelRendering
+argument	dataLabelRendering	0	object	false
+observed	load
+argument	load	0	object	false
+observed	loaded
+argument	loaded	0	object	false
+observed	markerRendering
+argument	markerRendering	0	object	false
+observed	pointRegionMouseClick
+argument	pointRegionMouseClick	0	object	false
+observed	pointRegionMouseMove
+argument	pointRegionMouseMove	0	object	false
+observed	pointRendering
+argument	pointRendering	0	object	false
+observed	resize
+argument	resize	0	object	false
+observed	seriesRendering
+argument	seriesRendering	0	object	false
+observed	sparklineMouseClick
+argument	sparklineMouseClick	0	object	false
+observed	sparklineMouseMove
+argument	sparklineMouseMove	0	object	false
+observed	tooltipInitialize
+argument	tooltipInitialize	0	object	false
+plain	@syncfusion/ej2-charts	IAxisRenderingEventArgs
+member	@syncfusion/ej2-charts	IAxisRenderingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IAxisRenderingEventArgs	lineColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAxisRenderingEventArgs	lineWidth	property	false	false	false	number
+member	@syncfusion/ej2-charts	IAxisRenderingEventArgs	maxX	property	false	false	false	number
+member	@syncfusion/ej2-charts	IAxisRenderingEventArgs	maxY	property	false	false	false	number
+member	@syncfusion/ej2-charts	IAxisRenderingEventArgs	minX	property	false	false	false	number
+member	@syncfusion/ej2-charts	IAxisRenderingEventArgs	minY	property	false	false	false	number
+member	@syncfusion/ej2-charts	IAxisRenderingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAxisRenderingEventArgs	sparkline	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline
+chain	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	charts.Sparkline base.Component base.Base
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	axisSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline.axisSettings
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline.border
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	containerArea	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline.containerArea
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	dataLabelSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline.dataLabelSettings
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	endPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	fill	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	format	property	true	true	false	null
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	height	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	highPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	lineWidth	property	false	false	false	number
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	locale	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	lowPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	markerSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline.markerSettings
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	opacity	property	false	false	false	number
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	padding	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline.padding
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	palette	property	false	false	false	array
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	rangeBandSettings	property	false	false	false	array
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	rangePadding	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	startPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	theme	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline.tooltipSettings
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	type	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	valueType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	width	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	xName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IAxisRenderingEventArgs.sparkline	yName	property	false	false	false	string
+member	@syncfusion/ej2-charts	IAxisRenderingEventArgs	value	property	false	false	false	number
+plain	@syncfusion/ej2-charts	IDataLabelRenderingEventArgs
+member	@syncfusion/ej2-charts	IDataLabelRenderingEventArgs	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.border
+chain	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.border	charts.SparklineBorder base.ChildProperty
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.border	color	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.border	width	property	false	false	false	number
+member	@syncfusion/ej2-charts	IDataLabelRenderingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IDataLabelRenderingEventArgs	color	property	false	false	false	string
+member	@syncfusion/ej2-charts	IDataLabelRenderingEventArgs	fill	property	false	false	false	string
+member	@syncfusion/ej2-charts	IDataLabelRenderingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IDataLabelRenderingEventArgs	pointIndex	property	false	false	false	number
+member	@syncfusion/ej2-charts	IDataLabelRenderingEventArgs	sparkline	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline
+chain	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	charts.Sparkline base.Component base.Base
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	axisSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline.axisSettings
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline.border
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	containerArea	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline.containerArea
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	dataLabelSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline.dataLabelSettings
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	endPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	fill	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	format	property	true	true	false	null
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	height	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	highPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	lineWidth	property	false	false	false	number
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	locale	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	lowPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	markerSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline.markerSettings
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	opacity	property	false	false	false	number
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	padding	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline.padding
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	palette	property	false	false	false	array
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	rangeBandSettings	property	false	false	false	array
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	rangePadding	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	startPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	theme	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline.tooltipSettings
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	type	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	valueType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	width	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	xName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IDataLabelRenderingEventArgs.sparkline	yName	property	false	false	false	string
+member	@syncfusion/ej2-charts	IDataLabelRenderingEventArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-charts	IDataLabelRenderingEventArgs	x	property	false	false	false	number
+member	@syncfusion/ej2-charts	IDataLabelRenderingEventArgs	y	property	false	false	false	number
+plain	@syncfusion/ej2-charts	ISparklineLoadEventArgs
+member	@syncfusion/ej2-charts	ISparklineLoadEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISparklineLoadEventArgs	sparkline	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline
+chain	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	charts.Sparkline base.Component base.Base
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	axisSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline.axisSettings
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline.border
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	containerArea	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline.containerArea
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	dataLabelSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline.dataLabelSettings
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	endPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	fill	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	height	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	highPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	lineWidth	property	false	false	false	number
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	locale	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	lowPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	markerSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline.markerSettings
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	opacity	property	false	false	false	number
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	padding	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline.padding
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	palette	property	false	false	false	array
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	rangeBandSettings	property	false	false	false	array
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	rangePadding	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	startPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	theme	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline.tooltipSettings
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	type	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	valueType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	width	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	xName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadEventArgs.sparkline	yName	property	false	false	false	string
+plain	@syncfusion/ej2-charts	ISparklineLoadedEventArgs
+member	@syncfusion/ej2-charts	ISparklineLoadedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISparklineLoadedEventArgs	sparkline	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline
+chain	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	charts.Sparkline base.Component base.Base
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	axisSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline.axisSettings
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline.border
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	containerArea	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline.containerArea
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	dataLabelSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline.dataLabelSettings
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	endPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	fill	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	format	property	true	true	false	null
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	height	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	highPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	lineWidth	property	false	false	false	number
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	locale	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	lowPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	markerSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline.markerSettings
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	opacity	property	false	false	false	number
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	padding	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline.padding
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	palette	property	false	false	false	array
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	rangeBandSettings	property	false	false	false	array
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	rangePadding	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	startPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	theme	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline.tooltipSettings
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	type	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	valueType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	width	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	xName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineLoadedEventArgs.sparkline	yName	property	false	false	false	string
+plain	@syncfusion/ej2-charts	IMarkerRenderingEventArgs
+member	@syncfusion/ej2-charts	IMarkerRenderingEventArgs	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.border
+plain	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.border
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.border	color	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.border	width	property	false	false	false	number
+member	@syncfusion/ej2-charts	IMarkerRenderingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IMarkerRenderingEventArgs	fill	property	false	false	false	string
+member	@syncfusion/ej2-charts	IMarkerRenderingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IMarkerRenderingEventArgs	pointIndex	property	false	false	false	number
+member	@syncfusion/ej2-charts	IMarkerRenderingEventArgs	size	property	false	false	false	number
+member	@syncfusion/ej2-charts	IMarkerRenderingEventArgs	sparkline	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline
+chain	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	charts.Sparkline base.Component base.Base
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	axisSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline.axisSettings
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline.border
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	containerArea	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline.containerArea
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	dataLabelSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline.dataLabelSettings
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	endPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	fill	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	format	property	true	true	false	null
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	height	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	highPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	lineWidth	property	false	false	false	number
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	locale	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	lowPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	markerSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline.markerSettings
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	opacity	property	false	false	false	number
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	padding	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline.padding
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	palette	property	false	false	false	array
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	rangeBandSettings	property	false	false	false	array
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	rangePadding	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	startPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	theme	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline.tooltipSettings
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	type	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	valueType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	width	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	xName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IMarkerRenderingEventArgs.sparkline	yName	property	false	false	false	string
+member	@syncfusion/ej2-charts	IMarkerRenderingEventArgs	x	property	false	false	false	number
+member	@syncfusion/ej2-charts	IMarkerRenderingEventArgs	y	property	false	false	false	number
+plain	@syncfusion/ej2-charts	IPointRegionEventArgs
+member	@syncfusion/ej2-charts	IPointRegionEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IPointRegionEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-charts	IPointRegionEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IPointRegionEventArgs	pointIndex	property	false	false	false	number
+member	@syncfusion/ej2-charts	IPointRegionEventArgs	sparkline	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline
+chain	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	charts.Sparkline base.Component base.Base
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	axisSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline.axisSettings
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline.border
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	containerArea	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline.containerArea
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	dataLabelSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline.dataLabelSettings
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	endPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	fill	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	format	property	false	true	false	null
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	height	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	highPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	lineWidth	property	false	false	false	number
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	locale	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	lowPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	markerSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline.markerSettings
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	opacity	property	false	false	false	number
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	padding	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline.padding
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	palette	property	false	false	false	array
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	rangeBandSettings	property	false	false	false	array
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	rangePadding	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	startPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	theme	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline.tooltipSettings
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	type	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	valueType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	width	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	xName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.IPointRegionEventArgs.sparkline	yName	property	false	false	false	string
+plain	@syncfusion/ej2-charts	ISparklinePointEventArgs
+member	@syncfusion/ej2-charts	ISparklinePointEventArgs	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklinePointEventArgs.border
+plain	@syncfusion/ej2-charts	Sparkline.ISparklinePointEventArgs.border
+member	@syncfusion/ej2-charts	Sparkline.ISparklinePointEventArgs.border	color	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklinePointEventArgs.border	width	property	false	false	false	number
+member	@syncfusion/ej2-charts	ISparklinePointEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	ISparklinePointEventArgs	fill	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISparklinePointEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISparklinePointEventArgs	pointIndex	property	false	false	false	number
+plain	@syncfusion/ej2-charts	ISparklineResizeEventArgs
+member	@syncfusion/ej2-charts	ISparklineResizeEventArgs	currentSize	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.currentSize
+chain	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.currentSize	unexported
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.currentSize	height	property	false	false	false	number
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.currentSize	width	property	false	false	false	number
+member	@syncfusion/ej2-charts	ISparklineResizeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISparklineResizeEventArgs	previousSize	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.previousSize
+chain	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.previousSize	unexported
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.previousSize	height	property	false	false	false	number
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.previousSize	width	property	false	false	false	number
+member	@syncfusion/ej2-charts	ISparklineResizeEventArgs	sparkline	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline
+chain	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	charts.Sparkline base.Component base.Base
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	axisSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline.axisSettings
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline.border
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	containerArea	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline.containerArea
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	dataLabelSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline.dataLabelSettings
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	endPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	fill	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	format	property	false	true	false	null
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	height	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	highPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	lineWidth	property	false	false	false	number
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	locale	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	lowPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	markerSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline.markerSettings
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	opacity	property	false	false	false	number
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	padding	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline.padding
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	palette	property	false	false	false	array
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	rangeBandSettings	property	false	false	false	array
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	rangePadding	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	startPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	theme	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline.tooltipSettings
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	type	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	valueType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	width	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	xName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineResizeEventArgs.sparkline	yName	property	false	false	false	string
+plain	@syncfusion/ej2-charts	ISeriesRenderingEventArgs
+member	@syncfusion/ej2-charts	ISeriesRenderingEventArgs	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.border
+chain	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.border	charts.SparklineBorder base.ChildProperty
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.border	color	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.border	width	property	false	false	false	number
+member	@syncfusion/ej2-charts	ISeriesRenderingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	ISeriesRenderingEventArgs	fill	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISeriesRenderingEventArgs	lineWidth	property	false	false	false	number
+member	@syncfusion/ej2-charts	ISeriesRenderingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISeriesRenderingEventArgs	sparkline	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline
+chain	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	charts.Sparkline base.Component base.Base
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	axisSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline.axisSettings
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline.border
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	containerArea	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline.containerArea
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	dataLabelSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline.dataLabelSettings
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	endPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	fill	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	format	property	true	true	false	null
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	height	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	highPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	lineWidth	property	false	false	false	number
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	locale	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	lowPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	markerSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline.markerSettings
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	opacity	property	false	false	false	number
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	padding	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline.padding
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	palette	property	false	false	false	array
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	rangeBandSettings	property	false	false	false	array
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	rangePadding	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	startPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	theme	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline.tooltipSettings
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	type	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	valueType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	width	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	xName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISeriesRenderingEventArgs.sparkline	yName	property	false	false	false	string
+plain	@syncfusion/ej2-charts	ISparklineMouseEventArgs
+member	@syncfusion/ej2-charts	ISparklineMouseEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	ISparklineMouseEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-charts	ISparklineMouseEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISparklineMouseEventArgs	sparkline	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline
+chain	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	charts.Sparkline base.Component base.Base
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	axisSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline.axisSettings
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline.border
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	containerArea	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline.containerArea
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	dataLabelSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline.dataLabelSettings
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	endPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	fill	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	format	property	false	true	false	null
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	height	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	highPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	lineWidth	property	false	false	false	number
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	locale	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	lowPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	markerSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline.markerSettings
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	opacity	property	false	false	false	number
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	padding	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline.padding
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	palette	property	false	false	false	array
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	rangeBandSettings	property	false	false	false	array
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	rangePadding	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	startPointColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	theme	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline.tooltipSettings
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	type	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	valueType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	width	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	xName	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ISparklineMouseEventArgs.sparkline	yName	property	false	false	false	string
+plain	@syncfusion/ej2-charts	ITooltipRenderingEventArgs
+member	@syncfusion/ej2-charts	ITooltipRenderingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	ITooltipRenderingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ITooltipRenderingEventArgs	text	property	false	false	false	array
+member	@syncfusion/ej2-charts	ITooltipRenderingEventArgs	textStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	Sparkline.ITooltipRenderingEventArgs.textStyle
+plain	@syncfusion/ej2-charts	Sparkline.ITooltipRenderingEventArgs.textStyle
+member	@syncfusion/ej2-charts	Sparkline.ITooltipRenderingEventArgs.textStyle	color	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ITooltipRenderingEventArgs.textStyle	fontFamily	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ITooltipRenderingEventArgs.textStyle	fontStyle	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ITooltipRenderingEventArgs.textStyle	fontWeight	property	false	false	false	string
+member	@syncfusion/ej2-charts	Sparkline.ITooltipRenderingEventArgs.textStyle	opacity	property	false	false	false	number
+member	@syncfusion/ej2-charts	Sparkline.ITooltipRenderingEventArgs.textStyle	size	property	false	false	false	string
+fluent	@syncfusion/ej2-data	Query	addParams	true
+fluent	@syncfusion/ej2-data	Query	aggregate	true
+fluent	@syncfusion/ej2-data	Query	clone	false
+fluent	@syncfusion/ej2-data	Query	distinct	true
+fluent	@syncfusion/ej2-data	Query	expand	true
+fluent	@syncfusion/ej2-data	Query	foreignKey	true
+fluent	@syncfusion/ej2-data	Query	from	true
+fluent	@syncfusion/ej2-data	Query	group	true
+fluent	@syncfusion/ej2-data	Query	page	true
+fluent	@syncfusion/ej2-data	Query	range	true
+fluent	@syncfusion/ej2-data	Query	requiresCount	true
+fluent	@syncfusion/ej2-data	Query	search	true
+fluent	@syncfusion/ej2-data	Query	select	true
+fluent	@syncfusion/ej2-data	Query	setKey	true
+fluent	@syncfusion/ej2-data	Query	skip	true
+fluent	@syncfusion/ej2-data	Query	sortBy	true
+fluent	@syncfusion/ej2-data	Query	sortByDesc	true
+fluent	@syncfusion/ej2-data	Query	sortByForeignKey	true
+fluent	@syncfusion/ej2-data	Query	take	true
+fluent	@syncfusion/ej2-data	Query	where	true

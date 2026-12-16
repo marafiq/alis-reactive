@@ -1,0 +1,22 @@
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model VisitorPass
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Visitor pass";
+    var plan = Html.ReactivePlan<VisitorPass>();
+}
+<h1>Visitor pass</h1>
+<button type="button" @Html.Raises(plan, VisitorPassButtons.Issue)>Issue the pass</button>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(VisitorPassButtons.Issue, pipeline => pipeline
+        .Post<VisitorPass>(RequestsAndResponsesEndpoints.VisitorPasses, request => request.Json(body => body.Set(sent => sent.Visitor.Name, "Ada")))
+        .OnSuccess(Content.Text, (issued, pipeline) => pipeline.When(issued.Request.Read(sent => sent.Visitor).NotNull())
+            .Then(pipeline => pipeline.Element("pass-name").Text.Set("A visitor"))
+            .Else(pipeline => pipeline.Element("pass-name").Text.Set("No visitor")))));
+}
+<p>Issued to: <span id="pass-name">-</span></p>
+@Html.RenderPlan(plan)

@@ -1,0 +1,19 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model PairedAdmission
+@{
+    var plan = Html.ReactivePlan<PairedAdmission>();
+}
+<h2>Paired admission card</h2>
+@if (Model.ParentRendersTheBed)
+{
+    @(Html.InputField(plan, m => m.Bed, options => options.Label("Bed")).NativeTextBox())
+}
+<p>Parent: <span id="paired-parent">Waiting</span></p>
+@await Html.PartialAsync("/Care/Round/LivePairedBedCard.cshtml", Model)
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(LiveRoundButtons.ReadTheChildBed, pipeline => pipeline.Element("paired-parent").Text.Set("Heard")));
+}
+@Html.RenderPlan(plan)

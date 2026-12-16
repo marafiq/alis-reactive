@@ -1,0 +1,61 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model HandbackDesk
+@{
+    Layout = "/Care/Record/_ScriptedLayout.cshtml";
+    ViewData["Title"] = "Handback desk";
+    var plan = Html.ReactivePlan<HandbackDesk>();
+}
+<h1>Handback of @Model.Resident</h1>
+<button type="button" @Html.Raises(plan, HandbackDesks.BringTheCard)>Bring the card</button>
+<button type="button" @Html.Raises(plan, HandbackDesks.ReplaceTheNightNotes)>Replace the notes</button>
+<button type="button" @Html.Raises(plan, HandbackDesks.RingTheDesk)>Ring the desk</button>
+<p>Desk bell: <span id="handback-desk-bell">Silent</span></p>
+<p>Notes bell: <span id="handback-notes-bell">-</span></p>
+<p>Desk: <span id="handback-status">Open</span></p>
+<p>Left on the desk: <span id="handback-left">-</span></p>
+@if (Model.Clears)
+{
+    <button type="button" @Html.Raises(plan, HandbackDesks.ClearTheDesk)>Clear the desk</button>
+    <p>Desk clearing: <output id="$slot:handback-card" aria-label="Desk clearing">Not cleared</output></p>
+}
+<section id="handback-card" aria-label="Card">
+    @if (Model.CardAtBoot)
+    {
+        @await Html.PartialAsync("/Care/Record/HandbackCard.cshtml", new HandbackCard("Night card"))
+    }
+</section>
+@if (Model.NotesListen)
+{
+    <section id="handback-notes" aria-label="Notes">@Model.Notes @await Html.PartialAsync("/Care/Record/HandbackNotesBell.cshtml", new HandbackNotesBell("Notes bell"))</section>
+}
+else
+{
+    <section id="handback-notes" aria-label="Notes">@Model.Notes</section>
+}
+@{
+    Html.On(plan, trigger => trigger
+        .CustomEvent(HandbackDesks.BringTheCard, pipeline => pipeline.Get(HandbackDeskEndpoints.Card).Into("handback-card"))
+        .CustomEvent(HandbackDesks.RingTheDesk, pipeline => pipeline.Element("handback-desk-bell").Text.Set("Rang"))
+        .CustomEvent(HandbackDesks.CardHandedBack, pipeline =>
+        {
+            pipeline.Unload("handback-card");
+            pipeline.Element("handback-left").Text.Set(pipeline.Element("handback-card").Children.Items.Count());
+        })
+        .CustomEvent(HandbackDesks.ReplaceTheNightNotes, pipeline =>
+        {
+            pipeline.Element("handback-status").Text.Set("Replacing the notes");
+            pipeline.Element("handback-notes").Text.Set("No notes tonight");
+            pipeline.Element("handback-status").Text.Set("Notes replaced");
+        }));
+    if (Model.Clears)
+    {
+        Html.On(plan, trigger => trigger.CustomEvent(HandbackDesks.ClearTheDesk, pipeline =>
+        {
+            pipeline.Unload("handback-card");
+            pipeline.Element("$slot:handback-card").Text.Set("Desk cleared");
+        }));
+    }
+}
+@Html.RenderPlan(plan)

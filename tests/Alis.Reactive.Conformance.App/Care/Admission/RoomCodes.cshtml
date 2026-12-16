@@ -1,0 +1,27 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model RoomCodes
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Room codes";
+    var plan = Html.ReactivePlan<RoomCodes>();
+}
+<h1>Room codes of the @Model.Wing</h1>
+@using (var codes = Html.BeginRequestContainer(plan, "room-codes"))
+{
+    @(Html.InputField(plan, m => m.Codes["007"], options => options.Label("Room 007 code")).NativeTextBox())
+    <button type="button" @Html.Raises(plan, RoomCodeButtons.Save)>Save the codes</button>
+    Html.On(plan, trigger => trigger.CustomEvent(RoomCodeButtons.Save, pipeline => pipeline
+        .Post<RoomCodes>(RoomCodesEndpoints.Saved, request => request.UrlEncoded(codes.Container, body => { }))
+        .OnSuccess(Content.Text, (saved, pipeline) =>
+        {
+            pipeline.Element("codes-saved").Text.Set(saved.Body);
+            pipeline.Element("code-sent").Text.Set(saved.Request.Read(sent => sent.Codes["007"]));
+        })));
+}
+<p>Saved: <span id="codes-saved">-</span></p>
+<p>Code sent: <span id="code-sent">-</span></p>
+@Html.RenderPlan(plan)

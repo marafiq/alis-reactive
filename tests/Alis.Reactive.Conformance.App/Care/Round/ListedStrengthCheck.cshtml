@@ -1,0 +1,24 @@
+@using Alis.Reactive.ArrayLambdas
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model ListedStrengthCheck
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "The listed strength check";
+    var plan = Html.ReactivePlan<ListedStrengthCheck>();
+    var medicine = Model.Medicine;
+}
+<h1>The listed strength check</h1>
+<p>@Model.Medicine: <span id="strength"></span></p>
+<button type="button" @Html.Raises(plan, ListedStrengthChecks.Check)>Check the strength</button>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(ListedStrengthChecks.Check, pipeline => pipeline.Get(CareEndpoints.ListedStrengthDoses)
+        .OnSuccess<List<ListedDose>>((doses, pipeline) => pipeline.When(doses.Body.Find(d => d.Medicine == medicine, d => d.Strength).In(Model.Listed))
+            .Then(pipeline => pipeline.Element("strength").Text.Set("among the listed strengths"))
+            .Else(pipeline => pipeline.Element("strength").Text.Set("not among the listed strengths")))));
+}
+@Html.RenderPlan(plan)

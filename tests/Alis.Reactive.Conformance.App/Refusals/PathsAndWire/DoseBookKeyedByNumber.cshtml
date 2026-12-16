@@ -1,0 +1,21 @@
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model DoseBook
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Dose book keyed by number";
+    var plan = Html.ReactivePlan<DoseBook>();
+}
+<h1>Dose book keyed by number</h1>
+@using (var book = Html.BeginRequestContainer(plan, "dose-book"))
+{
+    @await Html.PartialFor(m => m.Doses["0"], "/Refusals/PathsAndWire/DoseBookEntry.cshtml")
+    @(Html.NativeButton("save-dose", "Save").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+        .Post<DoseBook>(DoseBooks.Saved, request => request.Json(book.Container, body => { }))
+        .OnSuccess(Content.Text, (saved, pipeline) => pipeline.Element("saved").Text.Set(saved.Body))))
+}
+<p>Saved: <span id="saved">-</span></p>
+@Html.RenderPlan(plan)

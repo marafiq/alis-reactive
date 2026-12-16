@@ -1,0 +1,31 @@
+probe	1	33.1.47
+observed	change
+argument	change	0	object	false
+observed	changed
+argument	changed	0	object	false
+observed	renderedTicks
+argument	renderedTicks	0	object	false
+observed	renderingTicks
+argument	renderingTicks	0	object	false
+observed	tooltipChange
+argument	tooltipChange	0	object	false
+plain	@syncfusion/ej2-inputs	SliderChangeEventArgs
+member	@syncfusion/ej2-inputs	SliderChangeEventArgs	action	property	false	false	false	string
+member	@syncfusion/ej2-inputs	SliderChangeEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	SliderChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	SliderChangeEventArgs	previousValue	property	false	false	false	mixed:number|value
+member	@syncfusion/ej2-inputs	SliderChangeEventArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-inputs	SliderChangeEventArgs	value	property	false	false	false	value
+plain	@syncfusion/ej2-inputs	SliderTickRenderedEventArgs
+member	@syncfusion/ej2-inputs	SliderTickRenderedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	SliderTickRenderedEventArgs	tickElements	property	false	false	false	elements
+member	@syncfusion/ej2-inputs	SliderTickRenderedEventArgs	ticksWrapper	property	false	false	false	element
+plain	@syncfusion/ej2-inputs	SliderTickEventArgs
+member	@syncfusion/ej2-inputs	SliderTickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	SliderTickEventArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-inputs	SliderTickEventArgs	tickElement	property	false	false	false	element
+member	@syncfusion/ej2-inputs	SliderTickEventArgs	value	property	false	false	false	mixed:number|value
+plain	@syncfusion/ej2-inputs	SliderTooltipEventArgs
+member	@syncfusion/ej2-inputs	SliderTooltipEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	SliderTooltipEventArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-inputs	SliderTooltipEventArgs	value	property	false	false	false	value

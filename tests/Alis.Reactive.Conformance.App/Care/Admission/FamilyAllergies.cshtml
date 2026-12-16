@@ -1,0 +1,28 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model FamilyAllergies
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Family allergies";
+    var plan = Html.ReactivePlan<FamilyAllergies>();
+}
+<h1>Family allergies</h1>
+@using (var family = Html.BeginRequestContainer(plan, "family-allergies"))
+{
+    @(Html.InputField(plan, m => m.Members[0].Codes, options => options.Label("First member's allergies")).NativeCheckList(list => list.Option("PEN", "Penicillin").Option("NUT", "Nuts")))
+    @(Html.InputField(plan, m => m.Members[1].Name, options => options.Label("Second member")).NativeTextBox())
+    <button type="button" @Html.Raises(plan, FamilyAllergyEdits.Save)>Save the allergies</button>
+    Html.On(plan, trigger => trigger.CustomEvent(FamilyAllergyEdits.Save, pipeline =>
+    {
+        pipeline.Element("allergies-sending").Text.Set("Sending");
+        pipeline.Post<FamilyAllergies>(CareEndpoints.FamilyAllergiesSaved, request => request.UrlEncoded(family.Container, body => { }))
+            .OnSuccess(Content.Text, (saved, pipeline) => pipeline.Element("allergies-saved").Text.Set(saved.Body));
+    }));
+}
+<p>Sending: <span id="allergies-sending">-</span></p>
+<p>Saved: <span id="allergies-saved">-</span></p>
+@Html.RenderPlan(plan)

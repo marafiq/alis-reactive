@@ -1,0 +1,88 @@
+body:has(.handoff) {
+    margin: 0;
+    background: #f7f6ef;
+    color: #17382f;
+    font-family: "Source Sans 3", system-ui, sans-serif;
+}
+
+.handoff {
+    max-width: 64rem;
+    margin: auto;
+    padding: clamp(1rem, 5vw, 4rem);
+}
+
+.handoff header {
+    border-top: 0.32rem solid #226147;
+    border-bottom: 1px solid #adbaaa;
+    padding: 1.5rem 0 1.1rem;
+}
+
+.handoff h1, .handoff h2 {
+    margin: 0;
+    font-family: "Spectral", Georgia, serif;
+    font-weight: 500;
+}
+
+.handoff h1 {
+    font-size: clamp(2.7rem, 6vw, 4.6rem);
+    line-height: 1.05;
+}
+
+.handoff h2 {
+    font-size: 1.65rem;
+}
+
+.handoff-community, .handoff-status {
+    font-weight: 650;
+}
+
+.handoff-section, .handoff-export {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.8rem 2rem;
+    flex-wrap: wrap;
+}
+
+.handoff-section {
+    margin: 2rem 0 0.6rem;
+}
+
+.handoff-section p {
+    margin: 0;
+}
+
+.handoff-export {
+    margin-top: 1.5rem;
+    padding: 1.4rem;
+    border: 1px solid #adbaaa;
+    background: #fffef8;
+}
+
+.handoff-formats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.handoff-formats button {
+    border: 1px solid #226147;
+    border-radius: 0.2rem;
+    padding: 0.65rem 0.9rem;
+    background: white;
+    color: #184e39;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.handoff-formats button:hover, .handoff-formats button:focus-visible {
+    background: #184e39;
+    color: white;
+}
+
+.handoff-status output {
+    display: block;
+    margin-top: 0.25rem;
+    font-weight: 400;
+}

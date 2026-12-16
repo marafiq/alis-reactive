@@ -1,0 +1,1848 @@
+probe	1	33.1.47
+observed	actionBegin
+argument	actionBegin	0	object	false
+observed	actionComplete
+argument	actionComplete	0	object	false
+unraised	actionFailure
+observed	batchAdd
+argument	batchAdd	0	object	false
+observed	batchCancel
+argument	batchCancel	0	object	false
+observed	batchDelete
+argument	batchDelete	0	object	false
+observed	beforeBatchAdd
+argument	beforeBatchAdd	0	object	false
+observed	beforeBatchDelete
+argument	beforeBatchDelete	0	object	false
+observed	beforeBatchSave
+argument	beforeBatchSave	0	object	false
+observed	beforeCopy
+argument	beforeCopy	0	object	false
+observed	beforeDataBound
+argument	beforeDataBound	0	object	false
+observed	beforeExcelExport
+argument	beforeExcelExport	0	object	false
+observed	beforePaste
+argument	beforePaste	0	object	false
+observed	beforePdfExport
+argument	beforePdfExport	0	object	false
+observed	beforePrint
+argument	beforePrint	0	object	false
+observed	beginEdit
+argument	beginEdit	0	object	false
+observed	cellDeselected
+argument	cellDeselected	0	object	false
+observed	cellDeselecting
+argument	cellDeselecting	0	object	false
+observed	cellEdit
+argument	cellEdit	0	object	false
+observed	cellSave
+argument	cellSave	0	object	false
+observed	cellSaved
+argument	cellSaved	0	object	false
+observed	cellSelected
+argument	cellSelected	0	object	false
+observed	cellSelecting
+argument	cellSelecting	0	object	false
+observed	checkboxChange
+argument	checkboxChange	0	object	false
+observed	collapsed
+argument	collapsed	0	object	false
+observed	collapsing
+argument	collapsing	0	object	false
+observed	columnDrag
+argument	columnDrag	0	object	false
+observed	columnDragStart
+argument	columnDragStart	0	object	false
+observed	columnDrop
+argument	columnDrop	0	object	false
+observed	columnMenuClick
+argument	columnMenuClick	0	object	false
+observed	columnMenuOpen
+argument	columnMenuOpen	0	object	false
+observed	contextMenuClick
+argument	contextMenuClick	0	object	false
+observed	contextMenuOpen
+argument	contextMenuOpen	0	object	false
+observed	dataBound
+argument	dataBound	0	object	false
+observed	dataSourceChanged
+argument	dataSourceChanged	0	object	false
+observed	dataStateChange
+argument	dataStateChange	0	object	false
+observed	detailDataBound
+argument	detailDataBound	0	object	false
+observed	excelAggregateQueryCellInfo
+argument	excelAggregateQueryCellInfo	0	object	false
+observed	excelExportComplete
+argument	excelExportComplete	0	object	false
+observed	excelHeaderQueryCellInfo
+argument	excelHeaderQueryCellInfo	0	object	false
+observed	excelQueryCellInfo
+argument	excelQueryCellInfo	0	object	false
+observed	expanded
+argument	expanded	0	object	false
+observed	expanding
+argument	expanding	0	object	false
+observed	headerCellInfo
+argument	headerCellInfo	0	object	false
+observed	isRowSelectable
+argument	isRowSelectable	1	array	false
+unraised	load
+observed	pdfAggregateQueryCellInfo
+argument	pdfAggregateQueryCellInfo	0	object	false
+observed	pdfExportComplete
+argument	pdfExportComplete	0	object	false
+observed	pdfHeaderQueryCellInfo
+argument	pdfHeaderQueryCellInfo	0	object	false
+observed	pdfQueryCellInfo
+argument	pdfQueryCellInfo	0	object	false
+observed	printComplete
+argument	printComplete	0	object	false
+observed	queryCellInfo
+argument	queryCellInfo	0	object	false
+observed	recordDoubleClick
+argument	recordDoubleClick	0	object	false
+observed	resizeStart
+argument	resizeStart	0	object	false
+observed	resizeStop
+argument	resizeStop	0	object	false
+observed	resizing
+argument	resizing	0	object	false
+observed	rowDataBound
+argument	rowDataBound	0	object	false
+observed	rowDeselected
+argument	rowDeselected	0	object	false
+observed	rowDeselecting
+argument	rowDeselecting	0	object	false
+observed	rowDrag
+argument	rowDrag	0	object	false
+observed	rowDragStart
+argument	rowDragStart	0	object	false
+observed	rowDragStartHelper
+argument	rowDragStartHelper	0	object	false
+observed	rowDrop
+argument	rowDrop	0	object	false
+observed	rowSelected
+argument	rowSelected	0	object	false
+observed	rowSelecting
+argument	rowSelecting	0	object	false
+observed	toolbarClick
+argument	toolbarClick	0	object	false
+observed	detailTemplate
+argument	detailTemplate	1	object	false
+argument	detailTemplate	2	string	false
+argument	detailTemplate	4	object	false
+observed	emptyRecordTemplate
+argument	emptyRecordTemplate	0	array	false
+argument	emptyRecordTemplate	1	object	false
+argument	emptyRecordTemplate	2	string	false
+argument	emptyRecordTemplate	4	object	false
+observed	pagerTemplate
+argument	pagerTemplate	0	object	false
+observed	rowTemplate
+argument	rowTemplate	1	object	false
+argument	rowTemplate	2	string	false
+argument	rowTemplate	4	object	false
+type	@syncfusion/ej2-treegrid	TreeGrid.actionBegin
+plain	@syncfusion/ej2-treegrid	TreeGrid.actionBegin
+member	@syncfusion/ej2-treegrid	TreeGrid.actionBegin	action	property	true	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.actionBegin	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-treegrid	TreeGrid.actionBegin	columnName	property	true	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.actionBegin	currentPage	property	true	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.actionBegin	data	property	true	false	false	mixed:object|row
+member	@syncfusion/ej2-treegrid	TreeGrid.actionBegin	direction	property	true	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.actionBegin	foreignKeyData	property	true	false	false	object
+type	@syncfusion/ej2-treegrid	TreeGrid.actionBegin.foreignKeyData
+plain	@syncfusion/ej2-treegrid	TreeGrid.actionBegin.foreignKeyData
+member	@syncfusion/ej2-treegrid	TreeGrid.actionBegin	form	property	true	false	false	element
+member	@syncfusion/ej2-treegrid	TreeGrid.actionBegin	fromIndex	property	true	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.actionBegin	index	property	true	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.actionBegin	isScroll	property	true	false	false	boolean
+member	@syncfusion/ej2-treegrid	TreeGrid.actionBegin	name	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.actionBegin	pageSize	property	true	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.actionBegin	previousData	property	true	false	false	row
+member	@syncfusion/ej2-treegrid	TreeGrid.actionBegin	previousPage	property	true	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.actionBegin	primaryKey	property	true	false	false	array
+member	@syncfusion/ej2-treegrid	TreeGrid.actionBegin	primaryKeyValue	property	true	false	false	array
+member	@syncfusion/ej2-treegrid	TreeGrid.actionBegin	requestType	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.actionBegin	row	property	true	false	false	element
+member	@syncfusion/ej2-treegrid	TreeGrid.actionBegin	rowData	property	true	false	false	mixed:object|row
+member	@syncfusion/ej2-treegrid	TreeGrid.actionBegin	rowIndex	property	true	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.actionBegin	selectedRow	property	true	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.actionBegin	target	property	true	true	false	element
+member	@syncfusion/ej2-treegrid	TreeGrid.actionBegin	toColumnUid	property	true	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.actionBegin	toIndex	property	true	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.actionBegin	type	property	true	false	false	string
+type	@syncfusion/ej2-treegrid	TreeGrid.actionComplete
+plain	@syncfusion/ej2-treegrid	TreeGrid.actionComplete
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete	columnName	property	true	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete	data	property	true	false	false	object
+type	@syncfusion/ej2-treegrid	TreeGrid.actionComplete.data
+plain	@syncfusion/ej2-treegrid	TreeGrid.actionComplete.data
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete.data	age	property	false	true	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete.data	checkboxState	property	true	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete.data	expanded	property	true	true	false	null
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete.data	hasChildRecords	property	true	false	false	boolean
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete.data	id	property	false	true	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete.data	index	property	true	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete.data	level	property	true	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete.data	name	property	false	true	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete.data	parentItem	property	true	false	false	object
+type	@syncfusion/ej2-treegrid	TreeGrid.actionComplete.data.parentItem
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete.data	parentUniqueID	property	true	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete.data	taskData	property	true	false	false	object
+type	@syncfusion/ej2-treegrid	TreeGrid.actionComplete.data.taskData
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete.data	uniqueID	property	true	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete	direction	property	true	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete	foreignKeyData	property	true	false	false	object
+type	@syncfusion/ej2-treegrid	TreeGrid.actionComplete.foreignKeyData
+plain	@syncfusion/ej2-treegrid	TreeGrid.actionComplete.foreignKeyData
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete	form	property	true	false	false	element
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete	fromIndex	property	true	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete	index	property	true	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete	isScroll	property	true	false	false	boolean
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete	name	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete	primaryKey	property	true	false	false	array
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete	primaryKeyValue	property	true	false	false	array
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete	promise	property	true	true	false	null
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete	requestType	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete	row	property	true	false	false	element
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete	rowData	property	true	false	false	mixed:object|row
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete	rowIndex	property	true	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete	rows	property	true	false	false	array
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete	selectedRow	property	true	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete	target	property	true	true	false	element
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete	toColumnUid	property	true	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete	toIndex	property	true	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.actionComplete	type	property	true	false	false	string
+plain	@syncfusion/ej2-grids	BatchAddArgs
+member	@syncfusion/ej2-grids	BatchAddArgs	cell	property	false	false	false	element
+member	@syncfusion/ej2-grids	BatchAddArgs	columnIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	BatchAddArgs	columnObject	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject
+chain	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	grids.Column
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	edit	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject.edit
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	field	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	filter	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject.filter
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	headerText	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	isPrimaryKey	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	parent	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject.parent
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	parserFn	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject.templateOptions
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	uid	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.columnObject	width	property	false	false	false	number
+member	@syncfusion/ej2-grids	BatchAddArgs	defaultData	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.defaultData
+plain	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.defaultData
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.defaultData	age	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.defaultData	id	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.BatchAddArgs.defaultData	name	property	false	true	false	null
+member	@syncfusion/ej2-grids	BatchAddArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	BatchAddArgs	primaryKey	property	false	false	false	array
+member	@syncfusion/ej2-grids	BatchAddArgs	row	property	false	false	false	element
+plain	@syncfusion/ej2-grids	BatchCancelArgs
+member	@syncfusion/ej2-grids	BatchCancelArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	BatchCancelArgs	requestType	property	false	false	false	string
+member	@syncfusion/ej2-grids	BatchCancelArgs	rows	property	false	false	false	array
+plain	@syncfusion/ej2-grids	BatchDeleteArgs
+member	@syncfusion/ej2-grids	BatchDeleteArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	BatchDeleteArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	BatchDeleteArgs	primaryKey	property	false	false	false	array
+member	@syncfusion/ej2-grids	BatchDeleteArgs	rowData	property	false	false	false	array
+member	@syncfusion/ej2-grids	BatchDeleteArgs	rowIndex	property	false	false	false	number
+plain	@syncfusion/ej2-grids	BeforeBatchAddArgs
+member	@syncfusion/ej2-grids	BeforeBatchAddArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	BeforeBatchAddArgs	defaultData	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.BeforeBatchAddArgs.defaultData
+plain	@syncfusion/ej2-grids	TreeGrid.BeforeBatchAddArgs.defaultData
+member	@syncfusion/ej2-grids	TreeGrid.BeforeBatchAddArgs.defaultData	age	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.BeforeBatchAddArgs.defaultData	id	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.BeforeBatchAddArgs.defaultData	name	property	false	true	false	null
+member	@syncfusion/ej2-grids	BeforeBatchAddArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	BeforeBatchAddArgs	primaryKey	property	false	false	false	array
+plain	@syncfusion/ej2-grids	BeforeBatchDeleteArgs
+member	@syncfusion/ej2-grids	BeforeBatchDeleteArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	BeforeBatchDeleteArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	BeforeBatchDeleteArgs	primaryKey	property	false	false	false	array
+member	@syncfusion/ej2-grids	BeforeBatchDeleteArgs	row	property	false	false	false	elements
+member	@syncfusion/ej2-grids	BeforeBatchDeleteArgs	rowData	property	false	false	false	array
+member	@syncfusion/ej2-grids	BeforeBatchDeleteArgs	rowIndex	property	false	false	false	number
+plain	@syncfusion/ej2-grids	BeforeBatchSaveArgs
+member	@syncfusion/ej2-grids	BeforeBatchSaveArgs	batchChanges	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.BeforeBatchSaveArgs.batchChanges
+plain	@syncfusion/ej2-grids	TreeGrid.BeforeBatchSaveArgs.batchChanges
+member	@syncfusion/ej2-grids	TreeGrid.BeforeBatchSaveArgs.batchChanges	addedRecords	property	false	false	false	array
+member	@syncfusion/ej2-grids	TreeGrid.BeforeBatchSaveArgs.batchChanges	changedRecords	property	false	false	false	array
+member	@syncfusion/ej2-grids	TreeGrid.BeforeBatchSaveArgs.batchChanges	deletedRecords	property	false	false	false	array
+member	@syncfusion/ej2-grids	BeforeBatchSaveArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	BeforeBatchSaveArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-grids	BeforeCopyEventArgs
+member	@syncfusion/ej2-grids	BeforeCopyEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	BeforeCopyEventArgs	data	property	false	false	false	string
+member	@syncfusion/ej2-grids	BeforeCopyEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-grids	BeforeDataBoundArgs
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs	actionArgs	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.actionArgs
+plain	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.actionArgs
+member	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.actionArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.actionArgs	columnName	property	true	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.actionArgs	direction	property	true	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.actionArgs	fromIndex	property	true	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.actionArgs	name	property	true	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.actionArgs	promise	property	true	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.actionArgs	requestType	property	true	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.actionArgs	target	property	true	false	false	element
+member	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.actionArgs	toColumnUid	property	true	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.actionArgs	toIndex	property	true	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.actionArgs	type	property	true	false	false	string
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs	aggregates	property	true	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.aggregates
+plain	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.aggregates
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs	count	property	false	false	false	number
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs	enablePersistence	property	true	false	false	boolean
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs	id	property	true	false	false	string
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs	ignoreOnPersist	property	true	false	false	array
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs	json	property	true	false	false	array
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs	query	property	true	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.query
+chain	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.query	data.Query
+member	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.query	dataManager	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.query	distincts	property	false	false	false	array
+member	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.query	expands	property	false	false	false	array
+member	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.query	fKey	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.query	fromTable	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.query	groupedColumns	property	false	false	false	array
+member	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.query	isChild	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.query	isCountRequired	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.query	key	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.query	lazyLoad	property	false	false	false	array
+member	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.query	params	property	false	false	false	array
+member	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.query	queries	property	false	false	false	array
+member	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.query	sortedColumns	property	false	false	false	array
+member	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.query	subQuery	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.BeforeDataBoundArgs.query	subQuerySelector	property	false	true	false	null
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs	result	property	false	false	false	mixed:array|rows
+type	@syncfusion/ej2-treegrid	TreeGrid.beforeExcelExport
+plain	@syncfusion/ej2-treegrid	TreeGrid.beforeExcelExport
+member	@syncfusion/ej2-treegrid	TreeGrid.beforeExcelExport	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-treegrid	TreeGrid.beforeExcelExport	isCsv	property	false	false	false	boolean
+member	@syncfusion/ej2-treegrid	TreeGrid.beforeExcelExport	name	property	false	false	false	string
+plain	@syncfusion/ej2-grids	BeforePasteEventArgs
+member	@syncfusion/ej2-grids	BeforePasteEventArgs	column	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column
+chain	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	grids.Column
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	edit	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column.edit
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	field	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	filter	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column.filter
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	headerText	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	parent	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column.parent
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	parserFn	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column.templateOptions
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	uid	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.BeforePasteEventArgs.column	width	property	false	false	false	number
+member	@syncfusion/ej2-grids	BeforePasteEventArgs	data	property	false	false	false	number
+member	@syncfusion/ej2-grids	BeforePasteEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	BeforePasteEventArgs	rowIndex	property	false	false	false	number
+type	@syncfusion/ej2-treegrid	TreeGrid.beforePdfExport
+plain	@syncfusion/ej2-treegrid	TreeGrid.beforePdfExport
+member	@syncfusion/ej2-treegrid	TreeGrid.beforePdfExport	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-treegrid	TreeGrid.beforePdfExport	name	property	false	false	false	string
+plain	@syncfusion/ej2-grids	PrintEventArgs
+member	@syncfusion/ej2-grids	PrintEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-grids	PrintEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-grids	PrintEventArgs	hierarchyPrintMode	property	true	false	false	string
+member	@syncfusion/ej2-grids	PrintEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	PrintEventArgs	requestType	property	true	false	false	string
+member	@syncfusion/ej2-grids	PrintEventArgs	selectedRows	property	true	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PrintEventArgs.selectedRows
+chain	@syncfusion/ej2-grids	TreeGrid.PrintEventArgs.selectedRows	unexported
+plain	@syncfusion/ej2-grids	BeginEditArgs
+member	@syncfusion/ej2-grids	BeginEditArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	BeginEditArgs	foreignKeyData	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.BeginEditArgs.foreignKeyData
+plain	@syncfusion/ej2-grids	TreeGrid.BeginEditArgs.foreignKeyData
+member	@syncfusion/ej2-grids	BeginEditArgs	isScroll	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	BeginEditArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	BeginEditArgs	primaryKey	property	false	false	false	array
+member	@syncfusion/ej2-grids	BeginEditArgs	primaryKeyValue	property	false	false	false	array
+member	@syncfusion/ej2-grids	BeginEditArgs	requestType	property	false	false	false	string
+member	@syncfusion/ej2-grids	BeginEditArgs	row	property	false	false	false	element
+member	@syncfusion/ej2-grids	BeginEditArgs	rowData	property	false	false	false	mixed:object|row
+member	@syncfusion/ej2-grids	BeginEditArgs	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	BeginEditArgs	target	property	false	true	false	null
+member	@syncfusion/ej2-grids	BeginEditArgs	type	property	false	false	false	string
+plain	@syncfusion/ej2-grids	CellDeselectEventArgs
+member	@syncfusion/ej2-grids	CellDeselectEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	CellDeselectEventArgs	cellIndexes	property	false	false	false	array
+member	@syncfusion/ej2-grids	CellDeselectEventArgs	cells	property	false	false	false	elements
+member	@syncfusion/ej2-grids	CellDeselectEventArgs	data	property	false	false	false	array
+member	@syncfusion/ej2-grids	CellDeselectEventArgs	foreignKeyData	property	false	false	false	array
+member	@syncfusion/ej2-grids	CellDeselectEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-grids	CellEditArgs
+member	@syncfusion/ej2-grids	CellEditArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	CellEditArgs	cell	property	false	false	false	element
+member	@syncfusion/ej2-grids	CellEditArgs	columnName	property	false	false	false	string
+member	@syncfusion/ej2-grids	CellEditArgs	columnObject	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject
+chain	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	grids.Column
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	edit	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject.edit
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	field	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	filter	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject.filter
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	headerText	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	isPrimaryKey	property	true	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	parent	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject.parent
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	parserFn	method	true	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject.templateOptions
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	uid	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.columnObject	width	property	false	false	false	number
+member	@syncfusion/ej2-grids	CellEditArgs	foreignKeyData	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.foreignKeyData
+plain	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.foreignKeyData
+member	@syncfusion/ej2-grids	CellEditArgs	isForeignKey	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	CellEditArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	CellEditArgs	primaryKey	property	false	false	false	array
+member	@syncfusion/ej2-grids	CellEditArgs	row	property	false	false	false	element
+member	@syncfusion/ej2-grids	CellEditArgs	rowData	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.rowData
+plain	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.rowData
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.rowData	age	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.rowData	checkboxState	property	true	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.rowData	hasChildRecords	property	true	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.rowData	id	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.rowData	index	property	true	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.rowData	level	property	true	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.rowData	name	property	false	true	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.rowData	parentItem	property	true	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.rowData.parentItem
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.rowData	parentUniqueID	property	true	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.rowData	taskData	property	true	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.rowData.taskData
+member	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.rowData	uniqueID	property	true	false	false	string
+member	@syncfusion/ej2-grids	CellEditArgs	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	CellEditArgs	validationRules	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.validationRules
+plain	@syncfusion/ej2-grids	TreeGrid.CellEditArgs.validationRules
+member	@syncfusion/ej2-grids	CellEditArgs	value	property	false	false	false	mixed:number|string
+plain	@syncfusion/ej2-grids	CellSaveArgs
+member	@syncfusion/ej2-grids	CellSaveArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	CellSaveArgs	cell	property	false	false	false	element
+member	@syncfusion/ej2-grids	CellSaveArgs	column	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column
+chain	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	grids.Column
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	edit	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column.edit
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	field	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	filter	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column.filter
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	headerText	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	isPrimaryKey	property	true	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	parent	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column.parent
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	parserFn	method	true	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column.templateOptions
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	uid	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.column	width	property	false	false	false	number
+member	@syncfusion/ej2-grids	CellSaveArgs	columnName	property	false	false	false	string
+member	@syncfusion/ej2-grids	CellSaveArgs	columnObject	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject
+chain	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	grids.Column
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	edit	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject.edit
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	field	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	filter	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject.filter
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	headerText	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	isPrimaryKey	property	true	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	parent	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject.parent
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	parserFn	method	true	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject.templateOptions
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	uid	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.columnObject	width	property	false	false	false	number
+member	@syncfusion/ej2-grids	CellSaveArgs	isForeignKey	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	CellSaveArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	CellSaveArgs	previousValue	property	false	false	false	mixed:number|string
+member	@syncfusion/ej2-grids	CellSaveArgs	rowData	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.rowData
+plain	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.rowData
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.rowData	age	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.rowData	checkboxState	property	true	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.rowData	hasChildRecords	property	true	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.rowData	id	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.rowData	index	property	true	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.rowData	level	property	true	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.rowData	name	property	false	true	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.rowData	parentItem	property	true	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.rowData.parentItem
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.rowData	parentUniqueID	property	true	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.rowData	taskData	property	true	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.rowData.taskData
+member	@syncfusion/ej2-grids	TreeGrid.CellSaveArgs.rowData	uniqueID	property	true	false	false	string
+member	@syncfusion/ej2-grids	CellSaveArgs	value	property	false	false	false	mixed:number|string
+plain	@syncfusion/ej2-grids	CellSelectEventArgs
+member	@syncfusion/ej2-grids	CellSelectEventArgs	cellIndex	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellSelectEventArgs.cellIndex
+plain	@syncfusion/ej2-grids	TreeGrid.CellSelectEventArgs.cellIndex
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectEventArgs.cellIndex	cellIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectEventArgs.cellIndex	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	CellSelectEventArgs	currentCell	property	false	false	false	element
+member	@syncfusion/ej2-grids	CellSelectEventArgs	data	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellSelectEventArgs.data
+plain	@syncfusion/ej2-grids	TreeGrid.CellSelectEventArgs.data
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectEventArgs.data	age	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectEventArgs.data	checkboxState	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectEventArgs.data	hasChildRecords	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectEventArgs.data	id	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectEventArgs.data	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectEventArgs.data	level	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectEventArgs.data	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectEventArgs.data	parentItem	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellSelectEventArgs.data.parentItem
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectEventArgs.data	parentUniqueID	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectEventArgs.data	taskData	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellSelectEventArgs.data.taskData
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectEventArgs.data	uniqueID	property	false	false	false	string
+member	@syncfusion/ej2-grids	CellSelectEventArgs	foreignKeyData	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellSelectEventArgs.foreignKeyData
+plain	@syncfusion/ej2-grids	TreeGrid.CellSelectEventArgs.foreignKeyData
+member	@syncfusion/ej2-grids	CellSelectEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	CellSelectEventArgs	previousRowCell	property	false	true	false	element
+member	@syncfusion/ej2-grids	CellSelectEventArgs	previousRowCellIndex	property	false	true	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellSelectEventArgs.previousRowCellIndex
+plain	@syncfusion/ej2-grids	TreeGrid.CellSelectEventArgs.previousRowCellIndex
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectEventArgs.previousRowCellIndex	cellIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectEventArgs.previousRowCellIndex	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	CellSelectEventArgs	selectedRowCellIndex	property	false	false	false	array
+plain	@syncfusion/ej2-grids	CellSelectingEventArgs
+member	@syncfusion/ej2-grids	CellSelectingEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-grids	CellSelectingEventArgs	cellIndex	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellSelectingEventArgs.cellIndex
+plain	@syncfusion/ej2-grids	TreeGrid.CellSelectingEventArgs.cellIndex
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectingEventArgs.cellIndex	cellIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectingEventArgs.cellIndex	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	CellSelectingEventArgs	currentCell	property	false	false	false	element
+member	@syncfusion/ej2-grids	CellSelectingEventArgs	data	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellSelectingEventArgs.data
+plain	@syncfusion/ej2-grids	TreeGrid.CellSelectingEventArgs.data
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectingEventArgs.data	age	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectingEventArgs.data	checkboxState	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectingEventArgs.data	hasChildRecords	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectingEventArgs.data	id	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectingEventArgs.data	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectingEventArgs.data	level	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectingEventArgs.data	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectingEventArgs.data	parentItem	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellSelectingEventArgs.data.parentItem
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectingEventArgs.data	parentUniqueID	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectingEventArgs.data	taskData	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellSelectingEventArgs.data.taskData
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectingEventArgs.data	uniqueID	property	false	false	false	string
+member	@syncfusion/ej2-grids	CellSelectingEventArgs	foreignKeyData	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellSelectingEventArgs.foreignKeyData
+plain	@syncfusion/ej2-grids	TreeGrid.CellSelectingEventArgs.foreignKeyData
+member	@syncfusion/ej2-grids	CellSelectingEventArgs	isCtrlPressed	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	CellSelectingEventArgs	isShiftPressed	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	CellSelectingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	CellSelectingEventArgs	previousRowCell	property	false	true	false	element
+member	@syncfusion/ej2-grids	CellSelectingEventArgs	previousRowCellIndex	property	false	true	false	object
+type	@syncfusion/ej2-grids	TreeGrid.CellSelectingEventArgs.previousRowCellIndex
+plain	@syncfusion/ej2-grids	TreeGrid.CellSelectingEventArgs.previousRowCellIndex
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectingEventArgs.previousRowCellIndex	cellIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.CellSelectingEventArgs.previousRowCellIndex	rowIndex	property	false	false	false	number
+plain	@syncfusion/ej2-grids	CheckBoxChangeEventArgs
+member	@syncfusion/ej2-grids	CheckBoxChangeEventArgs	checked	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	CheckBoxChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	CheckBoxChangeEventArgs	rowData	property	false	false	false	row
+member	@syncfusion/ej2-grids	CheckBoxChangeEventArgs	rowElement	property	false	false	false	element
+member	@syncfusion/ej2-grids	CheckBoxChangeEventArgs	target	property	false	false	false	element
+plain	@syncfusion/ej2-treegrid	RowCollapsedEventArgs
+member	@syncfusion/ej2-treegrid	RowCollapsedEventArgs	data	property	false	false	false	row
+member	@syncfusion/ej2-treegrid	RowCollapsedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	RowCollapsedEventArgs	row	property	false	false	false	element
+plain	@syncfusion/ej2-treegrid	RowCollapsingEventArgs
+member	@syncfusion/ej2-treegrid	RowCollapsingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-treegrid	RowCollapsingEventArgs	data	property	false	false	false	row
+member	@syncfusion/ej2-treegrid	RowCollapsingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	RowCollapsingEventArgs	row	property	false	false	false	element
+plain	@syncfusion/ej2-grids	ColumnDragEventArgs
+member	@syncfusion/ej2-grids	ColumnDragEventArgs	column	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column
+chain	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	grids.Column
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	edit	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column.edit
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	field	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	filter	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column.filter
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	headerText	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	parent	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column.parent
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	parserFn	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column.templateOptions
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	uid	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnDragEventArgs.column	width	property	false	false	false	number
+member	@syncfusion/ej2-grids	ColumnDragEventArgs	draggableType	property	false	false	false	string
+member	@syncfusion/ej2-grids	ColumnDragEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	ColumnDragEventArgs	target	property	false	false	false	element
+plain	@syncfusion/ej2-navigations	MenuEventArgs
+member	@syncfusion/ej2-navigations	MenuEventArgs	column	property	false	false	false	object
+type	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column
+chain	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	grids.Column
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	edit	property	false	false	false	object
+type	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column.edit
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	field	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	filter	property	false	false	false	object
+type	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column.filter
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	headerText	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	index	property	false	false	false	number
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	parent	property	false	false	false	object
+type	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column.parent
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column.templateOptions
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	type	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	uid	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.column	width	property	false	false	false	mixed:number|string
+member	@syncfusion/ej2-navigations	MenuEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-navigations	MenuEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-navigations	MenuEventArgs	item	property	false	false	false	object
+type	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.item
+chain	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.item	navigations.MenuItem base.ChildProperty
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.item	htmlAttributes	property	false	true	false	null
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.item	iconCss	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.item	id	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.item	items	property	false	false	false	array
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.item	separator	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.item	text	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.item	url	property	false	false	false	string
+member	@syncfusion/ej2-navigations	MenuEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	MenuEventArgs	rowInfo	property	true	false	false	object
+type	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.rowInfo
+plain	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.rowInfo
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.rowInfo	cell	property	false	false	false	element
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.rowInfo	cellIndex	property	false	false	false	number
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.rowInfo	column	property	false	false	false	object
+type	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.rowInfo.column
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.rowInfo	row	property	false	false	false	element
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.rowInfo	rowData	property	false	false	false	object
+type	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.rowInfo.rowData
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.rowInfo	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-navigations	TreeGrid.MenuEventArgs.rowInfo	target	property	false	false	false	element
+plain	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs
+member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	column	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column
+chain	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	grids.Column
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	edit	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column.edit
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	field	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	filter	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column.filter
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	headerText	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	parent	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column.parent
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column.templateOptions
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	uid	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.column	width	property	false	false	false	number
+member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	event	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event
+plain	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	NONE	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	altKey	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	bubbles	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	button	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	buttons	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	cancelBubble	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	cancelable	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	clientX	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	clientY	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	composed	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	composedPath	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	ctrlKey	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	currentTarget	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	defaultPrevented	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	detail	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	eventPhase	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	fromElement	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	getModifierState	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	initEvent	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	initMouseEvent	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	initUIEvent	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	isTrusted	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	layerX	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	layerY	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	metaKey	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	movementX	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	movementY	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	offsetX	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	offsetY	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	pageX	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	pageY	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	preventDefault	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	pseudoTarget	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	relatedTarget	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	returnValue	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	screenX	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	screenY	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	shiftKey	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	sourceCapabilities	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	srcElement	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	stopImmediatePropagation	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	stopPropagation	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	target	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	timeStamp	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	toElement	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	view	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	which	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	x	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ColumnMenuOpenEventArgs.event	y	property	false	false	false	number
+member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	items	property	false	false	false	array
+member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	left	property	false	false	false	number
+member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	parentItem	property	false	true	false	null
+member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	showSubMenuOn	property	false	false	false	string
+member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	top	property	false	false	false	number
+plain	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	column	property	false	false	false	object
+type	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column
+chain	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	grids.Column
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	edit	property	false	false	false	object
+type	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column.edit
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	field	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	filter	property	false	false	false	object
+type	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column.filter
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	headerText	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	index	property	false	false	false	number
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	parent	property	false	false	false	object
+type	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column.parent
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column.templateOptions
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	type	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	uid	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.column	width	property	false	false	false	number
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	items	property	false	false	false	array
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	left	property	false	false	false	number
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	parentItem	property	false	true	false	null
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	rowInfo	property	false	false	false	object
+type	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.rowInfo
+plain	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.rowInfo
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.rowInfo	cell	property	false	false	false	element
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.rowInfo	cellIndex	property	false	false	false	number
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.rowInfo	column	property	false	false	false	object
+type	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.rowInfo.column
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.rowInfo	row	property	false	false	false	element
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.rowInfo	rowData	property	false	false	false	object
+type	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.rowInfo.rowData
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.rowInfo	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-navigations	TreeGrid.BeforeOpenCloseMenuEventArgs.rowInfo	target	property	false	false	false	element
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	showSubMenuOn	property	false	false	false	string
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	top	property	false	false	false	number
+type	@syncfusion/ej2-treegrid	TreeGrid.dataBound
+plain	@syncfusion/ej2-treegrid	TreeGrid.dataBound
+member	@syncfusion/ej2-treegrid	TreeGrid.dataBound	name	property	false	false	false	string
+plain	@syncfusion/ej2-grids	DataSourceChangedEventArgs
+member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	action	property	false	false	false	string
+member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	cancelEdit	method	false	false	true	function
+member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	data	property	false	false	false	row
+member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	endEdit	method	false	false	true	function
+member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	foreignKeyData	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.DataSourceChangedEventArgs.foreignKeyData
+plain	@syncfusion/ej2-grids	TreeGrid.DataSourceChangedEventArgs.foreignKeyData
+member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	form	property	false	false	false	element
+member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	isScroll	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	key	property	false	false	false	string
+member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	previousData	property	false	false	false	row
+member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	primaryKey	property	false	false	false	array
+member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	primaryKeyValue	property	false	false	false	array
+member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	promise	property	false	false	false	promise
+member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	requestType	property	false	false	false	string
+member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	row	property	false	false	false	element
+member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	rowData	property	false	false	false	row
+member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	selectedRow	property	false	false	false	number
+member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	state	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.DataSourceChangedEventArgs.state
+plain	@syncfusion/ej2-grids	TreeGrid.DataSourceChangedEventArgs.state
+member	@syncfusion/ej2-grids	TreeGrid.DataSourceChangedEventArgs.state	action	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.DataSourceChangedEventArgs.state.action
+member	@syncfusion/ej2-grids	TreeGrid.DataSourceChangedEventArgs.state	skip	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.DataSourceChangedEventArgs.state	take	property	false	false	false	number
+member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	target	property	false	true	false	null
+member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	type	property	false	false	false	string
+plain	@syncfusion/ej2-treegrid	DataStateChangeEventArgs
+member	@syncfusion/ej2-treegrid	DataStateChangeEventArgs	action	property	true	false	false	object
+type	@syncfusion/ej2-treegrid	TreeGrid.DataStateChangeEventArgs.action
+plain	@syncfusion/ej2-treegrid	TreeGrid.DataStateChangeEventArgs.action
+member	@syncfusion/ej2-treegrid	TreeGrid.DataStateChangeEventArgs.action	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-treegrid	TreeGrid.DataStateChangeEventArgs.action	currentPage	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.DataStateChangeEventArgs.action	name	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.DataStateChangeEventArgs.action	pageSize	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.DataStateChangeEventArgs.action	previousPage	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.DataStateChangeEventArgs.action	requestType	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.DataStateChangeEventArgs.action	type	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	DataStateChangeEventArgs	childData	property	true	false	false	array
+member	@syncfusion/ej2-treegrid	DataStateChangeEventArgs	childDataBind	method	true	false	true	function
+member	@syncfusion/ej2-treegrid	DataStateChangeEventArgs	data	property	true	false	false	row
+member	@syncfusion/ej2-treegrid	DataStateChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	DataStateChangeEventArgs	requestType	property	true	false	false	string
+member	@syncfusion/ej2-treegrid	DataStateChangeEventArgs	requiresCounts	property	true	false	false	boolean
+member	@syncfusion/ej2-treegrid	DataStateChangeEventArgs	row	property	true	false	false	element
+member	@syncfusion/ej2-treegrid	DataStateChangeEventArgs	skip	property	true	false	false	number
+member	@syncfusion/ej2-treegrid	DataStateChangeEventArgs	take	property	true	false	false	number
+plain	@syncfusion/ej2-grids	DetailDataBoundEventArgs
+member	@syncfusion/ej2-grids	DetailDataBoundEventArgs	childGrid	property	false	true	false	null
+member	@syncfusion/ej2-grids	DetailDataBoundEventArgs	data	property	false	false	false	mixed:object|row
+member	@syncfusion/ej2-grids	DetailDataBoundEventArgs	detailElement	property	false	false	false	element
+member	@syncfusion/ej2-grids	DetailDataBoundEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-grids	AggregateQueryCellInfoEventArgs
+member	@syncfusion/ej2-grids	AggregateQueryCellInfoEventArgs	cell	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.cell
+chain	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.cell	grids.Cell
+member	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.cell	attributes	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.cell.attributes
+member	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.cell	cellType	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.cell	column	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.cell.column
+member	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.cell	isDataCell	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.cell	isRowSpanned	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.cell	isSpanned	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.cell	isTemplate	property	false	true	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.cell	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	AggregateQueryCellInfoEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	AggregateQueryCellInfoEventArgs	row	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.row
+chain	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.row	grids.Row
+member	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.row	attributes	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.row.attributes
+member	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.row	cells	property	false	false	false	array
+member	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.row	data	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.row.data
+member	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.row	isAggregateRow	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.row	parent	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.row	parentUid	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.row	uid	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.row	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	AggregateQueryCellInfoEventArgs	style	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.style
+chain	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.style	pdfexport.PdfGridCellCollection
+member	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.style	cells	property	true	false	false	array
+member	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.style	gridRow	property	true	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.style.gridRow
+member	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.style	index	property	true	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.style	style	property	true	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.style.style
+member	@syncfusion/ej2-grids	TreeGrid.AggregateQueryCellInfoEventArgs.style	value	property	true	false	false	string
+member	@syncfusion/ej2-grids	AggregateQueryCellInfoEventArgs	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	AggregateQueryCellInfoEventArgs	value	property	true	false	false	string
+plain	@syncfusion/ej2-grids	ExcelExportCompleteArgs
+member	@syncfusion/ej2-grids	ExcelExportCompleteArgs	gridInstance	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance
+chain	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	grids.Grid base.Component base.Base
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	adaptiveUIMode	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	aggregates	property	false	false	false	array
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	allowExcelExport	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	allowKeyboard	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	allowMultiSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	allowPaging	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	allowRowDragAndDrop	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	allowSelection	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	allowTextWrap	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	childGrid	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	clipMode	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	columnChooserSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance.columnChooserSettings
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	columnQueryMode	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	columns	property	false	false	false	array
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	contextMenuItems	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	cssClass	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	currentViewData	property	false	false	false	array
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	dataSource	property	false	false	false	array
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	detailTemplate	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	editSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance.editSettings
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	emptyRecordTemplate	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	enableAdaptiveUI	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	enableAltRow	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	enableAutoFill	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	enableColumnVirtualization	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	enableHover	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	enableImmutableMode	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	enableInfiniteScrolling	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	enableStickyHeader	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	enableVirtualMaskRow	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	enableVirtualization	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	filterSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance.filterSettings
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	frozenColumns	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	frozenRows	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	gridLines	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	groupSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance.groupSettings
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	height	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	infiniteScrollSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance.infiniteScrollSettings
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	isRowPinned	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	isRowSelectable	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	loadingIndicator	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance.loadingIndicator
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	locale	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	pageSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance.pageSettings
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	parentDetails	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	printMode	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	query	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance.query
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	rowDropSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance.rowDropSettings
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	rowHeight	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	rowRenderingMode	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	rowTemplate	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	searchSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance.searchSettings
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	selectedRowIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	selectionSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance.selectionSettings
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	showColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	showHider	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance.showHider
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	sortSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance.sortSettings
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	textWrapSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance.textWrapSettings
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	toolbar	property	false	false	false	array
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	toolbarTemplate	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.ExcelExportCompleteArgs.gridInstance	width	property	false	false	false	string
+member	@syncfusion/ej2-grids	ExcelExportCompleteArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-grids	ExcelHeaderQueryCellInfoEventArgs
+member	@syncfusion/ej2-grids	ExcelHeaderQueryCellInfoEventArgs	cell	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelHeaderQueryCellInfoEventArgs.cell
+plain	@syncfusion/ej2-grids	TreeGrid.ExcelHeaderQueryCellInfoEventArgs.cell
+member	@syncfusion/ej2-grids	TreeGrid.ExcelHeaderQueryCellInfoEventArgs.cell	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ExcelHeaderQueryCellInfoEventArgs.cell	value	property	false	false	false	string
+member	@syncfusion/ej2-grids	ExcelHeaderQueryCellInfoEventArgs	gridCell	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelHeaderQueryCellInfoEventArgs.gridCell
+chain	@syncfusion/ej2-grids	TreeGrid.ExcelHeaderQueryCellInfoEventArgs.gridCell	grids.Cell
+member	@syncfusion/ej2-grids	TreeGrid.ExcelHeaderQueryCellInfoEventArgs.gridCell	cellType	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ExcelHeaderQueryCellInfoEventArgs.gridCell	column	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelHeaderQueryCellInfoEventArgs.gridCell.column
+member	@syncfusion/ej2-grids	TreeGrid.ExcelHeaderQueryCellInfoEventArgs.gridCell	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ExcelHeaderQueryCellInfoEventArgs.gridCell	isDataCell	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelHeaderQueryCellInfoEventArgs.gridCell	isRowSpanned	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelHeaderQueryCellInfoEventArgs.gridCell	isSpanned	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelHeaderQueryCellInfoEventArgs.gridCell	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	ExcelHeaderQueryCellInfoEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	ExcelHeaderQueryCellInfoEventArgs	style	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelHeaderQueryCellInfoEventArgs.style
+plain	@syncfusion/ej2-grids	TreeGrid.ExcelHeaderQueryCellInfoEventArgs.style
+member	@syncfusion/ej2-grids	TreeGrid.ExcelHeaderQueryCellInfoEventArgs.style	bold	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelHeaderQueryCellInfoEventArgs.style	borders	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelHeaderQueryCellInfoEventArgs.style.borders
+member	@syncfusion/ej2-grids	TreeGrid.ExcelHeaderQueryCellInfoEventArgs.style	fontSize	property	false	false	false	number
+plain	@syncfusion/ej2-grids	ExcelQueryCellInfoEventArgs
+member	@syncfusion/ej2-grids	ExcelQueryCellInfoEventArgs	cell	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.cell
+plain	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.cell
+member	@syncfusion/ej2-grids	ExcelQueryCellInfoEventArgs	colSpan	property	false	false	false	number
+member	@syncfusion/ej2-grids	ExcelQueryCellInfoEventArgs	column	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column
+chain	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	grids.Column
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	edit	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column.edit
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	field	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	filter	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column.filter
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	headerText	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	isPrimaryKey	property	true	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	parent	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column.parent
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	parserFn	method	true	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column.templateOptions
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	uid	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.column	width	property	false	false	false	number
+member	@syncfusion/ej2-grids	ExcelQueryCellInfoEventArgs	data	property	false	false	false	mixed:object|row
+member	@syncfusion/ej2-grids	ExcelQueryCellInfoEventArgs	foreignKeyData	property	false	true	false	null
+member	@syncfusion/ej2-grids	ExcelQueryCellInfoEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	ExcelQueryCellInfoEventArgs	style	property	false	true	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.style
+plain	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.style
+member	@syncfusion/ej2-grids	TreeGrid.ExcelQueryCellInfoEventArgs.style	indent	property	false	false	false	number
+member	@syncfusion/ej2-grids	ExcelQueryCellInfoEventArgs	value	property	false	false	false	mixed:number|string
+plain	@syncfusion/ej2-treegrid	RowExpandedEventArgs
+member	@syncfusion/ej2-treegrid	RowExpandedEventArgs	data	property	false	false	false	row
+member	@syncfusion/ej2-treegrid	RowExpandedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	RowExpandedEventArgs	row	property	false	false	false	element
+plain	@syncfusion/ej2-treegrid	RowExpandingEventArgs
+member	@syncfusion/ej2-treegrid	RowExpandingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-treegrid	RowExpandingEventArgs	data	property	false	false	false	row
+member	@syncfusion/ej2-treegrid	RowExpandingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	RowExpandingEventArgs	row	property	false	false	false	element
+plain	@syncfusion/ej2-grids	HeaderCellInfoEventArgs
+member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs	cell	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.HeaderCellInfoEventArgs.cell
+chain	@syncfusion/ej2-grids	TreeGrid.HeaderCellInfoEventArgs.cell	grids.Cell
+member	@syncfusion/ej2-grids	TreeGrid.HeaderCellInfoEventArgs.cell	cellType	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.HeaderCellInfoEventArgs.cell	className	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.HeaderCellInfoEventArgs.cell	colIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.HeaderCellInfoEventArgs.cell	column	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.HeaderCellInfoEventArgs.cell.column
+member	@syncfusion/ej2-grids	TreeGrid.HeaderCellInfoEventArgs.cell	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.HeaderCellInfoEventArgs.cell	isColumnSelected	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.HeaderCellInfoEventArgs.cell	isDataCell	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.HeaderCellInfoEventArgs.cell	isRowSpanned	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.HeaderCellInfoEventArgs.cell	isSelected	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.HeaderCellInfoEventArgs.cell	isSpanned	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.HeaderCellInfoEventArgs.cell	isTemplate	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.HeaderCellInfoEventArgs.cell	rowID	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.HeaderCellInfoEventArgs.cell	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs	node	property	false	false	false	element
+type	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable
+plain	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable
+member	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable	age	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable	checkboxState	property	true	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable	childRecords	property	true	false	false	array
+member	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable	hasChildRecords	property	false	false	false	boolean
+member	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable	id	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable	index	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable	level	property	true	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable	name	property	false	true	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable	parentItem	property	true	false	false	object
+type	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable.parentItem
+plain	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable.parentItem
+member	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable.parentItem	age	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable.parentItem	checkboxState	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable.parentItem	expanded	property	false	false	false	boolean
+member	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable.parentItem	hasChildRecords	property	false	false	false	boolean
+member	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable.parentItem	id	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable.parentItem	index	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable.parentItem	level	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable.parentItem	name	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable.parentItem	taskData	property	false	false	false	row
+member	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable.parentItem	uniqueID	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable	parentUniqueID	property	true	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable	taskData	property	false	false	false	object
+type	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable.taskData
+plain	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable.taskData
+member	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable.taskData	age	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable.taskData	id	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable.taskData	name	property	false	true	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.isRowSelectable	uniqueID	property	false	false	false	string
+plain	@syncfusion/ej2-grids	PdfExportCompleteArgs
+member	@syncfusion/ej2-grids	PdfExportCompleteArgs	gridInstance	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance
+chain	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	grids.Grid base.Component base.Base
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	adaptiveUIMode	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	aggregates	property	false	false	false	array
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	allowExcelExport	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	allowKeyboard	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	allowMultiSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	allowPaging	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	allowRowDragAndDrop	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	allowSelection	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	allowTextWrap	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	childGrid	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	clipMode	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	columnChooserSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance.columnChooserSettings
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	columnQueryMode	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	columns	property	false	false	false	array
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	contextMenuItems	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	cssClass	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	currentViewData	property	false	false	false	array
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	dataSource	property	false	false	false	array
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	detailTemplate	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	editSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance.editSettings
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	emptyRecordTemplate	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	enableAdaptiveUI	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	enableAltRow	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	enableAutoFill	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	enableColumnVirtualization	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	enableHover	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	enableImmutableMode	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	enableInfiniteScrolling	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	enableStickyHeader	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	enableVirtualMaskRow	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	enableVirtualization	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	filterSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance.filterSettings
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	frozenColumns	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	frozenRows	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	gridLines	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	groupSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance.groupSettings
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	height	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	infiniteScrollSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance.infiniteScrollSettings
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	isRowPinned	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	isRowSelectable	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	loadingIndicator	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance.loadingIndicator
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	locale	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	pageSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance.pageSettings
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	parentDetails	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	printMode	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	query	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance.query
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	rowDropSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance.rowDropSettings
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	rowHeight	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	rowRenderingMode	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	rowTemplate	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	searchSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance.searchSettings
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	selectedRowIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	selectionSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance.selectionSettings
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	showColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	showHider	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance.showHider
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	sortSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance.sortSettings
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	textWrapSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance.textWrapSettings
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	toolbar	property	false	false	false	array
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	toolbarTemplate	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.PdfExportCompleteArgs.gridInstance	width	property	false	false	false	string
+member	@syncfusion/ej2-grids	PdfExportCompleteArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-grids	PdfHeaderQueryCellInfoEventArgs
+member	@syncfusion/ej2-grids	PdfHeaderQueryCellInfoEventArgs	cell	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.cell
+chain	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.cell	pdfexport.PdfGridCell
+member	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.cell	cellHeight	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.cell	cellStyle	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.cell.cellStyle
+member	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.cell	cellWidth	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.cell	colSpan	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.cell	finsh	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.cell	fontSpilt	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.cell	gridRow	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.cell.gridRow
+member	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.cell	gridRowSpan	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.cell	hasColSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.cell	hasRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.cell	isFinish	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.cell	objectValue	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.cell	present	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.cell	rowSpanRemainingHeight	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.cell	tempval	property	false	false	false	number
+member	@syncfusion/ej2-grids	PdfHeaderQueryCellInfoEventArgs	gridCell	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.gridCell
+chain	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.gridCell	grids.Cell
+member	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.gridCell	cellType	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.gridCell	column	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.gridCell.column
+member	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.gridCell	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.gridCell	isDataCell	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.gridCell	isRowSpanned	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.gridCell	isSpanned	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.gridCell	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	PdfHeaderQueryCellInfoEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	PdfHeaderQueryCellInfoEventArgs	style	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.style
+chain	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.style	pdfexport.PdfGridCellStyle pdfexport.PdfGridStyleBase
+member	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.style	format	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.style.format
+member	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.style	gridCellBorders	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.style.gridCellBorders
+member	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.style	gridFont	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.style.gridFont
+member	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.style	gridTextBrush	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfHeaderQueryCellInfoEventArgs.style.gridTextBrush
+plain	@syncfusion/ej2-grids	PdfQueryCellInfoEventArgs
+member	@syncfusion/ej2-grids	PdfQueryCellInfoEventArgs	cell	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.cell
+chain	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.cell	pdfexport.PdfGridCell
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.cell	cellHeight	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.cell	cellStyle	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.cell.cellStyle
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.cell	cellWidth	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.cell	colSpan	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.cell	finsh	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.cell	fontSpilt	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.cell	gridRow	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.cell.gridRow
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.cell	gridRowSpan	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.cell	hasColSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.cell	hasRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.cell	isFinish	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.cell	present	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.cell	rowSpanRemainingHeight	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.cell	tempval	property	false	false	false	number
+member	@syncfusion/ej2-grids	PdfQueryCellInfoEventArgs	colSpan	property	false	false	false	number
+member	@syncfusion/ej2-grids	PdfQueryCellInfoEventArgs	column	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column
+chain	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	grids.Column
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	edit	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column.edit
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	field	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	filter	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column.filter
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	headerText	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	isPrimaryKey	property	true	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	parent	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column.parent
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	parserFn	method	true	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column.templateOptions
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	uid	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.column	width	property	false	false	false	number
+member	@syncfusion/ej2-grids	PdfQueryCellInfoEventArgs	data	property	false	false	false	mixed:object|row
+member	@syncfusion/ej2-grids	PdfQueryCellInfoEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	PdfQueryCellInfoEventArgs	style	property	false	true	false	object
+type	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.style
+plain	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.style
+member	@syncfusion/ej2-grids	TreeGrid.PdfQueryCellInfoEventArgs.style	paragraphIndent	property	false	false	false	number
+member	@syncfusion/ej2-grids	PdfQueryCellInfoEventArgs	value	property	false	false	false	string
+plain	@syncfusion/ej2-grids	QueryCellInfoEventArgs
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs	cell	property	false	false	false	element
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs	colSpan	property	true	false	false	number
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs	column	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column
+chain	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	grids.Column
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	defaultValue	property	true	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	edit	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column.edit
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	field	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	filter	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column.filter
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	headerText	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	isPrimaryKey	property	true	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	parent	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column.parent
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	parserFn	method	true	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	showCheckbox	property	true	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column.templateOptions
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	uid	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.QueryCellInfoEventArgs.column	width	property	false	false	false	mixed:number|string
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs	data	property	false	false	false	mixed:object|row
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs	foreignKeyData	property	true	false	false	boolean
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs	requestType	property	true	true	false	null
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs	rowSpan	property	true	false	false	number
+plain	@syncfusion/ej2-grids	RecordDoubleClickEventArgs
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs	cell	property	false	false	false	element
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs	cellIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs	column	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column
+chain	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	grids.Column
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	edit	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column.edit
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	field	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	filter	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column.filter
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	headerText	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	parent	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column.parent
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column.templateOptions
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	uid	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.column	width	property	false	false	false	number
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs	row	property	false	false	false	element
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs	rowData	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.rowData
+plain	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.rowData
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.rowData	age	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.rowData	checkboxState	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.rowData	expanded	property	true	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.rowData	hasChildRecords	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.rowData	id	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.rowData	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.rowData	level	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.rowData	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.rowData	parentItem	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.rowData.parentItem
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.rowData	parentUniqueID	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.rowData	taskData	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.rowData.taskData
+member	@syncfusion/ej2-grids	TreeGrid.RecordDoubleClickEventArgs.rowData	uniqueID	property	false	false	false	string
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs	target	property	false	false	false	element
+plain	@syncfusion/ej2-grids	ResizeArgs
+member	@syncfusion/ej2-grids	ResizeArgs	column	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column
+chain	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	grids.Column
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	defaultValue	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	edit	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column.edit
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	field	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	filter	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column.filter
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	headerText	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	parent	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column.parent
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column.templateOptions
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	uid	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	TreeGrid.ResizeArgs.column	width	property	false	false	false	mixed:number|string
+member	@syncfusion/ej2-grids	ResizeArgs	e	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-grids	ResizeArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-grids	RowDataBoundEventArgs
+member	@syncfusion/ej2-grids	RowDataBoundEventArgs	data	property	false	false	false	mixed:object|row
+member	@syncfusion/ej2-grids	RowDataBoundEventArgs	isPrinting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RowDataBoundEventArgs	isSelectable	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RowDataBoundEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	RowDataBoundEventArgs	row	property	false	false	false	element
+member	@syncfusion/ej2-grids	RowDataBoundEventArgs	rowHeight	property	false	true	false	null
+plain	@syncfusion/ej2-grids	RowDeselectEventArgs
+member	@syncfusion/ej2-grids	RowDeselectEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-grids	RowDeselectEventArgs	data	property	false	false	false	mixed:array|object|row
+member	@syncfusion/ej2-grids	RowDeselectEventArgs	foreignKeyData	property	false	false	false	mixed:array|object
+member	@syncfusion/ej2-grids	RowDeselectEventArgs	isHeaderCheckboxClicked	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RowDeselectEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RowDeselectEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	RowDeselectEventArgs	row	property	false	false	false	mixed:element|elements
+member	@syncfusion/ej2-grids	RowDeselectEventArgs	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	RowDeselectEventArgs	rowIndexes	property	true	false	false	array
+member	@syncfusion/ej2-grids	RowDeselectEventArgs	target	property	false	true	false	element
+plain	@syncfusion/ej2-grids	RowDragEventArgs
+member	@syncfusion/ej2-grids	RowDragEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-grids	RowDragEventArgs	cloneElement	property	true	false	false	element
+member	@syncfusion/ej2-grids	RowDragEventArgs	data	property	false	false	false	array
+member	@syncfusion/ej2-grids	RowDragEventArgs	dragelement	property	true	false	false	element
+member	@syncfusion/ej2-grids	RowDragEventArgs	draggableType	property	true	false	false	string
+member	@syncfusion/ej2-grids	RowDragEventArgs	dropIndex	property	true	false	false	number
+member	@syncfusion/ej2-grids	RowDragEventArgs	dropPosition	property	true	false	false	string
+member	@syncfusion/ej2-grids	RowDragEventArgs	fromIndex	property	true	false	false	number
+member	@syncfusion/ej2-grids	RowDragEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	RowDragEventArgs	originalEvent	property	true	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.RowDragEventArgs.originalEvent
+plain	@syncfusion/ej2-grids	TreeGrid.RowDragEventArgs.originalEvent
+member	@syncfusion/ej2-grids	TreeGrid.RowDragEventArgs.originalEvent	element	property	false	false	false	element
+member	@syncfusion/ej2-grids	TreeGrid.RowDragEventArgs.originalEvent	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-grids	TreeGrid.RowDragEventArgs.originalEvent	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	TreeGrid.RowDragEventArgs.originalEvent	target	property	false	false	false	element
+member	@syncfusion/ej2-grids	RowDragEventArgs	rows	property	true	false	false	elements
+member	@syncfusion/ej2-grids	RowDragEventArgs	selectedRow	property	true	false	false	elements
+member	@syncfusion/ej2-grids	RowDragEventArgs	target	property	true	false	false	element
+plain	@syncfusion/ej2-grids	RowSelectEventArgs
+member	@syncfusion/ej2-grids	RowSelectEventArgs	data	property	false	false	false	mixed:object|row
+member	@syncfusion/ej2-grids	RowSelectEventArgs	foreignKeyData	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.RowSelectEventArgs.foreignKeyData
+plain	@syncfusion/ej2-grids	TreeGrid.RowSelectEventArgs.foreignKeyData
+member	@syncfusion/ej2-grids	RowSelectEventArgs	isHeaderCheckBoxClicked	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RowSelectEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RowSelectEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	RowSelectEventArgs	previousRow	property	false	true	false	element
+member	@syncfusion/ej2-grids	RowSelectEventArgs	previousRowIndex	property	false	true	false	number
+member	@syncfusion/ej2-grids	RowSelectEventArgs	row	property	false	false	false	element
+member	@syncfusion/ej2-grids	RowSelectEventArgs	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	RowSelectEventArgs	rowIndexes	property	false	false	false	number
+member	@syncfusion/ej2-grids	RowSelectEventArgs	target	property	false	true	false	element
+plain	@syncfusion/ej2-grids	RowSelectingEventArgs
+member	@syncfusion/ej2-grids	RowSelectingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RowSelectingEventArgs	data	property	false	false	false	mixed:object|row
+member	@syncfusion/ej2-grids	RowSelectingEventArgs	foreignKeyData	property	false	false	false	object
+type	@syncfusion/ej2-grids	TreeGrid.RowSelectingEventArgs.foreignKeyData
+plain	@syncfusion/ej2-grids	TreeGrid.RowSelectingEventArgs.foreignKeyData
+member	@syncfusion/ej2-grids	RowSelectingEventArgs	isCtrlPressed	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RowSelectingEventArgs	isHeaderCheckboxClicked	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RowSelectingEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RowSelectingEventArgs	isShiftPressed	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RowSelectingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	RowSelectingEventArgs	previousRow	property	false	true	false	element
+member	@syncfusion/ej2-grids	RowSelectingEventArgs	previousRowIndex	property	false	true	false	number
+member	@syncfusion/ej2-grids	RowSelectingEventArgs	row	property	false	false	false	element
+member	@syncfusion/ej2-grids	RowSelectingEventArgs	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	RowSelectingEventArgs	target	property	false	true	false	element
+plain	@syncfusion/ej2-navigations	ClickEventArgs
+member	@syncfusion/ej2-navigations	ClickEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	ClickEventArgs	item	property	false	false	false	object
+type	@syncfusion/ej2-navigations	TreeGrid.ClickEventArgs.item
+chain	@syncfusion/ej2-navigations	TreeGrid.ClickEventArgs.item	navigations.Item base.ChildProperty
+member	@syncfusion/ej2-navigations	TreeGrid.ClickEventArgs.item	align	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeGrid.ClickEventArgs.item	click	property	false	true	false	null
+member	@syncfusion/ej2-navigations	TreeGrid.ClickEventArgs.item	cssClass	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeGrid.ClickEventArgs.item	disabled	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.ClickEventArgs.item	htmlAttributes	property	false	true	false	null
+member	@syncfusion/ej2-navigations	TreeGrid.ClickEventArgs.item	id	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeGrid.ClickEventArgs.item	overflow	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeGrid.ClickEventArgs.item	prefixIcon	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeGrid.ClickEventArgs.item	showAlwaysInPopup	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.ClickEventArgs.item	showTextOn	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeGrid.ClickEventArgs.item	suffixIcon	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeGrid.ClickEventArgs.item	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-navigations	TreeGrid.ClickEventArgs.item	template	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeGrid.ClickEventArgs.item	text	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeGrid.ClickEventArgs.item	tooltipText	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeGrid.ClickEventArgs.item	type	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeGrid.ClickEventArgs.item	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeGrid.ClickEventArgs.item	width	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ClickEventArgs	originalEvent	property	false	false	false	event:PointerEvent
+type	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate
+plain	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate
+member	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate	age	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate	checkboxState	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate	hasChildRecords	property	false	false	false	boolean
+member	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate	id	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate	index	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate	level	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate	name	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate	parentItem	property	false	false	false	object
+type	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate.parentItem
+plain	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate.parentItem
+member	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate.parentItem	age	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate.parentItem	checkboxState	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate.parentItem	expanded	property	false	false	false	boolean
+member	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate.parentItem	hasChildRecords	property	false	false	false	boolean
+member	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate.parentItem	id	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate.parentItem	index	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate.parentItem	level	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate.parentItem	name	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate.parentItem	taskData	property	false	false	false	row
+member	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate.parentItem	uniqueID	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate	parentUniqueID	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate	taskData	property	false	false	false	object
+type	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate.taskData
+plain	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate.taskData
+member	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate.taskData	age	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate.taskData	id	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate.taskData	name	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.detailTemplate	uniqueID	property	false	false	false	string
+type	@syncfusion/ej2-treegrid	TreeGrid.emptyRecordTemplate
+type	@syncfusion/ej2-treegrid	TreeGrid.pagerTemplate
+plain	@syncfusion/ej2-treegrid	TreeGrid.pagerTemplate
+member	@syncfusion/ej2-treegrid	TreeGrid.pagerTemplate	currentPage	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.pagerTemplate	pageCount	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.pagerTemplate	pageSize	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.pagerTemplate	totalPages	property	false	true	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.pagerTemplate	totalRecordsCount	property	false	true	false	number
+type	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate
+plain	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate
+member	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate	age	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate	checkboxState	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate	hasChildRecords	property	false	false	false	boolean
+member	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate	id	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate	index	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate	level	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate	name	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate	parentItem	property	false	false	false	object
+type	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate.parentItem
+plain	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate.parentItem
+member	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate.parentItem	age	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate.parentItem	checkboxState	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate.parentItem	expanded	property	false	false	false	boolean
+member	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate.parentItem	hasChildRecords	property	false	false	false	boolean
+member	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate.parentItem	id	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate.parentItem	index	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate.parentItem	level	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate.parentItem	name	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate.parentItem	taskData	property	false	false	false	row
+member	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate.parentItem	uniqueID	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate	parentUniqueID	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate	taskData	property	false	false	false	object
+type	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate.taskData
+plain	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate.taskData
+member	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate.taskData	age	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate.taskData	id	property	false	false	false	number
+member	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate.taskData	name	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	TreeGrid.rowTemplate	uniqueID	property	false	false	false	string
+fluent	@syncfusion/ej2-data	Query	addParams	true
+fluent	@syncfusion/ej2-data	Query	aggregate	true
+fluent	@syncfusion/ej2-data	Query	clone	false
+fluent	@syncfusion/ej2-data	Query	distinct	true
+fluent	@syncfusion/ej2-data	Query	expand	true
+fluent	@syncfusion/ej2-data	Query	foreignKey	true
+fluent	@syncfusion/ej2-data	Query	from	true
+fluent	@syncfusion/ej2-data	Query	group	true
+fluent	@syncfusion/ej2-data	Query	page	true
+fluent	@syncfusion/ej2-data	Query	range	true
+fluent	@syncfusion/ej2-data	Query	requiresCount	true
+fluent	@syncfusion/ej2-data	Query	search	true
+fluent	@syncfusion/ej2-data	Query	select	true
+fluent	@syncfusion/ej2-data	Query	setKey	true
+fluent	@syncfusion/ej2-data	Query	skip	true
+fluent	@syncfusion/ej2-data	Query	sortBy	true
+fluent	@syncfusion/ej2-data	Query	sortByDesc	true
+fluent	@syncfusion/ej2-data	Query	sortByForeignKey	true
+fluent	@syncfusion/ej2-data	Query	take	true
+fluent	@syncfusion/ej2-data	Query	where	true

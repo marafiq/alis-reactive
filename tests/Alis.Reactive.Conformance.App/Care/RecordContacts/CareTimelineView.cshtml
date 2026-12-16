@@ -1,0 +1,20 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Layouts
+@model CareTimelineView
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Care timeline";
+    var plan = Html.ReactivePlan<CareTimelineView>();
+}
+<h1>Care timeline</h1>
+@(Html.FusionTimeline(plan, "care-timeline", build => build.Orientation(TimelineOrientation.Horizontal).Items(new List<TimelineItem> { new() { Content = Model.First }, new() { Content = Model.Second } })))
+<button type="button" @Html.Raises(plan, CareTimelineViewReads.Read)>Read layout</button>
+<p>Layout: <output id="timeline-layout">-</output></p>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(CareTimelineViewReads.Read, pipeline => pipeline
+        .Element("timeline-layout").Text.Set(pipeline.Component<FusionTimeline>("care-timeline").Orientation)));
+}
+@Html.RenderPlan(plan)

@@ -1,0 +1,204 @@
+probe	1	33.1.47
+unraised	actionFailure
+observed	dataBound
+argument	dataBound	0	object	false
+observed	dataSourceChanged
+argument	dataSourceChanged	0	object	false
+observed	destroyed
+argument	destroyed	0	object	false
+observed	drawNode
+argument	drawNode	0	object	false
+observed	keyPress
+argument	keyPress	0	object	false
+observed	nodeChecked
+argument	nodeChecked	0	object	false
+observed	nodeChecking
+argument	nodeChecking	0	object	false
+observed	nodeClicked
+argument	nodeClicked	0	object	false
+observed	nodeCollapsed
+argument	nodeCollapsed	0	object	false
+observed	nodeCollapsing
+argument	nodeCollapsing	0	object	false
+observed	nodeDragStart
+argument	nodeDragStart	0	object	false
+observed	nodeDragStop
+argument	nodeDragStop	0	object	false
+observed	nodeDragging
+argument	nodeDragging	0	object	false
+observed	nodeDropped
+argument	nodeDropped	0	object	false
+observed	nodeEdited
+argument	nodeEdited	0	object	false
+observed	nodeEditing
+argument	nodeEditing	0	object	false
+observed	nodeExpanded
+argument	nodeExpanded	0	object	false
+observed	nodeExpanding
+argument	nodeExpanding	0	object	false
+observed	nodeSelected
+argument	nodeSelected	0	object	false
+observed	nodeSelecting
+argument	nodeSelecting	0	object	false
+observed	nodeTemplate
+argument	nodeTemplate	0	object	false
+argument	nodeTemplate	1	object	false
+argument	nodeTemplate	2	string	false
+argument	nodeTemplate	3	element	false
+plain	@syncfusion/ej2-navigations	DataBoundEventArgs
+member	@syncfusion/ej2-navigations	DataBoundEventArgs	data	property	false	false	false	array
+member	@syncfusion/ej2-navigations	DataBoundEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-navigations	DataSourceChangedEventArgs
+member	@syncfusion/ej2-navigations	DataSourceChangedEventArgs	action	property	false	false	false	string
+member	@syncfusion/ej2-navigations	DataSourceChangedEventArgs	data	property	false	false	false	array
+member	@syncfusion/ej2-navigations	DataSourceChangedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	DataSourceChangedEventArgs	nodeData	property	false	false	false	array
+type	@syncfusion/ej2-navigations	TreeView.destroyed
+plain	@syncfusion/ej2-navigations	TreeView.destroyed
+member	@syncfusion/ej2-navigations	TreeView.destroyed	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeView.destroyed	name	property	false	false	false	string
+plain	@syncfusion/ej2-navigations	DrawNodeEventArgs
+member	@syncfusion/ej2-navigations	DrawNodeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	DrawNodeEventArgs	node	property	false	false	false	element
+member	@syncfusion/ej2-navigations	DrawNodeEventArgs	nodeData	property	false	false	false	object
+type	@syncfusion/ej2-navigations	TreeView.DrawNodeEventArgs.nodeData
+plain	@syncfusion/ej2-navigations	TreeView.DrawNodeEventArgs.nodeData
+member	@syncfusion/ej2-navigations	TreeView.DrawNodeEventArgs.nodeData	code	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeView.DrawNodeEventArgs.nodeData	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeView.DrawNodeEventArgs.nodeData	wards	property	true	false	false	array
+member	@syncfusion/ej2-navigations	DrawNodeEventArgs	text	property	false	false	false	string
+plain	@syncfusion/ej2-navigations	NodeKeyPressEventArgs
+member	@syncfusion/ej2-navigations	NodeKeyPressEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	NodeKeyPressEventArgs	event	property	false	false	false	event:KeyboardEvent
+member	@syncfusion/ej2-navigations	NodeKeyPressEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	NodeKeyPressEventArgs	node	property	false	false	false	element
+plain	@syncfusion/ej2-navigations	NodeCheckEventArgs
+member	@syncfusion/ej2-navigations	NodeCheckEventArgs	action	property	false	false	false	string
+member	@syncfusion/ej2-navigations	NodeCheckEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	NodeCheckEventArgs	data	property	false	false	false	array
+member	@syncfusion/ej2-navigations	NodeCheckEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	NodeCheckEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	NodeCheckEventArgs	node	property	false	false	false	element
+plain	@syncfusion/ej2-navigations	NodeClickEventArgs
+member	@syncfusion/ej2-navigations	NodeClickEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-navigations	NodeClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	NodeClickEventArgs	node	property	false	false	false	element
+plain	@syncfusion/ej2-navigations	NodeExpandEventArgs
+member	@syncfusion/ej2-navigations	NodeExpandEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	NodeExpandEventArgs	event	property	false	true	false	object
+type	@syncfusion/ej2-navigations	TreeView.NodeExpandEventArgs.event
+plain	@syncfusion/ej2-navigations	TreeView.NodeExpandEventArgs.event
+member	@syncfusion/ej2-navigations	TreeView.NodeExpandEventArgs.event	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeView.NodeExpandEventArgs.event	originalEvent	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-navigations	TreeView.NodeExpandEventArgs.event	tapCount	property	false	false	false	number
+member	@syncfusion/ej2-navigations	NodeExpandEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	NodeExpandEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	NodeExpandEventArgs	node	property	false	false	false	element
+member	@syncfusion/ej2-navigations	NodeExpandEventArgs	nodeData	property	false	false	false	object
+type	@syncfusion/ej2-navigations	TreeView.NodeExpandEventArgs.nodeData
+plain	@syncfusion/ej2-navigations	TreeView.NodeExpandEventArgs.nodeData
+member	@syncfusion/ej2-navigations	TreeView.NodeExpandEventArgs.nodeData	expanded	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeView.NodeExpandEventArgs.nodeData	hasChildren	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeView.NodeExpandEventArgs.nodeData	id	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeView.NodeExpandEventArgs.nodeData	isChecked	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeView.NodeExpandEventArgs.nodeData	parentID	property	false	true	false	null
+member	@syncfusion/ej2-navigations	TreeView.NodeExpandEventArgs.nodeData	selectable	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeView.NodeExpandEventArgs.nodeData	selected	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeView.NodeExpandEventArgs.nodeData	text	property	false	false	false	string
+plain	@syncfusion/ej2-navigations	DragAndDropEventArgs
+member	@syncfusion/ej2-navigations	DragAndDropEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	DragAndDropEventArgs	clonedNode	property	false	true	false	element
+member	@syncfusion/ej2-navigations	DragAndDropEventArgs	draggedNode	property	false	false	false	element
+member	@syncfusion/ej2-navigations	DragAndDropEventArgs	draggedNodeData	property	false	false	false	object
+type	@syncfusion/ej2-navigations	TreeView.DragAndDropEventArgs.draggedNodeData
+plain	@syncfusion/ej2-navigations	TreeView.DragAndDropEventArgs.draggedNodeData
+member	@syncfusion/ej2-navigations	TreeView.DragAndDropEventArgs.draggedNodeData	expanded	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeView.DragAndDropEventArgs.draggedNodeData	hasChildren	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeView.DragAndDropEventArgs.draggedNodeData	id	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeView.DragAndDropEventArgs.draggedNodeData	isChecked	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeView.DragAndDropEventArgs.draggedNodeData	parentID	property	false	true	false	null
+member	@syncfusion/ej2-navigations	TreeView.DragAndDropEventArgs.draggedNodeData	selectable	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeView.DragAndDropEventArgs.draggedNodeData	selected	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeView.DragAndDropEventArgs.draggedNodeData	text	property	false	false	false	string
+member	@syncfusion/ej2-navigations	DragAndDropEventArgs	draggedParentNode	property	false	false	false	element
+member	@syncfusion/ej2-navigations	DragAndDropEventArgs	dropIndex	property	false	true	false	number
+member	@syncfusion/ej2-navigations	DragAndDropEventArgs	dropIndicator	property	false	true	false	string
+member	@syncfusion/ej2-navigations	DragAndDropEventArgs	dropLevel	property	false	false	false	number
+member	@syncfusion/ej2-navigations	DragAndDropEventArgs	dropTarget	property	false	true	false	element
+member	@syncfusion/ej2-navigations	DragAndDropEventArgs	droppedNode	property	false	true	false	element
+member	@syncfusion/ej2-navigations	DragAndDropEventArgs	droppedNodeData	property	false	true	false	object
+type	@syncfusion/ej2-navigations	TreeView.DragAndDropEventArgs.droppedNodeData
+plain	@syncfusion/ej2-navigations	TreeView.DragAndDropEventArgs.droppedNodeData
+member	@syncfusion/ej2-navigations	TreeView.DragAndDropEventArgs.droppedNodeData	expanded	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeView.DragAndDropEventArgs.droppedNodeData	hasChildren	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeView.DragAndDropEventArgs.droppedNodeData	id	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeView.DragAndDropEventArgs.droppedNodeData	isChecked	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeView.DragAndDropEventArgs.droppedNodeData	parentID	property	false	true	false	null
+member	@syncfusion/ej2-navigations	TreeView.DragAndDropEventArgs.droppedNodeData	selectable	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeView.DragAndDropEventArgs.droppedNodeData	selected	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeView.DragAndDropEventArgs.droppedNodeData	text	property	false	false	false	string
+member	@syncfusion/ej2-navigations	DragAndDropEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-navigations	DragAndDropEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	DragAndDropEventArgs	position	property	false	true	false	string
+member	@syncfusion/ej2-navigations	DragAndDropEventArgs	preventTargetExpand	property	true	false	false	boolean
+member	@syncfusion/ej2-navigations	DragAndDropEventArgs	target	property	false	false	false	element
+plain	@syncfusion/ej2-navigations	NodeEditEventArgs
+member	@syncfusion/ej2-navigations	NodeEditEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	NodeEditEventArgs	innerHtml	property	false	true	false	string
+member	@syncfusion/ej2-navigations	NodeEditEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	NodeEditEventArgs	newText	property	false	true	false	string
+member	@syncfusion/ej2-navigations	NodeEditEventArgs	node	property	false	false	false	element
+member	@syncfusion/ej2-navigations	NodeEditEventArgs	nodeData	property	false	false	false	object
+type	@syncfusion/ej2-navigations	TreeView.NodeEditEventArgs.nodeData
+plain	@syncfusion/ej2-navigations	TreeView.NodeEditEventArgs.nodeData
+member	@syncfusion/ej2-navigations	TreeView.NodeEditEventArgs.nodeData	expanded	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeView.NodeEditEventArgs.nodeData	hasChildren	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeView.NodeEditEventArgs.nodeData	id	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeView.NodeEditEventArgs.nodeData	isChecked	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeView.NodeEditEventArgs.nodeData	parentID	property	false	true	false	null
+member	@syncfusion/ej2-navigations	TreeView.NodeEditEventArgs.nodeData	selectable	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeView.NodeEditEventArgs.nodeData	selected	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeView.NodeEditEventArgs.nodeData	text	property	false	false	false	string
+member	@syncfusion/ej2-navigations	NodeEditEventArgs	oldText	property	false	false	false	string
+plain	@syncfusion/ej2-navigations	NodeSelectEventArgs
+member	@syncfusion/ej2-navigations	NodeSelectEventArgs	action	property	false	false	false	string
+member	@syncfusion/ej2-navigations	NodeSelectEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	NodeSelectEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	NodeSelectEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	NodeSelectEventArgs	node	property	false	false	false	element
+member	@syncfusion/ej2-navigations	NodeSelectEventArgs	nodeData	property	false	false	false	object
+type	@syncfusion/ej2-navigations	TreeView.NodeSelectEventArgs.nodeData
+plain	@syncfusion/ej2-navigations	TreeView.NodeSelectEventArgs.nodeData
+member	@syncfusion/ej2-navigations	TreeView.NodeSelectEventArgs.nodeData	expanded	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeView.NodeSelectEventArgs.nodeData	hasChildren	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeView.NodeSelectEventArgs.nodeData	id	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeView.NodeSelectEventArgs.nodeData	isChecked	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeView.NodeSelectEventArgs.nodeData	parentID	property	false	true	false	null
+member	@syncfusion/ej2-navigations	TreeView.NodeSelectEventArgs.nodeData	selectable	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeView.NodeSelectEventArgs.nodeData	selected	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	TreeView.NodeSelectEventArgs.nodeData	text	property	false	false	false	string
+type	@syncfusion/ej2-navigations	TreeView.nodeTemplate
+plain	@syncfusion/ej2-navigations	TreeView.nodeTemplate
+member	@syncfusion/ej2-navigations	TreeView.nodeTemplate	code	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeView.nodeTemplate	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	TreeView.nodeTemplate	wards	property	false	false	false	array
+fluent	@syncfusion/ej2-data	Query	addParams	true
+fluent	@syncfusion/ej2-data	Query	aggregate	true
+fluent	@syncfusion/ej2-data	Query	clone	false
+fluent	@syncfusion/ej2-data	Query	distinct	true
+fluent	@syncfusion/ej2-data	Query	expand	true
+fluent	@syncfusion/ej2-data	Query	foreignKey	true
+fluent	@syncfusion/ej2-data	Query	from	true
+fluent	@syncfusion/ej2-data	Query	group	true
+fluent	@syncfusion/ej2-data	Query	page	true
+fluent	@syncfusion/ej2-data	Query	range	true
+fluent	@syncfusion/ej2-data	Query	requiresCount	true
+fluent	@syncfusion/ej2-data	Query	search	true
+fluent	@syncfusion/ej2-data	Query	select	true
+fluent	@syncfusion/ej2-data	Query	setKey	true
+fluent	@syncfusion/ej2-data	Query	skip	true
+fluent	@syncfusion/ej2-data	Query	sortBy	true
+fluent	@syncfusion/ej2-data	Query	sortByDesc	true
+fluent	@syncfusion/ej2-data	Query	sortByForeignKey	true
+fluent	@syncfusion/ej2-data	Query	take	true
+fluent	@syncfusion/ej2-data	Query	where	true

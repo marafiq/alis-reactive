@@ -1,0 +1,23 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Syncfusion.EJ2.Grids
+@model StandingCorrections
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Standing corrections";
+    var plan = Html.ReactivePlan<StandingCorrections>();
+    var columns = FusionGridColumns.Of<ResidentOfStanding>();
+    var standingForm = FusionGridEditTemplates.DialogForm<ResidentOfStanding>(form => form.Select(r => r.Standing, "Standing", Model.Standings, standing => StandingCorrections.Named(standing)));
+}
+<h1>Standing corrections</h1>
+@(Html.FusionGrid(plan, "standing-correction-dialog", Model.Residents, build => build
+    .Toolbar(new List<string> { "Edit" })
+    .EditSettings(new GridEditSettings { AllowEditing = true, Mode = EditMode.Dialog, Template = standingForm })
+    .Columns(new List<GridColumn>
+    {
+        new() { Field = columns.Field(r => r.ResidentId), HeaderText = "Resident id", IsPrimaryKey = true, Visible = false },
+        new() { Field = columns.Field(r => r.Name), HeaderText = "Resident" },
+        new() { Field = columns.Field(r => r.Standing), HeaderText = "Standing" },
+    })))
+@Html.RenderPlan(plan)

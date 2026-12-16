@@ -1,0 +1,25 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model RoundSignOffLater
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Round sign-off, counted later";
+    var plan = Html.ReactivePlan<RoundSignOffLater>();
+}
+<h1>Round sign-off of the @Model.Wing</h1>
+@(Html.InputField(plan, m => m.CountTheRound, options => options.Label("Count the round")).NativeCheckBox())
+<button type="button" @Html.Raises(plan, RoundSignOffs.SignOff)>Sign off</button>
+<p>Signed off: <span id="signed-off">-</span></p>
+@{
+    Html.On(plan, trigger => trigger
+        .CustomEvent(RoundSignOffs.SignOff, pipeline => pipeline
+            .Post<RoundSigned>(RoundSignOffEndpoints.Signed, request => request.Json(body => body
+                .When(pipeline.Input(m => m.CountTheRound).Component<NativeCheckBox>().Checked)
+                .Then(counted => counted.Set(r => r.Round, pipeline.Plugin<RosterRounds>().NextLater()))))
+            .OnSuccess(Content.Text, (signed, pipeline) => pipeline.Element("signed-off").Text.Set(signed.Body))));
+}
+@Html.RenderPlan(plan)

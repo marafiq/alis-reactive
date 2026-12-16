@@ -1,0 +1,16 @@
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@model CareBandChoice
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Care band";
+    var plan = Html.ReactivePlan<CareBandChoice>();
+}
+<h1>Care band</h1>
+<fieldset>
+    <legend>Care band</legend>
+    @(Html.InputField(plan, m => m.BandNumber, options => options.Label("Care band"))
+        .FusionMultiColumnComboBox<CareBandChoice, int?, CareBand, int>(Model.Bands, build => build.Fields((CareBand b) => b.Name, b => b.Number)))
+</fieldset>
+@Html.RenderPlan(plan)

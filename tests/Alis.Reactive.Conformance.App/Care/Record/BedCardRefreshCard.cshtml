@@ -1,0 +1,37 @@
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model RefreshedBedCard
+@{
+    var plan = Html.ReactivePlan<RefreshedBedCard>();
+}
+<section aria-label="Bed card">
+    <h2>@Model.Bed</h2>
+    <button type="button" @Html.Raises(plan, BedCardRefreshes.Refreshed, new CardRefresh { Round = 1 })>Refresh the card</button>
+    <button type="button" @Html.Raises(plan, BedCardRefreshes.Refreshed, new CardRefresh { Round = 2 })>Refresh the card again</button>
+</section>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(BedCardRefreshes.Refreshed, HandlerPolicy.Replace, (refresh, pipeline) =>
+    {
+        pipeline.Element("card-log").Text.Append(pipeline.Concat("refresh ", refresh.Read(round => round.Round), " "));
+        pipeline.Get(CareEndpoints.BedCardDesk)
+            .OnSuccess(Content.None, (answered, pipeline) => pipeline.Element("card-log").Text.Append(pipeline.Concat("answered ", refresh.Read(round => round.Round), " ")))
+            .Finally(pipeline =>
+            {
+                pipeline.Element("card-log").Text.Append(pipeline.Concat("finally ", refresh.Read(round => round.Round), " "));
+                if (Model.ClosesAfterItsRefresh)
+                {
+                    pipeline.Unload("card");
+                }
+                else
+                {
+                    pipeline.When(refresh.Read(round => round.Round).Eq(1))
+                        .Then(pipeline => pipeline.Dispatch(BedCardRefreshes.Refreshed, new CardRefresh { Round = 3 }));
+                }
+            });
+    }));
+}
+@Html.RenderPlan(plan)

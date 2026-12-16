@@ -1,0 +1,20 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@model SleepNote
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Sleep note";
+    var plan = Html.ReactivePlan<SleepNote>();
+}
+<h1>Sleep note</h1>
+<fieldset>
+    <legend>Night's sleep</legend>
+    @(Html.InputField(plan, m => m.Note, options => options.Label("Night's sleep")).FusionSmartTextArea(note =>
+    {
+        note.UserRole = "A carer handing over the night shift";
+        note.SuggestionEndpoint = SleepNoteEndpoints.Suggestion;
+        note.SuggestionMode = FusionSmartSuggestionMode.Popup;
+    }))
+</fieldset>
+@Html.RenderPlan(plan)

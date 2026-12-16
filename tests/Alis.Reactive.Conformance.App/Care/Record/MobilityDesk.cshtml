@@ -1,0 +1,26 @@
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model MobilityDesk
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Mobility desk";
+    var plan = Html.ReactivePlan<MobilityDesk>();
+}
+<h1>Mobility for @Model.Resident</h1>
+<button type="button" @Html.Raises(plan, MobilityDesks.AidRequested, new AidRequest { Aid = MobilityAid.Hoist })>Transfer by hoist</button>
+<button type="button" @Html.Raises(plan, MobilityDesks.AidRequested, new AidRequest { Aid = MobilityAid.Frame })>Walk with the frame</button>
+<button type="button" @Html.Raises(plan, MobilityDesks.HoistAgain)>Ask for the hoist again</button>
+<p>Porter: <span id="porter"></span></p>
+@{
+    Html.On(plan, trigger => trigger
+        .CustomEvent(MobilityDesks.AidRequested, (requested, pipeline) =>
+        {
+            pipeline.When(requested.Read(request => request.Aid).Eq(MobilityAid.Hoist))
+                .Then(pipeline => pipeline.Element("porter").Text.Set("Bring the hoist"))
+                .Else(pipeline => pipeline.Element("porter").Text.Set("No hoist needed"));
+        })
+        .CustomEvent(MobilityDesks.HoistAgain, pipeline => pipeline.Dispatch(MobilityDesks.AidRequested, new AidRequest { Aid = MobilityAid.Hoist })));
+}
+@Html.RenderPlan(plan)

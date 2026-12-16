@@ -1,0 +1,185 @@
+probe	1	33.1.47
+unraised	actionFailure
+observed	beforeOpen
+argument	beforeOpen	0	object	false
+observed	blur
+observed	change
+argument	change	0	object	false
+observed	close
+argument	close	0	object	false
+observed	dataBound
+argument	dataBound	0	object	false
+observed	destroyed
+argument	destroyed	0	object	false
+observed	filtering
+argument	filtering	0	object	false
+observed	focus
+argument	focus	0	object	false
+observed	keyPress
+argument	keyPress	0	object	false
+observed	open
+argument	open	0	object	false
+observed	select
+argument	select	0	object	false
+unraised	actionFailureTemplate
+observed	customTemplate
+argument	customTemplate	0	object	false
+argument	customTemplate	1	object	false
+argument	customTemplate	2	string	false
+argument	customTemplate	3	element	false
+observed	footerTemplate
+argument	footerTemplate	0	object	false
+argument	footerTemplate	1	object	false
+argument	footerTemplate	2	string	false
+argument	footerTemplate	3	element	false
+observed	headerTemplate
+argument	headerTemplate	0	object	false
+argument	headerTemplate	1	object	false
+argument	headerTemplate	2	string	false
+argument	headerTemplate	3	element	false
+observed	itemTemplate
+argument	itemTemplate	0	object	false
+argument	itemTemplate	1	object	false
+argument	itemTemplate	2	string	false
+argument	itemTemplate	3	element	false
+argument	itemTemplate	4	object	false
+observed	noRecordsTemplate
+argument	noRecordsTemplate	0	object	false
+argument	noRecordsTemplate	1	object	false
+argument	noRecordsTemplate	2	string	false
+argument	noRecordsTemplate	3	element	false
+observed	valueTemplate
+argument	valueTemplate	0	object	false
+argument	valueTemplate	1	object	false
+argument	valueTemplate	2	string	false
+argument	valueTemplate	3	element	false
+plain	@syncfusion/ej2-dropdowns	DdtBeforeOpenEventArgs
+member	@syncfusion/ej2-dropdowns	DdtBeforeOpenEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	DdtBeforeOpenEventArgs	name	property	false	false	false	string
+type	@syncfusion/ej2-dropdowns	DropDownTree.blur
+plain	@syncfusion/ej2-dropdowns	DdtChangeEventArgs
+member	@syncfusion/ej2-dropdowns	DdtChangeEventArgs	e	property	false	true	false	event:MouseEvent
+member	@syncfusion/ej2-dropdowns	DdtChangeEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-dropdowns	DdtChangeEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	DdtChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DdtChangeEventArgs	oldValue	property	false	true	false	array
+member	@syncfusion/ej2-dropdowns	DdtChangeEventArgs	value	property	false	true	false	array
+plain	@syncfusion/ej2-dropdowns	DdtPopupEventArgs
+member	@syncfusion/ej2-dropdowns	DdtPopupEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-dropdowns	DdtPopupEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DdtPopupEventArgs	popup	property	false	false	false	object
+type	@syncfusion/ej2-dropdowns	DropDownTree.DdtPopupEventArgs.popup
+chain	@syncfusion/ej2-dropdowns	DropDownTree.DdtPopupEventArgs.popup	popups.Popup base.Component base.Base
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtPopupEventArgs.popup	actionOnScroll	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtPopupEventArgs.popup	collision	property	false	false	false	object
+type	@syncfusion/ej2-dropdowns	DropDownTree.DdtPopupEventArgs.popup.collision
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtPopupEventArgs.popup	content	property	false	true	false	null
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtPopupEventArgs.popup	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtPopupEventArgs.popup	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtPopupEventArgs.popup	height	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtPopupEventArgs.popup	locale	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtPopupEventArgs.popup	offsetX	property	false	false	false	number
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtPopupEventArgs.popup	offsetY	property	false	false	false	number
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtPopupEventArgs.popup	position	property	false	false	false	object
+type	@syncfusion/ej2-dropdowns	DropDownTree.DdtPopupEventArgs.popup.position
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtPopupEventArgs.popup	relateTo	property	false	false	false	element
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtPopupEventArgs.popup	showAnimation	property	false	true	false	null
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtPopupEventArgs.popup	targetType	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtPopupEventArgs.popup	viewPortElement	property	false	true	false	null
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtPopupEventArgs.popup	width	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtPopupEventArgs.popup	zIndex	property	false	false	false	number
+plain	@syncfusion/ej2-dropdowns	DdtDataBoundEventArgs
+member	@syncfusion/ej2-dropdowns	DdtDataBoundEventArgs	data	property	false	false	false	array
+member	@syncfusion/ej2-dropdowns	DdtDataBoundEventArgs	name	property	false	false	false	string
+type	@syncfusion/ej2-dropdowns	DropDownTree.destroyed
+plain	@syncfusion/ej2-dropdowns	DropDownTree.destroyed
+member	@syncfusion/ej2-dropdowns	DropDownTree.destroyed	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	DropDownTree.destroyed	name	property	false	false	false	string
+plain	@syncfusion/ej2-dropdowns	DdtFilteringEventArgs
+member	@syncfusion/ej2-dropdowns	DdtFilteringEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	DdtFilteringEventArgs	event	property	false	false	false	event:InputEvent
+member	@syncfusion/ej2-dropdowns	DdtFilteringEventArgs	fields	property	false	false	false	object
+type	@syncfusion/ej2-dropdowns	DropDownTree.DdtFilteringEventArgs.fields
+plain	@syncfusion/ej2-dropdowns	DropDownTree.DdtFilteringEventArgs.fields
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtFilteringEventArgs.fields	child	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtFilteringEventArgs.fields	dataSource	property	false	false	false	array
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtFilteringEventArgs.fields	expanded	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtFilteringEventArgs.fields	hasChildren	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtFilteringEventArgs.fields	htmlAttributes	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtFilteringEventArgs.fields	iconCss	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtFilteringEventArgs.fields	imageUrl	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtFilteringEventArgs.fields	parentValue	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtFilteringEventArgs.fields	query	property	false	true	false	null
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtFilteringEventArgs.fields	selectable	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtFilteringEventArgs.fields	selected	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtFilteringEventArgs.fields	tableName	property	false	true	false	null
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtFilteringEventArgs.fields	text	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtFilteringEventArgs.fields	tooltip	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtFilteringEventArgs.fields	value	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DdtFilteringEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DdtFilteringEventArgs	preventDefaultAction	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	DdtFilteringEventArgs	text	property	false	false	false	string
+plain	@syncfusion/ej2-dropdowns	DdtFocusEventArgs
+member	@syncfusion/ej2-dropdowns	DdtFocusEventArgs	event	property	false	false	false	event:FocusEvent
+member	@syncfusion/ej2-dropdowns	DdtFocusEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	DdtFocusEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-dropdowns	DdtKeyPressEventArgs
+member	@syncfusion/ej2-dropdowns	DdtKeyPressEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	DdtKeyPressEventArgs	event	property	false	false	false	event:KeyboardEvent
+member	@syncfusion/ej2-dropdowns	DdtKeyPressEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-dropdowns	DdtSelectEventArgs
+member	@syncfusion/ej2-dropdowns	DdtSelectEventArgs	action	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DdtSelectEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	DdtSelectEventArgs	item	property	false	false	false	element
+member	@syncfusion/ej2-dropdowns	DdtSelectEventArgs	itemData	property	false	false	false	object
+type	@syncfusion/ej2-dropdowns	DropDownTree.DdtSelectEventArgs.itemData
+plain	@syncfusion/ej2-dropdowns	DropDownTree.DdtSelectEventArgs.itemData
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtSelectEventArgs.itemData	expanded	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtSelectEventArgs.itemData	hasChildren	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtSelectEventArgs.itemData	id	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtSelectEventArgs.itemData	isChecked	property	false	true	false	string
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtSelectEventArgs.itemData	parentID	property	false	true	false	string
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtSelectEventArgs.itemData	selectable	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtSelectEventArgs.itemData	selected	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	DropDownTree.DdtSelectEventArgs.itemData	text	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DdtSelectEventArgs	name	property	false	false	false	string
+type	@syncfusion/ej2-dropdowns	DropDownTree.customTemplate
+plain	@syncfusion/ej2-dropdowns	DropDownTree.customTemplate
+member	@syncfusion/ej2-dropdowns	DropDownTree.customTemplate	text	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DropDownTree.customTemplate	value	property	false	false	false	array
+type	@syncfusion/ej2-dropdowns	DropDownTree.footerTemplate
+plain	@syncfusion/ej2-dropdowns	DropDownTree.footerTemplate
+type	@syncfusion/ej2-dropdowns	DropDownTree.headerTemplate
+plain	@syncfusion/ej2-dropdowns	DropDownTree.headerTemplate
+type	@syncfusion/ej2-dropdowns	DropDownTree.itemTemplate
+plain	@syncfusion/ej2-dropdowns	DropDownTree.itemTemplate
+member	@syncfusion/ej2-dropdowns	DropDownTree.itemTemplate	code	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DropDownTree.itemTemplate	name	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DropDownTree.itemTemplate	wards	property	true	false	false	array
+type	@syncfusion/ej2-dropdowns	DropDownTree.noRecordsTemplate
+plain	@syncfusion/ej2-dropdowns	DropDownTree.noRecordsTemplate
+type	@syncfusion/ej2-dropdowns	DropDownTree.valueTemplate
+plain	@syncfusion/ej2-dropdowns	DropDownTree.valueTemplate
+member	@syncfusion/ej2-dropdowns	DropDownTree.valueTemplate	code	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DropDownTree.valueTemplate	name	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	DropDownTree	value	property	false	true	false	array
+fluent	@syncfusion/ej2-data	Query	addParams	true
+fluent	@syncfusion/ej2-data	Query	aggregate	true
+fluent	@syncfusion/ej2-data	Query	clone	false
+fluent	@syncfusion/ej2-data	Query	distinct	true
+fluent	@syncfusion/ej2-data	Query	expand	true
+fluent	@syncfusion/ej2-data	Query	foreignKey	true
+fluent	@syncfusion/ej2-data	Query	from	true
+fluent	@syncfusion/ej2-data	Query	group	true
+fluent	@syncfusion/ej2-data	Query	page	true
+fluent	@syncfusion/ej2-data	Query	range	true
+fluent	@syncfusion/ej2-data	Query	requiresCount	true
+fluent	@syncfusion/ej2-data	Query	search	true
+fluent	@syncfusion/ej2-data	Query	select	true
+fluent	@syncfusion/ej2-data	Query	setKey	true
+fluent	@syncfusion/ej2-data	Query	skip	true
+fluent	@syncfusion/ej2-data	Query	sortBy	true
+fluent	@syncfusion/ej2-data	Query	sortByDesc	true
+fluent	@syncfusion/ej2-data	Query	sortByForeignKey	true
+fluent	@syncfusion/ej2-data	Query	take	true
+fluent	@syncfusion/ej2-data	Query	where	true

@@ -1,0 +1,30 @@
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@model VisitPickers
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Visit pickers";
+    var plan = Html.ReactivePlan<VisitPickers>();
+}
+<h1>Visit pickers</h1>
+<fieldset>
+    <legend>Visit</legend>
+    @if (Model.Picker == VisitPicker.DayPicker)
+    {
+        @(Html.InputField(plan, m => m.Day, options => options.Label("Visit day")).FusionDatePicker())
+    }
+    else if (Model.Picker == VisitPicker.TimePicker)
+    {
+        @(Html.InputField(plan, m => m.Leaves, options => options.Label("Leaves")).FusionTimePicker())
+    }
+    else if (Model.Picker == VisitPicker.DayAndTimePicker)
+    {
+        @(Html.InputField(plan, m => m.Day, options => options.Label("Visit day")).FusionDateTimePicker())
+    }
+    else
+    {
+        @(Html.InputField(plan, m => m.VisitOn, options => options.Label("Visit day")).FusionDatePicker(build => build.Format("yyyy-MM-dd")))
+    }
+</fieldset>
+@Html.RenderPlan(plan)

@@ -1,0 +1,22 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model PartyDesk
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Party desk";
+    var plan = Html.ReactivePlan<PartyDesk>();
+}
+<h1>Party desk of @Model.Resident</h1>
+<button type="button" @Html.Raises(plan, PartyDesks.Arrived, new PartyGuests { Size = 3, Escorted = true })>Ring for three</button>
+<button type="button" @Html.Raises(plan, PartyDesks.RingFromTheDesk)>Ring from the desk</button>
+<p>Logged: <span id="party-logged">-</span></p>
+@{
+    Html.On(plan, trigger => trigger
+        .CustomEvent(PartyDesks.Arrived, (arrived, pipeline) => pipeline
+            .Post<PartyLog>(PartyDeskEndpoints.Logged, request => request.Json(body => body.Set(sent => sent.Party, arrived)))
+            .OnSuccess(Content.Text, (logged, pipeline) => pipeline.Element("party-logged").Text.Set(logged.Body)))
+        .CustomEvent(PartyDesks.RingFromTheDesk, pipeline => pipeline.Dispatch(PartyDesks.Arrived, new PartyGuests { Size = 3, Escorted = true })));
+}
+@Html.RenderPlan(plan)

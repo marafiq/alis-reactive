@@ -1,0 +1,87 @@
+coverage	1
+FusionTimeline	addEventListener	skip	EJ2 base plumbing
+FusionTimeline	align	door	Property<FusionTimelineTimelineAlign>
+FusionTimeline	allowServerDataBinding	skip	EJ2 base plumbing
+FusionTimeline	appendTo	skip	EJ2 base plumbing
+FusionTimeline	beforeItemRender	door	Event<TimelineRenderingEventArgs>
+FusionTimeline	created	skip	EJ2 base plumbing
+FusionTimeline	cssClass	door	Property<string>
+FusionTimeline	currentContext	skip	EJ2 base plumbing
+FusionTimeline	dataBind	door	1 overload
+FusionTimeline	destroy	door	1 overload
+FusionTimeline	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionTimeline	element	door	LiveObject<HTMLElement>
+FusionTimeline	enablePersistence	door	Property<bool>
+FusionTimeline	enableRtl	door	Property<bool>
+FusionTimeline	getRootElement	door	1 overload
+FusionTimeline	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionTimeline	isAngular	skip	EJ2 base plumbing
+FusionTimeline	isDestroyed	door	Property<bool>
+FusionTimeline	isReact	skip	EJ2 base plumbing
+FusionTimeline	isServerRendered	skip	EJ2 base plumbing
+FusionTimeline	isVue	skip	EJ2 base plumbing
+FusionTimeline	items	door	LiveObjects<TimelineItemModel>
+FusionTimeline	locale	door	Property<string>
+FusionTimeline	orientation	door	Property<FusionTimelineTimelineOrientation>
+FusionTimeline	portals	skip	EJ2 base plumbing
+FusionTimeline	refresh	door	1 overload
+FusionTimeline	removeEventListener	skip	EJ2 base plumbing
+FusionTimeline	reverse	door	Property<bool>
+FusionTimeline	root	skip	EJ2 base plumbing
+FusionTimeline	serverDataBind	skip	EJ2 base plumbing
+FusionTimeline	template	door	WriteOnly<string>
+TemplateArgs	propName	door	Argument
+TemplateArgs	data	door	Argument
+FusionTimeline	template	door	Callback<TemplateArgs, string>
+FusionTimeline	attachUnloadEvent	skip	@private
+FusionTimeline	createElement	skip	@private
+FusionTimeline	detachUnloadEvent	skip	@private
+FusionTimeline	getInjectedModules	skip	@private
+FusionTimeline	getLocalData	skip	@private
+FusionTimeline	getModuleName	skip	@private
+FusionTimeline	handleUnload	skip	@private
+FusionTimeline	isStringTemplate	skip	@private
+FusionTimeline	notify	skip	@private
+FusionTimeline	off	skip	@private
+FusionTimeline	on	skip	@private
+FusionTimeline	onPropertyChanged	skip	@private
+FusionTimeline	setProperties	skip	@private
+FusionTimeline	trigger	skip	@private
+FusionTimeline	triggerStateChange	skip	@private
+TimelineRenderingEventArgs	element	door	LiveObject<HTMLElement>
+TimelineRenderingEventArgs	index	door	Property<int>
+TimelineRenderingEventArgs	name	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+TimelineItemModel	content	door	WriteOnly<string>
+TimelineItemModel	content as a function	skip	a template the probe never saw called
+TimelineItemModel	cssClass	door	Property<string>
+TimelineItemModel	disabled	door	Property<bool>
+TimelineItemModel	dotCss	door	Property<string>
+TimelineItemModel	oppositeContent	door	WriteOnly<string>
+TimelineItemModel	oppositeContent as a function	skip	a template the probe never saw called
+TemplateArgs	item	door	LiveObject<TemplateArgsItem>
+TemplateArgs	itemIndex	door	Property<int>
+TemplateArgsItem	content	door	Property<string>
+TemplateArgsItem	oppositeContent	door	Property<string>

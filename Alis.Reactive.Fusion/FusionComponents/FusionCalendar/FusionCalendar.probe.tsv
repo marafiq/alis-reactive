@@ -1,0 +1,31 @@
+probe	1	33.1.47
+observed	change
+argument	change	0	object	false
+observed	destroyed
+argument	destroyed	0	object	false
+observed	navigated
+argument	navigated	0	object	false
+observed	renderDayCell
+argument	renderDayCell	0	object	false
+plain	@syncfusion/ej2-calendars	ChangedEventArgs
+member	@syncfusion/ej2-calendars	ChangedEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-calendars	ChangedEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	ChangedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-calendars	ChangedEventArgs	value	property	false	false	false	date
+member	@syncfusion/ej2-calendars	ChangedEventArgs	values	property	false	true	false	null
+type	@syncfusion/ej2-calendars	Calendar.destroyed
+plain	@syncfusion/ej2-calendars	Calendar.destroyed
+member	@syncfusion/ej2-calendars	Calendar.destroyed	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	Calendar.destroyed	name	property	false	false	false	string
+plain	@syncfusion/ej2-calendars	NavigatedEventArgs
+member	@syncfusion/ej2-calendars	NavigatedEventArgs	date	property	false	false	false	date
+member	@syncfusion/ej2-calendars	NavigatedEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-calendars	NavigatedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-calendars	NavigatedEventArgs	view	property	false	false	false	string
+plain	@syncfusion/ej2-calendars	RenderDayCellEventArgs
+member	@syncfusion/ej2-calendars	RenderDayCellEventArgs	currentView	property	false	false	false	string
+member	@syncfusion/ej2-calendars	RenderDayCellEventArgs	date	property	false	false	false	date
+member	@syncfusion/ej2-calendars	RenderDayCellEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-calendars	RenderDayCellEventArgs	isDisabled	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	RenderDayCellEventArgs	isOutOfRange	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	RenderDayCellEventArgs	name	property	false	false	false	string

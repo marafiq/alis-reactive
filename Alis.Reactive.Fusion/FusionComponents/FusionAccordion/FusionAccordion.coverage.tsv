@@ -1,0 +1,145 @@
+coverage	1
+FusionAccordion	addEventListener	skip	EJ2 base plumbing
+FusionAccordion	addItem	door	8 overloads
+FusionAccordion	allowServerDataBinding	skip	EJ2 base plumbing
+FusionAccordion	animation	door	LiveObject<AccordionAnimationSettingsModel>
+FusionAccordion	appendTo	skip	EJ2 base plumbing
+FusionAccordion	clicked	door	Event<AccordionClickArgs>
+FusionAccordion	created	skip	EJ2 base plumbing
+FusionAccordion	currentContext	skip	EJ2 base plumbing
+FusionAccordion	dataBind	door	1 overload
+FusionAccordion	dataSource	door	Property<IReadOnlyList<TRow>>
+FusionAccordion	destroy	door	1 overload
+FusionAccordion	destroyed	door	Event<EventObject>
+FusionAccordion	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionAccordion	element	door	LiveObject<HTMLElement>
+FusionAccordion	enableHtmlSanitizer	door	Property<bool>
+FusionAccordion	enableItem	door	1 overload
+FusionAccordion	enablePersistence	door	Property<bool>
+FusionAccordion	enableRtl	door	Property<bool>
+FusionAccordion	expandItem	door	2 overloads
+FusionAccordion	expandMode	door	Property<FusionAccordionExpandMode>
+FusionAccordion	expanded	door	Event<ExpandedEventArgs>
+FusionAccordion	expandedIndices	door	Property<IReadOnlyList<double>>
+FusionAccordion	expanding	door	Event<ExpandEventArgs>
+FusionAccordion	getRootElement	door	1 overload
+FusionAccordion	headerTemplate	door	WriteOnly<string>
+HeaderTemplateArgs	propName	door	Argument
+HeaderTemplateArgs	data	door	Argument
+FusionAccordion	headerTemplate	door	Callback<HeaderTemplateArgs, string>
+FusionAccordion	height	door	WriteOnly<double>
+FusionAccordion	height	door	WriteOnly<string>
+FusionAccordion	hideItem	door	2 overloads
+FusionAccordion	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionAccordion	isAngular	skip	EJ2 base plumbing
+FusionAccordion	isDestroyed	door	Property<bool>
+FusionAccordion	isReact	skip	EJ2 base plumbing
+FusionAccordion	isServerRendered	skip	EJ2 base plumbing
+FusionAccordion	isVue	skip	EJ2 base plumbing
+FusionAccordion	itemTemplate	door	WriteOnly<string>
+ItemTemplateArgs	data	door	Argument
+ItemTemplateArgs	propName	door	Argument
+FusionAccordion	itemTemplate	door	Callback<ItemTemplateArgs, string>
+FusionAccordion	items	door	LiveObjects<AccordionItemModel>
+FusionAccordion	locale	door	Property<string>
+FusionAccordion	portals	skip	EJ2 base plumbing
+FusionAccordion	refresh	door	1 overload
+FusionAccordion	removeEventListener	skip	EJ2 base plumbing
+FusionAccordion	removeItem	door	1 overload
+FusionAccordion	root	skip	EJ2 base plumbing
+FusionAccordion	select	door	1 overload
+FusionAccordion	serverDataBind	skip	EJ2 base plumbing
+FusionAccordion	width	door	WriteOnly<double>
+FusionAccordion	width	door	WriteOnly<string>
+FusionAccordion	attachUnloadEvent	skip	@private
+FusionAccordion	createElement	skip	@private
+FusionAccordion	detachUnloadEvent	skip	@private
+FusionAccordion	getInjectedModules	skip	@private
+FusionAccordion	getLocalData	skip	@private
+FusionAccordion	handleUnload	skip	@private
+FusionAccordion	isStringTemplate	skip	@private
+FusionAccordion	notify	skip	@private
+FusionAccordion	off	skip	@private
+FusionAccordion	on	skip	@private
+FusionAccordion	onPropertyChanged	skip	@private
+FusionAccordion	setProperties	skip	@private
+FusionAccordion	trigger	skip	@private
+FusionAccordion	triggerStateChange	skip	@private
+AccordionAnimationSettingsModel	collapse	door	LiveObject<AccordionActionSettingsModel>
+AccordionAnimationSettingsModel	expand	door	LiveObject<AccordionActionSettingsModel>
+AccordionClickArgs	cancel	door	Property<bool>
+AccordionClickArgs	item	door	LiveObject<AccordionItemModel>
+AccordionClickArgs	name	door	Property<string>
+AccordionClickArgs	originalEvent	door	LiveObject<EventObject>
+EventObject	AT_TARGET	skip	not a C# identifier
+EventObject	BUBBLING_PHASE	skip	not a C# identifier
+EventObject	CAPTURING_PHASE	skip	not a C# identifier
+EventObject	NONE	door	ReadOnly<double>
+EventObject	bubbles	door	ReadOnly<bool>
+EventObject	cancelBubble	skip	@deprecated
+EventObject	cancelable	door	ReadOnly<bool>
+EventObject	composed	door	ReadOnly<bool>
+EventObject	composedPath	door	1 overload
+EventObject	currentTarget	door	LiveObject<EventTarget>
+EventObject	defaultPrevented	door	ReadOnly<bool>
+EventObject	eventPhase	door	ReadOnly<double>
+EventObject	initEvent	skip	@deprecated
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	returnValue	skip	@deprecated
+EventObject	srcElement	skip	@deprecated
+EventObject	stopImmediatePropagation	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	target	door	LiveObject<EventTarget>
+EventObject	timeStamp	door	ReadOnly<double>
+EventObject	type	door	ReadOnly<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+ExpandedEventArgs	content	door	LiveObject<HTMLElement>
+ExpandedEventArgs	element	door	LiveObject<HTMLElement>
+ExpandedEventArgs	index	door	Property<int>
+ExpandedEventArgs	isExpanded	door	Property<bool>
+ExpandedEventArgs	item	door	LiveObject<AccordionItemModel>
+ExpandedEventArgs	name	door	Property<string>
+ExpandEventArgs	cancel	door	Property<bool>
+ExpandEventArgs	content	door	LiveObject<HTMLElement>
+ExpandEventArgs	element	door	LiveObject<HTMLElement>
+ExpandEventArgs	index	door	Property<int>
+ExpandEventArgs	isExpanded	door	Property<bool>
+ExpandEventArgs	item	door	LiveObject<AccordionItemModel>
+ExpandEventArgs	name	door	Property<string>
+HeaderTemplateArgs	content	door	Property<string>
+HeaderTemplateArgs	header	door	Property<string>
+HeaderTemplateArgs	id	skip	the probe saw null
+AccordionItemModel	content	door	Property<string?>
+AccordionItemModel	cssClass	door	Property<string?>
+AccordionItemModel	disabled	door	Property<bool>
+AccordionItemModel	expanded	door	Property<bool>
+AccordionItemModel	header	door	Property<string?>
+AccordionItemModel	iconCss	door	Property<string?>
+AccordionItemModel	id	door	Property<string?>
+AccordionItemModel	visible	door	Property<bool>
+AccordionActionSettingsModel	duration	door	Property<double>
+AccordionActionSettingsModel	easing	door	Property<string>
+AccordionActionSettingsModel	effect	door	Property<FusionAccordionEffect>

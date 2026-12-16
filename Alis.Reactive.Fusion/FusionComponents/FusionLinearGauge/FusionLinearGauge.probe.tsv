@@ -1,0 +1,503 @@
+probe	1	33.1.47
+observed	animationComplete
+argument	animationComplete	0	object	false
+observed	annotationRender
+argument	annotationRender	0	object	false
+observed	axisLabelRender
+argument	axisLabelRender	0	object	false
+observed	beforePrint
+argument	beforePrint	0	object	false
+observed	dragEnd
+argument	dragEnd	0	object	false
+observed	dragMove
+argument	dragMove	0	object	false
+observed	dragStart
+argument	dragStart	0	object	false
+observed	gaugeMouseDown
+argument	gaugeMouseDown	0	object	false
+observed	gaugeMouseLeave
+argument	gaugeMouseLeave	0	object	false
+observed	gaugeMouseMove
+argument	gaugeMouseMove	0	object	false
+observed	gaugeMouseUp
+argument	gaugeMouseUp	0	object	false
+observed	load
+argument	load	0	object	false
+observed	loaded
+argument	loaded	0	object	false
+observed	resized
+argument	resized	0	object	false
+observed	tooltipRender
+argument	tooltipRender	0	object	false
+observed	valueChange
+argument	valueChange	0	object	false
+plain	@syncfusion/ej2-lineargauge	IAnimationCompleteEventArgs
+member	@syncfusion/ej2-lineargauge	IAnimationCompleteEventArgs	axis	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.axis
+chain	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.axis	lineargauge.Axis base.ChildProperty
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.axis	isInversed	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.axis	labelStyle	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.axis.labelStyle
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.axis	line	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.axis.line
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.axis	majorTicks	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.axis.majorTicks
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.axis	maximum	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.axis	minimum	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.axis	minorTicks	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.axis.minorTicks
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.axis	opposedPosition	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.axis	pointers	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.axis	ranges	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	IAnimationCompleteEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	IAnimationCompleteEventArgs	pointer	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.pointer
+chain	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.pointer	lineargauge.Pointer base.ChildProperty
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.pointer	animationDuration	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.pointer	border	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.pointer.border
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.pointer	color	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.pointer	description	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.pointer	enableDrag	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.pointer	height	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.pointer	imageUrl	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.pointer	linearGradient	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.pointer	markerType	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.pointer	offset	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.pointer	opacity	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.pointer	placement	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.pointer	position	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.pointer	radialGradient	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.pointer	text	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.pointer	textStyle	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.pointer.textStyle
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.pointer	type	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.pointer	value	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnimationCompleteEventArgs.pointer	width	property	false	false	false	number
+plain	@syncfusion/ej2-lineargauge	IAnnotationRenderEventArgs
+member	@syncfusion/ej2-lineargauge	IAnnotationRenderEventArgs	annotation	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IAnnotationRenderEventArgs.annotation
+chain	@syncfusion/ej2-lineargauge	LinearGauge.IAnnotationRenderEventArgs.annotation	lineargauge.Annotation base.ChildProperty
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnnotationRenderEventArgs.annotation	axisIndex	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnnotationRenderEventArgs.annotation	axisValue	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnnotationRenderEventArgs.annotation	content	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnnotationRenderEventArgs.annotation	font	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IAnnotationRenderEventArgs.annotation.font
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnnotationRenderEventArgs.annotation	x	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnnotationRenderEventArgs.annotation	y	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnnotationRenderEventArgs.annotation	zIndex	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	IAnnotationRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	IAnnotationRenderEventArgs	content	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	IAnnotationRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	IAnnotationRenderEventArgs	textStyle	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IAnnotationRenderEventArgs.textStyle
+plain	@syncfusion/ej2-lineargauge	LinearGauge.IAnnotationRenderEventArgs.textStyle
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnnotationRenderEventArgs.textStyle	color	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnnotationRenderEventArgs.textStyle	fontFamily	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnnotationRenderEventArgs.textStyle	fontStyle	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnnotationRenderEventArgs.textStyle	fontWeight	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnnotationRenderEventArgs.textStyle	opacity	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAnnotationRenderEventArgs.textStyle	size	property	false	false	false	string
+plain	@syncfusion/ej2-lineargauge	IAxisLabelRenderEventArgs
+member	@syncfusion/ej2-lineargauge	IAxisLabelRenderEventArgs	axis	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IAxisLabelRenderEventArgs.axis
+chain	@syncfusion/ej2-lineargauge	LinearGauge.IAxisLabelRenderEventArgs.axis	lineargauge.Axis base.ChildProperty
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAxisLabelRenderEventArgs.axis	isInversed	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAxisLabelRenderEventArgs.axis	labelStyle	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IAxisLabelRenderEventArgs.axis.labelStyle
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAxisLabelRenderEventArgs.axis	line	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IAxisLabelRenderEventArgs.axis.line
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAxisLabelRenderEventArgs.axis	majorTicks	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IAxisLabelRenderEventArgs.axis.majorTicks
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAxisLabelRenderEventArgs.axis	maximum	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAxisLabelRenderEventArgs.axis	minimum	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAxisLabelRenderEventArgs.axis	minorTicks	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IAxisLabelRenderEventArgs.axis.minorTicks
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAxisLabelRenderEventArgs.axis	opposedPosition	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAxisLabelRenderEventArgs.axis	pointers	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	LinearGauge.IAxisLabelRenderEventArgs.axis	ranges	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	IAxisLabelRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	IAxisLabelRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	IAxisLabelRenderEventArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	IAxisLabelRenderEventArgs	value	property	false	false	false	number
+plain	@syncfusion/ej2-lineargauge	IPrintEventArgs
+member	@syncfusion/ej2-lineargauge	IPrintEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	IPrintEventArgs	htmlContent	property	false	false	false	element
+member	@syncfusion/ej2-lineargauge	IPrintEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-lineargauge	IPointerDragEventArgs
+member	@syncfusion/ej2-lineargauge	IPointerDragEventArgs	axis	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.axis
+chain	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.axis	lineargauge.Axis base.ChildProperty
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.axis	isInversed	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.axis	labelStyle	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.axis.labelStyle
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.axis	line	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.axis.line
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.axis	majorTicks	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.axis.majorTicks
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.axis	maximum	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.axis	minimum	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.axis	minorTicks	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.axis.minorTicks
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.axis	opposedPosition	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.axis	pointers	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.axis	ranges	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	IPointerDragEventArgs	axisIndex	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	IPointerDragEventArgs	currentValue	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	IPointerDragEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	IPointerDragEventArgs	pointer	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.pointer
+chain	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.pointer	lineargauge.Pointer base.ChildProperty
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.pointer	animationDuration	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.pointer	border	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.pointer.border
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.pointer	color	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.pointer	description	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.pointer	enableDrag	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.pointer	height	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.pointer	imageUrl	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.pointer	linearGradient	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.pointer	markerType	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.pointer	offset	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.pointer	opacity	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.pointer	placement	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.pointer	position	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.pointer	radialGradient	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.pointer	text	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.pointer	textStyle	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.pointer.textStyle
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.pointer	type	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.pointer	value	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IPointerDragEventArgs.pointer	width	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	IPointerDragEventArgs	pointerIndex	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	IPointerDragEventArgs	previousValue	property	true	false	false	number
+plain	@syncfusion/ej2-lineargauge	IMouseEventArgs
+member	@syncfusion/ej2-lineargauge	IMouseEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	IMouseEventArgs	model	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model
+chain	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model	lineargauge.LinearGauge base.Component base.Base
+member	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model	allowMargin	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model	animationDuration	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model	annotations	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model	axes	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model	background	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model	border	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model.border
+member	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model	container	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model.container
+member	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model	edgeLabelPlacement	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model	format	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model	height	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model	locale	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model	margin	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model.margin
+member	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model	orientation	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model	rangePalettes	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model	theme	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model	title	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model	titleStyle	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model.titleStyle
+member	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model.tooltip
+member	@syncfusion/ej2-lineargauge	LinearGauge.IMouseEventArgs.model	width	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	IMouseEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	IMouseEventArgs	target	property	false	false	false	element
+member	@syncfusion/ej2-lineargauge	IMouseEventArgs	x	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	IMouseEventArgs	y	property	false	false	false	number
+plain	@syncfusion/ej2-lineargauge	ILoadEventArgs
+member	@syncfusion/ej2-lineargauge	ILoadEventArgs	gauge	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge
+chain	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge	lineargauge.LinearGauge base.Component base.Base
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge	allowMargin	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge	animationDuration	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge	annotations	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge	axes	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge	background	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge	border	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge.border
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge	container	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge.container
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge	edgeLabelPlacement	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge	format	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge	height	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge	locale	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge	margin	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge.margin
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge	orientation	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge	rangePalettes	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge	theme	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge	title	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge	titleStyle	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge.titleStyle
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge.tooltip
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadEventArgs.gauge	width	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	ILoadEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-lineargauge	ILoadedEventArgs
+member	@syncfusion/ej2-lineargauge	ILoadedEventArgs	gauge	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge
+chain	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge	lineargauge.LinearGauge base.Component base.Base
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge	allowMargin	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge	animationDuration	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge	annotations	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge	axes	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge	background	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge	border	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge.border
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge	container	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge.container
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge	edgeLabelPlacement	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge	format	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge	height	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge	locale	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge	margin	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge.margin
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge	orientation	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge	rangePalettes	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge	theme	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge	title	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge	titleStyle	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge.titleStyle
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge.tooltip
+member	@syncfusion/ej2-lineargauge	LinearGauge.ILoadedEventArgs.gauge	width	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	ILoadedEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-lineargauge	IResizeEventArgs
+member	@syncfusion/ej2-lineargauge	IResizeEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	IResizeEventArgs	currentSize	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.currentSize
+chain	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.currentSize	lineargauge.Size
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.currentSize	height	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.currentSize	width	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	IResizeEventArgs	gauge	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge
+chain	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge	lineargauge.LinearGauge base.Component base.Base
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge	allowMargin	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge	animationDuration	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge	annotations	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge	axes	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge	background	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge	border	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge.border
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge	container	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge.container
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge	edgeLabelPlacement	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge	format	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge	height	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge	locale	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge	margin	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge.margin
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge	orientation	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge	rangePalettes	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge	theme	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge	title	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge	titleStyle	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge.titleStyle
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge.tooltip
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.gauge	width	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	IResizeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	IResizeEventArgs	previousSize	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.previousSize
+chain	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.previousSize	lineargauge.Size
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.previousSize	height	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IResizeEventArgs.previousSize	width	property	false	false	false	number
+plain	@syncfusion/ej2-lineargauge	ITooltipRenderEventArgs
+member	@syncfusion/ej2-lineargauge	ITooltipRenderEventArgs	axis	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.axis
+chain	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.axis	lineargauge.Axis base.ChildProperty
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.axis	isInversed	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.axis	labelStyle	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.axis.labelStyle
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.axis	line	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.axis.line
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.axis	majorTicks	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.axis.majorTicks
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.axis	maximum	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.axis	minimum	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.axis	minorTicks	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.axis.minorTicks
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.axis	opposedPosition	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.axis	pointers	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.axis	ranges	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	ITooltipRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	ITooltipRenderEventArgs	content	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	ITooltipRenderEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-lineargauge	ITooltipRenderEventArgs	gauge	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge
+chain	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge	lineargauge.LinearGauge base.Component base.Base
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge	allowMargin	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge	animationDuration	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge	annotations	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge	axes	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge	background	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge	border	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge.border
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge	container	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge.container
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge	edgeLabelPlacement	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge	format	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge	height	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge	locale	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge	margin	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge.margin
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge	orientation	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge	rangePalettes	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge	theme	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge	title	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge	titleStyle	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge.titleStyle
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge.tooltip
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.gauge	width	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	ITooltipRenderEventArgs	location	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.location
+chain	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.location	lineargauge.GaugeLocation
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.location	x	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.location	y	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	ITooltipRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	ITooltipRenderEventArgs	pointer	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.pointer
+chain	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.pointer	lineargauge.Pointer base.ChildProperty
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.pointer	animationDuration	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.pointer	border	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.pointer.border
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.pointer	color	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.pointer	description	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.pointer	enableDrag	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.pointer	height	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.pointer	imageUrl	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.pointer	linearGradient	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.pointer	markerType	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.pointer	offset	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.pointer	opacity	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.pointer	placement	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.pointer	position	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.pointer	radialGradient	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.pointer	text	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.pointer	textStyle	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.pointer.textStyle
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.pointer	type	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.pointer	value	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.pointer	width	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	ITooltipRenderEventArgs	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.tooltip
+chain	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.tooltip	lineargauge.TooltipSettings base.ChildProperty
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.tooltip	border	property	true	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.tooltip.border
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.tooltip	enable	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.tooltip	enableAnimation	property	true	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.tooltip	fill	property	true	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.tooltip	format	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.tooltip	position	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.tooltip	rangeSettings	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.tooltip.rangeSettings
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.tooltip	showAtMousePosition	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.tooltip	template	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.tooltip	textStyle	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.tooltip.textStyle
+member	@syncfusion/ej2-lineargauge	LinearGauge.ITooltipRenderEventArgs.tooltip	type	property	false	false	false	string
+plain	@syncfusion/ej2-lineargauge	IValueChangeEventArgs
+member	@syncfusion/ej2-lineargauge	IValueChangeEventArgs	axis	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.axis
+chain	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.axis	lineargauge.Axis base.ChildProperty
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.axis	isInversed	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.axis	labelStyle	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.axis.labelStyle
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.axis	line	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.axis.line
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.axis	majorTicks	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.axis.majorTicks
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.axis	maximum	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.axis	minimum	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.axis	minorTicks	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.axis.minorTicks
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.axis	opposedPosition	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.axis	pointers	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.axis	ranges	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	IValueChangeEventArgs	axisIndex	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	IValueChangeEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-lineargauge	IValueChangeEventArgs	gauge	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge
+chain	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge	lineargauge.LinearGauge base.Component base.Base
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge	allowMargin	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge	animationDuration	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge	annotations	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge	axes	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge	background	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge	border	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge.border
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge	container	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge.container
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge	edgeLabelPlacement	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge	format	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge	height	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge	locale	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge	margin	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge.margin
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge	orientation	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge	rangePalettes	property	false	false	false	array
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge	theme	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge	title	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge	titleStyle	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge.titleStyle
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge.tooltip
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.gauge	width	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	IValueChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	IValueChangeEventArgs	pointer	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.pointer
+chain	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.pointer	lineargauge.Pointer base.ChildProperty
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.pointer	animationDuration	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.pointer	border	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.pointer.border
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.pointer	color	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.pointer	description	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.pointer	enableDrag	property	false	false	false	boolean
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.pointer	height	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.pointer	imageUrl	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.pointer	linearGradient	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.pointer	markerType	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.pointer	offset	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.pointer	opacity	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.pointer	placement	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.pointer	position	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.pointer	radialGradient	property	false	true	false	null
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.pointer	text	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.pointer	textStyle	property	false	false	false	object
+type	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.pointer.textStyle
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.pointer	type	property	false	false	false	string
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.pointer	value	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	LinearGauge.IValueChangeEventArgs.pointer	width	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	IValueChangeEventArgs	pointerIndex	property	false	false	false	number
+member	@syncfusion/ej2-lineargauge	IValueChangeEventArgs	value	property	false	false	false	number

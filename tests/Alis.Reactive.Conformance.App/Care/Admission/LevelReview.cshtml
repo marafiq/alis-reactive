@@ -1,0 +1,42 @@
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model LevelReview
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Level review";
+    var plan = Html.ReactivePlan<LevelReview>();
+}
+<h1>Level review</h1>
+@using (var review = Html.BeginRequestContainer(plan, "level-review"))
+{
+    @(Html.InputField(plan, m => m.Level, options => options.Label("Level")).NativeDropDown(build => build.Placeholder("Choose a level").Items(Html.GetEnumSelectList<ReviewLevel>())))
+    <button type="button" @Html.Raises(plan, LevelReviewButtons.SaveAsJson)>Save as JSON</button>
+    <button type="button" @Html.Raises(plan, LevelReviewButtons.SaveAsAForm)>Save as a form</button>
+    Html.On(plan, trigger => trigger
+        .CustomEvent(LevelReviewButtons.SaveAsJson, pipeline => pipeline
+            .Post<LevelReview>(CareEndpoints.LevelReviews, request => request.Json(review.Container, body => body.Set(sent => sent.Level, ReviewLevel.Assisted)))
+            .OnSuccess(Content.Text, (saved, pipeline) => pipeline.Element("reviewed").Text.Set(saved.Body)))
+        .CustomEvent(LevelReviewButtons.SaveAsAForm, pipeline => pipeline
+            .Post<LevelReview>(CareEndpoints.LevelReviewsAsAForm, request => request.UrlEncoded(review.Container, body => body.Set(sent => sent.Level, ReviewLevel.Assisted)))
+            .OnSuccess(Content.Text, (saved, pipeline) =>
+            {
+                pipeline.Element("reviewed").Text.Set(saved.Body);
+                pipeline.When(saved.Request.Read(sent => sent.Level).Eq(ReviewLevel.Assisted))
+                    .Then(pipeline => pipeline.Element("level-sent").Text.Set("Sent as assisted"))
+                    .ElseIf(saved.Request.Read(sent => sent.Level).Eq(ReviewLevel.Independent))
+                    .Then(pipeline => pipeline.Element("level-sent").Text.Set("Sent as independent"))
+                    .Else(pipeline => pipeline.Element("level-sent").Text.Set("Sent with no level"));
+            })));
+}
+<dl>
+    <dt>Reviewed</dt>
+    <dd id="reviewed">-</dd>
+    <dt>Level sent</dt>
+    <dd id="level-sent">-</dd>
+</dl>
+@Html.RenderPlan(plan)

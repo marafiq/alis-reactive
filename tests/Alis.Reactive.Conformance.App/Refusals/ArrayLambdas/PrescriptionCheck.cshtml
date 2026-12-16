@@ -1,0 +1,18 @@
+@using Alis.Reactive.ArrayLambdas
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model PumpRound
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "The prescription check";
+    var plan = Html.ReactivePlan<PumpRound>();
+    var prescribed = 0.1 * 73;
+}
+<h1>The @Model.Round round's prescription check</h1>
+<p>Doses as prescribed: <span id="count">-</span></p>
+@{
+    Html.On(plan, trigger => trigger.DomReady(pipeline => pipeline.Get(ArrayLambdaEndpoints.PumpDoses)
+        .OnSuccess<List<PumpDose>>((doses, pipeline) => pipeline.Element("count").Text.Set(doses.Body.Count(d => d.Milligrams == prescribed)))));
+}
+@Html.RenderPlan(plan)

@@ -1,0 +1,23 @@
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Components
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model VisitDayCheck
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Visit day";
+    var plan = Html.ReactivePlan<VisitDayCheck>();
+}
+<h1>Visit day of @Model.Resident</h1>
+@(plan.ConformanceComponent("visit-panel", new ConformanceStart { Text = "No ward" }))
+<button type="button" @Html.Raises(plan, RescheduledVisits.ShowTheDay)>Show the visit day</button>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(RescheduledVisits.ShowTheDay, pipeline => pipeline.Get(RescheduledVisits.Visit)
+        .OnSuccess<RescheduledVisit>((reply, pipeline) =>
+        {
+            var panel = pipeline.Component<ConformanceComponent>("visit-panel");
+            panel.Day.Set(reply.Body.Read(visit => visit.Rescheduled).IfNull(panel.Day));
+        })));
+}
+@Html.RenderPlan(plan)

@@ -1,0 +1,24 @@
+probe	1	33.1.47
+unraised	onError
+observed	onStart
+argument	onStart	0	object	false
+observed	onStop
+argument	onStop	0	object	false
+observed	transcriptChanged
+argument	transcriptChanged	0	object	false
+plain	@syncfusion/ej2-inputs	StartListeningEventArgs
+member	@syncfusion/ej2-inputs	StartListeningEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	StartListeningEventArgs	event	property	false	false	false	event:Event
+member	@syncfusion/ej2-inputs	StartListeningEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	StartListeningEventArgs	listeningState	property	false	false	false	string
+member	@syncfusion/ej2-inputs	StartListeningEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-inputs	StopListeningEventArgs
+member	@syncfusion/ej2-inputs	StopListeningEventArgs	event	property	false	false	false	event:Event
+member	@syncfusion/ej2-inputs	StopListeningEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	StopListeningEventArgs	listeningState	property	false	false	false	string
+member	@syncfusion/ej2-inputs	StopListeningEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-inputs	TranscriptChangedEventArgs
+member	@syncfusion/ej2-inputs	TranscriptChangedEventArgs	event	property	false	false	false	event:Event
+member	@syncfusion/ej2-inputs	TranscriptChangedEventArgs	isInterimResult	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	TranscriptChangedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	TranscriptChangedEventArgs	transcript	property	false	false	false	string

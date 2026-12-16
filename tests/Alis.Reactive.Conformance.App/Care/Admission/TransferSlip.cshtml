@@ -1,0 +1,22 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model TransferSlip
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Transfer slip";
+    var plan = Html.ReactivePlan<TransferSlip>();
+}
+<h1>Transfer slip for @Model.Resident</h1>
+@using (var slip = Html.BeginRequestContainer(plan, "transfer-slip"))
+{
+    <input type="hidden" name="__requestverificationtoken" value="copied-from-the-old-slip">
+    <input type="hidden" name="Resident" value="@Model.Resident">
+    <button type="button" @Html.Raises(plan, TransferSlips.Transfer)>Transfer to East</button>
+    Html.On(plan, trigger => trigger.CustomEvent(TransferSlips.Transfer, pipeline => pipeline
+        .Post<TransferSlip>(TransferSlipEndpoints.Transferred, request => request.UrlEncoded(slip.Container, body => body.Set(sent => sent.Ward, "East")))
+        .OnSuccess(Content.Text, (transferred, pipeline) => pipeline.Element("transferred").Text.Set(transferred.Body))));
+}
+<p>Transferred: <span id="transferred">-</span></p>
+@Html.RenderPlan(plan)

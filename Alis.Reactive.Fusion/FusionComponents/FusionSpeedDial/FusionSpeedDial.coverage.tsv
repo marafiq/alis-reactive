@@ -1,0 +1,151 @@
+coverage	1
+FusionSpeedDial	addEventListener	skip	EJ2 base plumbing
+FusionSpeedDial	allowServerDataBinding	skip	EJ2 base plumbing
+FusionSpeedDial	animation	door	LiveObject<SpeedDialAnimationSettingsModel>
+FusionSpeedDial	appendTo	skip	EJ2 base plumbing
+FusionSpeedDial	beforeClose	door	Event<SpeedDialBeforeOpenCloseEventArgs>
+FusionSpeedDial	beforeItemRender	door	Event<SpeedDialItemEventArgs>
+FusionSpeedDial	beforeOpen	door	Event<SpeedDialBeforeOpenCloseEventArgs>
+FusionSpeedDial	clicked	door	Event<SpeedDialItemEventArgs>
+FusionSpeedDial	closeIconCss	door	Property<string>
+FusionSpeedDial	content	door	Property<string>
+FusionSpeedDial	createPopup	door	1 overload
+FusionSpeedDial	created	skip	EJ2 base plumbing
+FusionSpeedDial	cssClass	door	Property<string>
+FusionSpeedDial	currentContext	skip	EJ2 base plumbing
+FusionSpeedDial	dataBind	door	1 overload
+FusionSpeedDial	destroy	door	1 overload
+FusionSpeedDial	direction	door	Property<FusionSpeedDialLinearDirection>
+FusionSpeedDial	disabled	door	Property<bool>
+FusionSpeedDial	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionSpeedDial	element	door	LiveObject<HTMLButtonElement>
+FusionSpeedDial	enablePersistence	door	Property<bool>
+FusionSpeedDial	enableRtl	door	Property<bool>
+FusionSpeedDial	getRootElement	door	1 overload
+FusionSpeedDial	hide	door	1 overload
+FusionSpeedDial	iconPosition	door	Property<FusionSpeedDialIconPosition>
+FusionSpeedDial	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionSpeedDial	isAngular	skip	EJ2 base plumbing
+FusionSpeedDial	isDestroyed	door	Property<bool>
+FusionSpeedDial	isPrimary	door	Property<bool>
+FusionSpeedDial	isReact	skip	EJ2 base plumbing
+FusionSpeedDial	isServerRendered	skip	EJ2 base plumbing
+FusionSpeedDial	isVue	skip	EJ2 base plumbing
+FusionSpeedDial	itemTemplate	door	WriteOnly<string>
+ItemTemplateArgs	propName	door	Argument
+ItemTemplateArgs	data	door	Argument
+FusionSpeedDial	itemTemplate	door	Callback<ItemTemplateArgs, string>
+FusionSpeedDial	items	door	LiveObjects<SpeedDialItemModel>
+FusionSpeedDial	locale	door	Property<string>
+FusionSpeedDial	modal	door	Property<bool>
+FusionSpeedDial	mode	door	Property<FusionSpeedDialSpeedDialMode>
+FusionSpeedDial	onClose	door	Event<SpeedDialOpenCloseEventArgs>
+FusionSpeedDial	onOpen	door	Event<SpeedDialOpenCloseEventArgs>
+FusionSpeedDial	openIconCss	door	Property<string>
+FusionSpeedDial	opensOnHover	door	Property<bool>
+FusionSpeedDial	popupTemplate	door	WriteOnly<string>
+PopupTemplateArgs	propName	door	Argument
+PopupTemplateArgs	data	door	Argument
+FusionSpeedDial	popupTemplate	door	Callback<PopupTemplateArgs, string>
+FusionSpeedDial	portals	skip	EJ2 base plumbing
+FusionSpeedDial	position	door	Property<FusionSpeedDialFabPosition>
+FusionSpeedDial	radialSettings	door	LiveObject<RadialSettingsModel>
+FusionSpeedDial	refresh	door	1 overload
+FusionSpeedDial	refreshPosition	door	1 overload
+FusionSpeedDial	removeEventListener	skip	EJ2 base plumbing
+FusionSpeedDial	root	skip	EJ2 base plumbing
+FusionSpeedDial	serverDataBind	skip	EJ2 base plumbing
+FusionSpeedDial	show	door	1 overload
+FusionSpeedDial	target	door	Property<string>
+FusionSpeedDial	target	door	LiveObject<HTMLElement>
+FusionSpeedDial	visible	door	Property<bool>
+FusionSpeedDial	attachUnloadEvent	skip	@private
+FusionSpeedDial	createElement	skip	@private
+FusionSpeedDial	detachUnloadEvent	skip	@private
+FusionSpeedDial	getInjectedModules	skip	@private
+FusionSpeedDial	getLocalData	skip	@private
+FusionSpeedDial	handleUnload	skip	@private
+FusionSpeedDial	isStringTemplate	skip	@private
+FusionSpeedDial	notify	skip	@private
+FusionSpeedDial	off	skip	@private
+FusionSpeedDial	on	skip	@private
+FusionSpeedDial	onPropertyChanged	skip	@private
+FusionSpeedDial	setProperties	skip	@private
+FusionSpeedDial	trigger	skip	@private
+FusionSpeedDial	triggerStateChange	skip	@private
+SpeedDialAnimationSettingsModel	delay	door	Property<double>
+SpeedDialAnimationSettingsModel	duration	door	Property<double>
+SpeedDialAnimationSettingsModel	effect	door	Property<FusionSpeedDialSpeedDialAnimationEffect>
+SpeedDialBeforeOpenCloseEventArgs	cancel	door	Property<bool>
+SpeedDialBeforeOpenCloseEventArgs	element	door	LiveObject<HTMLElement>
+SpeedDialBeforeOpenCloseEventArgs	event	door	LiveObject<EventObject>
+SpeedDialBeforeOpenCloseEventArgs	name	door	Property<string>
+SpeedDialItemEventArgs	element	door	LiveObject<HTMLElement>
+SpeedDialItemEventArgs	event	door	LiveObject<EventObject>
+SpeedDialItemEventArgs	item	door	LiveObject<SpeedDialItemModel>
+SpeedDialItemEventArgs	name	door	Property<string>
+HTMLButtonElement	blur	door	1 overload
+HTMLButtonElement	className	door	Property<string>
+HTMLButtonElement	click	door	1 overload
+HTMLButtonElement	clientHeight	door	ReadOnly<double>
+HTMLButtonElement	clientWidth	door	ReadOnly<double>
+HTMLButtonElement	focus	door	1 overload
+HTMLButtonElement	getAttribute	door	1 overload
+HTMLButtonElement	hasAttribute	door	1 overload
+HTMLButtonElement	id	door	Property<string>
+HTMLButtonElement	innerText	door	Property<string>
+HTMLButtonElement	nodeName	door	ReadOnly<string>
+HTMLButtonElement	nodeType	door	ReadOnly<double>
+HTMLButtonElement	offsetHeight	door	ReadOnly<double>
+HTMLButtonElement	offsetLeft	door	ReadOnly<double>
+HTMLButtonElement	offsetTop	door	ReadOnly<double>
+HTMLButtonElement	offsetWidth	door	ReadOnly<double>
+HTMLButtonElement	scrollHeight	door	ReadOnly<double>
+HTMLButtonElement	scrollLeft	door	Property<double>
+HTMLButtonElement	scrollTop	door	Property<double>
+HTMLButtonElement	scrollWidth	door	ReadOnly<double>
+HTMLButtonElement	tagName	door	ReadOnly<string>
+HTMLButtonElement	textContent	door	Property<string>
+HTMLButtonElement	title	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+ItemTemplateArgs	iconCss	door	Property<string>
+ItemTemplateArgs	id	door	Property<string>
+ItemTemplateArgs	text	door	Property<string>
+SpeedDialItemModel	disabled	door	Property<bool>
+SpeedDialItemModel	iconCss	door	Property<string>
+SpeedDialItemModel	id	door	Property<string>
+SpeedDialItemModel	text	door	Property<string>
+SpeedDialItemModel	title	door	Property<string>
+SpeedDialOpenCloseEventArgs	element	door	LiveObject<HTMLElement>
+SpeedDialOpenCloseEventArgs	name	door	Property<string>
+RadialSettingsModel	direction	door	Property<FusionSpeedDialRadialDirection>
+RadialSettingsModel	endAngle	door	Property<double>
+RadialSettingsModel	offset	door	WriteOnly<double>
+RadialSettingsModel	offset	door	WriteOnly<string>
+RadialSettingsModel	startAngle	door	Property<double>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>

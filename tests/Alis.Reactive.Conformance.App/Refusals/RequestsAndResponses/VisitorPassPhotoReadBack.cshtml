@@ -1,0 +1,26 @@
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model VisitorPhoto
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Visitor photo";
+    var plan = Html.ReactivePlan<VisitorPhoto>();
+}
+<h1>Visitor photo</h1>
+<label for="visitor-photo">Photo</label>
+@(plan.Render<IntakeDocumentFile>("visitor-photo", Html.Raw("<input type=\"file\" id=\"visitor-photo\">")))
+<button type="button" @Html.Raises(plan, VisitorPassButtons.Issue)>Take the photo</button>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(VisitorPassButtons.Issue, pipeline => pipeline
+        .Post<VisitorPhoto>(RequestsAndResponsesEndpoints.VisitorPhotos, request => request.Multipart(body => body
+            .File(sent => sent.Photo, pipeline.Component<IntakeDocumentFile>("visitor-photo").Files.Items.At(0))))
+        .OnSuccess(Content.Text, (taken, pipeline) => pipeline.When(taken.Request.Read(sent => sent.Photo).NotNull())
+            .Then(pipeline => pipeline.Element("photo-taken").Text.Set("A photo"))
+            .Else(pipeline => pipeline.Element("photo-taken").Text.Set("No photo")))));
+}
+<p>Taken: <span id="photo-taken">-</span></p>
+@Html.RenderPlan(plan)

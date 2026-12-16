@@ -1,0 +1,27 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.PivotView
+@model WardCensus
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Ward census noted";
+    var plan = Html.ReactivePlan<WardCensus>();
+    var entry = FusionPivotViewFields.Of<CensusEntry>();
+}
+<h1>Ward census noted</h1>
+<script src="/js/care/bedboard/census-cell-note.js"></script>
+@(Html.FusionPivotView(plan, "ward-census", build => build
+    .DisplayOption(new PivotViewDisplayOption { View = Model.ShownAs })
+    .DataSourceSettings(new PivotViewDataSourceSettings
+    {
+        DataSource = Model.Residents,
+        Rows = new List<PivotViewRow> { new() { Name = entry.Field(e => e.Ward), Caption = "Ward" } },
+        Values = new List<PivotViewRow> { new() { Name = entry.Field(e => e.Residents), Caption = "Residents" } },
+    })
+    .CellClick("noteCensusCell"))
+    .Reactive(pivot => pivot.CellClick, (cell, pipeline) => pipeline.Element("census-cell").Text.Set(cell.Data.FormattedText)))
+<p>Noted: <output id="census-noted">Not noted</output></p>
+<p>Cell: <output id="census-cell">No cell</output></p>
+@Html.RenderPlan(plan)

@@ -1,0 +1,134 @@
+probe	1	33.1.47
+unraised	animationComplete
+observed	axisLabelRender
+argument	axisLabelRender	0	object	false
+observed	beforePrint
+argument	beforePrint	0	object	false
+observed	legendRender
+argument	legendRender	0	object	false
+observed	load
+argument	load	0	object	false
+observed	loaded
+argument	loaded	0	object	false
+observed	seriesRender
+argument	seriesRender	0	object	false
+observed	subtitleRender
+argument	subtitleRender	0	object	false
+observed	textRender
+argument	textRender	0	object	false
+observed	titleRender
+argument	titleRender	0	object	false
+observed	tooltipRender
+argument	tooltipRender	0	object	false
+plain	@syncfusion/ej2-charts	ISmithchartAxisLabelRenderEventArgs
+member	@syncfusion/ej2-charts	ISmithchartAxisLabelRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	ISmithchartAxisLabelRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISmithchartAxisLabelRenderEventArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISmithchartAxisLabelRenderEventArgs	x	property	false	false	false	number
+member	@syncfusion/ej2-charts	ISmithchartAxisLabelRenderEventArgs	y	property	false	false	false	number
+plain	@syncfusion/ej2-charts	ISmithchartPrintEventArgs
+member	@syncfusion/ej2-charts	ISmithchartPrintEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	ISmithchartPrintEventArgs	htmlContent	property	false	false	false	element
+member	@syncfusion/ej2-charts	ISmithchartPrintEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-charts	ISmithchartLegendRenderEventArgs
+member	@syncfusion/ej2-charts	ISmithchartLegendRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	ISmithchartLegendRenderEventArgs	fill	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISmithchartLegendRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISmithchartLegendRenderEventArgs	shape	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISmithchartLegendRenderEventArgs	text	property	false	false	false	string
+plain	@syncfusion/ej2-charts	ISmithchartLoadEventArgs
+member	@syncfusion/ej2-charts	ISmithchartLoadEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISmithchartLoadEventArgs	smithchart	property	false	false	false	object
+type	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart
+chain	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart	charts.Smithchart base.Component base.Base
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart	background	property	false	false	false	string
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart.border
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart	elementSpacing	property	false	false	false	number
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart	font	property	false	false	false	object
+type	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart.font
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart	height	property	false	false	false	string
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart	horizontalAxis	property	false	false	false	object
+type	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart.horizontalAxis
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart.legendSettings
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart	locale	property	false	false	false	string
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart	margin	property	false	false	false	object
+type	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart.margin
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart	radialAxis	property	false	false	false	object
+type	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart.radialAxis
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart	radius	property	false	false	false	number
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart	renderType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart	series	property	false	false	false	array
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart	theme	property	false	false	false	string
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart	title	property	false	false	false	object
+type	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart.title
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadEventArgs.smithchart	width	property	false	false	false	string
+plain	@syncfusion/ej2-charts	ISmithchartLoadedEventArgs
+member	@syncfusion/ej2-charts	ISmithchartLoadedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISmithchartLoadedEventArgs	smithchart	property	false	false	false	object
+type	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart
+chain	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart	charts.Smithchart base.Component base.Base
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart	background	property	false	false	false	string
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart.border
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart	elementSpacing	property	false	false	false	number
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart	font	property	false	false	false	object
+type	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart.font
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart	height	property	false	false	false	string
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart	horizontalAxis	property	false	false	false	object
+type	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart.horizontalAxis
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart.legendSettings
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart	locale	property	false	false	false	string
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart	margin	property	false	false	false	object
+type	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart.margin
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart	radialAxis	property	false	false	false	object
+type	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart.radialAxis
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart	radius	property	false	false	false	number
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart	renderType	property	false	false	false	string
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart	series	property	false	false	false	array
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart	theme	property	false	false	false	string
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart	title	property	false	false	false	object
+type	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart.title
+member	@syncfusion/ej2-charts	Smithchart.ISmithchartLoadedEventArgs.smithchart	width	property	false	false	false	string
+plain	@syncfusion/ej2-charts	ISmithchartSeriesRenderEventArgs
+member	@syncfusion/ej2-charts	ISmithchartSeriesRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	ISmithchartSeriesRenderEventArgs	fill	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISmithchartSeriesRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISmithchartSeriesRenderEventArgs	text	property	false	false	false	string
+plain	@syncfusion/ej2-charts	ISubTitleRenderEventArgs
+member	@syncfusion/ej2-charts	ISubTitleRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	ISubTitleRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISubTitleRenderEventArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISubTitleRenderEventArgs	x	property	false	false	false	number
+member	@syncfusion/ej2-charts	ISubTitleRenderEventArgs	y	property	false	false	false	number
+plain	@syncfusion/ej2-charts	ISmithchartTextRenderEventArgs
+member	@syncfusion/ej2-charts	ISmithchartTextRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	ISmithchartTextRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISmithchartTextRenderEventArgs	pointIndex	property	false	false	false	number
+member	@syncfusion/ej2-charts	ISmithchartTextRenderEventArgs	seriesIndex	property	false	false	false	number
+member	@syncfusion/ej2-charts	ISmithchartTextRenderEventArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISmithchartTextRenderEventArgs	x	property	false	false	false	number
+member	@syncfusion/ej2-charts	ISmithchartTextRenderEventArgs	y	property	false	false	false	number
+plain	@syncfusion/ej2-charts	ITitleRenderEventArgs
+member	@syncfusion/ej2-charts	ITitleRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	ITitleRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ITitleRenderEventArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-charts	ITitleRenderEventArgs	x	property	false	false	false	number
+member	@syncfusion/ej2-charts	ITitleRenderEventArgs	y	property	false	false	false	number
+plain	@syncfusion/ej2-charts	ISmithChartTooltipEventArgs
+member	@syncfusion/ej2-charts	ISmithChartTooltipEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	ISmithChartTooltipEventArgs	headerText	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISmithChartTooltipEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISmithChartTooltipEventArgs	point	property	false	false	false	object
+type	@syncfusion/ej2-charts	Smithchart.ISmithChartTooltipEventArgs.point
+plain	@syncfusion/ej2-charts	Smithchart.ISmithChartTooltipEventArgs.point
+member	@syncfusion/ej2-charts	Smithchart.ISmithChartTooltipEventArgs.point	reactance	property	false	false	false	number
+member	@syncfusion/ej2-charts	Smithchart.ISmithChartTooltipEventArgs.point	resistance	property	false	false	false	number
+member	@syncfusion/ej2-charts	ISmithChartTooltipEventArgs	template	property	false	false	false	string
+member	@syncfusion/ej2-charts	ISmithChartTooltipEventArgs	text	property	false	false	false	array

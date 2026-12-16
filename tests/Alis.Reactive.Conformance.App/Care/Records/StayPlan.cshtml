@@ -1,0 +1,21 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Gantt
+@model StayTimeline
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Stay plan";
+    var plan = Html.ReactivePlan<StayTimeline>();
+}
+<h1>Stay plan</h1>
+@(Html.FusionGantt(plan, "stay-plan", build => build
+        .DataSource(Model.Tasks)
+        .TaskFields(new GanttTaskFields { Id = "TaskId", Name = "TaskName", StartDate = "StartDate", Duration = "Duration", Child = "Subtasks" })
+        .ProjectStartDate("03/01/2026")
+        .ProjectEndDate("03/21/2026")
+        .Height("420px"))
+    .Reactive(gantt => gantt.RowSelected, (selected, pipeline) => pipeline.Element("selected-task").Text.Set(selected.RowIndex)))
+<p>Selected task row: <output id="selected-task" aria-label="Selected task row">None</output></p>
+@Html.RenderPlan(plan)

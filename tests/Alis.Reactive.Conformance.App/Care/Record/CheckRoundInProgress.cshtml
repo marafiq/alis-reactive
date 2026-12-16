@@ -1,0 +1,16 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model CheckRoundInProgress
+@{
+    var plan = Html.ReactivePlan<CheckRoundInProgress>();
+    plan.Plugin<CardRadio>().Reactive(radio => radio.Call, pipeline => pipeline.Element("round-call").Text.Set("Called"));
+}
+<h2>Round of @Model.Resident in progress</h2>
+<p>Radio: <span id="round-call">Quiet</span></p>
+<p>Checks: <span id="round-checks">0</span></p>
+<button type="button" @Html.Raises(plan, CheckRounds.CheckTheResident)>Check</button>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(CheckRounds.CheckTheResident, pipeline => pipeline.Element("round-checks").Text.Set(pipeline.Plugin<CardTally>().AddOne())));
+}
+@Html.RenderPlan(plan)

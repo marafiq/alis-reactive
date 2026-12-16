@@ -1,0 +1,16 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model WardOnFile
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Ward of the wing";
+    var plan = Html.ReactivePlan<WardOnFile>();
+}
+<h1>Ward of the wing</h1>
+<p>Ward: <span id="ward"></span></p>
+@{
+    Html.On(plan, trigger => trigger.DomReady(pipeline => pipeline.Element("ward").Text.Set(pipeline.PageUrl<WardOnFile>(CarePages.WardOfTheDeseretWing).Read(page => page.Ward))));
+}
+@Html.RenderPlan(plan)

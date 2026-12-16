@@ -1,0 +1,20 @@
+probe	1	33.1.47
+observed	closed
+argument	closed	0	object	false
+observed	destroyed
+argument	destroyed	0	object	false
+observed	content
+argument	content	0	object	false
+argument	content	1	object	false
+argument	content	2	string	false
+plain	@syncfusion/ej2-notifications	MessageCloseEventArgs
+member	@syncfusion/ej2-notifications	MessageCloseEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-notifications	MessageCloseEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-notifications	MessageCloseEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	MessageCloseEventArgs	name	property	false	false	false	string
+type	@syncfusion/ej2-notifications	Message.destroyed
+plain	@syncfusion/ej2-notifications	Message.destroyed
+member	@syncfusion/ej2-notifications	Message.destroyed	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	Message.destroyed	name	property	false	false	false	string
+type	@syncfusion/ej2-notifications	Message.content
+plain	@syncfusion/ej2-notifications	Message.content

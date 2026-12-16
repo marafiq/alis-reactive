@@ -1,0 +1,36 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model AdmissionTeam
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Care team";
+    var plan = Html.ReactivePlan<AdmissionTeam>();
+}
+<h1>Care team</h1>
+@using (var team = Html.BeginRequestContainer(plan, "care-team"))
+{
+    <section aria-label="Lead">
+        <h2>Lead</h2>
+        @await Html.PartialFor(m => m.Members[0], "/Care/Admission/CareTeamMemberCard.cshtml")
+    </section>
+    <section aria-label="Carer">
+        <h2>Carer</h2>
+        @await Html.PartialFor(m => m.Members[1], "/Care/Admission/CareTeamMemberCard.cshtml")
+    </section>
+    @(Html.NativeButton("save-team", "Save").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+        .Post<AdmissionTeam>(CareEndpoints.CareTeams, request => request.Json(team.Container, body => body
+            .Set(t => t.Members[0].Name, "Unnamed")
+            .Set(t => t.Members[0].Role, "Lead")
+            .Set(t => t.Members[1].Role, "Carer")))
+        .OnSuccess(Content.Text, (saved, pipeline) => pipeline.Element("saved").Text.Set(saved.Body))))
+    @(Html.NativeButton("save-team-without-the-carers-role", "Save without the carer's role").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+        .Post<AdmissionTeam>(CareEndpoints.CareTeams, request => request.Json(team.Container, body => body
+            .Set(t => t.Members[0].Role, "Lead")))
+        .OnSuccess(Content.Text, (saved, pipeline) => pipeline.Element("saved").Text.Set(saved.Body))))
+}
+<p>Saved team: <span id="saved">-</span></p>
+@Html.RenderPlan(plan)

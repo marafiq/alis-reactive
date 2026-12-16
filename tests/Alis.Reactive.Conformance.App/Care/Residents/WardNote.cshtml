@@ -1,0 +1,46 @@
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model WardNoteCheck
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Ward note";
+    var plan = Html.ReactivePlan<WardNoteCheck>();
+}
+<h1>Ward note for @Model.Resident</h1>
+<p>Note: <span id="note"></span></p>
+<p>Detail: <span id="detail"></span></p>
+<p>Pain: <span id="pain"></span></p>
+<p>Score: <span id="score"></span></p>
+<p>Drift: <span id="drift"></span></p>
+<p>Charted baseline: <span id="charted"></span></p>
+<button type="button" @Html.Raises(plan, WardNoteChecks.Check)>Check the note</button>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(WardNoteChecks.Check, pipeline => pipeline.Get(WardNoteEndpoints.Note)
+        .OnSuccess<WardNoteFigures>((note, pipeline) =>
+        {
+            var text = note.Body.Read(read => read.Text);
+            pipeline.When(text.MinLength(3))
+                .Then(pipeline => pipeline.Element("note").Text.Set("long enough"))
+                .Else(pipeline => pipeline.Element("note").Text.Set("too short"));
+            pipeline.When(text.MinLength(note.Body.Read(read => read.Fewest)))
+                .Then(pipeline => pipeline.Element("detail").Text.Set("detailed"))
+                .Else(pipeline => pipeline.Element("detail").Text.Set("brief"));
+            var threshold = note.Body.Read(read => read.Threshold);
+            pipeline.When(note.Body.Read(read => read.Pain).Gt(threshold).Not())
+                .Then(pipeline => pipeline.Element("pain").Text.Set("not above the threshold"))
+                .Else(pipeline => pipeline.Element("pain").Text.Set("above the threshold"));
+            pipeline.When(note.Body.Read(read => read.Score).Gt(threshold))
+                .Then(pipeline => pipeline.Element("score").Text.Set("above the threshold"))
+                .Else(pipeline => pipeline.Element("score").Text.Set("not above the threshold"));
+            var drift = note.Body.Read(read => read.Drift);
+            pipeline.When(drift.Eq(note.Body.Read(read => read.Baseline)))
+                .Then(pipeline => pipeline.Element("drift").Text.Set("steady"))
+                .Else(pipeline => pipeline.Element("drift").Text.Set("drifting"));
+            pipeline.When(drift.In(note.Body.Read(read => read.Baselines)))
+                .Then(pipeline => pipeline.Element("charted").Text.Set("a charted baseline"))
+                .Else(pipeline => pipeline.Element("charted").Text.Set("off the baselines"));
+        })));
+}
+@Html.RenderPlan(plan)

@@ -1,0 +1,20 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model Reception
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Reception";
+    var plan = Html.ReactivePlan<Reception>();
+}
+<h1>Reception</h1>
+@(Html.InputField(plan, m => m.Name, options => options.Label("Name")).NativeTextBox())
+<button type="button" @Html.Raises(plan, Receptions.Load)>Load</button>
+<p>Section: <span id="section-status">Not loaded</span></p>
+<section id="section" aria-label="Section"></section>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(Receptions.Load, pipeline => pipeline.Get(Model.Section).Into("section")
+        .Finally(pipeline => pipeline.Element("section-status").Text.Set("Answered"))));
+}
+@Html.RenderPlan(plan)

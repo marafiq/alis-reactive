@@ -1,0 +1,15 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model LiveAdmission
+@{
+    var plan = Html.ReactivePlan<LiveAdmission>();
+}
+<h2>Second admission form</h2>
+@(Html.InputField(plan, m => m.Ward, options => options.Label("Ward")).NativeTextBox())
+<p>Board call: <span id="refused-board-call"></span></p>
+@{
+    Html.On(plan, trigger => trigger.ServerPush(WardBoardStream.Live, board => board.Welcome, (welcome, pipeline) => pipeline.Element("refused-board-call").Text.Set(welcome.Read(w => w.Accepted))));
+}
+@Html.RenderPlan(plan)

@@ -1,0 +1,27 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Diagrams
+@model CarePathway
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Care pathway";
+    var plan = Html.ReactivePlan<CarePathway>();
+}
+<h1>Care pathway</h1>
+@(Html.FusionDiagram(plan, "care-pathway", build => build
+        .Width("700px")
+        .Height("320px")
+        .Nodes(Model.Steps)
+        .Connectors(Model.Links))
+    .Reactive(diagram => diagram.TextEdit, (edited, pipeline) => pipeline.Element("renamed-step").Text.Set(edited.NewValue)))
+<p>Renamed step: <output id="renamed-step" aria-label="Renamed step">None</output></p>
+@(Html.FusionOverview(plan, "pathway-map", build => build.SourceID("care-pathway").Width("300px").Height("160px")))
+<button type="button" @Html.Raises(plan, CarePathwayReads.ReadMap)>Read map</button>
+<p>Map shows: <output id="map-source" aria-label="Map shows">None</output></p>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(CarePathwayReads.ReadMap, pipeline => pipeline
+        .Element("map-source").Text.Set(pipeline.Component<FusionOverview>("pathway-map").SourceID)));
+}
+@Html.RenderPlan(plan)

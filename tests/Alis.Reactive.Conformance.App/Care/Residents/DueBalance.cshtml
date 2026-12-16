@@ -1,0 +1,25 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model DueBalance
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Due balance";
+    var plan = Html.ReactivePlan<DueBalance>();
+}
+<h1>Balance of @Model.Resident</h1>
+<button type="button" @Html.Raises(plan, DueBalanceButtons.RecordAsText)>Record the due as text</button>
+<button type="button" @Html.Raises(plan, DueBalanceButtons.RecordAsANumber)>Record the due as a number</button>
+<p>Recorded: <span id="recorded-due">-</span></p>
+@{
+    Html.On(plan, trigger => trigger
+        .CustomEvent(DueBalanceButtons.RecordAsText, pipeline => pipeline
+            .Post<DueWrittenAsText>(CareEndpoints.DuesWrittenAsText, request => request.Json(body => body.Set(sent => sent.Due, 12m)))
+            .OnSuccess(Content.Text, (recorded, pipeline) => pipeline.Element("recorded-due").Text.Set(recorded.Body)))
+        .CustomEvent(DueBalanceButtons.RecordAsANumber, pipeline => pipeline
+            .Post<DueAsANumber>(CareEndpoints.Dues, request => request.Json(body => body.Set(sent => sent.Due, 12m)))
+            .OnSuccess(Content.Text, (recorded, pipeline) => pipeline.Element("recorded-due").Text.Set(recorded.Body))));
+}
+@Html.RenderPlan(plan)

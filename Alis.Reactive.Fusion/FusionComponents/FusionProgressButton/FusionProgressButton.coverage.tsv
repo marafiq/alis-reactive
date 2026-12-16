@@ -1,0 +1,143 @@
+coverage	1
+FusionProgressButton	addEventListener	skip	EJ2 base plumbing
+FusionProgressButton	allowServerDataBinding	skip	EJ2 base plumbing
+FusionProgressButton	animationSettings	door	LiveObject<AnimationSettingsModel>
+FusionProgressButton	appendTo	skip	EJ2 base plumbing
+FusionProgressButton	begin	door	Event<ProgressEventArgs>
+FusionProgressButton	click	door	1 overload
+FusionProgressButton	content	door	Property<string>
+FusionProgressButton	created	skip	EJ2 base plumbing
+FusionProgressButton	cssClass	door	Property<string>
+FusionProgressButton	currentContext	skip	EJ2 base plumbing
+FusionProgressButton	dataBind	door	1 overload
+FusionProgressButton	destroy	door	1 overload
+FusionProgressButton	disabled	door	Property<bool>
+FusionProgressButton	duration	door	Property<double>
+FusionProgressButton	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionProgressButton	element	door	LiveObject<HTMLButtonElement>
+FusionProgressButton	enableHtmlSanitizer	door	Property<bool>
+FusionProgressButton	enablePersistence	door	Property<bool>
+FusionProgressButton	enableProgress	door	Property<bool>
+FusionProgressButton	enableRtl	door	Property<bool>
+FusionProgressButton	end	door	Event<ProgressEventArgs>
+FusionProgressButton	fail	door	Event<EventObject>
+FusionProgressButton	focusIn	door	1 overload
+FusionProgressButton	getRootElement	door	1 overload
+FusionProgressButton	iconCss	door	Property<string>
+FusionProgressButton	iconPosition	door	Property<FusionProgressButtonIconPosition>
+FusionProgressButton	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionProgressButton	isAngular	skip	EJ2 base plumbing
+FusionProgressButton	isDestroyed	door	Property<bool>
+FusionProgressButton	isPrimary	door	Property<bool>
+FusionProgressButton	isReact	skip	EJ2 base plumbing
+FusionProgressButton	isServerRendered	skip	EJ2 base plumbing
+FusionProgressButton	isToggle	door	Property<bool>
+FusionProgressButton	isVue	skip	EJ2 base plumbing
+FusionProgressButton	portals	skip	EJ2 base plumbing
+FusionProgressButton	progress	door	Event<ProgressEventArgs>
+FusionProgressButton	progressComplete	door	1 overload
+FusionProgressButton	refresh	door	1 overload
+FusionProgressButton	removeEventListener	skip	EJ2 base plumbing
+FusionProgressButton	root	skip	EJ2 base plumbing
+FusionProgressButton	serverDataBind	skip	EJ2 base plumbing
+FusionProgressButton	spinSettings	door	LiveObject<SpinSettingsModel>
+FusionProgressButton	start	door	2 overloads
+FusionProgressButton	stop	door	1 overload
+FusionProgressButton	attachUnloadEvent	skip	@private
+FusionProgressButton	createElement	skip	@private
+FusionProgressButton	detachUnloadEvent	skip	@private
+FusionProgressButton	getInjectedModules	skip	@private
+FusionProgressButton	getLocalData	skip	@private
+FusionProgressButton	getModuleName	skip	@private
+FusionProgressButton	getPersistData	skip	@private
+FusionProgressButton	handleUnload	skip	@private
+FusionProgressButton	isStringTemplate	skip	@private
+FusionProgressButton	locale	skip	@private
+FusionProgressButton	notify	skip	@private
+FusionProgressButton	off	skip	@private
+FusionProgressButton	on	skip	@private
+FusionProgressButton	onPropertyChanged	skip	@private
+FusionProgressButton	render	skip	@private
+FusionProgressButton	setProperties	skip	@private
+FusionProgressButton	trigger	skip	@private
+FusionProgressButton	triggerStateChange	skip	@private
+AnimationSettingsModel	duration	door	Property<double>
+AnimationSettingsModel	easing	door	Property<string>
+AnimationSettingsModel	effect	door	Property<FusionProgressButtonAnimationEffect>
+ProgressEventArgs	currentDuration	door	Property<double>
+ProgressEventArgs	name	door	Property<string>
+ProgressEventArgs	percent	door	Property<double>
+ProgressEventArgs	step	door	Property<double>
+HTMLButtonElement	blur	door	1 overload
+HTMLButtonElement	className	door	Property<string>
+HTMLButtonElement	click	door	1 overload
+HTMLButtonElement	clientHeight	door	ReadOnly<double>
+HTMLButtonElement	clientWidth	door	ReadOnly<double>
+HTMLButtonElement	focus	door	1 overload
+HTMLButtonElement	getAttribute	door	1 overload
+HTMLButtonElement	hasAttribute	door	1 overload
+HTMLButtonElement	id	door	Property<string>
+HTMLButtonElement	innerText	door	Property<string>
+HTMLButtonElement	nodeName	door	ReadOnly<string>
+HTMLButtonElement	nodeType	door	ReadOnly<double>
+HTMLButtonElement	offsetHeight	door	ReadOnly<double>
+HTMLButtonElement	offsetLeft	door	ReadOnly<double>
+HTMLButtonElement	offsetTop	door	ReadOnly<double>
+HTMLButtonElement	offsetWidth	door	ReadOnly<double>
+HTMLButtonElement	scrollHeight	door	ReadOnly<double>
+HTMLButtonElement	scrollLeft	door	Property<double>
+HTMLButtonElement	scrollTop	door	Property<double>
+HTMLButtonElement	scrollWidth	door	ReadOnly<double>
+HTMLButtonElement	tagName	door	ReadOnly<string>
+HTMLButtonElement	textContent	door	Property<string>
+HTMLButtonElement	title	door	Property<string>
+EventObject	AT_TARGET	skip	not a C# identifier
+EventObject	BUBBLING_PHASE	skip	not a C# identifier
+EventObject	CAPTURING_PHASE	skip	not a C# identifier
+EventObject	NONE	door	ReadOnly<double>
+EventObject	bubbles	door	ReadOnly<bool>
+EventObject	cancelBubble	skip	@deprecated
+EventObject	cancelable	door	ReadOnly<bool>
+EventObject	composed	door	ReadOnly<bool>
+EventObject	composedPath	door	1 overload
+EventObject	currentTarget	door	LiveObject<EventTarget>
+EventObject	defaultPrevented	door	ReadOnly<bool>
+EventObject	eventPhase	door	ReadOnly<double>
+EventObject	initEvent	skip	@deprecated
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	returnValue	skip	@deprecated
+EventObject	srcElement	skip	@deprecated
+EventObject	stopImmediatePropagation	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	target	door	LiveObject<EventTarget>
+EventObject	timeStamp	door	ReadOnly<double>
+EventObject	type	door	ReadOnly<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+SpinSettingsModel	position	door	Property<FusionProgressButtonSpinPosition>
+SpinSettingsModel	template	door	WriteOnly<string>
+SpinSettingsModel	template as a function	skip	a template the probe never saw called
+SpinSettingsModel	width	door	WriteOnly<double>
+SpinSettingsModel	width	door	WriteOnly<string>

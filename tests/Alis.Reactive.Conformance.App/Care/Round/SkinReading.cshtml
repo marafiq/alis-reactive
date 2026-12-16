@@ -1,0 +1,15 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model SkinReading
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Skin reading";
+    var plan = Html.ReactivePlan<SkinReading>();
+}
+<h1>Skin reading</h1>
+<p>Skin temperature: <span id="temperature"></span></p>
+@{
+    Html.On(plan, trigger => trigger.DomReady(pipeline => pipeline.Element("temperature").Text.Set(pipeline.PageUrl<SkinReading>().Read(reading => reading.Temperature))));
+}
+@Html.RenderPlan(plan)

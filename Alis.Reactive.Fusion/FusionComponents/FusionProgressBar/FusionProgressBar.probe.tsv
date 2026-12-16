@@ -1,0 +1,82 @@
+probe	1	33.1.47
+observed	animationComplete
+argument	animationComplete	0	object	false
+observed	load
+argument	load	0	object	false
+observed	loaded
+argument	loaded	0	object	false
+observed	mouseClick
+argument	mouseClick	0	object	false
+observed	mouseDown
+argument	mouseDown	0	object	false
+observed	mouseLeave
+argument	mouseLeave	0	object	false
+observed	mouseMove
+argument	mouseMove	0	object	false
+observed	mouseUp
+argument	mouseUp	0	object	false
+observed	progressCompleted
+argument	progressCompleted	0	object	false
+observed	textRender
+argument	textRender	0	object	false
+observed	tooltipRender
+argument	tooltipRender	0	object	false
+observed	valueChanged
+argument	valueChanged	0	object	false
+plain	@syncfusion/ej2-progressbar	IProgressValueEventArgs
+member	@syncfusion/ej2-progressbar	IProgressValueEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-progressbar	IProgressValueEventArgs	progressColor	property	false	true	false	null
+member	@syncfusion/ej2-progressbar	IProgressValueEventArgs	trackColor	property	false	true	false	null
+member	@syncfusion/ej2-progressbar	IProgressValueEventArgs	value	property	false	false	false	number
+plain	@syncfusion/ej2-progressbar	ILoadedEventArgs
+member	@syncfusion/ej2-progressbar	ILoadedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-progressbar	ILoadedEventArgs	progressBar	property	false	false	false	object
+type	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar
+chain	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	progressbar.ProgressBar base.Component base.Base
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	animation	property	false	false	false	object
+type	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar.animation
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	annotations	property	false	false	false	array
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	cornerRadius	property	false	false	false	string
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	enableProgressSegments	property	false	false	false	boolean
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	height	property	false	false	false	string
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	isActive	property	false	false	false	boolean
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	isIndeterminate	property	false	false	false	boolean
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	isStriped	property	false	false	false	boolean
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	labelOnTrack	property	false	false	false	boolean
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	labelStyle	property	false	false	false	object
+type	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar.labelStyle
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	locale	property	false	false	false	string
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	margin	property	false	false	false	object
+type	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar.margin
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	maximum	property	false	false	false	number
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	minimum	property	false	false	false	number
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	progressColor	property	false	true	false	null
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	progressThickness	property	false	false	false	number
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	rangeColors	property	false	false	false	array
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	role	property	false	false	false	string
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	secondaryProgress	property	false	true	false	null
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	segmentColor	property	false	false	false	string
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	segmentCount	property	false	false	false	number
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	showProgressValue	property	false	false	false	boolean
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	theme	property	false	false	false	string
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar.tooltip
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	trackColor	property	false	true	false	null
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	trackThickness	property	false	false	false	number
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	type	property	false	false	false	string
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	value	property	false	false	false	number
+member	@syncfusion/ej2-progressbar	ProgressBar.ILoadedEventArgs.progressBar	width	property	false	true	false	null
+plain	@syncfusion/ej2-progressbar	IMouseEventArgs
+member	@syncfusion/ej2-progressbar	IMouseEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-progressbar	IMouseEventArgs	target	property	false	false	false	string
+plain	@syncfusion/ej2-progressbar	ITextRenderEventArgs
+member	@syncfusion/ej2-progressbar	ITextRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-progressbar	ITextRenderEventArgs	color	property	false	true	false	null
+member	@syncfusion/ej2-progressbar	ITextRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-progressbar	ITextRenderEventArgs	text	property	false	false	false	string
+plain	@syncfusion/ej2-progressbar	ITooltipRenderEventArgs
+member	@syncfusion/ej2-progressbar	ITooltipRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-progressbar	ITooltipRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-progressbar	ITooltipRenderEventArgs	text	property	false	false	false	string

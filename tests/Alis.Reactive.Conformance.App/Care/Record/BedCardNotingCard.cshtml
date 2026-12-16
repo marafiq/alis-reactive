@@ -1,0 +1,29 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model NotingBedCard
+@{
+    var plan = Html.ReactivePlan<NotingBedCard>();
+}
+<section aria-label="Bed card">
+    <h2>@Model.Bed</h2>
+    <button type="button" @Html.Raises(plan, BedCardRefreshes.Refreshed, new CardRefresh { Round = 1 })>Refresh the card</button>
+</section>
+@{
+    Html.On(plan, trigger => trigger
+        .CustomEvent(BedCardRefreshes.Refreshed, (refresh, pipeline) =>
+        {
+            pipeline.Element("card-log").Text.Append(pipeline.Concat("refresh ", refresh.Read(round => round.Round), " "));
+            pipeline.Get(CareEndpoints.BedCardDesk)
+                .OnSuccess(Content.None, (answered, pipeline) => pipeline.Element("card-log").Text.Append(pipeline.Concat("answered ", refresh.Read(round => round.Round), " ")))
+                .Finally(pipeline =>
+                {
+                    pipeline.Element("card-log").Text.Append(pipeline.Concat("finally ", refresh.Read(round => round.Round), " "));
+                    pipeline.Dispatch(BedCardRefreshes.Noted);
+                });
+        })
+        .CustomEvent(BedCardRefreshes.Noted, pipeline => pipeline.Element("bed-status").Text.Set("Refreshed")));
+}
+@Html.RenderPlan(plan)

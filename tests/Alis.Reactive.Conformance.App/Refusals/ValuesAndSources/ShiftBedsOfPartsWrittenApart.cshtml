@@ -1,0 +1,20 @@
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model ShiftBedSearch
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Beds by part of the shift";
+    var plan = Html.ReactivePlan<ShiftBedSearch>();
+}
+<h1>Beds by part of the @Model.Round shift</h1>
+<p id="beds"></p>
+<button type="button" @Html.Raises(plan, ShiftBedEvents.Find)>Find beds</button>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(ShiftBedEvents.Find, pipeline => pipeline.Get(ShiftBedsEndpoints.PartOfTheShift)
+        .OnSuccess<PartOfTheShiftWrittenApart>((shift, pipeline) => pipeline
+            .Get<BedsOfAShiftPartWrittenApart>(ShiftBedsEndpoints.Beds, request => request.Set(r => r.Part, shift.Body.Read(reply => reply.Part)))
+            .OnSuccess(Content.Text, (found, pipeline) => pipeline.Element("beds").Text.Set(found.Body)))));
+}
+@Html.RenderPlan(plan)

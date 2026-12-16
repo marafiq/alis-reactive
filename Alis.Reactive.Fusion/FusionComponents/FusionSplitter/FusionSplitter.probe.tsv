@@ -1,0 +1,57 @@
+probe	1	33.1.47
+observed	beforeCollapse
+argument	beforeCollapse	0	object	false
+observed	beforeExpand
+argument	beforeExpand	0	object	false
+observed	beforeSanitizeHtml
+argument	beforeSanitizeHtml	0	object	false
+observed	collapsed
+argument	collapsed	0	object	false
+observed	expanded
+argument	expanded	0	object	false
+observed	resizeStart
+argument	resizeStart	0	object	false
+observed	resizeStop
+argument	resizeStop	0	object	false
+observed	resizing
+argument	resizing	0	object	false
+plain	@syncfusion/ej2-layouts	BeforeExpandEventArgs
+member	@syncfusion/ej2-layouts	BeforeExpandEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-layouts	BeforeExpandEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-layouts	BeforeExpandEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-layouts	BeforeExpandEventArgs	index	property	false	false	false	array
+member	@syncfusion/ej2-layouts	BeforeExpandEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-layouts	BeforeExpandEventArgs	pane	property	false	false	false	elements
+member	@syncfusion/ej2-layouts	BeforeExpandEventArgs	separator	property	false	false	false	element
+plain	@syncfusion/ej2-layouts	BeforeSanitizeHtmlArgs
+member	@syncfusion/ej2-layouts	BeforeSanitizeHtmlArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-layouts	BeforeSanitizeHtmlArgs	helper	property	false	true	false	null
+member	@syncfusion/ej2-layouts	BeforeSanitizeHtmlArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-layouts	BeforeSanitizeHtmlArgs	selectors	property	false	false	false	object
+type	@syncfusion/ej2-layouts	Splitter.BeforeSanitizeHtmlArgs.selectors
+plain	@syncfusion/ej2-layouts	Splitter.BeforeSanitizeHtmlArgs.selectors
+member	@syncfusion/ej2-layouts	Splitter.BeforeSanitizeHtmlArgs.selectors	attributes	property	false	false	false	array
+member	@syncfusion/ej2-layouts	Splitter.BeforeSanitizeHtmlArgs.selectors	tags	property	false	false	false	array
+plain	@syncfusion/ej2-layouts	ExpandedEventArgs
+member	@syncfusion/ej2-layouts	ExpandedEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-layouts	ExpandedEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-layouts	ExpandedEventArgs	index	property	false	false	false	array
+member	@syncfusion/ej2-layouts	ExpandedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-layouts	ExpandedEventArgs	pane	property	false	false	false	elements
+member	@syncfusion/ej2-layouts	ExpandedEventArgs	separator	property	false	false	false	element
+plain	@syncfusion/ej2-layouts	ResizeEventArgs
+member	@syncfusion/ej2-layouts	ResizeEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-layouts	ResizeEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-layouts	ResizeEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-layouts	ResizeEventArgs	index	property	false	false	false	array
+member	@syncfusion/ej2-layouts	ResizeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-layouts	ResizeEventArgs	pane	property	false	false	false	elements
+member	@syncfusion/ej2-layouts	ResizeEventArgs	separator	property	false	false	false	element
+plain	@syncfusion/ej2-layouts	ResizingEventArgs
+member	@syncfusion/ej2-layouts	ResizingEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-layouts	ResizingEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-layouts	ResizingEventArgs	index	property	false	false	false	array
+member	@syncfusion/ej2-layouts	ResizingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-layouts	ResizingEventArgs	pane	property	false	false	false	elements
+member	@syncfusion/ej2-layouts	ResizingEventArgs	paneSize	property	false	false	false	array
+member	@syncfusion/ej2-layouts	ResizingEventArgs	separator	property	false	false	false	element

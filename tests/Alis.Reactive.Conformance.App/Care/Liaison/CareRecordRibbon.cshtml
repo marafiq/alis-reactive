@@ -1,0 +1,20 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Ribbon
+@model CareRecordRibbon
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Care record ribbon";
+    var plan = Html.ReactivePlan<CareRecordRibbon>();
+}
+<h1>Care record ribbon</h1>
+@(Html.FusionRibbon(plan, "care-record-ribbon", build => build.Tabs(new List<RibbonTab>
+        {
+            new() { Header = Model.FirstTab, Groups = new List<RibbonGroup> { new() { Header = "Notes", Collections = new List<RibbonCollection> { new() { Items = new List<RibbonItem> { new() { Type = RibbonItemType.Button, ButtonSettings = new RibbonButtonSettings { Content = "Add note" } } } } } } } },
+            new() { Header = Model.SecondTab, Groups = new List<RibbonGroup> { new() { Header = "Records", Collections = new List<RibbonCollection> { new() { Items = new List<RibbonItem> { new() { Type = RibbonItemType.Button, ButtonSettings = new RibbonButtonSettings { Content = "Add record" } } } } } } } },
+        }))
+    .Reactive(ribbon => ribbon.TabSelected, (opened, pipeline) => pipeline.Element("opened-tab").Text.Set(opened.SelectedIndex)))
+<p>Opened tab: <output id="opened-tab" aria-label="Opened tab">None</output></p>
+@Html.RenderPlan(plan)

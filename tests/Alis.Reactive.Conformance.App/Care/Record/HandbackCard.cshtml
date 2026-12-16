@@ -1,0 +1,23 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model HandbackCard
+@{
+    var plan = Html.ReactivePlan<HandbackCard>();
+    plan.Plugin<CardRadio>().Reactive(radio => radio.Call, pipeline => pipeline.Element("handback-call").Text.Set("Called"));
+}
+<h2>@Model.Title</h2>
+<p>Radio: <span id="handback-call">Quiet</span></p>
+<p id="handback-line">With the night team</p>
+<button type="button" @Html.Raises(plan, HandbackDesks.HandBackTheCard)>Hand back the card</button>
+<button type="button" @Html.Raises(plan, HandbackDesks.FileTheNightNotes)>File the notes</button>
+@{
+    Html.On(plan, trigger => trigger
+        .CustomEvent(HandbackDesks.HandBackTheCard, pipeline =>
+        {
+            pipeline.Element("handback-line").Text.Set("Handing back");
+            pipeline.Dispatch(HandbackDesks.CardHandedBack);
+        })
+        .CustomEvent(HandbackDesks.FileTheNightNotes, pipeline => pipeline.Unload("handback-notes")));
+}
+@Html.RenderPlan(plan)

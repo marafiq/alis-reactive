@@ -1,0 +1,17 @@
+@using Alis.Reactive.ArrayLambdas
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model AccountLedger
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Ledger";
+    var plan = Html.ReactivePlan<AccountLedger>();
+}
+<h1>Ledger</h1>
+<p>Entries of the closed account: <span id="closed-entries"></span></p>
+@{
+    Html.On(plan, trigger => trigger.DomReady(pipeline => pipeline.Get(ArrayLambdaEndpoints.AccountLedgerEntries)
+        .OnSuccess<List<LedgerEntry>>((ledger, pipeline) => pipeline.Element("closed-entries").Text.Set(ledger.Body.Count(entry => entry.Account == Model.Closed)))));
+}
+@Html.RenderPlan(plan)

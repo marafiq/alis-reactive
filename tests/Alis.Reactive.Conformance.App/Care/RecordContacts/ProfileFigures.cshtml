@@ -1,0 +1,34 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.TriggersAndPipelines
+@model ProfileFigures
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Resident figures";
+    var plan = Html.ReactivePlan<ProfileFigures>();
+}
+<h1>Resident figures</h1>
+@using (var figures = Html.BeginRequestContainer(plan, "resident-figures"))
+{
+    <fieldset>
+        <legend>Weekly allowance</legend>
+        @(Html.InputField(plan, m => m.WeeklyAllowance, options => options.Label("Weekly allowance")).FusionTextBox())
+    </fieldset>
+    <fieldset>
+        <legend>Daily fluid target</legend>
+        @(Html.InputField(plan, m => m.DailyFluidTarget, options => options.Label("Daily fluid target")).FusionTextArea())
+    </fieldset>
+    <button type="button" @Html.Raises(plan, ProfileFiguresSaves.Save)>Save</button>
+    Html.On(plan, trigger => trigger.CustomEvent(ProfileFiguresSaves.Save, pipeline => pipeline
+        .Post<ProfileFigures>(ProfileFiguresEndpoints.Figures, request => request.Json(figures.Container, body => { }))
+        .OnSuccess(Content.Json<SavedFigures>(), (saved, pipeline) =>
+        {
+            pipeline.Element("saved-allowance").Text.Set(saved.Body.Read(answer => answer.WeeklyAllowance));
+            pipeline.Element("saved-fluid-target").Text.Set(saved.Body.Read(answer => answer.DailyFluidTarget));
+        })));
+}
+<p>Saved weekly allowance: <output id="saved-allowance"></output></p>
+<p>Saved daily fluid target: <output id="saved-fluid-target"></output></p>
+@Html.RenderPlan(plan)

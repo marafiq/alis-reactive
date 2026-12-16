@@ -1,0 +1,16 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Navigations
+@model WingTree
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Wings";
+    var plan = Html.ReactivePlan<WingTree>();
+}
+<h1>Wings</h1>
+@(Html.FusionTreeView(plan, "wing-tree", build => build.Fields(new TreeViewFieldsSettings { DataSource = Model.Wings, Id = nameof(WingBranch.Code), Text = nameof(WingBranch.Name), Child = nameof(WingBranch.Wards) }))
+    .Reactive(tree => tree.NodeSelected, (selected, pipeline) => pipeline.Element("wing-chosen").Text.Set(selected.NodeData.Text)))
+<p>Wing: <output id="wing-chosen">No wing chosen</output></p>
+@Html.RenderPlan(plan)

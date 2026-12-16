@@ -1,0 +1,13 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model CheckRoundCard
+@{
+    var plan = Html.ReactivePlan<CheckRoundCard>();
+}
+<h2>Round card of @Model.Resident</h2>
+<button type="button" @Html.Raises(plan, CheckRounds.StartTheRound)>Start the round</button>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(CheckRounds.StartTheRound, pipeline => pipeline.Get(CheckRoundEndpoints.InProgress).Into("check-round-card")));
+}
+@Html.RenderPlan(plan)

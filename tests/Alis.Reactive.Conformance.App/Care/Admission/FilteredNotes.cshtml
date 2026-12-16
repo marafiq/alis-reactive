@@ -1,0 +1,23 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model FilteredNote
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Filtered notes";
+    var plan = Html.ReactivePlan<FilteredNote>();
+}
+<h1>Filtered notes</h1>
+@(Html.NativeButton("save-filtered-by-abc", "Save the note filtered by abc").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+    .Post<FilteredNote>(CareEndpoints.FilteredNotesSaved + "?filter.Count=abc", request => request.Json(body => body.Set(note => note.Text, "Bed by the window")))
+    .Validate<FilteredNoteRules>()
+    .OnSuccess(Content.Text, (noted, pipeline) => pipeline.Element("noted").Text.Set(noted.Body))))
+@(Html.NativeButton("save-filtered-by-3", "Save the note filtered by 3").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+    .Post<FilteredNote>(CareEndpoints.FilteredNotesSaved + "?filter.Count=3", request => request.Json(body => body.Set(note => note.Text, "Bed by the window")))
+    .Validate<FilteredNoteRules>()
+    .OnSuccess(Content.Text, (noted, pipeline) => pipeline.Element("noted").Text.Set(noted.Body))))
+<p>Noted: <span id="noted"></span></p>
+@Html.RenderPlan(plan)

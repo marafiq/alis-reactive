@@ -1,0 +1,7 @@
+probe	1	33.1.47
+observed	invalid
+argument	invalid	0	object	false
+type	@syncfusion/ej2-barcode-generator	DataMatrixGenerator.invalid
+plain	@syncfusion/ej2-barcode-generator	DataMatrixGenerator.invalid
+member	@syncfusion/ej2-barcode-generator	DataMatrixGenerator.invalid	message	property	false	false	false	string
+member	@syncfusion/ej2-barcode-generator	DataMatrixGenerator.invalid	name	property	false	false	false	string

@@ -1,0 +1,120 @@
+coverage	1
+FusionRating	addEventListener	skip	EJ2 base plumbing
+FusionRating	allowReset	door	Property<bool>
+FusionRating	allowServerDataBinding	skip	EJ2 base plumbing
+FusionRating	appendTo	skip	EJ2 base plumbing
+FusionRating	beforeItemRender	door	Event<RatingItemEventArgs>
+FusionRating	created	skip	EJ2 base plumbing
+FusionRating	cssClass	door	Property<string>
+FusionRating	currentContext	skip	EJ2 base plumbing
+FusionRating	dataBind	door	1 overload
+FusionRating	destroy	door	1 overload
+FusionRating	disabled	door	Property<bool>
+FusionRating	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionRating	element	door	LiveObject<HTMLElement>
+FusionRating	emptyTemplate	door	WriteOnly<string>
+EmptyTemplateArgs	propName	door	Argument
+EmptyTemplateArgs	data	door	Argument
+FusionRating	emptyTemplate	door	Callback<EmptyTemplateArgs, string>
+FusionRating	enableAnimation	door	Property<bool>
+FusionRating	enablePersistence	door	Property<bool>
+FusionRating	enableRtl	door	Property<bool>
+FusionRating	enableSingleSelection	door	Property<bool>
+FusionRating	fullTemplate	door	WriteOnly<string>
+FullTemplateArgs	propName	door	Argument
+FullTemplateArgs	data	door	Argument
+FusionRating	fullTemplate	door	Callback<FullTemplateArgs, string>
+FusionRating	getRootElement	door	1 overload
+FusionRating	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionRating	isAngular	skip	EJ2 base plumbing
+FusionRating	isDestroyed	door	Property<bool>
+FusionRating	isReact	skip	EJ2 base plumbing
+FusionRating	isServerRendered	skip	EJ2 base plumbing
+FusionRating	isVue	skip	EJ2 base plumbing
+FusionRating	itemsCount	door	Property<int>
+FusionRating	labelPosition	door	Property<FusionRatingLabelPosition>
+FusionRating	labelTemplate	door	WriteOnly<string>
+LabelTemplateArgs	propName	door	Argument
+LabelTemplateArgs	data	door	Argument
+FusionRating	labelTemplate	door	Callback<LabelTemplateArgs, string>
+FusionRating	locale	door	Property<string>
+FusionRating	min	door	Property<double>
+FusionRating	onItemHover	door	Event<RatingHoverEventArgs>
+FusionRating	portals	skip	EJ2 base plumbing
+FusionRating	precision	door	Property<FusionRatingPrecisionType>
+FusionRating	readOnly	door	Property<bool>
+FusionRating	refresh	door	1 overload
+FusionRating	removeEventListener	skip	EJ2 base plumbing
+FusionRating	render	door	1 overload
+FusionRating	reset	door	1 overload
+FusionRating	root	skip	EJ2 base plumbing
+FusionRating	serverDataBind	skip	EJ2 base plumbing
+FusionRating	showLabel	door	Property<bool>
+FusionRating	showTooltip	door	Property<bool>
+FusionRating	tooltipTemplate	door	WriteOnly<string>
+TooltipTemplateArgs	propName	door	Argument
+TooltipTemplateArgs	data	door	Argument
+FusionRating	tooltipTemplate	door	Callback<TooltipTemplateArgs, string>
+FusionRating	value	door	Property<double>
+FusionRating	valueChanged	door	Event<RatingChangedEventArgs>
+FusionRating	visible	door	Property<bool>
+FusionRating	attachUnloadEvent	skip	@private
+FusionRating	createElement	skip	@private
+FusionRating	detachUnloadEvent	skip	@private
+FusionRating	getInjectedModules	skip	@private
+FusionRating	getLocalData	skip	@private
+FusionRating	getModuleName	skip	@private
+FusionRating	handleUnload	skip	@private
+FusionRating	isStringTemplate	skip	@private
+FusionRating	notify	skip	@private
+FusionRating	off	skip	@private
+FusionRating	on	skip	@private
+FusionRating	onPropertyChanged	skip	@private
+FusionRating	setProperties	skip	@private
+FusionRating	trigger	skip	@private
+FusionRating	triggerStateChange	skip	@private
+RatingItemEventArgs	element	door	LiveObject<HTMLElement>
+RatingItemEventArgs	name	door	Property<string>
+RatingItemEventArgs	value	door	Property<double>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+EmptyTemplateArgs	index	door	Property<int>
+EmptyTemplateArgs	ratingValue	door	Property<double>
+FullTemplateArgs	index	door	Property<int>
+FullTemplateArgs	ratingValue	door	Property<double>
+LabelTemplateArgs	value	door	Property<double>
+RatingHoverEventArgs	element	door	LiveObject<HTMLElement>
+RatingHoverEventArgs	event	door	LiveObject<EventObject>
+RatingHoverEventArgs	name	door	Property<string>
+RatingHoverEventArgs	value	door	Property<double>
+TooltipTemplateArgs	value	door	Property<double>
+RatingChangedEventArgs	event	door	LiveObject<EventObject>
+RatingChangedEventArgs	isInteracted	door	Property<bool>
+RatingChangedEventArgs	name	door	Property<string>
+RatingChangedEventArgs	previousValue	door	Property<double>
+RatingChangedEventArgs	value	door	Property<double>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>

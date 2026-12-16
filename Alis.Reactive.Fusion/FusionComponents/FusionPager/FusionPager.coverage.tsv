@@ -1,0 +1,144 @@
+coverage	1
+FusionPager	addEventListener	skip	EJ2 base plumbing
+FusionPager	allowServerDataBinding	skip	EJ2 base plumbing
+FusionPager	appendTo	skip	EJ2 base plumbing
+FusionPager	avgNumItems	skip	@hidden
+FusionPager	changePagerFocus	skip	@hidden
+FusionPager	checkAll	door	Property<bool>
+FusionPager	checkFirstPagerFocus	skip	@hidden
+FusionPager	checkPagerHasFocus	skip	@hidden
+FusionPager	click	door	Event<ClickEventArgs>
+FusionPager	compile	skip	@hidden
+FusionPager	containerModule	door	LiveObject<NumericContainer>
+FusionPager	created	skip	EJ2 base plumbing
+FusionPager	cssClass	door	Property<string>
+FusionPager	currentContext	skip	EJ2 base plumbing
+FusionPager	currentPage	door	Property<int>
+FusionPager	customText	door	Property<string?>
+FusionPager	dataBind	door	1 overload
+FusionPager	destroy	door	1 overload
+FusionPager	destroyTemplate	door	2 overloads
+FusionPager	dropDownChanged	door	Event<DropDownChangedEventArgs>
+FusionPager	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionPager	element	door	LiveObject<HTMLElement>
+FusionPager	enableExternalMessage	door	Property<bool>
+FusionPager	enablePagerMessage	door	Property<bool>
+FusionPager	enablePersistence	door	Property<bool>
+FusionPager	enableQueryString	door	Property<bool>
+FusionPager	enableRtl	door	Property<bool>
+FusionPager	externalMessage	door	Property<string?>
+FusionPager	externalMessageModule	door	LiveObject<ExternalMessageObject>
+FusionPager	getDropDownPage	skip	@hidden
+FusionPager	getFocusablePagerElements	skip	@hidden
+FusionPager	getLocalizedLabel	door	1 overload
+FusionPager	getPagerTemplate	skip	@hidden
+FusionPager	getPersistData	skip	@hidden
+FusionPager	getRootElement	door	1 overload
+FusionPager	goToPage	door	1 overload
+FusionPager	hasParent	skip	@hidden
+FusionPager	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionPager	isAllPage	skip	@hidden
+FusionPager	isAngular	skip	EJ2 base plumbing
+FusionPager	isCancel	skip	@hidden
+FusionPager	isDestroyed	door	Property<bool>
+FusionPager	isInteracted	skip	@hidden
+FusionPager	isPagerResized	skip	@hidden
+FusionPager	isReact	skip	EJ2 base plumbing
+FusionPager	isServerRendered	skip	EJ2 base plumbing
+FusionPager	isVue	skip	EJ2 base plumbing
+FusionPager	keyAction	skip	@hidden
+FusionPager	locale	door	Property<string>
+FusionPager	localeObj	skip	@hidden
+FusionPager	onPropertyChanged	skip	@hidden
+FusionPager	pageCount	door	Property<int>
+FusionPager	pageSize	door	Property<int>
+FusionPager	pageSizes	skip	a union of values IReadOnlyList<double>, values IReadOnlyList<string>, value bool
+FusionPager	pagerMessageModule	door	LiveObject<PagerMessage>
+FusionPager	pagerdropdownModule	skip	@hidden
+FusionPager	parent	skip	@hidden
+FusionPager	portals	skip	EJ2 base plumbing
+FusionPager	previousPageNo	skip	@hidden
+FusionPager	refresh	door	1 overload
+FusionPager	removeEventListener	skip	EJ2 base plumbing
+FusionPager	root	skip	EJ2 base plumbing
+FusionPager	serverDataBind	skip	EJ2 base plumbing
+FusionPager	setPageSize	skip	@hidden
+FusionPager	setPagerContainerFocus	skip	@hidden
+FusionPager	setPagerFocus	skip	@hidden
+FusionPager	template	door	WriteOnly<string>
+TemplateArgs	data	door	Argument
+FusionPager	template	door	Callback<TemplateArgs, string>
+FusionPager	templateFn	skip	@hidden
+FusionPager	totalPages	skip	@hidden
+FusionPager	totalRecordsCount	door	Property<int?>
+FusionPager	updateTotalPages	skip	@hidden
+FusionPager	attachUnloadEvent	skip	@private
+FusionPager	createElement	skip	@private
+FusionPager	detachUnloadEvent	skip	@private
+FusionPager	getInjectedModules	skip	@private
+FusionPager	getLocalData	skip	@private
+FusionPager	handleUnload	skip	@private
+FusionPager	isStringTemplate	skip	@private
+FusionPager	notify	skip	@private
+FusionPager	off	skip	@private
+FusionPager	on	skip	@private
+FusionPager	setProperties	skip	@private
+FusionPager	trigger	skip	@private
+FusionPager	triggerStateChange	skip	@private
+ClickEventArgs	cancel	door	Property<bool>
+ClickEventArgs	currentPage	door	Property<int>
+ClickEventArgs	isInteracted	door	Property<bool>
+ClickEventArgs	name	door	Property<string>
+ClickEventArgs	newProp	door	LiveObject<ClickEventArgsNewProp>
+ClickEventArgs	oldProp	door	LiveObject<ClickEventArgsOldProp>
+NumericContainer	destroy	skip	@hidden
+NumericContainer	refresh	door	1 overload
+NumericContainer	refreshNumericLinks	skip	@hidden
+NumericContainer	render	skip	@hidden
+NumericContainer	unwireEvents	skip	@hidden
+NumericContainer	wireEvents	skip	@hidden
+DropDownChangedEventArgs	name	door	Property<string>
+DropDownChangedEventArgs	pageSize	door	Property<int>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+ExternalMessageObject	destroy	skip	@hidden
+ExternalMessageObject	hideMessage	door	1 overload
+ExternalMessageObject	refresh	door	1 overload
+ExternalMessageObject	render	skip	@hidden
+ExternalMessageObject	showMessage	door	1 overload
+PagerMessage	destroy	skip	@hidden
+PagerMessage	format	skip	@hidden
+PagerMessage	hideMessage	door	1 overload
+PagerMessage	refresh	door	1 overload
+PagerMessage	render	skip	@hidden
+PagerMessage	showMessage	door	1 overload
+TemplateArgs	currentPage	door	Property<int>
+TemplateArgs	pageCount	door	Property<int>
+TemplateArgs	pageSize	door	Property<int>
+TemplateArgs	totalPages	skip	the probe saw null
+TemplateArgs	totalRecordsCount	door	Property<int>
+ClickEventArgsNewProp	currentPage	door	Property<int>
+ClickEventArgsNewProp	pageSize	door	Property<int>
+ClickEventArgsOldProp	currentPage	door	Property<int>
+ClickEventArgsOldProp	pageSize	door	Property<int>

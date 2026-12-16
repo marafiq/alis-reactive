@@ -1,0 +1,19 @@
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model WardDesk
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Ward desk";
+    var plan = Html.ReactivePlan<WardDesk>();
+}
+<h1>@Model.Ward</h1>
+<p>@Model.Resident</p>
+<button type="button" @Html.Raises(plan, ImportedBedAssignments.ImportedBedAssigned, new ImportedBedAssignment { Bed = 12 })>Assign bed 12</button>
+<p id="assigned-bed"></p>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(ImportedBedAssignments.ImportedBedAssigned, (assignment, pipeline) =>
+        pipeline.When(assignment.Read(assigned => assigned.Bed).Eq(12)).Then(pipeline => pipeline.Element("assigned-bed").Text.Set("Bed 12 is assigned"))));
+}
+@Html.RenderPlan(plan)

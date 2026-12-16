@@ -1,0 +1,126 @@
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model SmartPasteReferralFields
+@{
+    var plan = Html.ReactivePlan<SmartPasteReferralFields>();
+
+    void ChangeAccess(Pipeline<SmartPasteReferralFields> pipeline, bool paused)
+    {
+        var paste = pipeline.Component<FusionSmartPasteButton>("intake-paste");
+        paste.Disabled.Set(paused);
+        paste.IsPrimary.Set(!paused);
+        paste.DataBind();
+        pipeline.Element("manual-verification").Hidden.Set(!paused);
+        pipeline.Element("change-intake-access").Text.Set(paused ? "Reopen assisted entry" : "Pause assisted entry");
+        if (paused)
+        {
+            pipeline.Element("intake-access").Text.Set("Assisted entry paused.");
+        }
+        else
+        {
+            pipeline.Element("intake-access").Text.Set("Assisted entry reopened.");
+            paste.FocusIn();
+        }
+    }
+
+    void ApplyLayout(Pipeline<SmartPasteReferralFields> pipeline, bool bedside)
+    {
+        var paste = pipeline.Component<FusionSmartPasteButton>("intake-paste");
+        paste.Content.Set(bedside ? "<span lang=\"ar\">لصق الإحالة</span>" : "Paste referral");
+        paste.CssClass.Set(bedside ? "bedside-paste" : "desk-paste");
+        paste.EnableRtl.Set(bedside);
+        paste.IconCss.Set(bedside ? "referral-clipboard" : "referral-document");
+        paste.IconPosition.Set(bedside ? FusionSmartPasteButtonIconPosition.Top : FusionSmartPasteButtonIconPosition.Left);
+        paste.DataBind();
+        pipeline.When(paste.EnableRtl)
+            .Then(pipeline =>
+            {
+                pipeline.Element("desk-guide").Hide();
+                pipeline.Element("bedside-guide").Show();
+            })
+            .Else(pipeline =>
+            {
+                pipeline.Element("bedside-guide").Hide();
+                pipeline.Element("desk-guide").Show();
+            });
+        pipeline.When(paste.GetRootElement().HasAttribute("disabled").Not())
+            .Then(pipeline => pipeline.Component<FusionSmartPasteButton>("intake-paste").FocusIn());
+    }
+}
+<style>
+    .bedside-paste { min-height: 4rem; font-size: 1.25rem; }
+    .desk-paste { min-height: 2.5rem; }
+    .referral-clipboard::before { content: "📋" / "حافظة"; }
+    .referral-document::before { content: "📄" / "Document"; }
+    .paste-review { display: none; }
+    .referral-paste.e-active ~ .paste-review { display: block; }
+</style>
+<form aria-labelledby="intake-heading">
+    <h2 id="intake-heading">Resident intake</h2>
+    <label asp-for="GivenName">Given name</label>
+    <input asp-for="GivenName" />
+    <p id="manual-verification" hidden>Compare the entered name with the signed referral.</p>
+    @Html.FusionSmartPasteButton("intake-paste", options =>
+    {
+        options.Content = "Smart Paste";
+        options.CssClass = "referral-paste";
+        options.IsPrimary = true;
+        options.AiAssistEndpoint = CarePages.SmartPasteAssist;
+    })
+    <div class="paste-review">
+        <p>Check the pasted name against the signed referral.</p>
+        @(Html.NativeButton("acknowledge-referral", "Acknowledge reviewed name")
+            .Reactive(plan, button => button.Click, (_, pipeline) =>
+            {
+                var paste = pipeline.Component<FusionSmartPasteButton>("intake-paste");
+                paste.Refresh();
+                paste.FocusIn();
+            }))
+    </div>
+</form>
+<fieldset>
+    <legend>Referral review</legend>
+    @(Html.NativeButton("change-intake-access", "Pause assisted entry")
+        .Reactive(plan, button => button.Click, (_, pipeline) => pipeline
+            .When(pipeline.Element("manual-verification").Hidden.Not())
+            .Then(pipeline => ChangeAccess(pipeline, paused: false))
+            .ElseIf(pipeline.Component<FusionSmartPasteButton>("intake-paste").Disabled)
+            .Then(pipeline => pipeline.Element("intake-access").Text.Set("A referral is being applied. Wait for the result before pausing."))
+            .Else(pipeline => ChangeAccess(pipeline, paused: true))))
+    @(Html.NativeButton("apply-referral-note", "Apply copied referral")
+        .Reactive(plan, button => button.Click, (_, pipeline) =>
+        {
+            var paste = pipeline.Component<FusionSmartPasteButton>("intake-paste");
+            pipeline.When(pipeline.Element("manual-verification").Hidden.Not())
+                .Then(pipeline => pipeline.Element("intake-access").Text.Set("Assisted entry is paused. Verify the name before reopening intake."))
+                .ElseIf(paste.Element.HasAttribute("disabled"))
+                .Then(pipeline => pipeline.Element("intake-access").Text.Set("Wait for the current referral before applying another."))
+                .Else(pipeline => pipeline.Component<FusionSmartPasteButton>("intake-paste").Click());
+        }))
+    @(Html.NativeButton("mark-referral", "Use review markers")
+        .Reactive(plan, button => button.Click, (_, pipeline) =>
+        {
+            var paste = pipeline.Component<FusionSmartPasteButton>("intake-paste");
+            paste.IsToggle.Set(true);
+            paste.DataBind();
+            paste.FocusIn();
+        }))
+    <output id="intake-access" aria-label="Intake access">Assisted entry available.</output>
+</fieldset>
+<fieldset>
+    <legend>Workstation layout</legend>
+    @(Html.NativeButton("bedside-layout", "Arabic bedside layout")
+        .Reactive(plan, button => button.Click, (_, pipeline) => ApplyLayout(pipeline, bedside: true)))
+    @(Html.NativeButton("desk-layout", "English desk layout")
+        .Reactive(plan, button => button.Click, (_, pipeline) => ApplyLayout(pipeline, bedside: false)))
+    <div role="status" aria-label="Referral instructions">
+        <span id="desk-guide">Copy the referral note, then paste it into the intake form.</span>
+        <span id="bedside-guide" lang="ar" dir="rtl" hidden>انسخ نص الإحالة ثم الصقه في استمارة القبول.</span>
+    </div>
+</fieldset>
+@Html.RenderPlan(plan)

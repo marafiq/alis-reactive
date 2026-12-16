@@ -1,0 +1,186 @@
+probe	1	33.1.47
+observed	beforeClose
+argument	beforeClose	0	object	false
+observed	beforeOpen
+argument	beforeOpen	0	object	false
+observed	beforeSanitizeHtml
+argument	beforeSanitizeHtml	0	object	false
+observed	click
+argument	click	0	object	false
+observed	close
+argument	close	0	object	false
+observed	destroyed
+argument	destroyed	0	object	false
+observed	open
+argument	open	0	object	false
+observed	content
+argument	content	0	object	false
+argument	content	1	object	false
+argument	content	2	string	false
+observed	template
+argument	template	0	object	false
+argument	template	1	object	false
+argument	template	2	string	false
+observed	title
+argument	title	0	object	false
+argument	title	1	object	false
+argument	title	2	string	false
+plain	@syncfusion/ej2-notifications	ToastBeforeCloseArgs
+member	@syncfusion/ej2-notifications	ToastBeforeCloseArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	ToastBeforeCloseArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-notifications	ToastBeforeCloseArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-notifications	ToastBeforeCloseArgs	options	property	false	false	false	object
+type	@syncfusion/ej2-notifications	Toast.ToastBeforeCloseArgs.options
+chain	@syncfusion/ej2-notifications	Toast.ToastBeforeCloseArgs.options	notifications.Toast base.Component base.Base
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeCloseArgs.options	animation	property	false	false	false	object
+type	@syncfusion/ej2-notifications	Toast.ToastBeforeCloseArgs.options.animation
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeCloseArgs.options	buttons	property	false	false	false	array
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeCloseArgs.options	content	property	false	false	false	string
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeCloseArgs.options	cssClass	property	false	true	false	null
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeCloseArgs.options	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeCloseArgs.options	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeCloseArgs.options	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeCloseArgs.options	height	property	false	false	false	string
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeCloseArgs.options	icon	property	false	true	false	null
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeCloseArgs.options	locale	property	false	false	false	string
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeCloseArgs.options	newestOnTop	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeCloseArgs.options	position	property	false	false	false	object
+type	@syncfusion/ej2-notifications	Toast.ToastBeforeCloseArgs.options.position
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeCloseArgs.options	showCloseButton	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeCloseArgs.options	target	property	false	false	false	element
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeCloseArgs.options	template	property	false	true	false	null
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeCloseArgs.options	timeOut	property	false	false	false	number
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeCloseArgs.options	title	property	false	false	false	string
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeCloseArgs.options	width	property	false	false	false	string
+member	@syncfusion/ej2-notifications	ToastBeforeCloseArgs	toastContainer	property	false	false	false	element
+member	@syncfusion/ej2-notifications	ToastBeforeCloseArgs	type	property	false	false	false	string
+plain	@syncfusion/ej2-notifications	ToastBeforeOpenArgs
+member	@syncfusion/ej2-notifications	ToastBeforeOpenArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	ToastBeforeOpenArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-notifications	ToastBeforeOpenArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-notifications	ToastBeforeOpenArgs	options	property	false	true	false	null
+member	@syncfusion/ej2-notifications	ToastBeforeOpenArgs	toastObj	property	false	false	false	object
+type	@syncfusion/ej2-notifications	Toast.ToastBeforeOpenArgs.toastObj
+chain	@syncfusion/ej2-notifications	Toast.ToastBeforeOpenArgs.toastObj	notifications.Toast base.Component base.Base
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeOpenArgs.toastObj	animation	property	true	false	false	object
+type	@syncfusion/ej2-notifications	Toast.ToastBeforeOpenArgs.toastObj.animation
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeOpenArgs.toastObj	buttons	property	false	false	false	array
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeOpenArgs.toastObj	content	property	false	false	false	string
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeOpenArgs.toastObj	cssClass	property	false	true	false	null
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeOpenArgs.toastObj	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeOpenArgs.toastObj	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeOpenArgs.toastObj	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeOpenArgs.toastObj	height	property	false	false	false	string
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeOpenArgs.toastObj	icon	property	false	true	false	null
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeOpenArgs.toastObj	locale	property	false	false	false	string
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeOpenArgs.toastObj	newestOnTop	property	true	false	false	boolean
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeOpenArgs.toastObj	position	property	false	false	false	object
+type	@syncfusion/ej2-notifications	Toast.ToastBeforeOpenArgs.toastObj.position
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeOpenArgs.toastObj	showCloseButton	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeOpenArgs.toastObj	target	property	false	false	false	element
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeOpenArgs.toastObj	template	property	false	true	false	null
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeOpenArgs.toastObj	timeOut	property	false	false	false	number
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeOpenArgs.toastObj	title	property	false	false	false	string
+member	@syncfusion/ej2-notifications	Toast.ToastBeforeOpenArgs.toastObj	width	property	false	false	false	string
+plain	@syncfusion/ej2-notifications	BeforeSanitizeHtmlArgs
+member	@syncfusion/ej2-notifications	BeforeSanitizeHtmlArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	BeforeSanitizeHtmlArgs	helper	property	false	true	false	null
+member	@syncfusion/ej2-notifications	BeforeSanitizeHtmlArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-notifications	BeforeSanitizeHtmlArgs	selectors	property	false	false	false	object
+type	@syncfusion/ej2-notifications	Toast.BeforeSanitizeHtmlArgs.selectors
+plain	@syncfusion/ej2-notifications	Toast.BeforeSanitizeHtmlArgs.selectors
+member	@syncfusion/ej2-notifications	Toast.BeforeSanitizeHtmlArgs.selectors	attributes	property	false	false	false	array
+member	@syncfusion/ej2-notifications	Toast.BeforeSanitizeHtmlArgs.selectors	tags	property	false	false	false	array
+plain	@syncfusion/ej2-notifications	ToastClickEventArgs
+member	@syncfusion/ej2-notifications	ToastClickEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	ToastClickEventArgs	clickToClose	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	ToastClickEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-notifications	ToastClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-notifications	ToastClickEventArgs	originalEvent	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-notifications	ToastClickEventArgs	toastObj	property	false	false	false	object
+type	@syncfusion/ej2-notifications	Toast.ToastClickEventArgs.toastObj
+chain	@syncfusion/ej2-notifications	Toast.ToastClickEventArgs.toastObj	notifications.Toast base.Component base.Base
+member	@syncfusion/ej2-notifications	Toast.ToastClickEventArgs.toastObj	animation	property	false	false	false	object
+type	@syncfusion/ej2-notifications	Toast.ToastClickEventArgs.toastObj.animation
+member	@syncfusion/ej2-notifications	Toast.ToastClickEventArgs.toastObj	buttons	property	false	false	false	array
+member	@syncfusion/ej2-notifications	Toast.ToastClickEventArgs.toastObj	content	property	false	false	false	string
+member	@syncfusion/ej2-notifications	Toast.ToastClickEventArgs.toastObj	cssClass	property	false	true	false	null
+member	@syncfusion/ej2-notifications	Toast.ToastClickEventArgs.toastObj	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	Toast.ToastClickEventArgs.toastObj	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	Toast.ToastClickEventArgs.toastObj	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	Toast.ToastClickEventArgs.toastObj	height	property	false	false	false	string
+member	@syncfusion/ej2-notifications	Toast.ToastClickEventArgs.toastObj	icon	property	false	true	false	null
+member	@syncfusion/ej2-notifications	Toast.ToastClickEventArgs.toastObj	locale	property	false	false	false	string
+member	@syncfusion/ej2-notifications	Toast.ToastClickEventArgs.toastObj	newestOnTop	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	Toast.ToastClickEventArgs.toastObj	position	property	false	false	false	object
+type	@syncfusion/ej2-notifications	Toast.ToastClickEventArgs.toastObj.position
+member	@syncfusion/ej2-notifications	Toast.ToastClickEventArgs.toastObj	showCloseButton	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	Toast.ToastClickEventArgs.toastObj	target	property	false	false	false	element
+member	@syncfusion/ej2-notifications	Toast.ToastClickEventArgs.toastObj	template	property	false	true	false	null
+member	@syncfusion/ej2-notifications	Toast.ToastClickEventArgs.toastObj	timeOut	property	false	false	false	number
+member	@syncfusion/ej2-notifications	Toast.ToastClickEventArgs.toastObj	title	property	false	false	false	string
+member	@syncfusion/ej2-notifications	Toast.ToastClickEventArgs.toastObj	width	property	false	false	false	string
+plain	@syncfusion/ej2-notifications	ToastCloseArgs
+member	@syncfusion/ej2-notifications	ToastCloseArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-notifications	ToastCloseArgs	options	property	false	true	false	null
+member	@syncfusion/ej2-notifications	ToastCloseArgs	toastContainer	property	false	false	false	element
+member	@syncfusion/ej2-notifications	ToastCloseArgs	toastObj	property	false	false	false	object
+type	@syncfusion/ej2-notifications	Toast.ToastCloseArgs.toastObj
+chain	@syncfusion/ej2-notifications	Toast.ToastCloseArgs.toastObj	notifications.Toast base.Component base.Base
+member	@syncfusion/ej2-notifications	Toast.ToastCloseArgs.toastObj	animation	property	false	false	false	object
+type	@syncfusion/ej2-notifications	Toast.ToastCloseArgs.toastObj.animation
+member	@syncfusion/ej2-notifications	Toast.ToastCloseArgs.toastObj	buttons	property	false	false	false	array
+member	@syncfusion/ej2-notifications	Toast.ToastCloseArgs.toastObj	content	property	false	false	false	string
+member	@syncfusion/ej2-notifications	Toast.ToastCloseArgs.toastObj	cssClass	property	false	true	false	null
+member	@syncfusion/ej2-notifications	Toast.ToastCloseArgs.toastObj	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	Toast.ToastCloseArgs.toastObj	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	Toast.ToastCloseArgs.toastObj	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	Toast.ToastCloseArgs.toastObj	height	property	false	false	false	string
+member	@syncfusion/ej2-notifications	Toast.ToastCloseArgs.toastObj	icon	property	false	true	false	null
+member	@syncfusion/ej2-notifications	Toast.ToastCloseArgs.toastObj	locale	property	false	false	false	string
+member	@syncfusion/ej2-notifications	Toast.ToastCloseArgs.toastObj	newestOnTop	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	Toast.ToastCloseArgs.toastObj	position	property	false	false	false	object
+type	@syncfusion/ej2-notifications	Toast.ToastCloseArgs.toastObj.position
+member	@syncfusion/ej2-notifications	Toast.ToastCloseArgs.toastObj	showCloseButton	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	Toast.ToastCloseArgs.toastObj	target	property	false	false	false	element
+member	@syncfusion/ej2-notifications	Toast.ToastCloseArgs.toastObj	template	property	false	true	false	null
+member	@syncfusion/ej2-notifications	Toast.ToastCloseArgs.toastObj	timeOut	property	false	false	false	number
+member	@syncfusion/ej2-notifications	Toast.ToastCloseArgs.toastObj	title	property	false	false	false	string
+member	@syncfusion/ej2-notifications	Toast.ToastCloseArgs.toastObj	width	property	false	false	false	string
+type	@syncfusion/ej2-notifications	Toast.destroyed
+plain	@syncfusion/ej2-notifications	Toast.destroyed
+member	@syncfusion/ej2-notifications	Toast.destroyed	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	Toast.destroyed	name	property	false	false	false	string
+plain	@syncfusion/ej2-notifications	ToastOpenArgs
+member	@syncfusion/ej2-notifications	ToastOpenArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-notifications	ToastOpenArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-notifications	ToastOpenArgs	options	property	false	true	false	null
+member	@syncfusion/ej2-notifications	ToastOpenArgs	toastObj	property	false	false	false	object
+type	@syncfusion/ej2-notifications	Toast.ToastOpenArgs.toastObj
+chain	@syncfusion/ej2-notifications	Toast.ToastOpenArgs.toastObj	notifications.Toast base.Component base.Base
+member	@syncfusion/ej2-notifications	Toast.ToastOpenArgs.toastObj	animation	property	false	false	false	object
+type	@syncfusion/ej2-notifications	Toast.ToastOpenArgs.toastObj.animation
+member	@syncfusion/ej2-notifications	Toast.ToastOpenArgs.toastObj	buttons	property	false	false	false	array
+member	@syncfusion/ej2-notifications	Toast.ToastOpenArgs.toastObj	content	property	false	false	false	string
+member	@syncfusion/ej2-notifications	Toast.ToastOpenArgs.toastObj	cssClass	property	false	true	false	null
+member	@syncfusion/ej2-notifications	Toast.ToastOpenArgs.toastObj	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	Toast.ToastOpenArgs.toastObj	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	Toast.ToastOpenArgs.toastObj	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	Toast.ToastOpenArgs.toastObj	height	property	false	false	false	string
+member	@syncfusion/ej2-notifications	Toast.ToastOpenArgs.toastObj	icon	property	false	true	false	null
+member	@syncfusion/ej2-notifications	Toast.ToastOpenArgs.toastObj	locale	property	false	false	false	string
+member	@syncfusion/ej2-notifications	Toast.ToastOpenArgs.toastObj	newestOnTop	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	Toast.ToastOpenArgs.toastObj	position	property	false	false	false	object
+type	@syncfusion/ej2-notifications	Toast.ToastOpenArgs.toastObj.position
+member	@syncfusion/ej2-notifications	Toast.ToastOpenArgs.toastObj	showCloseButton	property	false	false	false	boolean
+member	@syncfusion/ej2-notifications	Toast.ToastOpenArgs.toastObj	target	property	false	false	false	element
+member	@syncfusion/ej2-notifications	Toast.ToastOpenArgs.toastObj	template	property	false	true	false	null
+member	@syncfusion/ej2-notifications	Toast.ToastOpenArgs.toastObj	timeOut	property	false	false	false	number
+member	@syncfusion/ej2-notifications	Toast.ToastOpenArgs.toastObj	title	property	false	false	false	string
+member	@syncfusion/ej2-notifications	Toast.ToastOpenArgs.toastObj	width	property	false	false	false	string
+type	@syncfusion/ej2-notifications	Toast.content
+plain	@syncfusion/ej2-notifications	Toast.content
+type	@syncfusion/ej2-notifications	Toast.template
+plain	@syncfusion/ej2-notifications	Toast.template
+type	@syncfusion/ej2-notifications	Toast.title
+plain	@syncfusion/ej2-notifications	Toast.title

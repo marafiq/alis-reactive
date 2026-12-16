@@ -1,0 +1,110 @@
+coverage	1
+FusionBreadcrumb	activeItem	door	Property<string>
+FusionBreadcrumb	addEventListener	skip	EJ2 base plumbing
+FusionBreadcrumb	allowServerDataBinding	skip	EJ2 base plumbing
+FusionBreadcrumb	appendTo	skip	EJ2 base plumbing
+FusionBreadcrumb	beforeItemRender	door	Event<BreadcrumbBeforeItemRenderEventArgs>
+FusionBreadcrumb	created	skip	EJ2 base plumbing
+FusionBreadcrumb	cssClass	door	Property<string>
+FusionBreadcrumb	currentContext	skip	EJ2 base plumbing
+FusionBreadcrumb	dataBind	door	1 overload
+FusionBreadcrumb	destroy	door	1 overload
+FusionBreadcrumb	disabled	door	Property<bool>
+FusionBreadcrumb	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionBreadcrumb	element	door	LiveObject<HTMLElement>
+FusionBreadcrumb	enableActiveItemNavigation	door	Property<bool>
+FusionBreadcrumb	enableNavigation	door	Property<bool>
+FusionBreadcrumb	enablePersistence	door	Property<bool>
+FusionBreadcrumb	enableRtl	door	Property<bool>
+FusionBreadcrumb	getRootElement	door	1 overload
+FusionBreadcrumb	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionBreadcrumb	isAngular	skip	EJ2 base plumbing
+FusionBreadcrumb	isDestroyed	door	Property<bool>
+FusionBreadcrumb	isReact	skip	EJ2 base plumbing
+FusionBreadcrumb	isServerRendered	skip	EJ2 base plumbing
+FusionBreadcrumb	isVue	skip	EJ2 base plumbing
+FusionBreadcrumb	itemClick	door	Event<BreadcrumbClickEventArgs>
+FusionBreadcrumb	itemTemplate	door	WriteOnly<string>
+ItemTemplateArgs	propName	door	Argument
+ItemTemplateArgs	data	door	Argument
+FusionBreadcrumb	itemTemplate	door	Callback<ItemTemplateArgs, string>
+FusionBreadcrumb	items	door	LiveObjects<BreadcrumbItemModel>
+FusionBreadcrumb	maxItems	door	Property<double>
+FusionBreadcrumb	overflowMode	door	Property<FusionBreadcrumbBreadcrumbOverflowMode>
+FusionBreadcrumb	portals	skip	EJ2 base plumbing
+FusionBreadcrumb	refresh	door	1 overload
+FusionBreadcrumb	removeEventListener	skip	EJ2 base plumbing
+FusionBreadcrumb	root	skip	EJ2 base plumbing
+FusionBreadcrumb	separatorTemplate	door	WriteOnly<string>
+SeparatorTemplateArgs	propName	door	Argument
+SeparatorTemplateArgs	data	door	Argument
+FusionBreadcrumb	separatorTemplate	door	Callback<SeparatorTemplateArgs, string>
+FusionBreadcrumb	serverDataBind	skip	EJ2 base plumbing
+FusionBreadcrumb	url	door	Property<string>
+FusionBreadcrumb	attachUnloadEvent	skip	@private
+FusionBreadcrumb	createElement	skip	@private
+FusionBreadcrumb	detachUnloadEvent	skip	@private
+FusionBreadcrumb	getInjectedModules	skip	@private
+FusionBreadcrumb	getLocalData	skip	@private
+FusionBreadcrumb	handleUnload	skip	@private
+FusionBreadcrumb	isStringTemplate	skip	@private
+FusionBreadcrumb	locale	skip	@private
+FusionBreadcrumb	notify	skip	@private
+FusionBreadcrumb	off	skip	@private
+FusionBreadcrumb	on	skip	@private
+FusionBreadcrumb	onPropertyChanged	skip	@private
+FusionBreadcrumb	setProperties	skip	@private
+FusionBreadcrumb	trigger	skip	@private
+FusionBreadcrumb	triggerStateChange	skip	@private
+BreadcrumbBeforeItemRenderEventArgs	cancel	door	Property<bool>
+BreadcrumbBeforeItemRenderEventArgs	element	door	LiveObject<HTMLElement>
+BreadcrumbBeforeItemRenderEventArgs	item	door	LiveObject<BreadcrumbItemModel>
+BreadcrumbBeforeItemRenderEventArgs	name	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+BreadcrumbClickEventArgs	cancel	door	Property<bool>
+BreadcrumbClickEventArgs	element	door	LiveObject<HTMLElement>
+BreadcrumbClickEventArgs	event	door	LiveObject<EventObject>
+BreadcrumbClickEventArgs	item	door	LiveObject<BreadcrumbItemModel>
+BreadcrumbClickEventArgs	name	door	Property<string>
+ItemTemplateArgs	iconCss	skip	the probe saw null
+ItemTemplateArgs	text	door	Property<string>
+ItemTemplateArgs	url	door	Property<string>
+BreadcrumbItemModel	disabled	door	Property<bool>
+BreadcrumbItemModel	iconCss	door	Property<string?>
+BreadcrumbItemModel	id	door	Property<string>
+BreadcrumbItemModel	text	door	Property<string>
+BreadcrumbItemModel	url	door	Property<string>
+SeparatorTemplateArgs	nextItem	door	LiveObject<SeparatorTemplateArgsNextItem>
+SeparatorTemplateArgs	previousItem	door	LiveObject<SeparatorTemplateArgsPreviousItem>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+SeparatorTemplateArgsNextItem	iconCss	skip	the probe saw null
+SeparatorTemplateArgsNextItem	text	door	Property<string>
+SeparatorTemplateArgsNextItem	url	door	Property<string>
+SeparatorTemplateArgsPreviousItem	iconCss	skip	the probe saw null
+SeparatorTemplateArgsPreviousItem	text	door	Property<string>
+SeparatorTemplateArgsPreviousItem	url	door	Property<string>

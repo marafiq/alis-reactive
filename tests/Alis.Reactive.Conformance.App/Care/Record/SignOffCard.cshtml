@@ -1,0 +1,17 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model SignOffCard
+@{
+    Layout = "/Care/Record/_ScriptedLayout.cshtml";
+    ViewData["Title"] = "Sign-off card";
+    var plan = Html.ReactivePlan<SignOffCard>();
+}
+<h1>@Model.Shift</h1>
+<button type="button" @Html.Raises(plan, SignOffCardButtons.OpenTheCard)>Open the card</button>
+<p>Cards saved: <span id="status"></span></p>
+<section id="sign-off-card-slot" aria-label="Card"></section>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(SignOffCardButtons.OpenTheCard, pipeline => pipeline.Get(SignOffCardEndpoints.Card).Into("sign-off-card-slot")));
+}
+@Html.RenderPlan(plan)

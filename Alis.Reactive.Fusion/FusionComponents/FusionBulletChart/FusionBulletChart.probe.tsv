@@ -1,0 +1,115 @@
+probe	1	33.1.47
+observed	beforePrint
+argument	beforePrint	0	object	false
+observed	bulletChartMouseClick
+argument	bulletChartMouseClick	0	object	false
+observed	legendRender
+argument	legendRender	0	object	false
+observed	load
+argument	load	0	object	false
+observed	loaded
+argument	loaded	0	object	false
+observed	tooltipRender
+argument	tooltipRender	0	object	false
+plain	@syncfusion/ej2-charts	IPrintEventArgs
+member	@syncfusion/ej2-charts	IPrintEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IPrintEventArgs	htmlContent	property	false	false	false	element
+member	@syncfusion/ej2-charts	IPrintEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-charts	IBulletMouseEventArgs
+member	@syncfusion/ej2-charts	IBulletMouseEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IBulletMouseEventArgs	target	property	false	false	false	string
+member	@syncfusion/ej2-charts	IBulletMouseEventArgs	x	property	false	false	false	number
+member	@syncfusion/ej2-charts	IBulletMouseEventArgs	y	property	false	false	false	number
+plain	@syncfusion/ej2-charts	IBulletLegendRenderEventArgs
+member	@syncfusion/ej2-charts	IBulletLegendRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IBulletLegendRenderEventArgs	fill	property	false	false	false	string
+member	@syncfusion/ej2-charts	IBulletLegendRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IBulletLegendRenderEventArgs	shape	property	false	false	false	string
+member	@syncfusion/ej2-charts	IBulletLegendRenderEventArgs	text	property	false	false	false	string
+plain	@syncfusion/ej2-charts	IBulletLoadedEventArgs
+member	@syncfusion/ej2-charts	IBulletLoadedEventArgs	bulletChart	property	false	false	false	object
+type	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart
+chain	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	charts.BulletChart base.Component base.Base
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	animation	property	false	false	false	object
+type	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart.animation
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	border	property	false	false	false	object
+type	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart.border
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	categoryField	property	false	false	false	string
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	categoryLabelStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart.categoryLabelStyle
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	dataLabel	property	false	false	false	object
+type	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart.dataLabel
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	enableGroupSeparator	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	height	property	false	false	false	string
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	interval	property	false	false	false	number
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	labelFormat	property	false	false	false	string
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	labelPosition	property	false	false	false	string
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	labelStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart.labelStyle
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart.legendSettings
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	locale	property	false	false	false	string
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	majorTickLines	property	false	false	false	object
+type	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart.majorTickLines
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	margin	property	false	false	false	object
+type	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart.margin
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	maximum	property	false	false	false	number
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	minimum	property	false	false	false	number
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	minorTickLines	property	false	false	false	object
+type	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart.minorTickLines
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	minorTicksPerInterval	property	false	false	false	number
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	opposedPosition	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	orientation	property	false	false	false	string
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	ranges	property	false	false	false	array
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	subtitle	property	false	false	false	string
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	subtitleStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart.subtitleStyle
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	targetColor	property	false	false	false	string
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	targetField	property	false	false	false	string
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	targetTypes	property	false	false	false	array
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	targetWidth	property	false	false	false	number
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	theme	property	false	false	false	string
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	tickPosition	property	false	false	false	string
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	title	property	false	false	false	string
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	titlePosition	property	false	false	false	string
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	titleStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart.titleStyle
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart.tooltip
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	type	property	false	false	false	string
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	valueBorder	property	false	false	false	object
+type	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart.valueBorder
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	valueField	property	false	false	false	string
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	valueFill	property	false	true	false	null
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	valueHeight	property	false	false	false	number
+member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	width	property	false	false	false	string
+member	@syncfusion/ej2-charts	IBulletLoadedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IBulletLoadedEventArgs	theme	property	true	false	false	string
+plain	@syncfusion/ej2-charts	IBulletchartTooltipEventArgs
+member	@syncfusion/ej2-charts	IBulletchartTooltipEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IBulletchartTooltipEventArgs	target	property	false	false	false	array
+member	@syncfusion/ej2-charts	IBulletchartTooltipEventArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-charts	IBulletchartTooltipEventArgs	value	property	false	false	false	string
+fluent	@syncfusion/ej2-data	Query	addParams	true
+fluent	@syncfusion/ej2-data	Query	aggregate	true
+fluent	@syncfusion/ej2-data	Query	clone	false
+fluent	@syncfusion/ej2-data	Query	distinct	true
+fluent	@syncfusion/ej2-data	Query	expand	true
+fluent	@syncfusion/ej2-data	Query	foreignKey	true
+fluent	@syncfusion/ej2-data	Query	from	true
+fluent	@syncfusion/ej2-data	Query	group	true
+fluent	@syncfusion/ej2-data	Query	page	true
+fluent	@syncfusion/ej2-data	Query	range	true
+fluent	@syncfusion/ej2-data	Query	requiresCount	true
+fluent	@syncfusion/ej2-data	Query	search	true
+fluent	@syncfusion/ej2-data	Query	select	true
+fluent	@syncfusion/ej2-data	Query	setKey	true
+fluent	@syncfusion/ej2-data	Query	skip	true
+fluent	@syncfusion/ej2-data	Query	sortBy	true
+fluent	@syncfusion/ej2-data	Query	sortByDesc	true
+fluent	@syncfusion/ej2-data	Query	sortByForeignKey	true
+fluent	@syncfusion/ej2-data	Query	take	true
+fluent	@syncfusion/ej2-data	Query	where	true

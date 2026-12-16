@@ -1,0 +1,24 @@
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model ResidentAccount
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Account";
+    var plan = Html.ReactivePlan<ResidentAccount>();
+}
+<h1>@Model.Resident's account</h1>
+<p>Account: <span id="account"></span></p>
+<p>Status: <span id="status"></span></p>
+@{
+    Html.On(plan, trigger => trigger.DomReady(pipeline =>
+    {
+        var account = pipeline.PageUrl<AccountQuery>().Read(page => page.Account);
+        pipeline.Element("account").Text.Set(account.IfNull(Model.Fallback));
+        pipeline.When(account.Eq(Model.Closed))
+            .Then(pipeline => pipeline.Element("status").Text.Set("closed"))
+            .Else(pipeline => pipeline.Element("status").Text.Set("open"));
+    }));
+}
+@Html.RenderPlan(plan)

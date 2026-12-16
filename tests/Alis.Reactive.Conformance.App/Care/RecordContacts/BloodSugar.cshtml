@@ -1,0 +1,18 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using System
+@using System.Collections.Generic
+@using Syncfusion.EJ2.Charts
+@model CareDisplay
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = Model.Title;
+    var plan = Html.ReactivePlan<CareDisplay>();
+}
+<h1>@Model.Title</h1>
+@(Html.FusionStockChart(plan, "blood-sugar", build => build.Title(Model.Title).Width("800px").Height("500px").EnablePeriodSelector(false).PrimaryXAxis(new StockChartPrimaryXAxis { ValueType = Syncfusion.EJ2.Charts.ValueType.DateTime }).Series(new List<StockChartStockChartSeries> { new StockChartStockChartSeries { Type = ChartSeriesType.Line, Name = "Morning", XName = "day", YName = "reading", Marker = new StockChartSeriesMarker { Visible = true }, DataSource = new[] { new { day = new DateTime(2026, 1, 5), reading = 110 }, new { day = new DateTime(2026, 1, 6), reading = 135 }, new { day = new DateTime(2026, 1, 7), reading = 150 }, new { day = new DateTime(2026, 1, 8), reading = 125 }, new { day = new DateTime(2026, 1, 9), reading = 118 }, new { day = new DateTime(2026, 1, 12), reading = 140 } } } }))
+    .Reactive(chart => chart.PointClick, (clicked, pipeline) => pipeline.Element("blood-sugar-point").Text.Set(clicked.Point.YValue)))
+<p>Reading: <output id="blood-sugar-point" aria-label="Reading">No reading</output></p>
+@Html.RenderPlan(plan)

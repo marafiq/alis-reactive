@@ -1,0 +1,57 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model WardDesk
+@{
+    Layout = "/Care/Record/_ScriptedLayout.cshtml";
+    ViewData["Title"] = "Ward desk";
+    var plan = Html.ReactivePlan<WardDesk>();
+}
+<h1>@Model.Ward</h1>
+<button type="button" @Html.Raises(plan, WardDeskButtons.SendCodes)>Send codes</button>
+<button type="button" @Html.Raises(plan, WardDeskButtons.LoadPanel)>Load panel</button>
+<button type="button" @Html.Raises(plan, WardDeskButtons.LoadDrawnPanel)>Load drawn panel</button>
+<button type="button" @Html.Raises(plan, WardDeskButtons.OpenNote)>Open note</button>
+<button type="button" @Html.Raises(plan, WardDeskButtons.AnnounceTally)>Announce tally</button>
+<dl>
+    <dt>Codes sent</dt>
+    <dd id="sent-codes">-</dd>
+    <dt>Panel</dt>
+    <dd id="panel-status">-</dd>
+    <dt>Drawn panel</dt>
+    <dd id="drawn-status">-</dd>
+    <dt>Note read</dt>
+    <dd id="note-name">-</dd>
+    <dt>Editor's note</dt>
+    <dd id="editor-name">-</dd>
+    <dt>Tally sent</dt>
+    <dd id="tally">-</dd>
+</dl>
+<section id="panel-host" aria-label="Panel"></section>
+<p id="drawn-panel">Drawn panel</p>
+@{
+    Html.On(plan, trigger => trigger
+        .CustomEvent(WardDeskButtons.SendCodes, pipeline => pipeline
+            .Get<WardCodes>(CareEndpoints.WardCodes, request => request.Query(sent => sent.Codes, pipeline.Plugin<WardList>().Codes))
+            .WhileLoading(pipeline => pipeline.Plugin<WardList>().AddCode("B"))
+            .OnSuccess(Content.Text, (sent, pipeline) => pipeline.Element("sent-codes").Text.Set(sent.Body)))
+        .CustomEvent(WardDeskButtons.LoadPanel, pipeline => pipeline.Get(CareEndpoints.WardPanel).Busy("ward-panel")
+            .WhileLoading(pipeline => pipeline.Element("panel-host").Html.Set("<p id=\"ward-panel\">Ward panel</p>"))
+            .OnSuccess(pipeline => pipeline.Element("panel-status").Text.Set("Panel loaded")))
+        .CustomEvent(WardDeskButtons.LoadDrawnPanel, pipeline => pipeline.Get(CareEndpoints.WardPanel).Busy("drawn-panel")
+            .OnSuccess(pipeline => pipeline.Element("drawn-status").Text.Set("Drawn panel loaded")))
+        .CustomEvent(WardDeskButtons.OpenNote, pipeline => pipeline.Get<WardNoteQuery>(CareEndpoints.WardNote, request => request.Query(sent => sent.Name, "Ada"))
+            .OnSuccess(Content.Json<EditedNote>(), (note, pipeline) =>
+            {
+                pipeline.Plugin<NoteEditor>().Note.Set(note.Body);
+                pipeline.Element("note-name").Text.Set(note.Body.Read(read => read.Name));
+                pipeline.Element("editor-name").Text.Set(pipeline.Plugin<NoteEditor>().Note.Read(read => read.Name));
+            }))
+        .CustomEvent(WardDeskButtons.AnnounceTally, pipeline => pipeline.Plugin<TallyBoard>().Announce())
+        .CustomEvent(TallyBoards.Announced, (tally, pipeline) => pipeline
+            .Get<TallyQuery>(CareEndpoints.WardTally, request => request.Query(sent => sent.Count, tally.Read(read => read.Count)))
+            .OnSuccess(Content.Text, (sent, pipeline) => pipeline.Element("tally").Text.Set(sent.Body))));
+}
+@Html.RenderPlan(plan)

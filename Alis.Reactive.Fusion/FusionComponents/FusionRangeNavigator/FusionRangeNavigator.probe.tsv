@@ -1,0 +1,209 @@
+probe	1	33.1.47
+observed	beforePrint
+argument	beforePrint	0	object	false
+observed	beforeResize
+argument	beforeResize	0	object	false
+observed	changed
+argument	changed	0	object	false
+observed	labelRender
+argument	labelRender	0	object	false
+observed	load
+argument	load	0	object	false
+observed	loaded
+argument	loaded	0	object	false
+observed	resized
+argument	resized	0	object	false
+observed	selectorRender
+argument	selectorRender	0	object	false
+observed	tooltipRender
+argument	tooltipRender	0	object	false
+plain	@syncfusion/ej2-charts	IPrintEventArgs
+member	@syncfusion/ej2-charts	IPrintEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IPrintEventArgs	htmlContent	property	false	false	false	element
+member	@syncfusion/ej2-charts	IPrintEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-charts	IRangeBeforeResizeEventArgs
+member	@syncfusion/ej2-charts	IRangeBeforeResizeEventArgs	cancelResizedEvent	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IRangeBeforeResizeEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-charts	IChangedEventArgs
+member	@syncfusion/ej2-charts	IChangedEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IChangedEventArgs	end	property	false	false	false	date
+member	@syncfusion/ej2-charts	IChangedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IChangedEventArgs	selectedData	property	false	false	false	array
+member	@syncfusion/ej2-charts	IChangedEventArgs	selectedPeriod	property	false	false	false	string
+member	@syncfusion/ej2-charts	IChangedEventArgs	start	property	false	false	false	date
+member	@syncfusion/ej2-charts	IChangedEventArgs	zoomFactor	property	false	false	false	number
+member	@syncfusion/ej2-charts	IChangedEventArgs	zoomPosition	property	false	false	false	number
+plain	@syncfusion/ej2-charts	ILabelRenderEventsArgs
+member	@syncfusion/ej2-charts	ILabelRenderEventsArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	ILabelRenderEventsArgs	labelStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	RangeNavigator.ILabelRenderEventsArgs.labelStyle
+plain	@syncfusion/ej2-charts	RangeNavigator.ILabelRenderEventsArgs.labelStyle
+member	@syncfusion/ej2-charts	RangeNavigator.ILabelRenderEventsArgs.labelStyle	color	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.ILabelRenderEventsArgs.labelStyle	fontFamily	property	false	true	false	null
+member	@syncfusion/ej2-charts	RangeNavigator.ILabelRenderEventsArgs.labelStyle	fontStyle	property	false	true	false	null
+member	@syncfusion/ej2-charts	RangeNavigator.ILabelRenderEventsArgs.labelStyle	fontWeight	property	false	true	false	null
+member	@syncfusion/ej2-charts	RangeNavigator.ILabelRenderEventsArgs.labelStyle	opacity	property	false	false	false	number
+member	@syncfusion/ej2-charts	RangeNavigator.ILabelRenderEventsArgs.labelStyle	size	property	false	true	false	null
+member	@syncfusion/ej2-charts	RangeNavigator.ILabelRenderEventsArgs.labelStyle	textAlignment	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.ILabelRenderEventsArgs.labelStyle	textOverflow	property	false	false	false	string
+member	@syncfusion/ej2-charts	ILabelRenderEventsArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	ILabelRenderEventsArgs	region	property	false	false	false	object
+type	@syncfusion/ej2-charts	RangeNavigator.ILabelRenderEventsArgs.region
+chain	@syncfusion/ej2-charts	RangeNavigator.ILabelRenderEventsArgs.region	svgbase.Rect
+member	@syncfusion/ej2-charts	RangeNavigator.ILabelRenderEventsArgs.region	height	property	false	false	false	number
+member	@syncfusion/ej2-charts	RangeNavigator.ILabelRenderEventsArgs.region	width	property	false	false	false	number
+member	@syncfusion/ej2-charts	RangeNavigator.ILabelRenderEventsArgs.region	x	property	false	false	false	number
+member	@syncfusion/ej2-charts	RangeNavigator.ILabelRenderEventsArgs.region	y	property	false	false	false	number
+member	@syncfusion/ej2-charts	ILabelRenderEventsArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-charts	ILabelRenderEventsArgs	value	property	false	false	false	number
+plain	@syncfusion/ej2-charts	IRangeLoadedEventArgs
+member	@syncfusion/ej2-charts	IRangeLoadedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IRangeLoadedEventArgs	rangeNavigator	property	false	false	false	object
+type	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator
+chain	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	charts.RangeNavigator base.Component base.Base
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	allowSnapping	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	background	property	false	true	false	null
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	disableRangeSelector	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	enableDeferredUpdate	property	true	false	false	boolean
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	enableGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	groupBy	property	false	true	false	null
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	height	property	false	true	false	null
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	interval	property	false	true	false	null
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	intervalType	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	labelFormat	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	labelIntersectAction	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	labelPlacement	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	labelPosition	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	labelStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator.labelStyle
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	locale	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	logBase	property	false	false	false	number
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	majorGridLines	property	false	false	false	object
+type	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator.majorGridLines
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	majorTickLines	property	false	false	false	object
+type	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator.majorTickLines
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	margin	property	false	false	false	object
+type	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator.margin
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	maximum	property	false	true	false	null
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	minimum	property	false	true	false	null
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	navigatorStyleSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator.navigatorStyleSettings
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	periodSelectorSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator.periodSelectorSettings
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	query	property	false	true	false	null
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	secondaryLabelAlignment	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	series	property	false	false	false	array
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	skeleton	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	skeletonType	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	theme	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	tickPosition	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator.tooltip
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	value	property	false	false	false	array
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	valueType	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	width	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	xName	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeLoadedEventArgs.rangeNavigator	yName	property	false	false	false	string
+member	@syncfusion/ej2-charts	IRangeLoadedEventArgs	theme	property	true	false	false	string
+plain	@syncfusion/ej2-charts	IResizeRangeNavigatorEventArgs
+member	@syncfusion/ej2-charts	IResizeRangeNavigatorEventArgs	currentSize	property	false	false	false	object
+type	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.currentSize
+chain	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.currentSize	svgbase.Size
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.currentSize	height	property	false	false	false	number
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.currentSize	width	property	false	false	false	number
+member	@syncfusion/ej2-charts	IResizeRangeNavigatorEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IResizeRangeNavigatorEventArgs	previousSize	property	false	false	false	object
+type	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.previousSize
+chain	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.previousSize	svgbase.Size
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.previousSize	height	property	false	false	false	number
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.previousSize	width	property	false	false	false	number
+member	@syncfusion/ej2-charts	IResizeRangeNavigatorEventArgs	rangeNavigator	property	false	false	false	object
+type	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator
+chain	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	charts.RangeNavigator base.Component base.Base
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	allowSnapping	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	background	property	false	true	false	null
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	disableRangeSelector	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	enableDeferredUpdate	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	enableGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	groupBy	property	false	true	false	null
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	height	property	false	true	false	null
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	interval	property	false	true	false	null
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	intervalType	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	labelFormat	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	labelIntersectAction	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	labelPlacement	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	labelPosition	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	labelStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator.labelStyle
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	locale	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	logBase	property	false	false	false	number
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	majorGridLines	property	false	false	false	object
+type	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator.majorGridLines
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	majorTickLines	property	false	false	false	object
+type	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator.majorTickLines
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	margin	property	false	false	false	object
+type	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator.margin
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	maximum	property	false	true	false	null
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	minimum	property	false	true	false	null
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	navigatorStyleSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator.navigatorStyleSettings
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	periodSelectorSettings	property	false	false	false	object
+type	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator.periodSelectorSettings
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	query	property	false	true	false	null
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	secondaryLabelAlignment	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	series	property	false	false	false	array
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	skeleton	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	skeletonType	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	theme	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	tickPosition	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	tooltip	property	false	false	false	object
+type	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator.tooltip
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	value	property	false	false	false	array
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	valueType	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	width	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	xName	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IResizeRangeNavigatorEventArgs.rangeNavigator	yName	property	false	false	false	string
+plain	@syncfusion/ej2-charts	IRangeSelectorRenderEventArgs
+member	@syncfusion/ej2-charts	IRangeSelectorRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IRangeSelectorRenderEventArgs	content	property	false	false	false	string
+member	@syncfusion/ej2-charts	IRangeSelectorRenderEventArgs	enableCustomFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IRangeSelectorRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IRangeSelectorRenderEventArgs	selector	property	false	false	false	array
+plain	@syncfusion/ej2-charts	IRangeTooltipRenderEventArgs
+member	@syncfusion/ej2-charts	IRangeTooltipRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-charts	IRangeTooltipRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-charts	IRangeTooltipRenderEventArgs	text	property	false	false	false	array
+member	@syncfusion/ej2-charts	IRangeTooltipRenderEventArgs	textStyle	property	false	false	false	object
+type	@syncfusion/ej2-charts	RangeNavigator.IRangeTooltipRenderEventArgs.textStyle
+chain	@syncfusion/ej2-charts	RangeNavigator.IRangeTooltipRenderEventArgs.textStyle	charts.Font base.ChildProperty
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeTooltipRenderEventArgs.textStyle	color	property	false	true	false	null
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeTooltipRenderEventArgs.textStyle	fontFamily	property	false	true	false	null
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeTooltipRenderEventArgs.textStyle	fontStyle	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeTooltipRenderEventArgs.textStyle	fontWeight	property	false	false	false	string
+member	@syncfusion/ej2-charts	RangeNavigator.IRangeTooltipRenderEventArgs.textStyle	size	property	false	false	false	string
+fluent	@syncfusion/ej2-data	Query	addParams	true
+fluent	@syncfusion/ej2-data	Query	aggregate	true
+fluent	@syncfusion/ej2-data	Query	clone	false
+fluent	@syncfusion/ej2-data	Query	distinct	true
+fluent	@syncfusion/ej2-data	Query	expand	true
+fluent	@syncfusion/ej2-data	Query	foreignKey	true
+fluent	@syncfusion/ej2-data	Query	from	true
+fluent	@syncfusion/ej2-data	Query	group	true
+fluent	@syncfusion/ej2-data	Query	page	true
+fluent	@syncfusion/ej2-data	Query	range	true
+fluent	@syncfusion/ej2-data	Query	requiresCount	true
+fluent	@syncfusion/ej2-data	Query	search	true
+fluent	@syncfusion/ej2-data	Query	select	true
+fluent	@syncfusion/ej2-data	Query	setKey	true
+fluent	@syncfusion/ej2-data	Query	skip	true
+fluent	@syncfusion/ej2-data	Query	sortBy	true
+fluent	@syncfusion/ej2-data	Query	sortByDesc	true
+fluent	@syncfusion/ej2-data	Query	sortByForeignKey	true
+fluent	@syncfusion/ej2-data	Query	take	true
+fluent	@syncfusion/ej2-data	Query	where	true

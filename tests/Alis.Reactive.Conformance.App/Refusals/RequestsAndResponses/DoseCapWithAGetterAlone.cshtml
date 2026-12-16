@@ -1,0 +1,17 @@
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model DoseCap
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Dose cap";
+    var plan = Html.ReactivePlan<DoseCap>();
+}
+<h1>Dose cap</h1>
+@(Html.NativeButton("cap-dose", "Cap the dose").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+    .Post<DoseCap>(RequestsAndResponsesEndpoints.DoseCaps, request => request.Json(body => body.Set(cap => cap.Max, 0)))
+    .OnSuccess(Content.Text, (capped, pipeline) => pipeline.Element("capped").Text.Set(capped.Body))))
+<p>Capped: <span id="capped"></span></p>
+@Html.RenderPlan(plan)

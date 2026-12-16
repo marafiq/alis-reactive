@@ -1,0 +1,91 @@
+coverage	1
+FusionRecurrenceEditor	addEventListener	skip	EJ2 base plumbing
+FusionRecurrenceEditor	allowServerDataBinding	skip	EJ2 base plumbing
+FusionRecurrenceEditor	appendTo	skip	EJ2 base plumbing
+FusionRecurrenceEditor	calendarMode	door	Property<FusionRecurrenceEditorCalendarType>
+FusionRecurrenceEditor	change	door	Event<RecurrenceEditorChangeEventArgs>
+FusionRecurrenceEditor	created	skip	EJ2 base plumbing
+FusionRecurrenceEditor	cssClass	door	Property<string?>
+FusionRecurrenceEditor	currentContext	skip	EJ2 base plumbing
+FusionRecurrenceEditor	dataBind	door	1 overload
+FusionRecurrenceEditor	dateFormat	door	Property<string?>
+FusionRecurrenceEditor	destroy	door	1 overload
+FusionRecurrenceEditor	destroyed	door	Event<DestroyedEventArgs>
+FusionRecurrenceEditor	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionRecurrenceEditor	element	door	LiveObject<HTMLElement>
+FusionRecurrenceEditor	enablePersistence	door	Property<bool>
+FusionRecurrenceEditor	enableRtl	door	Property<bool>
+FusionRecurrenceEditor	endTypes	door	Property<IReadOnlyList<FusionRecurrenceEditorEndTypes>>
+FusionRecurrenceEditor	firstDayOfWeek	door	Property<double>
+FusionRecurrenceEditor	frequencies	door	Property<IReadOnlyList<FusionRecurrenceEditorFrequencies>>
+FusionRecurrenceEditor	getPersistData	door	1 overload
+FusionRecurrenceEditor	getRecurrenceDates	door	4 overloads
+FusionRecurrenceEditor	getRecurrenceRule	door	1 overload
+FusionRecurrenceEditor	getRootElement	door	1 overload
+FusionRecurrenceEditor	getRuleSummary	door	2 overloads
+FusionRecurrenceEditor	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionRecurrenceEditor	isAngular	skip	EJ2 base plumbing
+FusionRecurrenceEditor	isDestroyed	door	Property<bool>
+FusionRecurrenceEditor	isReact	skip	EJ2 base plumbing
+FusionRecurrenceEditor	isServerRendered	skip	EJ2 base plumbing
+FusionRecurrenceEditor	isVue	skip	EJ2 base plumbing
+FusionRecurrenceEditor	locale	door	Property<string>
+FusionRecurrenceEditor	localeObj	door	LiveObject<L10n>
+FusionRecurrenceEditor	maxDate	door	Property<DateTime>
+FusionRecurrenceEditor	minDate	door	Property<DateTime>
+FusionRecurrenceEditor	portals	skip	EJ2 base plumbing
+FusionRecurrenceEditor	refresh	door	1 overload
+FusionRecurrenceEditor	removeEventListener	skip	EJ2 base plumbing
+FusionRecurrenceEditor	resetFields	door	1 overload
+FusionRecurrenceEditor	root	skip	EJ2 base plumbing
+FusionRecurrenceEditor	selectedType	door	Property<double>
+FusionRecurrenceEditor	serverDataBind	skip	EJ2 base plumbing
+FusionRecurrenceEditor	setRecurrenceRule	door	2 overloads
+FusionRecurrenceEditor	startDate	door	Property<DateTime>
+FusionRecurrenceEditor	updateRuleUntilDate	door	1 overload
+FusionRecurrenceEditor	value	door	Property<string?>
+FusionRecurrenceEditor	attachUnloadEvent	skip	@private
+FusionRecurrenceEditor	createElement	skip	@private
+FusionRecurrenceEditor	detachUnloadEvent	skip	@private
+FusionRecurrenceEditor	getInjectedModules	skip	@private
+FusionRecurrenceEditor	getLocalData	skip	@private
+FusionRecurrenceEditor	getModuleName	skip	@private
+FusionRecurrenceEditor	handleUnload	skip	@private
+FusionRecurrenceEditor	isStringTemplate	skip	@private
+FusionRecurrenceEditor	notify	skip	@private
+FusionRecurrenceEditor	off	skip	@private
+FusionRecurrenceEditor	on	skip	@private
+FusionRecurrenceEditor	onPropertyChanged	skip	@private
+FusionRecurrenceEditor	render	skip	@private
+FusionRecurrenceEditor	setProperties	skip	@private
+FusionRecurrenceEditor	trigger	skip	@private
+FusionRecurrenceEditor	triggerStateChange	skip	@private
+RecurrenceEditorChangeEventArgs	value	door	Property<string>
+RecurrenceEditorChangeEventArgs	name	door	Property<string>
+DestroyedEventArgs	cancel	door	Property<bool>
+DestroyedEventArgs	name	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+L10n	getConstant	door	1 overload
+L10n	setLocale	door	1 overload

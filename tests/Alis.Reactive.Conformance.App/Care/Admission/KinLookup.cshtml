@@ -1,0 +1,27 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.InputsAndIds
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model KinLookup
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Next of kin";
+    var plan = Html.ReactivePlan<KinLookup>();
+    var kinsName = IdGenerator.For<KinLookup, string?>(m => m.Kin.Name);
+}
+<h1>Next of kin</h1>
+@(Html.InputField(plan, m => m.Kin.Name, options => options.Label("Kin's name")).NativeTextBox())
+<button type="button" @Html.Raises(plan, KinLookups.ReadTheKinsName)>Read the kin's name</button>
+<button type="button" @Html.Raises(plan, KinLookups.ReadTheKinsNameByItsMember)>Read the kin's name by its member</button>
+<p>The kin on file is <span id="kin-on-file">-</span></p>
+<p>The kin by the member is <span id="kin-by-member">-</span></p>
+<p>MVC names the field <span id="mvc-id">@Html.IdFor(m => m.Kin.Name)</span></p>
+@{
+    Html.On(plan, trigger => trigger
+        .CustomEvent(KinLookups.ReadTheKinsName, pipeline =>
+            pipeline.Element("kin-on-file").Text.Set(pipeline.Component<NativeTextBox>(kinsName).Value))
+        .CustomEvent(KinLookups.ReadTheKinsNameByItsMember, pipeline =>
+            pipeline.Element("kin-by-member").Text.Set(pipeline.Input(m => m.Kin.Name).Component<NativeTextBox>().Value)));
+}
+@Html.RenderPlan(plan)
