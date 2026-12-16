@@ -23,48 +23,9 @@ jobs:
     secrets:
       SYNCFUSION_LICENSE_KEY: ${{ secrets.SYNCFUSION_LICENSE_KEY }}
 
-  every-probe:
-    name: every probe
-    runs-on: ubuntu-latest
-    timeout-minutes: 240
-    container:
-      image: mcr.microsoft.com/playwright/dotnet:v1.64.1-noble@sha256:6955861f6e17b2580c00f0970198e446f006cdae6c34fb8f9ad5318aaab50da0
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-      - uses: ./.github/actions/setup-toolchain
-      - name: Every probe
-        shell: bash
-        run: |
-          probes="$(python3 spec/tools/check.py --check probes)"
-          printf '%s\n' "$probes"
-          grep -q -F '"pass": true' <<< "$probes"
-
-  latest:
-    name: every tool against its registry's latest
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    env:
-      TLA2TOOLS_JAR: ${{ github.workspace }}/.tools/tla2tools.jar
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: ./.github/actions/setup-toolchain
-      - name: The Java of .java-version
-        uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
-        with:
-          distribution: temurin
-          java-version-file: .java-version
-      - name: The TLC jar its lock pins
-        run: |
-          mkdir -p .tools
-          curl --fail --location --silent --show-error --output "$TLA2TOOLS_JAR" "$(python3 -c "import json; print(json.load(open('spec/tools/tla2tools.lock'))['url'])")"
-      - name: Every pin against this machine and against its registry
-        run: scripts/doctor.sh --latest
-
   report-failure:
     name: an issue on failure
-    needs: [ci, every-probe, latest]
+    needs: [ci]
     if: ${{ failure() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10

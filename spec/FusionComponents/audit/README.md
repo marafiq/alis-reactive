@@ -119,7 +119,7 @@ manifests. The browser suite exercises the examples on the rendered component.
 for example in payload search catalogue; do
   python3 spec/FusionComponents/audit/check-combo-box-onboarding.py .landing/FusionAudit/catalog.json "$example"
 done
-scripts/playwright.sh FusionComboBox
+scripts/test.sh --browser "FullyQualifiedName~FusionComboBox"
 ```
 
 [The onboarding replay](onboarding-replay.md) records the independent reading, what the comparison caught, and

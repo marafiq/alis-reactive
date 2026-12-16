@@ -62,7 +62,7 @@ function latest(name) {
 function excusedFinding(id, name, advisories, lock) {
   if (!advisories.has(id)) {
     return {
-      problem: `${id} is no longer reported for ${name}: remove it from the excused advisories of scripts/npm-audit.mjs and from spec/REWRITE.md section 2.7`,
+      problem: `${id} is no longer reported for ${name}: remove it from the excused advisories of scripts/npm-audit.mjs`,
     };
   }
   const newest = latest(name);

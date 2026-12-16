@@ -78,7 +78,7 @@ async function pin(version) {
   execFileSync("npm", ["install", "--package-lock-only", "--ignore-scripts", "--no-audit", "--no-fund"], { stdio: "inherit" });
 
   console.log(`pinned Syncfusion ${version}: ${NUGET_IDS.join(", ")} in ${NUGET_PINS}; ${UMBRELLA} in ${MANIFEST}`);
-  console.log("next: npm ci && node scripts/pin-syncfusion.mjs --check, then python3 spec/tools/check.py, whose probes read the new version");
+  console.log("next: npm ci && node scripts/pin-syncfusion.mjs --check, then scripts/test.sh");
 }
 
 process.chdir(join(dirname(fileURLToPath(import.meta.url)), ".."));

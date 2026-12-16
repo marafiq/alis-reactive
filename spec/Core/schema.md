@@ -12,7 +12,7 @@ meaning, and `spec/Schema/Schema.tla` checks that what C# accepts is what the br
 - S2 Every field is required. No field is optional, and none holds `null` as a state: a value that can be absent is a closed
   union with a kind for each case (the owner, 2026-11-06). `null` appears only as a value data holds: a `lit`
   of null, and the JSON of a start. In the browser the lint holds it: strict-boolean-expressions, no-unnecessary-condition
-  and no-non-null-assertion (`spec/REWRITE.md` section 2.7).
+  and no-non-null-assertion.
 - S3 A kind is one name across the whole schema, so a kind names its node without its union.
 - S4 Every kind has exactly one handler in the browser: one `case` in the one switch over its union, ending in
   `assertNever` (the lint's switch-exhaustiveness-check refuses a switch that lacks a case), or, for plugin data, the

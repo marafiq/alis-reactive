@@ -1193,7 +1193,7 @@ features they give.
 - A carousel's slide direction is EJ2's two names, and a sidebar can be kept open or closed (M21.X904). Both lines read
   the direction as any text (`@syncfusion/ej2-navigations/src/carousel/carousel.d.ts:12`); the rewrite reads
   `FusionCarousel.CarouselSlideDirection`, and its sidebar payload adds the `Cancel` EJ2 reads back on open and close.
-- Fusion ships no stylesheet, as no package does (`spec/REWRITE.md` section 2.9). Main's themes EJ2 on the design
+- Fusion ships no stylesheet, as no package does. Main's themes EJ2 on the design
   system's brand (`Alis.Reactive.Assets/fusion/syncfusion.entry.css:8-10` at 623dd4a27: the design system's
   `brand.css`, EJ2's Tailwind 3 theme and its overrides), and nothing depends on a design system (the owner,
   2026-11-10). The redesign's styles FusionGrid's dialog form (`Alis.Reactive.Fusion/css/fusion.css:4` at 65fdf118d),

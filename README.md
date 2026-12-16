@@ -328,14 +328,14 @@ it with `Html.RenderPlan(plan)` shows a page whose triggers do nothing, the firs
 
 ## This branch
 
-This branch rewrites the framework from its specification. The design is in `spec/`, and `spec/REWRITE.md` lists
-the units it is built in; each unit adds the documentation of the doors it lands to this file. The released
-packages are built from `main`.
+This branch rewrites the framework from its specification. The design is in `spec/`, and the released packages are
+built from `main`.
 
 ## Working on the framework
 
-`scripts/doctor.sh` checks the tools, `scripts/build.sh` builds, and `scripts/playwright.sh` runs the browser
-tests one selector names (`scripts/playwright.sh --help` lists them). `AGENTS.md` holds the rules every contributor and coding agent follows, and `CLAUDE.md` loads it for Claude Code.
+`scripts/build.sh` builds, `scripts/run.sh` runs the conformance app, and `scripts/test.sh` runs every check and
+test (`scripts/test.sh --help` lists its options). `AGENTS.md` holds these commands, TLA+ and onboarding, and
+`CLAUDE.md` loads it for Claude Code.
 
 ## Unicode CLDR data
 

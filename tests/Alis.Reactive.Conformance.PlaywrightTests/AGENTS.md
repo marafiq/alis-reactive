@@ -1,10 +1,4 @@
-This file holds at most 60 lines: a new line replaces an old one.
-
 # The browser tests
-
-Each test proves one promise of `spec/` in a real browser, on a page a developer would write, found as a user finds
-it. The rules TEST001 to TEST013 (`tests/Alis.Reactive.TestRules`) refuse at build what they can of this file, and
-`spec/BRIEF.md` section 10 holds the stability rules.
 
 ## A good test
 
@@ -12,34 +6,10 @@ A good test fails when its promise breaks and passes only when it works:
 - it does what a user does, on a page a developer would write;
 - it checks what the user sees, written out by hand.
 
-## A slice
-
-- A folder here mirrors its slice of the conformance app: its tests and their fixtures sit together, and a change
-  to the slice reaches its own tests alone.
-- Nothing moves to a shared base, a helper or Harness; duplication between slices beats a shared base class.
-- One world per test: its own page, its own data and its own server state.
-
-## A test
-
-- carries the one promise it proves: `[FailsFor(Promises.X)]` on a `[Test]`, or a `[TestCase]` row whose first
-  argument is its Promises constant, one row a promise (TEST012, TEST004).
-- performs a real gesture, a click, a key or typing, as a user does (TEST013); no `page.evaluate()` and no read of a
-  component's object.
-- waits for the state it names, never for time (TEST003); the server decides when an async thing happens, and the
-  test triggers it with a gesture.
-- expects, before its next gesture, the state that gesture waits on: a list or popup it opens or closes, a key's move
-  through a list, or a server answer the next gesture reads. Playwright's own wait for an actionable element covers
-  the rest, so no other gesture takes an expectation for its own sake.
-- states a component's whole visible state in one hand-written inline aria snapshot, not one expectation a part.
-- asserts literal outcomes read from the meaning, never copied output or call counts (TEST007, TEST009); a page by its
-  whole text (TEST008); what is present (TEST010). Only the test asserts (TEST011).
-- has no branch and no loop (TEST005), and is never skipped, repeated or ordered (TEST004).
-- references only what a test takes (TEST001) and the listed Playwright members (TEST002).
+The rules TEST001 to TEST013 (`tests/Alis.Reactive.TestRules`) refuse at build what they can of this.
 
 ## Running
 
-- `scripts/playwright.sh <folder or fixture>`, `--test <constant>`, `--feature M<n>.F<n>` or `--all`, with
-  `--repeat <n>` for a stability run; never `dotnet test` on this project.
-- Its result is the line "[playwright:result] ... N selected, N ran, N passed, 0 failed", read when it printed.
-- `scripts/plant-defect.sh --test <constant> --in <file> --replace <text> --with <text>` proves one test fails on
-  one planted defect and restores the file.
+- `scripts/test.sh --browser` runs every browser test under this machine's hosts.
+- `scripts/test.sh --browser "FullyQualifiedName~FusionDropDownList"` runs those a `dotnet test` filter names.
+- Its result is dotnet test's last line: `Passed!  - Failed: 0, Passed: N`.

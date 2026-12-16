@@ -3298,8 +3298,7 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
 - `X11.2` behavior (D11.2): a drawer whose close handler writes `Cancel` and then asks stays open while the dialog
   asks, and closes on yes.
 - `X11.3` behavior: a method declared with `Method` whose vendor returns a promise stops its pipeline, and the
-  step after it does not run. The console holds the stop's one error (D11.3), which a test does not read
-  (`spec/REWRITE.md` section 2.10, rule 4).
+  step after it does not run. The console holds the stop's one error (D11.3), which a test does not read.
 - `X11.4` behavior (D11.2): a `MethodAsync` that rejects stops its pipeline, its request's `Finally` runs, and its busy
   targets hide.
 - `X11.5` behavior (D11.6): a slot unloaded while its request is in flight runs no route of that request, and its busy

@@ -21,7 +21,7 @@ env:
 
 jobs:
   upgrade:
-    name: the pin, the EJ2 probes, the fusion pool
+    name: the pin, the slices, the Fusion tests
     runs-on: ubuntu-latest
     timeout-minutes: 90
     container:
@@ -40,13 +40,7 @@ jobs:
           changed="$(git status --porcelain)"
           printf '%s\n' "$changed"
           test -z "$changed"
-      - name: The probes, EJ2's browser probes among them
-        shell: bash
-        run: |
-          probes="$(python3 spec/tools/check.py --check probes)"
-          printf '%s\n' "$probes"
-          grep -q -F '"pass": true' <<< "$probes"
-      - name: The fusion pool
+      - name: The Fusion tests
         env:
           SYNCFUSION_LICENSE_KEY: ${{ secrets.SYNCFUSION_LICENSE_KEY }}
-        run: scripts/playwright.sh --pool fusion
+        run: scripts/test.sh --browser "FullyQualifiedName~.FusionComponents.|FullyQualifiedName~.FusionTemplates.|FullyQualifiedName~.FusionAppLevelObjects."
