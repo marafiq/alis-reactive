@@ -24,7 +24,7 @@ When two pull apart, the higher one wins.
 - What a folder ignores is written beside it: removing a folder can turn its build output into new files.
 - Shared state is the lock, origin, the archive, and anything linked between worktrees; a link makes one tree's state
   another tree's failure.
-- A worker's reply, a check's summary and your own memory are leads. Evidence is a command you ran and the commit
+- An agent's reply, a check's summary and your own memory are leads. Evidence is a command you ran and the commit
   body `land.sh` writes.
 - The framework's six folders are frozen. Work happens in the tests, the conformance app, the spec and the scripts.
 - A slice owns its page, data, tests and mutant rows, so a change to it reaches only it; a shared base or helper
@@ -92,8 +92,8 @@ what did not, and it reports finished work. Mistakes, corrections, open items an
 check at the source before reporting (the owner, 2026-12-15). A mistake is fixed at its cause, and a kind that recurs
 becomes a tool that refuses it.
 
-## Working with others
+## Landing
 
-The lead thinks the change through whole, then briefs one landable piece in at most 20 lines: the task, the base, the
-folders it owns, the done lines a tool prints, and the reply. The author lands it. A review or a judge is asked one
-stated question, never to catch unfinished work.
+Whoever does the work lands it: write the title, what changed and what did not run in a message file, then run
+`scripts/land.sh <file>`. It takes the build lock, replays the change onto origin's tip, runs what the change
+reaches and pushes. Never commit or push by hand. A review is asked one stated question, never to catch unfinished work.

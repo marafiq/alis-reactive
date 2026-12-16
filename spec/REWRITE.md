@@ -208,9 +208,8 @@ spec/                                         the design source: BRIEF.md, REWRI
 ```
 
 Beside the tree the repository keeps `.claude/settings.json`, whose deny rules refuse an edit under the six frozen
-folders and a shell read of the machine's NuGet and npm configuration, `.claude/agents/`, which holds
-lane-worker.md, the agent the lead briefs for one scoped change it lands itself, and `.github/actions`,
-`.github/dependabot.yml` and `.github/release.yml`.
+folders and a shell read of the machine's NuGet and npm configuration, and `.github/actions`, `.github/dependabot.yml`
+and `.github/release.yml`.
 
 The Playwright project keeps the `PlaywrightTests` suffix, so the deny rule on a raw `dotnet test` of a Playwright
 project holds. It names the app with `ReferenceOutputAssembly="false"`, so the app builds first and none of its types

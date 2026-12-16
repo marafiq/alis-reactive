@@ -17,8 +17,6 @@ you act in before you act. A rule a tool already enforces leaves this file.
 ## Waiting and agents
 
 - A wait is a dispatched task that reports; nothing polls or sleeps on one, because a poll spends a turn on nothing.
-- A worker starts no sub-agents unless its brief says so, and runs one pass: the landing's plants step is the run.
-- A worker's number reaches the owner only after it is read at its source.
 
 ## Shell on this Mac
 
