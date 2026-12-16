@@ -19,6 +19,10 @@ Compares every pin this machine runs with what the machine runs:
 --latest also compares Node, Python, Java and TLC with their registries, which
 Dependabot does not read. It needs the network.
 
+It also names every Claude hook a session in this tree loads, from ~/.claude/settings.json,
+.claude/settings.json, .claude/settings.local.json and the main checkout's .claude/settings.local.json,
+and counts each as a difference: no hook belongs here.
+
 It reads and reports; it installs and changes nothing. Exit 1 on any difference.
 USAGE
 }
@@ -74,6 +78,24 @@ if [ -d node_modules ] && npm ls --all >/dev/null 2>&1; then
   ok "node_modules holds what package-lock.json locks"
 else
   fail "node_modules differs from package-lock.json; run: npm ci"
+fi
+
+main_root="$(cd "$(git rev-parse --git-common-dir)/.." && pwd)"
+hooks="$(python3 - "$HOME/.claude/settings.json" .claude/settings.json .claude/settings.local.json "$main_root/.claude/settings.local.json" <<'HOOKS'
+import json, os, sys
+for path in dict.fromkeys(os.path.realpath(given) for given in sys.argv[1:]):
+    if os.path.isfile(path):
+        with open(path) as settings:
+            for event, entries in (json.load(settings).get("hooks") or {}).items():
+                for entry in entries:
+                    for hook in entry.get("hooks", []):
+                        print(f"{path} {event}[{entry.get('matcher', '*')}]: {hook.get('command', hook.get('type'))}")
+HOOKS
+)"
+if [ -z "$hooks" ]; then
+  ok "no Claude hook in the settings a session here loads"
+else
+  fail "a session here runs these Claude hooks; remove each: $hooks"
 fi
 
 if [ "$latest" -eq 1 ]; then
