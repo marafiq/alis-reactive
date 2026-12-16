@@ -10,7 +10,6 @@
     <ItemGroup>
         <ProjectReference Include="$(MSBuildThisFileDirectory)Alis.Reactive.TestRules.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
         <CompilerVisibleProperty Include="AlisTestReferences" />
-        <AdditionalFiles Include="$(MSBuildProjectDirectory)/**/mutants.jsonl" Exclude="$(MSBuildProjectDirectory)/bin/**;$(MSBuildProjectDirectory)/obj/**" />
     </ItemGroup>
 
     <Target Name="HandTheTestRulesTheProjectsReferences" BeforeTargets="GenerateMSBuildEditorConfigFileShouldRun">

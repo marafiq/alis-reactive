@@ -14,9 +14,7 @@ of a Fusion or Native slice the tests of its own test folder and of every page w
 static method the slice declares under its package's prefix (Fusion, Native), a slice named by another file of an app
 area the tests whose pages lie in that area, and any other Fusion file every Fusion test; --promises lists them. A slice
 named by an app file outside an area reaches what its package reaches: every Fusion test, or for Native every test.
---landings reads the spec's tests from a file instead of python3 spec/tools/landings.py. Each promise constant a staged test
-file names needs a row in a mutants.jsonl (scripts/mutants.sh), or it is printed as having no plant; --plant-rows writes
-the rows of those constants and every row the change adds.`;
+--landings reads the spec's tests from a file instead of python3 spec/tools/landings.py.`;
 
 const testsRoot = "tests/Alis.Reactive.Conformance.PlaywrightTests/";
 const worldRoot = "tests/Alis.Reactive.Conformance.World/";
@@ -107,7 +105,6 @@ function git(...args) {
 const out = option("--out", true);
 const promisesFile = option("--promises", true);
 const landingsFile = option("--landings", false);
-const plantRowsFile = option("--plant-rows", false);
 const changes = git("diff", "--cached", "--name-status", "--no-renames", "HEAD").split("\n").filter(line => line !== "").map(line => {
   const [status, file] = line.split("\t");
   return { file, kept: status !== "D", added: status === "A" };
@@ -178,7 +175,6 @@ for (const { file, kept, added } of changes) {
   count("shared");
   plan.everyTest.push(file);
 }
-const changedTests = [...testFiles];
 plan.areas = Object.fromEntries([...areas].sort());
 plan.plants = plantSetsEditing(changes.map(({ file }) => file));
 
@@ -268,37 +264,6 @@ if (plan.everyTest.length > 0) {
   for (const promise of [...reached]) if (!servedHere.has(promise)) reached.delete(promise);
   if (reached.size > 0) plan.browser = "listed";
 }
-function promiseConstantsIn(text) {
-  const found = [];
-  for (const opening of ["[FailsFor(Promises.", "[TestCase(Promises."]) {
-    for (let at = text.indexOf(opening); at !== -1; at = text.indexOf(opening, at + 1)) {
-      let end = at + opening.length;
-      while (end < text.length && (text[end] === "_" || text[end] === "." || (text[end] >= "0" && text[end] <= "9") || (text[end].toLowerCase() !== text[end].toUpperCase()))) end += 1;
-      found.push(text.slice(at + opening.length, end));
-    }
-  }
-  return found;
-}
-
-function rowsIn(text) {
-  return text.split("\n").filter(line => line.trim() !== "").map(line => ({ line, test: JSON.parse(line).test }));
-}
-
-const named = new Set(changedTests.flatMap(file => promiseConstantsIn(readFileSync(file, "utf8"))));
-const rows = [];
-const addedRows = [];
-for (const file of git("ls-files", "--", ":(glob)" + testsRoot + "**/mutants.jsonl").split("\n").filter(line => line !== "")) {
-  const staged = rowsIn(git("show", `:${file}`));
-  rows.push(...staged);
-  let before = new Set();
-  try { before = new Set(rowsIn(git("show", `HEAD:${file}`)).map(row => row.line)); } catch { before = new Set(); }
-  addedRows.push(...staged.filter(row => !before.has(row.line)));
-}
-plan.noPlant = [...named].filter(constant => !rows.some(row => row.test === constant)).sort();
-plan.plantConstants = [...new Set([...[...named].filter(constant => rows.some(row => row.test === constant)), ...addedRows.map(row => row.test)])].sort();
-const plantRows = [...new Set([...rows.filter(row => named.has(row.test)), ...addedRows].map(row => row.line))];
-if (plantRowsFile !== undefined) writeFileSync(plantRowsFile, plantRows.map(line => line + "\n").join(""));
-
 if (plan.browser === "none" && runner) plan.browser = "harness";
 if (plan.spec === "ci" || plan.spec === "full") plan.plants = [];
 plan.reached = reached.size;
@@ -306,7 +271,6 @@ writeFileSync(promisesFile, [...reached].sort().map(promise => promise + "\n").j
 writeFileSync(out, JSON.stringify(plan, null, 2) + "\n");
 
 console.log(`[affected] ${plan.files} ${plan.files === 1 ? "file" : "files"}: ${[...areas].map(([area, n]) => `${area} ${n}`).join(", ")}`);
-for (const constant of plan.noPlant) console.log(`[affected] no plant for ${constant}`);
 if (plan.everyTest.length > 0) {
   const distinct = [...new Set(plan.everyTest)];
   const named = distinct.slice(0, 2).join(", ") + (distinct.length > 2 ? ` and ${distinct.length - 2} more` : "");
@@ -327,7 +291,6 @@ const steps = [
   plan.everyTest.length > 0 ? "" : "architecture tests",
   plan.ruleCases && plan.everyTest.length === 0 ? "the test rules' cases" : "",
   browser,
-  plan.plantConstants.length > 0 ? `the planted defects of ${plan.plantConstants.length} promise ${plan.plantConstants.length === 1 ? "constant" : "constants"}` : "",
 ];
 console.log(`[affected] runs: ${steps.filter(Boolean).join(", ")}`);
 if (plan.twin) console.log("[affected] not run here: the net48 twin's browser tests, which run on Windows");

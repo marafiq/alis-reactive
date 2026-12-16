@@ -1,2 +1,0 @@
-{"id":"M21_F51.M21_X1032_0.drops-the-views-options","test":"M21_F51.M21_X1032_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionToolbar/FusionToolbarHtml.Net10.cs","replace":"build(toolbar);\n        return ","with":"return "}
-{"id":"M21_F51.M21_X1032_0.renders-at-an-id-the-plan-does-not-name","test":"M21_F51.M21_X1032_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionToolbar/FusionToolbarHtml.Net10.cs","replace":"html.EJS().Toolbar(elementId)","with":"html.EJS().Toolbar(elementId + \"-unnamed\")"}

@@ -1,2 +1,0 @@
-{"id":"M21_F37.M21_X613_0.starts-at-no-score","test":"M21_F37.M21_X613_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionRating/FusionRatingHtml.cs","replace":"RatingOf(field).Value(NumberOf(field.ValueJson))","with":"RatingOf(field).Value(NumberOf(\"0\"))"}
-{"id":"M21_F37.M21_X613_0.rendered-at-another-id","test":"M21_F37.M21_X613_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionRating/FusionRating.cs","replace":"public Property<bool> ShowLabel => Property<bool>();","with":"public Property<bool> ShowLabel => Property<bool>(name: \"showTooltip\");"}

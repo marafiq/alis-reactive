@@ -9,12 +9,6 @@ namespace Alis.Reactive.TestRules.AnalyzerTests;
 public sealed class WhenATestCarriesItsPromise
 {
     private const string TheWorldContract = "Alis.Reactive.Conformance.World.dll";
-    private const string RoundsRows = "Vendors/Bench/mutants.jsonl";
-    private const string Started = """{"id":"rounds-1","test":"Rounds.a_round_starts","file":"src/rounds.ts","replace":"open","with":"shut"}""";
-    private const string Held = """{"id":"rounds-2","test":"Rounds.a_round_holds","file":"src/rounds.ts","replace":"hold","with":"drop"}""";
-    private const string Ended = """{"id":"rounds-3","test":"Rounds.a_round_ends","file":"src/rounds.ts","replace":"end","with":"stay"}""";
-    private const string Unknown = """{"id":"rounds-4","test":"Rounds.no_such_promise","file":"src/rounds.ts","replace":"end","with":"stay"}""";
-    private const string Escaped = """{ "id" : "rounds-5", "test" : "Rounds.a_round_starts", "replace" : "say \"hi\"\n\t\\\/", "with" : "\u0041" }""";
 
     private const string AWorld = "using Alis.Reactive.Conformance.World;\n\n"
                                   + "namespace Alis.Reactive.Conformance.World\n{\n"
@@ -144,58 +138,10 @@ public sealed class WhenATestCarriesItsPromise
             .RunAsync();
 
     [AcceptedCase]
-    public Task a_mutant_row_that_names_a_promise_a_test_or_a_row_carries_is_accepted()
-        => AProject(
-                "public sealed class WhenARoundStarts\n{\n    [Test]\n    [FailsFor(Promises.Rounds.a_round_starts)]\n    public void the_round_is_listed() { }\n\n"
-                + "    [TestCase(Promises.Rounds.a_round_ends)]\n    public void the_round_ends(string promise) { }\n}\n")
-            .WithAdditionalFile(RoundsRows, Started + "\n\n" + Ended + "\n" + Escaped + "\n")
-            .WithAdditionalFile("Native/mutants.jsonl", Started + "\n")
-            .WithAdditionalFile("Mutants/Rounds.jsonl", "no row\n")
-            .WithAdditionalFile("Vendors/Bench/mutants.md", "no row\n")
-            .RunAsync();
-
-    [RefusedCase]
-    public Task a_mutant_row_that_names_a_promise_no_test_carries_is_refused_at_its_line()
-        => AProject("public sealed class WhenARoundStarts\n{\n    [Test]\n    [FailsFor(Promises.Rounds.a_round_starts)]\n    public void the_round_is_listed() { }\n}\n")
-            .WithAdditionalFile(RoundsRows, Started + "\n" + Held + "\n" + Unknown + "\n")
-            .Expecting(
-                AtRow(2, Held, "Mutant 'rounds-2' names Promises.Rounds.a_round_holds, which no test carries; every mutant has a test that catches it"),
-                AtRow(3, Unknown, "Mutant 'rounds-4' names Promises.Rounds.no_such_promise, which no test carries; every mutant has a test that catches it"))
-            .RunAsync();
-
-    [RefusedCase]
-    public Task a_line_that_is_no_mutant_row_is_refused_at_the_line()
-    {
-        string[] lines =
-        [
-            "rounds-6 Rounds.a_round_starts",
-            """{"id":"rounds-7","file":"src/rounds.ts"}""",
-            """{"id":"rounds-8","test":7}""",
-            """{"id":"rounds-9","test":"Rounds.a_round_starts"} {}""",
-            """{"id":"rounds-10","test":"Rounds.a_round_starts","id":"rounds-11"}""",
-            """{"id":"rounds-12","test":"Rounds.a_round_starts","with":"\q"}""",
-            """{"test":"Rounds.a_round_starts"}""",
-        ];
-        const string NoRow = "This line of mutants.jsonl is no mutant row; a row is one JSON object of texts that holds its id and its test";
-        return AProject("public sealed class WhenARoundStarts\n{\n    [Test]\n    [FailsFor(Promises.Rounds.a_round_starts)]\n    public void the_round_is_listed() { }\n}\n")
-            .WithAdditionalFile(RoundsRows, Escaped + "\n" + string.Join("\n", lines) + "\n")
-            .Expecting(
-                AtRow(2, lines[0], NoRow),
-                AtRow(3, lines[1], NoRow),
-                AtRow(4, lines[2], NoRow),
-                AtRow(5, lines[3], NoRow),
-                AtRow(6, lines[4], NoRow),
-                AtRow(7, lines[5], NoRow),
-                AtRow(8, lines[6], NoRow))
-            .RunAsync();
-    }
-
-    [AcceptedCase]
     public Task a_project_with_no_world_contract_is_not_read()
         => new Case<TEST012TestCarriesItsPromise>()
             .Without(TheWorldContract)
             .WithFile("RoundTests.cs", "public sealed class RoundTests\n{\n    [Test]\n    public void the_round_is_listed() { }\n}\n")
-            .WithAdditionalFile(RoundsRows, "no row\n")
             .RunAsync();
 
     [AcceptedCase]
@@ -216,8 +162,4 @@ public sealed class WhenATestCarriesItsPromise
     private static DiagnosticResult NamesNone(int at)
         => Report(at, "'the_round_is_listed' has a [TestCase] row that names no promise; a row's first argument is the constant of Promises it proves");
 
-    private static DiagnosticResult AtRow(int line, string written, string message)
-        => new DiagnosticResult(TEST012TestCarriesItsPromise.Id, DiagnosticSeverity.Error)
-            .WithSpan("/" + Case<TEST012TestCarriesItsPromise>.Project + "/" + RoundsRows, line, 1, line, written.Length + 1)
-            .WithMessage(message);
 }

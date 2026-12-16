@@ -27,7 +27,7 @@ When two pull apart, the higher one wins.
 - An agent's reply, a check's summary and your own memory are leads. Evidence is a command you ran and the commit
   body `land.sh` writes.
 - The framework's six folders are frozen. Work happens in the tests, the conformance app, the spec and the scripts.
-- A slice owns its page, data, tests and mutant rows, so a change to it reaches only it; a shared base or helper
+- A slice owns its page, data and tests, so a change to it reaches only it; a shared base or helper
   makes every slice pay for one.
 
 ## Before you act

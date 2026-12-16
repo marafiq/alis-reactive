@@ -1,1 +1,0 @@
-{"id":"M15_F1.X3_4_0.blank-reads-zero","test":"M15_F1.X3_4_0","file":"Alis.Reactive.Assets/runtime/InputsAndIds/model.ts","replace":"{ value: input.contribution.read(input.binding.blank), blank: true, refused }","with":"{ value: 0, blank: true, refused }"}

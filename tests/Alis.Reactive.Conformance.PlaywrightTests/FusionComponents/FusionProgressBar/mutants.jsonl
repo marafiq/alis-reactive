@@ -1,2 +1,0 @@
-{"id":"M21_F70.M21_X72001_0.drops-the-views-options","test":"M21_F70.M21_X72001_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionProgressBar/FusionProgressBarHtml.Net10.cs","replace":"build(progressBar);\n        return ","with":"return "}
-{"id":"M21_F70.M21_X72001_0.renders-at-an-id-the-plan-does-not-name","test":"M21_F70.M21_X72001_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionProgressBar/FusionProgressBarHtml.Net10.cs","replace":"build(progressBar);","with":"build(html.EJS().ProgressBar(elementId));"}

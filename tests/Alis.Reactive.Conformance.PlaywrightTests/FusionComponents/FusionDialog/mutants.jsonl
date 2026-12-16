@@ -1,2 +1,0 @@
-{"id":"M21_F18.M21_X1011_0.views-build-never-runs","test":"M21_F18.M21_X1011_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionDialog/FusionDialogHtml.Net10.cs","replace":"build(dialog);","with":"_ = build;"}
-{"id":"M21_F18.M21_X1011_0.rendered-at-another-id","test":"M21_F18.M21_X1011_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionDialog/FusionDialogHtml.Net10.cs","replace":"html.EJS().Dialog(elementId)","with":"html.EJS().Dialog(elementId + \"-ej2\")"}

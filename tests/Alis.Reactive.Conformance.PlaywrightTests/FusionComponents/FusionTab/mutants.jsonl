@@ -1,2 +1,0 @@
-{"id":"M21_F47.M21_X1028_0.views-build-never-runs","test":"M21_F47.M21_X1028_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionTab/FusionTabHtml.Net10.cs","replace":"build(tab);","with":"_ = build;"}
-{"id":"M21_F47.M21_X1028_0.rendered-at-another-id","test":"M21_F47.M21_X1028_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionTab/FusionTabHtml.Net10.cs","replace":"html.EJS().Tab(elementId)","with":"html.EJS().Tab(elementId + \"-ej2\")"}

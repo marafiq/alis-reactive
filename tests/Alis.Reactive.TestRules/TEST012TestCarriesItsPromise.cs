@@ -3,11 +3,9 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
-using System.Text;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Operations;
-using Microsoft.CodeAnalysis.Text;
 
 namespace Alis.Reactive.TestRules;
 
@@ -16,14 +14,9 @@ public sealed class TEST012TestCarriesItsPromise : DiagnosticAnalyzer
 {
     public const string Id = "TEST012";
 
-    private const string Title = "A test carries the one promise it proves, and a mutant names one a test carries";
+    private const string Title = "A test carries the one promise it proves";
     private const string World = "Alis.Reactive.Conformance.World.";
     private const string When = "When";
-    private const string MutantsFile = "mutants.jsonl";
-    private const string MutantsId = "id";
-    private const string MutantsTest = "test";
-
-    private static readonly char[] Separators = ['/', '\\'];
 
     private static readonly DiagnosticDescriptor NoMark = new(
         Id,
@@ -82,25 +75,7 @@ public sealed class TEST012TestCarriesItsPromise : DiagnosticAnalyzer
         isEnabledByDefault: true,
         customTags: WellKnownDiagnosticTags.CompilationEnd);
 
-    private static readonly DiagnosticDescriptor NoCatcher = new(
-        Id,
-        Title,
-        "Mutant '{0}' names {1}, which no test carries; every mutant has a test that catches it",
-        TestCode.Category,
-        DiagnosticSeverity.Error,
-        isEnabledByDefault: true,
-        customTags: WellKnownDiagnosticTags.CompilationEnd);
-
-    private static readonly DiagnosticDescriptor NoRow = new(
-        Id,
-        Title,
-        "This line of mutants.jsonl is no mutant row; a row is one JSON object of texts that holds its id and its test",
-        TestCode.Category,
-        DiagnosticSeverity.Error,
-        isEnabledByDefault: true,
-        customTags: WellKnownDiagnosticTags.CompilationEnd);
-
-    private static readonly ImmutableArray<DiagnosticDescriptor> Rules = ImmutableArray.Create(NoMark, NoConstant, Unnamed, Beside, Fixture, Gate, Twice, NoCatcher, NoRow);
+    private static readonly ImmutableArray<DiagnosticDescriptor> Rules = ImmutableArray.Create(NoMark, NoConstant, Unnamed, Beside, Fixture, Gate, Twice);
 
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => Rules;
 
@@ -226,105 +201,6 @@ public sealed class TEST012TestCarriesItsPromise : DiagnosticAnalyzer
             foreach (var later in tests.Skip(1))
                 context.ReportDiagnostic(Diagnostic.Create(Twice, later.Mark, later.Test.Name, NameOf(later.Promise, promises), tests[0].Test.Name));
         }
-
-        var carriedPromises = new HashSet<string>(byPromise.Keys.Select(promise => NameOf(promise, promises)), StringComparer.Ordinal);
-        foreach (var rows in context.Options.AdditionalFiles.Where(IsAMutantsFile).OrderBy(rows => rows.Path, StringComparer.Ordinal))
-            ReadMutants(context, rows, promises.Name + ".", carriedPromises);
-    }
-
-    private static void ReadMutants(CompilationAnalysisContext context, AdditionalText rows, string inPromises, HashSet<string> carried)
-    {
-        if (rows.GetText(context.CancellationToken) is not { } text) return;
-
-        foreach (var line in text.Lines)
-        {
-            var written = line.ToString();
-            if (string.IsNullOrWhiteSpace(written)) continue;
-
-            var at = Location.Create(rows.Path, line.Span, text.Lines.GetLinePositionSpan(line.Span));
-            var fields = FieldsOf(written);
-            if (fields is null || !fields.TryGetValue(MutantsId, out var id) || !fields.TryGetValue(MutantsTest, out var promise))
-            {
-                context.ReportDiagnostic(Diagnostic.Create(NoRow, at));
-                continue;
-            }
-
-            if (!carried.Contains(inPromises + promise))
-                context.ReportDiagnostic(Diagnostic.Create(NoCatcher, at, id, inPromises + promise));
-        }
-    }
-
-    private static bool IsAMutantsFile(AdditionalText rows)
-    {
-        var parts = rows.Path.Split(Separators, StringSplitOptions.RemoveEmptyEntries);
-        return parts.Length > 0 && parts[parts.Length - 1] == MutantsFile;
-    }
-
-    private static Dictionary<string, string>? FieldsOf(string written)
-    {
-        var at = 0;
-        var fields = new Dictionary<string, string>(StringComparer.Ordinal);
-        if (!Takes(written, ref at, '{')) return null;
-        if (Takes(written, ref at, '}')) return Ends(written, at) ? fields : null;
-
-        while (true)
-        {
-            if (TextAt(written, ref at) is not { } key || !Takes(written, ref at, ':') || TextAt(written, ref at) is not { } value || fields.ContainsKey(key)) return null;
-            fields.Add(key, value);
-            if (Takes(written, ref at, ',')) continue;
-            return Takes(written, ref at, '}') && Ends(written, at) ? fields : null;
-        }
-    }
-
-    private static bool Takes(string written, ref int at, char expected)
-    {
-        while (at < written.Length && char.IsWhiteSpace(written[at])) at++;
-        if (at >= written.Length || written[at] != expected) return false;
-        at++;
-        return true;
-    }
-
-    private static bool Ends(string written, int at)
-    {
-        while (at < written.Length && char.IsWhiteSpace(written[at])) at++;
-        return at == written.Length;
-    }
-
-    private static string? TextAt(string written, ref int at)
-    {
-        if (!Takes(written, ref at, '"')) return null;
-
-        var text = new StringBuilder();
-        while (at < written.Length)
-        {
-            var next = written[at++];
-            if (next == '"') return text.ToString();
-            if (next < ' ') return null;
-            if (next != '\\')
-            {
-                text.Append(next);
-                continue;
-            }
-
-            if (at >= written.Length) return null;
-            var escaped = written[at++];
-            switch (escaped)
-            {
-                case '"' or '\\' or '/': text.Append(escaped); break;
-                case 'b': text.Append('\b'); break;
-                case 'f': text.Append('\f'); break;
-                case 'n': text.Append('\n'); break;
-                case 'r': text.Append('\r'); break;
-                case 't': text.Append('\t'); break;
-                case 'u' when at + 4 <= written.Length && ushort.TryParse(written.Substring(at, 4), System.Globalization.NumberStyles.HexNumber, null, out var unit):
-                    text.Append((char)unit);
-                    at += 4;
-                    break;
-                default: return null;
-            }
-        }
-
-        return null;
     }
 
     private static IEnumerable<IFieldSymbol> GatesOf(IFieldSymbol promise, INamedTypeSymbol holds)

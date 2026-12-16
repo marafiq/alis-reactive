@@ -125,8 +125,6 @@ scripts/tlc.sh                        pause or resume TLC processes
 scripts/open.py                       list unwritten promises, runtime cases not built and doors not implemented
 scripts/ci.py                         read the remote jobs; --require-proof gates the rewrite merge on CI proof at that exact head
 scripts/onboard-fresh.sh              onboard every Fusion slice twice in a fresh checkout of a commit, refusing a refused slice or a changed file
-scripts/mutants.sh                    plant each mutant row in up to four throwaway worktrees at once, between two runs of the rows'
-                                      tests unplanted, and print how many of the rows their tests caught
 
 Alis.Reactive/                        net48;net10.0, PackageId AlisReactive, AlisSliceTree on
   SliceTree.txt BannedSymbols.txt PublicAPI/net48/ PublicAPI/net10.0/
@@ -161,10 +159,7 @@ tests/
                                               World/
   Alis.Reactive.Conformance.App.Net48/        the MVC 5 twin: links the app's files, consumes the packed packages
   Alis.Reactive.Conformance.PlaywrightTests/  Harness/, <Module>/<Screen>/When*.cs, <Module>/Hosts/<Host>/,
-                                              <Slice module>/<Slice>/ for a slice's own tests; on the world alone;
-                                              <Module>/<Screen>/mutants.jsonl, the mutant rows scripts/mutants.sh plants for
-                                              the tests beside it
-  Alis.Reactive.TestRules/                    netstandard2.0, never packed: TEST001 to TEST013 on each Playwright
+                                              <Slice module>/<Slice>/ for a slice's own tests; on the world alone;  Alis.Reactive.TestRules/                    netstandard2.0, never packed: TEST001 to TEST013 on each Playwright
                                               project
   Alis.Reactive.TestRules.AnalyzerTests/      each test rule's refused case and accepted case
   Alis.Reactive.Consumer.Net10/               a fresh net10 app on the packed packages, outside the slnx
@@ -183,7 +178,7 @@ tests/
                                               2.5), over the land's reading of a retired test WhenALandingRetiresATest, over
                                               the land's guard of the notes WhenAUnitLands, over
                                               the reader of the doors a test's pages call
-                                              WhenAPagesDoorsAreRead (section 4), over the mutant rows WhenAMutantRowIsRead,
+                                              WhenAPagesDoorsAreRead (section 4),
                                               over the rows an assembly's tests list WhenTheTestsOfAnAssemblyAreListed,
                                               over the net48 time zone table
                                               WhenTheWindowsZoneTableIsWritten (section 2.7), over the lint's rules
@@ -357,8 +352,8 @@ exemption (M20.N1); U3 writes the core's 16 rows with their folders.
   `HoldsAttribute`, which `check.py --generate` writes on a constant once for each gate its test holds (TEST012). The bindings are held on the rung that
   reads each. check.py's `bindings` check fails when a generated file differs from what the spec writes, so a hand's
   edit, and a spec that moved without its constants, are both refused. TEST012 fails the build of a test that names
-  no test of the spec, of two tests or rows on one constant, of a test that never arms a gate its held steps name and
-  of a mutant row whose promise no test carries (2.10). The harness releases a gate
+  no test of the spec, of two tests or rows on one constant and of a test that never arms a gate its held steps
+  name (2.10). The harness releases a gate
   only through the held gate its wait returns, and its teardown fails a gate still parked. The check reads no
   view. A clause that held a view's module namespaces to its test's feature and parts stood here and is left out
   (the lead, 2026-11-12): every view that opens a plan names the two namespaces that hold every
@@ -565,9 +560,6 @@ the browser tests under consumerNet10 on that app, left out by `--no-browser`, t
 Python, Java from `JAVA_HOME`, the TLC jar by its SHA-256 and `node_modules` by the lock, exit 1 on a difference),
 `scripts/plant-defect.sh`, which runs its one test, refuses a verdict unless it passes, then plants one defect and
 reads the runner's result line for that test again, under the host its `--host` names, a fresh app's among them,
-`scripts/mutants.sh`, which plants each row of a `mutants.jsonl` beside the browser tests it serves alone in one of
-four throwaway worktrees of the tree it judges, between two runs of the rows' tests unplanted, and prints
-"[mutants] N rows, C caught, E escaped",
 `scripts/verify-release-tag.sh`, `scripts/pin-syncfusion.mjs`, `scripts/npm-audit.mjs`, which
 runs `npm audit` past the advisories the owner excuses.
 MSBuild never runs npm, and runs node only for the vendor contract a project opts into, whose target writes the
@@ -738,7 +730,7 @@ the rewrite every rule and smell of the second table below is held by a compiler
 | TEST009 | an expected value equal to a constant the same test typed into the same locator |
 | TEST010 | a test whose every assertion is an absence (`ToBeHiddenAsync`, a `Not` matcher, `ToHaveCountAsync(0)`, `ToBeEmptyAsync`, an empty text) |
 | TEST011 | `Expect` or `Assert` outside a test method: a helper builds a page or performs a gesture, and never asserts |
-| TEST012 | a test method without exactly one `[FailsFor]` taking a generated promise constant, a `[TestCase]` row whose first argument is no such constant, and `[FailsFor]` beside rows; a fixture not named `When` and its situation; a promise constant two tests or rows take; a gate its promise holds that the test never arms; and a mutant row that names a promise no test carries, or a line of a rows file that is no mutant row |
+| TEST012 | a test method without exactly one `[FailsFor]` taking a generated promise constant, a `[TestCase]` row whose first argument is no such constant, and `[FailsFor]` beside rows; a fixture not named `When` and its situation; a promise constant two tests or rows take; and a gate its promise holds that the test never arms |
 | TEST013 | a test method that performs no gesture itself: a gesture member of the list below the tables, or a harness release or push |
 
 | Rule | Held by |
@@ -802,7 +794,7 @@ TEST005's conditional operators are C#'s: `?:`, `??`, `??=`, `?.`, `?[]`, `&&` a
 
 How the rules read a project and a test. The test rules run where a project takes them: the Playwright project
 imports the rules project's build file, `Alis.Reactive.TestRules.targets`, which adds the rules as an analyzer and hands
-the compiler one property and every `mutants.jsonl` under the project as an additional file, and no rule asks
+the compiler one property, and no rule asks
 whether its compilation is a Playwright project. The part of a rule that reads a type the compilation lacks, NUnit's,
 Playwright's or the world contract's, does not run, and the rest of the rule does: with no world contract TEST013
 still counts Playwright's gestures.
@@ -869,10 +861,7 @@ still counts Playwright's gestures.
   carries `[TestCase]` rows carries no `[FailsFor]`, and each row's first argument is such a constant, one row a
   promise. A constant whose test holds a gate carries `[Holds]`, the world contract's mark, once for each gate, and
   the test's body names each of those gates, a row's promise included. Two tests or rows on one constant are reported
-  at the compilation's end, at the later one's mark. A mutant row is one line of the `mutants.jsonl` beside the tests
-  it serves, in its slice's test folder (`Vendors/Bench/mutants.jsonl`), never a central folder: a JSON object of texts
-  `{"id","test","file","replace","with"}`, its `test` the constant as a test writes it after `Promises.`; every mutant has a test that catches it, so a row whose promise no test or row carries
-  is reported at its line, and so is a line that is no such object or lacks its id or its test.
+  at the compilation's end, at the later one's mark.
 - **A gesture (TEST013)** counts where it is written inside the test method's body, as a member of `IPage`,
   `ILocator`, `IKeyboard` or `IMouse`; a call of a helper that performs one counts as none. The harness's release and
   push carry `[Gesture]`, a mark of the world contract, and TEST013 counts a call of a member that carries it.

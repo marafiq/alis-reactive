@@ -1,2 +1,0 @@
-{"id":"M21_F62.M21_X70010_0.drops-the-views-options","test":"M21_F62.M21_X70010_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionBarcodeGenerator/FusionBarcodeGeneratorHtml.Net10.cs","replace":"build(barcode);\n        return ","with":"return "}
-{"id":"M21_F62.M21_X70010_0.renders-at-an-id-the-plan-does-not-name","test":"M21_F62.M21_X70010_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionBarcodeGenerator/FusionBarcodeGeneratorHtml.Net10.cs","replace":"html.EJS().BarcodeGenerator(elementId)","with":"html.EJS().BarcodeGenerator(elementId + \"-unnamed\")"}

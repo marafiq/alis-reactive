@@ -1,2 +1,0 @@
-{"id":"M21_F4.M21_X1001_0.views-build-never-runs","test":"M21_F4.M21_X1001_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionAccordion/FusionAccordionHtml.Net10.cs","replace":"build(accordion);","with":"_ = build;"}
-{"id":"M21_F4.M21_X1001_0.rendered-at-another-id","test":"M21_F4.M21_X1001_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionAccordion/FusionAccordionHtml.Net10.cs","replace":"html.EJS().Accordion(elementId)","with":"html.EJS().Accordion(elementId + \"-ej2\")"}

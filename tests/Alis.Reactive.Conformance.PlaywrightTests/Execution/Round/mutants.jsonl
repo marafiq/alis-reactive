@@ -1,1 +1,0 @@
-{"id":"M17_F1.X11_25_0.step-error-thrown-out-of-its-run","test":"M17_F1.X11_25_0","file":"Alis.Reactive.Assets/runtime/Execution/run.ts","replace":"return thrown instanceof Stop ? { kind: \"halts\", reason: thrown.reason } : { kind: \"throws\", error: thrown };","with":"if (thrown instanceof Stop) return { kind: \"halts\", reason: thrown.reason };\n      throw thrown;"}

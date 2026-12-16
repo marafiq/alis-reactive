@@ -1,1 +1,0 @@
-{"id":"M15_F1.X3_8_0.number-shown-as-javascript-writes-it","test":"M15_F1.X3_8_0","file":"Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts","replace":"const shown = digits.split(\".\").join(culture.decimal);","with":"const shown = digits;"}

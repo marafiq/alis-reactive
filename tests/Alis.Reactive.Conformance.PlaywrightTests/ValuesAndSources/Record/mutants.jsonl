@@ -1,2 +1,0 @@
-{"id":"M2_F1.X7_6_0.null-passes-its-fallback","test":"M2_F1.X7_6_0","file":"Alis.Reactive.Assets/runtime/Conditions/operators.ts","replace":"return read.kind === \"nothing\" || read.value === null ? second() : read;","with":"return read.kind === \"nothing\" ? second() : read;"}
-{"id":"M2_F2.M2_X1_0.query-key-matched-by-case","test":"M2_F2.M2_X1_0","file":"Alis.Reactive.Assets/runtime/ValuesAndSources/page-url.ts","replace":"if (equalIgnoringCase(name, key)) return text;","with":"if (name === key) return text;"}

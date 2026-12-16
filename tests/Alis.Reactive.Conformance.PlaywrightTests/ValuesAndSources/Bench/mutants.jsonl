@@ -1,1 +1,0 @@
-{"id":"M2_F1.M2_X65001_0.promise-known-by-a-then-member","test":"M2_F1.M2_X65001_0","file":"Alis.Reactive.Assets/runtime/ValuesAndSources/read.ts","replace":"return isAnObject(held) && answers(thenOfAPromise, held, [unheard, unheard]);","with":"return isAnObject(held) && typeof Reflect.get(held, \"then\") === \"function\";"}

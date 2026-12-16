@@ -1,2 +1,0 @@
-{"id":"M21_F71008.M21_X71008_0.renders-at-an-id-the-plan-does-not-name","test":"M21_F71008.M21_X71008_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionTreeMap/FusionTreeMapHtml.Net10.cs","replace":"html.EJS().TreeMap(elementId)","with":"html.EJS().TreeMap(elementId + \"-unnamed\")"}
-{"id":"M21_F71008.M21_X71008_0.drops-the-views-options","test":"M21_F71008.M21_X71008_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionTreeMap/FusionTreeMapHtml.Net10.cs","replace":"plan.Render<FusionTreeMap>(elementId,","with":"plan.Render<FusionTreeMap>(elementId + \"-unnamed\","}

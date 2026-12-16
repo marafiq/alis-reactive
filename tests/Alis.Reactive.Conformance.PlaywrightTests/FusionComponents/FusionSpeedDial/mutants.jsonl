@@ -1,2 +1,0 @@
-{"id":"M21_F54.M21_X70002_0.drops-the-views-options","test":"M21_F54.M21_X70002_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionSpeedDial/FusionSpeedDialHtml.Net10.cs","replace":"build(dial);\n        return ","with":"return "}
-{"id":"M21_F54.M21_X70002_0.renders-at-an-id-the-plan-does-not-name","test":"M21_F54.M21_X70002_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionSpeedDial/FusionSpeedDialHtml.Net10.cs","replace":"html.EJS().SpeedDial(elementId)","with":"html.EJS().SpeedDial(elementId + \"-unnamed\")"}

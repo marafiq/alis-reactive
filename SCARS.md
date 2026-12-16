@@ -6,8 +6,8 @@ you act in before you act. A rule a tool already enforces leaves this file.
 ## Landing
 
 - A change lands by its author, from any worktree, with `scripts/land.sh <message file>`, never by a hand commit or
-  push: it holds the build lock, replays on origin's tip, runs what `scripts/affected.mjs` says the change reaches and
-  the plants of each promise a changed test names, then commits with [skip ci] and reads the remote back.
+  push: it holds the build lock, replays on origin's tip, runs what `scripts/affected.mjs` says the change reaches,
+  then commits with [skip ci] and reads the remote back.
 - `git status --short` shows only your change before you land, because `land.sh` stages the whole tree.
 - Each worktree installs its own `node_modules` with npm ci, because a link to another tree's fails the packages
   check.

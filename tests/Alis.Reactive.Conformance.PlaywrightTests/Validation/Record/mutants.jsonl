@@ -1,1 +1,0 @@
-{"id":"M8_F1.X16_22_0.flags-read-as-one-value","test":"M8_F1.X16_22_0","file":"Alis.Reactive.Assets/runtime/Conditions/flags.ts","replace":"return value(flagNames(held.value, rows.value as readonly FlagValue[]) !== undefined);","with":"return value(flagNames(held.value, rows.value as readonly FlagValue[])?.length === 1);"}

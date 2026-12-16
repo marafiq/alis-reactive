@@ -13,5 +13,5 @@ TEST008 | Alis.Reactive.TestRules | Error | A page is matched by its whole text,
 TEST009 | Alis.Reactive.TestRules | Error | An expected value is not what the test typed
 TEST010 | Alis.Reactive.TestRules | Error | A test asserts what is present
 TEST011 | Alis.Reactive.TestRules | Error | Only a test method asserts
-TEST012 | Alis.Reactive.TestRules | Error | A test carries the one promise it proves, and a mutant names one a test carries
+TEST012 | Alis.Reactive.TestRules | Error | A test carries the one promise it proves
 TEST013 | Alis.Reactive.TestRules | Error | A test performs its gesture itself

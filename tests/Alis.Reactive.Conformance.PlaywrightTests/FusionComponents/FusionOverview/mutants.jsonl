@@ -1,2 +1,0 @@
-{"id":"M21_F75003.M21_X75003_0.source-id-door-names-locale","test":"M21_F75003.M21_X75003_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionOverview/FusionOverview.cs","replace":"\n    public Property<string> SourceID => Property<string>();","with":"\n    public Property<string> SourceID => Property<string>(name: \"locale\");"}
-{"id":"M21_F75003.M21_X75003_0.drops-the-views-options","test":"M21_F75003.M21_X75003_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionOverview/FusionOverviewHtml.Net10.cs","replace":"build(component);\n        return ","with":"return "}

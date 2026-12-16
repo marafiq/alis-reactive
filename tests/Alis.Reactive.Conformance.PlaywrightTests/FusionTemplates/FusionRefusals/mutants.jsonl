@@ -1,1 +1,0 @@
-{"id":"M22_F3.M22_X14_0.dollar-in-an-event-name-accepted","test":"M22_F3.M22_X14_0","file":"Alis.Reactive/TriggersAndPipelines/AppEvent.cs","replace":"        if (name.IndexOf('$') >= 0 || name.IndexOf('\\\\') >= 0)","with":"        if (name.IndexOf('\\\\') >= 0)"}

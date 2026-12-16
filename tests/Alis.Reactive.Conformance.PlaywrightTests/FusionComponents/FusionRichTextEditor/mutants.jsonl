@@ -1,2 +1,0 @@
-{"id":"M21_F38.M21_X1023_0.starts-at-no-value","test":"M21_F38.M21_X1023_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionRichTextEditor/FusionRichTextEditorHtml.cs","replace":"RichTextEditorOf(field).Value(TextOf<TValue>(field.ValueJson))","with":"RichTextEditorOf(field).Value(TextOf<TValue>(\"null\"))"}
-{"id":"M21_F38.M21_X1038_0.sent-past-the-binding-name","test":"M21_F38.M21_X1038_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionRichTextEditor/FusionRichTextEditorHtml.cs","replace":"{ [\"name\"] = field.Name }","with":"{ }"}

@@ -6,10 +6,16 @@ Each test proves one promise of `spec/` in a real browser, on a page a developer
 it. The rules TEST001 to TEST013 (`tests/Alis.Reactive.TestRules`) refuse at build what they can of this file, and
 `spec/BRIEF.md` section 10 holds the stability rules.
 
+## A good test
+
+A good test fails when its promise breaks and passes only when it works:
+- it does what a user does, on a page a developer would write;
+- it checks what the user sees, written out by hand.
+
 ## A slice
 
-- A folder here mirrors its slice of the conformance app: its tests, their fixtures and its `mutants.jsonl` sit
-  together, and a change to the slice reaches its own tests alone.
+- A folder here mirrors its slice of the conformance app: its tests and their fixtures sit together, and a change
+  to the slice reaches its own tests alone.
 - Nothing moves to a shared base, a helper or Harness; duplication between slices beats a shared base class.
 - One world per test: its own page, its own data and its own server state.
 
@@ -29,15 +35,6 @@ it. The rules TEST001 to TEST013 (`tests/Alis.Reactive.TestRules`) refuse at bui
   whole text (TEST008); what is present (TEST010). Only the test asserts (TEST011).
 - has no branch and no loop (TEST005), and is never skipped, repeated or ordered (TEST004).
 - references only what a test takes (TEST001) and the listed Playwright members (TEST002).
-
-## Its mutant rows
-
-- Each promise a test carries has a row in the `mutants.jsonl` beside it, one JSON object a line:
-  `{"id", "test", "file", "replace", "with"}`, the planted form of the promise's defect line in shipped code, never in
-  the conformance app.
-- `scripts/mutants.sh --check --rows <file>` reads that each row's text is found once, and
-  `scripts/mutants.sh --rows <file>` plants each row in a throwaway tree and prints "[mutants] N rows, C caught, E escaped".
-- `scripts/land.sh` refuses a changed test whose promise has no row, and runs the rows of every changed test.
 
 ## Running
 

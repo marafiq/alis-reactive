@@ -1,2 +1,0 @@
-{"id":"M21_F63.M21_X70011_0.drops-the-views-options","test":"M21_F63.M21_X70011_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionQRCodeGenerator/FusionQRCodeGeneratorHtml.Net10.cs","replace":"build(code);\n        return ","with":"return "}
-{"id":"M21_F63.M21_X70011_0.renders-at-an-id-the-plan-does-not-name","test":"M21_F63.M21_X70011_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionQRCodeGenerator/FusionQRCodeGeneratorHtml.Net10.cs","replace":"html.EJS().QRCodeGenerator(elementId)","with":"html.EJS().QRCodeGenerator(elementId + \"-unnamed\")"}

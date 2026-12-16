@@ -1,2 +1,0 @@
-{"id":"M6_F1.X9_10_0.slash-sent-encoded","test":"M6_F1.X9_10_0","file":"Alis.Reactive.Assets/runtime/RequestsAndResponses/request.ts","replace":"if (text === \"\" || text.includes(\"/\") || text === \".\" || text === \"..\") {","with":"if (text === \"\" || text === \".\" || text === \"..\") {"}
-{"id":"M6_F1.X9_13_0.header-past-us-ascii-handed-to-fetch","test":"M6_F1.X9_13_0","file":"Alis.Reactive.Assets/runtime/RequestsAndResponses/request.ts","replace":"if (code !== 9 && (code < 32 || code > 126)) {","with":"if (code !== 9 && code < 32) {"}

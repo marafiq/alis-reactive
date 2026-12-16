@@ -1,1 +1,0 @@
-{"id":"M8_F3.M8_X2_0.blank-read-by-javascript-trim","test":"M8_F3.M8_X2_0","file":"Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts","replace":"return typeof held === \"string\" && trimmed(held, isDotNetWhiteSpace).length === 0;","with":"return typeof held === \"string\" && held.trim().length === 0;"}

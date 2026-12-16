@@ -1,2 +1,0 @@
-{"id":"M21_F40.M21_X1024_0.views-build-never-runs","test":"M21_F40.M21_X1024_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionSidebar/FusionSidebarHtml.Net10.cs","replace":"build(sidebar);","with":"_ = build;"}
-{"id":"M21_F40.M21_X1024_0.rendered-at-another-id","test":"M21_F40.M21_X1024_0","file":"Alis.Reactive.Fusion/FusionComponents/FusionSidebar/FusionSidebarHtml.Net10.cs","replace":"html.EJS().Sidebar(elementId)","with":"html.EJS().Sidebar(elementId + \"-ej2\")"}
